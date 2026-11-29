@@ -65,18 +65,21 @@
   camera.position.set(0, 2.4, 9.5);
   camera.lookAt(0, 0, 0);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  // Phones: a 2-3x screen needs no multisampling and gains little past 1.5x,
+  // and both multiply the fragment work of every frame the globe sways.
+  // Shadows are off: nothing in the scene cast one, so the shadow pass and the
+  // soft-shadow sampling on the ocean were drawn every frame for no pixels.
+  const dpr = window.devicePixelRatio || 1;
+  const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  const renderer = new THREE.WebGLRenderer({ antialias: dpr < 2, alpha: true, powerPreference: 'low-power' });
+  renderer.setPixelRatio(Math.min(dpr, coarse ? 1.5 : 2));
   renderer.setClearColor(0x000000, 0);
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   host.appendChild(renderer.domElement);
 
   /* ---------- Lighting ---------- */
   scene.add(new THREE.AmbientLight(0xffffff, 0.65));
   const sun = new THREE.DirectionalLight(0xfff1d4, 1.2);
   sun.position.set(6, 10, 6);
-  sun.castShadow = true;
   scene.add(sun);
   const fill = new THREE.DirectionalLight(0xc88a3a, 0.35);
   fill.position.set(-5, 3, -4);
@@ -103,7 +106,6 @@
     new THREE.SphereGeometry(GLOBE_R, 64, 64),
     new THREE.MeshStandardMaterial({ color: 0x2b506b, roughness: 0.85, metalness: 0.05 })
   );
-  ocean.receiveShadow = true;
   world.add(ocean);
 
   const loader = new THREE.TextureLoader();

@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.base import BaseHTTPMiddleware
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field
 from typing import Dict, Any, List, Optional
 from statistics import mean
 from datetime import datetime, timezone
@@ -982,10 +982,17 @@ def _phase2_model_status() -> dict:
 
 
 @app.get("/api/ml/status")
-def model_status():
-    """Check which ML models are loaded and available, merging detailed audit benchmarks."""
+def model_status(light: bool = False):
+    """Check which ML models are loaded and available, merging detailed audit benchmarks.
+
+    ``light=1`` skips loading the models: the landing page only reads the
+    training figures, and loading every group (~100 MB, the recommender alone
+    82 MB) made each cold instance that served it take seconds longer. The
+    *_loaded flags then say what this instance has in memory so far.
+    """
     import ml.predict as pred
-    pred._load_ml_models()
+    if not light:
+        pred._load_ml_models()
     model_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "ml", "models")
     # Read manifest.json (written by ml/train_models.py), which describes the models
     # actually loaded and serving predictions -- NOT evaluation_manifest.json, which
@@ -1467,10 +1474,7 @@ def predict_disease_api(req: DiseasePredictQuery, request: Request):
         hue_brown = leaf_features["hue_brown"]
         hue_gray = leaf_features["hue_gray"]
         hue_dark = leaf_features["hue_dark"]
-        hue_bright = leaf_features["hue_bright"]
-        sat_mean = leaf_features["sat_mean"]
         val_mean = leaf_features["val_mean"]
-        hue_mean = leaf_features["hue_mean"]
         texture_score = leaf_features["texture_score"]
         lesion_frac = leaf_features["lesion_frac"]
         severity = severity_from_lesion_frac(lesion_frac)
@@ -1631,7 +1635,6 @@ def predict_disease_api(req: DiseasePredictQuery, request: Request):
 # ---------------------------------------------------------------------------
 # Phase 6 Integration: Validated and Cached Endpoints
 # ---------------------------------------------------------------------------
-import time
 import threading
 
 # Thread-safe in-memory cache with 30s TTL
@@ -1773,7 +1776,6 @@ def get_yield_prediction_api(q: YieldPredQuery = Depends()):
         yld, source, measured = predict_yield_detail(
             crop_id, region_id, season, weather, soil, irrigation_level
         )
-        used_ml_for_yield = source == "ml_model"
 
         if measured is not None:
             # Phase 2: the district's own record, with a range calibrated per crop
@@ -2076,6 +2078,15 @@ if os.path.exists(frontend_dir):
     @app.api_route("/about", methods=["GET"])
     async def about_route(request: Request):
         return FileResponse(os.path.join(frontend_dir, "about.html"))
+
+    # Same clean URLs as the vercel.json rewrites.
+    @app.api_route("/decide", methods=["GET"])
+    async def decide_route(request: Request):
+        return FileResponse(os.path.join(frontend_dir, "decide.html"))
+
+    @app.api_route("/season", methods=["GET"])
+    async def season_route(request: Request):
+        return FileResponse(os.path.join(frontend_dir, "season.html"))
 
     @app.api_route("/farm-boundary", methods=["GET"])
     async def farm_boundary_route(request: Request):
