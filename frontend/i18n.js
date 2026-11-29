@@ -138,6 +138,12 @@
 
   /* ---------- Apply a language ---------- */
   let currentLang = (() => { try { return localStorage.getItem(LANG_KEY) || 'en'; } catch (_) { return 'en'; } })();
+  // The language last announced with mm:lang-changed. retranslate() re-applies
+  // the current language to new DOM and must not announce it again: listeners
+  // re-render on the event, a re-render can call retranslate(), and on the
+  // dashboard that loop (district picker -> tool-output observer -> here)
+  // froze the page for good whenever a non-English language was chosen.
+  let announcedLang = null;
 
   function applyLanguage(lang) {
     // Not downloaded yet: fetch it, then come back. The page stays in its
@@ -188,6 +194,8 @@
     try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
     document.documentElement.setAttribute('lang', lang);
     updateSwitcher();
+    if (lang === announcedLang) return;
+    announcedLang = lang;
     try {
       document.dispatchEvent(new CustomEvent('mm:lang-changed', { detail: { lang } }));
     } catch (_) {}
