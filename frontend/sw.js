@@ -39,7 +39,8 @@
 // state is no longer saved as a tool's offline last result.
 // v86: a deep link to a tool opened before the rail was wired retries
 // instead of leaving My Farm open.
-const VERSION = 'mittimantra-v86';
+// v87: sample tractor listings ship with no operator phone numbers.
+const VERSION = 'mittimantra-v87';
 const CORE = [
   './',
   './index.html',
