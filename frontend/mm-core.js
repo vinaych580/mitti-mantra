@@ -717,12 +717,21 @@
       // filled from /api/regions and /api/crops, so a fixed timeout raced the
       // network on a slow connection and silently dropped the prefill. Wait for
       // the button, then for the options, with a hard cap.
-      whenReady(`.sidebar__btn[data-tool="${tool}"]`, 6000, (btn) => {
+      whenReady(`.sidebar__btn[data-tool="${tool}"]`, 6000, function open(btn, tries = 0) {
         // The click scrolls to the tool itself (and keeps the rail button in
         // view). A second scrollIntoView on the rail button here used to win
         // that race -- on a phone the rail sits above the tools, so a deep
         // link opened the right tool but left the page on the tool list.
         btn.click();
+        // A tool whose form has no region select (Pest alerts) or no form at
+        // all (the model page) is "ready" as soon as the page has parsed,
+        // which can be before dashboard.js binds the rail's click handlers.
+        // That click went nowhere and the link opened My Farm instead (seen
+        // in the e2e suite on CI). Click again until the tool is open.
+        if (btn.dataset.tool !== "home" && !btn.classList.contains("active") && tries < 60) {
+          setTimeout(() => open(btn, tries + 1), 100);
+          return;
+        }
         profile.applyToForms();
         const form = document.querySelector(`form[data-form="${tool}"]`);
         if (form) {

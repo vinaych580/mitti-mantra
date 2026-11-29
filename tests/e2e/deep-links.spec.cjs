@@ -31,3 +31,19 @@ test('a deep link with a farm fills the linked tool', async ({ page }) => {
   await expect(form.locator('[name="area_acres"]')).toHaveValue('3');
   await expect(form.locator('[name="budget_per_acre"]')).toHaveValue('25000');
 });
+
+// Seen on CI: for a tool whose form has no region select (or no form), the
+// deep link clicked the rail button before dashboard.js had bound it, and
+// My Farm stayed open. Hold dashboard.js back to make that order certain.
+for (const [link, tool] of Object.entries({ pests: 'pest', ml: 'ml' })) {
+  test(`?tool=${link} still opens ${tool} when dashboard.js loads late`, async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    await page.route(/\/dashboard\.js(\?|$)/, async (route) => {
+      await new Promise((r) => setTimeout(r, 1500));
+      await route.continue();
+    });
+    await page.goto(`/dashboard.html?tool=${link}`);
+    await expect(page.locator(`section.tool[data-tool="${tool}"]`)).toHaveClass(/\bactive\b/);
+    await expect(page.locator(`.sidebar__btn[data-tool="${tool}"]`)).toHaveClass(/\bactive\b/);
+  });
+}
