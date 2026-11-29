@@ -669,6 +669,18 @@
     'You are back online': 'நீங்கள் மீண்டும் ஆன்லைனில் உள்ளீர்கள்',
     'You are offline': 'நீங்கள் ஆஃப்லைனில் உள்ளீர்கள்',
     'km away': 'கி.மீ. தொலைவில்',
+    'Confidence:': 'நம்பகத்தன்மை:',
+    'Strong': 'வலுவானது',
+    'Fair': 'பரவாயில்லை',
+    'Weak': 'பலவீனம்',
+    'Why this range': 'இந்த வரம்பு ஏன்',
+    'Source:': 'ஆதாரம்:',
+    'data to': 'தரவு வரை',
+    'model': 'மாதிரி',
+    'How this is worked out': 'இது எப்படிக் கணக்கிடப்படுகிறது',
+    'Most likely': 'பெரும்பாலும்',
+    'Yield:': 'மகசூல்:',
+    'years old.': 'ஆண்டுகள் பழையது.',
 };
 
 // Season planning workflow (Phase 0: brought level with hi and te).

@@ -669,6 +669,18 @@
     'You are back online': 'ನೀವು ಮತ್ತೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿದ್ದೀರಿ',
     'You are offline': 'ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದ್ದೀರಿ',
     'km away': 'ಕಿ.ಮೀ. ದೂರ',
+    'Confidence:': 'ವಿಶ್ವಾಸ:',
+    'Strong': 'ಬಲವಾದ',
+    'Fair': 'ಸಾಧಾರಣ',
+    'Weak': 'ದುರ್ಬಲ',
+    'Why this range': 'ಈ ವ್ಯಾಪ್ತಿ ಏಕೆ',
+    'Source:': 'ಮೂಲ:',
+    'data to': 'ದತ್ತಾಂಶ ತನಕ',
+    'model': 'ಮಾದರಿ',
+    'How this is worked out': 'ಇದನ್ನು ಹೇಗೆ ಲೆಕ್ಕಿಸಲಾಗುತ್ತದೆ',
+    'Most likely': 'ಹೆಚ್ಚು ಸಾಧ್ಯತೆ',
+    'Yield:': 'ಇಳುವರಿ:',
+    'years old.': 'ವರ್ಷ ಹಳೆಯದು.',
 };
 
 // Season planning workflow (Phase 0: brought level with hi and te).
