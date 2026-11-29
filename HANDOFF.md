@@ -50,12 +50,12 @@ price forecasts, sell advice, season planner, chatbot, multilingual EN/HI/TE/KN/
 | 4.4 | `<mm-estimate>`: range headline, Strong/Fair/Weak, why, source (thresholds provisional) | #29 |
 | 4.9 (part) | Chat and launcher labels re-translate on every language switch (C-19, C-20) | #33 |
 | 4.12 | `/about` page and two-minute demo path | #34 |
-| 4.7/4.8 | Playwright + axe suite (non-blocking CI job on ubuntu-24.04); fixed its three findings | #35 |
+| 4.7/4.8 | Playwright + axe suite (non-blocking CI job on ubuntu-24.04); fixed its findings (labels, contrast, empty state saved offline, deep-link race) | #35 |
 | Data | Sample tractor listings carry no phone numbers | #36 |
 
 ## In flight
 
-Nothing: everything above is on `master` (2026-11-29, sw.js v86).
+Nothing: everything above is on `master` (2026-11-30, sw.js v87).
 
 Other pushed branches (`all-round-upgrade`, `fix-turmeric-cost`, `fix-scroll-decide-globe`, `sweep`,
 `integration-*`, `claude/*`) are older experiments or merge scratch — check `git log origin/master..<branch>`
