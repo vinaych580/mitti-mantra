@@ -45,27 +45,21 @@ price forecasts, sell advice, season planner, chatbot, multilingual EN/HI/TE/KN/
 | 4.8 (part) | Focus handling for popovers/modals, reduced motion | #23 |
 | 4.11 | Demo banners on Marketplace / Book a Tractor / Gyan Seva; no callable sample phone numbers | #20 |
 | Data | Failed live-price fetch no longer fails the refresh job | #28 |
+| Polish | Pre-presentation polish; healthy leaf graded healthy, not severe | #31, #32 |
+| 4.3 | One district picker (state → district type-ahead, use my location, coverage line) | #27 |
+| 4.4 | `<mm-estimate>`: range headline, Strong/Fair/Weak, why, source (thresholds provisional) | #29 |
+| 4.9 (part) | Chat and launcher labels re-translate on every language switch (C-19, C-20) | #33 |
+| 4.12 | `/about` page and two-minute demo path | #34 |
+| 4.7/4.8 | Playwright + axe suite (non-blocking CI job on ubuntu-24.04); fixed its three findings | #35 |
+| Data | Sample tractor listings carry no phone numbers | #36 |
 
-## In flight — finish these FIRST (priority order)
+## In flight
 
-1. **PR #31 `final-polish`** — pre-presentation polish (consistent numbers, chatbot covers 23 common questions,
-   demo honesty, i18n, charts at 375 px). Open, tests reported passing. Review → rebase on master if needed
-   (bump `sw.js` to the next free version) → merge. It supersedes closed PR #30 (`fix-chart-width`).
-2. **PR #27 `phase4-setup`** — Phase 4.3: one shared district picker (state → district type-ahead, use my
-   location, coverage line). Open. Merge before #29.
-3. **PR #29 `phase4-estimate`** — Phase 4.4: `<mm-estimate>` component (range headline, Strong/Fair/Weak, why,
-   source). Thresholds are **provisional** — owner decision still needed (see below).
-4. **Branch `phase4-lang-chat`** (pushed, **no PR yet**) — Phase 4.9 part: chat and launcher labels re-translate
-   on every language switch (C-19, C-20). Open a PR, rebase, bump `sw.js`.
-5. **Branch `phase4-about`** (pushed, **no PR yet**) — Phase 4.12: `/about` page and two-minute demo path. Last
-   commit is a WIP save of uncommitted tweaks; check it in the browser, then open a PR.
+Nothing: everything above is on `master` (2026-11-29, sw.js v86).
 
-6. **Branches `final-polish-2` and `phase4-e2e`** (pushed 2026-11-27 as **half-done WIP** from other sessions,
-   no PR). `final-polish-2` = a second polish pass after #31; `phase4-e2e` = the start of the Playwright/e2e
-   suite. Run the tests, finish, open PRs.
-7. Other pushed branches (`all-round-upgrade`, `fix-turmeric-cost`, `fix-scroll-decide-globe`, `sweep`,
-   `integration-*`, `claude/*`) are older experiments or merge scratch — check `git log origin/master..<branch>`
-   before deleting; most are already merged.
+Other pushed branches (`all-round-upgrade`, `fix-turmeric-cost`, `fix-scroll-decide-globe`, `sweep`,
+`integration-*`, `claude/*`) are older experiments or merge scratch — check `git log origin/master..<branch>`
+before deleting; most are already merged.
 
 Merge rule: every code PR bumps `frontend/sw.js`; after one merges, rebase the next onto `master` and take the
 next free version number. Check `check_sw_version` and `check_i18n` before merging.
@@ -76,16 +70,14 @@ next free version number. Check `check_sw_version` and `check_i18n` before mergi
   Marketplace i18n; keyed strings with parameters. Kannada/Tamil gaps (N-12).
 - **4.10 Performance:** split `style.css`; load Chart.js / Leaflet / Three.js on open and self-host; local hero
   images; script fonts only for the active language. Lighthouse CI needs owner OK (new dev dependency).
-- **4.7/4.8 Playwright suite:** five states per tool, axe on core journeys, old deep links (needs owner OK for
-  Playwright + CI job).
+- **4.7/4.8 Playwright suite (rest):** five states for the other 23 tools; make the e2e job blocking (owner OK).
 - **4.5 Low-literacy path:** voice on setup/planner fields, "listen" on answers, icon-led crop cards, WhatsApp
   plan card. Wait for research sessions.
 - **4.6 Advisor workspace:** farmer roster, 4-scenario comparison board (PDF/CSV), dense mode. Sync waits on
   Postgres (3.1).
 - **Phase 5** features: see `docs/superpowers/specs/2026-11-11-phase5-features-design.md`.
 - **Open defects:** N-23 (climate alerts / carbon credits default the crop to wheat — a 3.3 contract item),
-  N-22 (a few naive `datetime.now()` calls). Tractor generator `frontend/Data/generate_tractors.js` still makes
-  realistic 10-digit phone numbers — regenerate without them.
+  N-22 (a few naive `datetime.now()` calls).
 
 ## Owner decisions / outside inputs still pending
 
