@@ -89,6 +89,7 @@
     if (first.classList.contains('loading') || out.getAttribute('aria-busy') === 'true') return false;
     if (out.querySelector('.mm-offline')) return false;           // our own offline view
     if (out.querySelector('[data-form="home-setup"]')) return false; // My Farm's setup form
+    if (out.querySelector('.tool__empty')) return false;          // "What you'll get" before any run
     // A single alert on its own is an error or a "nothing here" answer.
     if (out.children.length === 1 && first.classList.contains('alert')) return false;
     return true;

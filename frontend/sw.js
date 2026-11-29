@@ -35,7 +35,11 @@
 // your-data file button wraps instead of widening the page.
 // v84: about.html, about.css and about.js (the /about page and its demo
 // path) join the precache; the landing footer links to it.
-const VERSION = 'mittimantra-v84';
+// v85: My Farm setup fields labelled, telemetry text at AA contrast, an empty
+// state is no longer saved as a tool's offline last result.
+// v86: a deep link to a tool opened before the rail was wired retries
+// instead of leaving My Farm open.
+const VERSION = 'mittimantra-v86';
 const CORE = [
   './',
   './index.html',

@@ -1356,7 +1356,7 @@
         if (sBody) sBody.innerHTML = `
           <div style="font-size: 1.15rem; font-weight: 600; color: var(--brand-deep);">pH ${s.ph}</div>
           <div style="font-size: 0.8rem; color: var(--ink-soft);">N:${Math.round(s.n_kg_per_acre)} P:${Math.round(s.p_kg_per_acre)} K:${Math.round(s.k_kg_per_acre)}</div>
-          <div style="font-size: 0.78rem; color: var(--ink-faint);">Carbon: ${s.organic_carbon_percent}%</div>
+          <div style="font-size: 0.78rem; color: var(--ink-soft);">Carbon: ${s.organic_carbon_percent}%</div>
         `;
 
         // Auto-fill NPK inputs in fertilizer form if no custom active farm soil is present
@@ -1378,9 +1378,9 @@
       .then(m => {
         if (activeTelemetryRegionId !== regionId) return;
         if (mBody) mBody.innerHTML = `
-          <div style="font-size: 1.15rem; font-weight: 600; color: var(--brand-deep);">${INR2(m.current_mandi_price_inr_per_kg)}/kg <span style="font-size:.7rem;font-weight:500;color:var(--ink-faint);">rice</span></div>
+          <div style="font-size: 1.15rem; font-weight: 600; color: var(--brand-deep);">${INR2(m.current_mandi_price_inr_per_kg)}/kg <span style="font-size:.7rem;font-weight:500;color:var(--ink-soft);">rice</span></div>
           <div style="font-size: 0.8rem; color: var(--ink-soft);">${m.price_source === 'crop_reference' ? 'No local mandi history — national reference price' : 'Volatility: ' + FIX(m.volatility_std, 2)}</div>
-          ${m.forecast ? `<div style="font-size: 0.78rem; color: var(--accent); font-weight: 600;">Trend: ${m.forecast.trend_direction}</div>` : ''}
+          ${m.forecast ? `<div style="font-size: 0.78rem; color: var(--ink-soft); font-weight: 600;">Trend: ${m.forecast.trend_direction}</div>` : ''}
         `;
       })
       .catch(err => {
@@ -1554,9 +1554,9 @@
         </div>
         <form data-form="home-setup" style="margin-top:16px;">
           <div class="form-row">
-            <div class="field"><label>Region</label><select name="region_id" data-regions required data-district-picker></select></div>
-            <div class="field"><label>Crop</label><select name="crop_id" data-crops><option value="">Help me choose</option></select></div>
-            <div class="field"><label>Area (acres)</label><input name="area_acres" type="number" step="any" min="0.1" max="10000" value="4" required></div>
+            <div class="field"><label for="hsRegion">Region</label><select id="hsRegion" name="region_id" data-regions required data-district-picker></select></div>
+            <div class="field"><label for="hsCrop">Crop</label><select id="hsCrop" name="crop_id" data-crops><option value="">Help me choose</option></select></div>
+            <div class="field"><label for="hsArea">Area (acres)</label><input id="hsArea" name="area_acres" type="number" step="any" min="0.1" max="10000" value="4" required></div>
           </div>
           <button class="btn btn-primary" type="submit">See my farm</button>
         </form>`;
