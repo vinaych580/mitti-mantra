@@ -1,5 +1,5 @@
 import logging
-from typing import Dict, List, Optional
+from typing import Dict
 from data_ingestion.cache import cached
 
 logger = logging.getLogger(__name__)

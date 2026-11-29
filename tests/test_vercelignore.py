@@ -51,7 +51,7 @@ def test_no_served_frontend_file_is_ignored():
     files = subprocess.run(["git", "ls-files", "frontend"], cwd=ROOT, capture_output=True, text=True,
                            check=True).stdout.split()
     assert files, "git ls-files found nothing under frontend/"
-    dropped = [f for f in files if ignored(f) and not f.startswith("frontend/models/disease/")]
+    dropped = [f for f in files if ignored(f)]
     assert not dropped, f".vercelignore drops served files: {dropped[:10]}"
 
 

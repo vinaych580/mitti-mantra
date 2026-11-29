@@ -4,14 +4,13 @@ All 14 new feature implementations for AgriSim.
 """
 from __future__ import annotations
 
-import csv
 import math
 from datetime import datetime, timedelta
 from pathlib import Path
 from statistics import mean
 from typing import Any
 
-from utils.calculations import CropParameter, clamp
+from utils.calculations import CropParameter
 
 DATASET_DIR = Path(__file__).resolve().parents[1] / "dataset"
 
@@ -441,7 +440,6 @@ def irrigation_schedule(
         day_start = week * 7
         day_end = min(day_start + 7, duration)
         frac_start = day_start / duration
-        frac_end = day_end / duration
 
         # Find active stage
         stage_name = "General"
@@ -900,7 +898,6 @@ def price_forecast(region_id: str, crop_id: str, months_ahead: int = 6) -> dict[
         raise ValueError("Need at least 12 months of data for forecasting")
 
     price_vals = [p["price"] for p in prices]
-    n = len(price_vals)
 
     # Monthly seasonal indices (used by both ML and heuristic)
     monthly: dict[int, list[float]] = {}

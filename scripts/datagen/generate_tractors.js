@@ -493,7 +493,7 @@ function guessBestCrop(state, modelName) {
 }
 
 // ── Write output ───────────────────────────────────────────────────────────────
-const outPath = path.join(__dirname, 'tractors.js');
+const outPath = path.join(__dirname, '..', '..', 'frontend', 'Data', 'tractors.js');
 
 // Same fields, in the same order, as the records the pages have always read.
 const records = tractors.map(t => ({

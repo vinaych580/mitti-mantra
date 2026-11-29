@@ -2,7 +2,7 @@
 # Not imported by backend/main.py, backend/routers/*, or any other live
 # request-handling code. It is an offline/dev script dependency only.
 import logging
-from datetime import date, timedelta
+from datetime import date
 from typing import Dict, Optional
 from data_ingestion.cache import cached
 from data_ingestion.fetchers.base_client import BaseAPIClient

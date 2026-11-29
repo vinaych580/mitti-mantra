@@ -194,11 +194,11 @@ def explain_fertilizer(
     k_def = deficit.get("k", 0.0)
     
     if n_def > 0:
-        guidelines.append(f"Apply nitrogenous fertilizers (e.g. Urea) split-dressed over the vegetative tillering and panicle initiation phases to prevent leaching.")
+        guidelines.append("Apply nitrogenous fertilizers (e.g. Urea) split-dressed over the vegetative tillering and panicle initiation phases to prevent leaching.")
     if p_def > 0:
-        guidelines.append(f"Apply phosphatic fertilizers (e.g. DAP) basal (at sowing) to encourage root development.")
+        guidelines.append("Apply phosphatic fertilizers (e.g. DAP) basal (at sowing) to encourage root development.")
     if k_def > 0:
-        guidelines.append(f"Apply potassic fertilizers (e.g. MOP) to improve crop disease resistance and grain size.")
+        guidelines.append("Apply potassic fertilizers (e.g. MOP) to improve crop disease resistance and grain size.")
         
     if not guidelines:
         guidelines.append("Current soil NPK meets or exceeds crop requirements. No corrective chemical fertilizer needed.")

@@ -13,7 +13,6 @@ Thread-safe via a single RLock; safe under uvicorn / FastAPI's asyncio loop.
 from __future__ import annotations
 
 import csv
-import os
 import threading
 from pathlib import Path
 from typing import Dict, List, Optional

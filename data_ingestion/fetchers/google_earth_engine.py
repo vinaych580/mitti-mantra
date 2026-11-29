@@ -1,7 +1,7 @@
 import logging
 import os
 from datetime import date
-from typing import Dict, Optional
+from typing import Optional
 from data_ingestion.cache import cached
 
 logger = logging.getLogger(__name__)
