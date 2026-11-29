@@ -76,13 +76,11 @@ test('offline: the last result saved on this phone, with its date', async ({ pag
   await context.setOffline(false);
 });
 
-// Known defect, found by this suite: mm-results.js saves a tool's empty state
+// Found by this suite (2026-11-27): mm-results.js saved a tool's empty state
 // ("What you'll get") as its last result, so offline before any real run the
-// farmer is shown "Last result saved on this phone" holding only that hint.
-// isResult() needs to skip `.tool__empty`. Marked as expected to fail so the
-// suite stays readable; Playwright reports it when the fix lands.
+// farmer was shown "Last result saved on this phone" holding only that hint.
+// isResult() now skips `.tool__empty`.
 test('an empty state is never saved as a last result', async ({ page }) => {
-  test.fail(true, 'mm-results.js isResult() accepts .tool__empty (found 2026-11-27)');
   await page.waitForTimeout(2500);
   const saved = await page.evaluate(() => {
     try { return Object.values(JSON.parse(localStorage.getItem('mm_last_results') || '{}')).map(e => e.html); } catch (_) { return []; }
