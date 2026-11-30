@@ -827,9 +827,23 @@ section {
    as a ledger -- ruled rows, rank, crop, rupees -- the one page of a field
    notebook that matters before sowing. Numbers stay in Inter per the Serif
    Stops at the Data rule; only crop names take the serif voice. */
+/* Top-anchored at every width. The parser paints early while it fetches
+   hero-title.js, and that first frame (eyebrow and headline only) was centred
+   in the 100vh hero; when the form and the answer ledger arrived the block
+   jumped up -- CLS 0.30 on phones and, once only the phone rule anchored it,
+   still 0.17 + 0.13 on desktop (.hero__wrap grew 214 -> 788 px, re-centred
+   twice). Top-anchored, the early frame is already where it ends up; the
+   finished hero fills the screen either way, so centring bought nothing. */
+.hero--ask {
+  align-items: flex-start;
+}
+
 .hero--ask .hero__wrap {
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: clamp(32px, 5vw, 72px);
+  /* The ledger beside the form fills in after a fetch; centred against the
+     form it re-centred (moved) each time its height changed. */
+  align-items: start;
 }
 
 .ask__q {
@@ -1365,10 +1379,6 @@ html[data-theme="dark"] .mm-where__locate:hover {
      centred in the 100vh hero. When the rest arrived the whole block jumped
      ~290px up: Lighthouse CLS 0.30 on every mobile run. Top-anchored, the
      early frame is already where the headline ends up. */
-  .hero--ask {
-    align-items: flex-start;
-  }
-
   .hero--ask .hero__wrap {
     grid-template-columns: 1fr;
   }

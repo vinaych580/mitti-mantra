@@ -22,6 +22,9 @@
    ========================================================= */
 
 (() => {
+  // i18n-boot.js also starts this file early (async) for a saved non-English
+  // language, so the page's own <script defer> may be the second copy.
+  if (window.AgriSimI18n) return;
   const LANGS = [
     { code: 'en', label: 'EN',  name: 'English' },
     { code: 'hi', label: 'हिं', name: 'हिन्दी' },
@@ -62,6 +65,15 @@
   function loadCatalog(lang) {
     if (lang === 'en' || CATALOG[lang]) return Promise.resolve(true);
     if (!LANGS.some(l => l.code === lang)) return Promise.resolve(false);
+    // i18n-boot.js already started this download in <head>; reuse it rather
+    // than fetching the same 130 KB again.
+    const boot = window.MM_I18N_BOOT;
+    if (!loading[lang] && boot && boot.lang === lang && boot.catalog) {
+      loading[lang] = boot.catalog.then((ok) => {
+        if (!ok) delete loading[lang];
+        return ok && !!CATALOG[lang];
+      });
+    }
     if (!loading[lang]) {
       loading[lang] = new Promise((resolve) => {
         const s = document.createElement('script');
@@ -145,7 +157,7 @@
   // froze the page for good whenever a non-English language was chosen.
   let announcedLang = null;
 
-  function applyLanguage(lang) {
+  function applyLanguage(lang, quiet) {
     // Not downloaded yet: fetch it, then come back. The page stays in its
     // current language for the moment the file takes to arrive.
     if (lang !== 'en' && !CATALOG[lang]) {
@@ -192,13 +204,31 @@
 
     currentLang = lang;
     try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
+    cacheForOffline(lang);
     document.documentElement.setAttribute('lang', lang);
     updateSwitcher();
-    if (lang === announcedLang) return;
+    // The early pass (see init) runs before the page's deferred scripts have
+    // registered their listeners; they hear the announcement at DOMContentLoaded.
+    if (quiet || lang === announcedLang) return;
     announcedLang = lang;
     try {
       document.dispatchEvent(new CustomEvent('mm:lang-changed', { detail: { lang } }));
     } catch (_) {}
+  }
+
+  // The service worker precaches the shell but no language catalog (each is
+  // ~25 KB over the wire, and a reader needs one). Ask it to keep this one,
+  // once per page; it is a no-op when the catalog is already cached.
+  const offlineAsked = new Set();
+  function cacheForOffline(lang) {
+    if (lang === 'en' || offlineAsked.has(lang)) return;
+    offlineAsked.add(lang);
+    try {
+      if (!('serviceWorker' in navigator)) return;
+      navigator.serviceWorker.ready.then((reg) => {
+        if (reg && reg.active) reg.active.postMessage({ type: 'mm:cache-lang', lang });
+      }).catch(() => {});
+    } catch (_) { /* no service worker: nothing to keep */ }
   }
 
   /* ---------- UI: floating switcher pill ---------- */
@@ -286,18 +316,55 @@
   // with the rest of the page, rather than after DOMContentLoaded.
   if (currentLang !== 'en') loadCatalog(currentLang);
 
+  // i18n-boot.js holds the page invisible until the saved language is in;
+  // this lifts that (it also lifts itself after 2.5 s whatever happens).
+  const reveal = () => { const b = window.MM_I18N_BOOT; if (b && b.reveal) b.reveal(); };
+
   function init() {
     buildSwitcher();
-    if (currentLang && currentLang !== 'en') {
-      // Defer so any late-rendered content (e.g. chart labels) is included.
-      setTimeout(() => applyLanguage(currentLang), 400);
-    }
+    if (!currentLang || currentLang === 'en') { reveal(); return; }
+    // The first pass runs as soon as the document is parsed and the catalog
+    // is in -- with i18n-boot.js that is before the deferred scripts run and
+    // before the page is shown, so the static page appears translated, once.
+    // It used to wait for DOMContentLoaded + 400 ms with the English page
+    // already on screen, and every translated line then moved what sat below.
+    const lang = currentLang;
+    loadCatalog(lang).then((ok) => {
+      if (!ok) { document.documentElement.setAttribute('lang', 'en'); reveal(); return; }
+      if (currentLang !== lang) { reveal(); return; }
+      applyLanguage(lang, !domReady());
+      reveal();
+      // Text the deferred scripts render, translated as soon as they are done
+      // (and announced then, when their listeners exist)...
+      const settle = () => { if (currentLang === lang) applyLanguage(lang); };
+      if (domReady()) settle(); else document.addEventListener('DOMContentLoaded', settle, { once: true });
+      // ...and one more pass once late content (chart labels, fetched lists)
+      // that does not call retranslate() itself has arrived.
+      const late = () => setTimeout(settle, 400);
+      if (document.readyState === 'complete') late(); else window.addEventListener('load', late, { once: true });
+    });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
+  // Has DOMContentLoaded fired? (It fires after the deferred scripts, so a
+  // deferred copy of this file runs before it.)
+  const domReady = () => {
+    try {
+      const nav = performance.getEntriesByType('navigation')[0];
+      if (nav) return nav.domContentLoadedEventStart > 0;
+    } catch (_) { /* no navigation timing */ }
+    return document.readyState === 'complete';
+  };
+  if (document.readyState !== 'loading') {
     init();
+  } else {
+    // Loaded early by i18n-boot.js (or synchronously): start the moment the
+    // parser finishes ('interactive' comes before the deferred scripts run).
+    const onState = () => {
+      if (document.readyState === 'loading') return;
+      document.removeEventListener('readystatechange', onState);
+      init();
+    };
+    document.addEventListener('readystatechange', onState);
   }
 
   // Expose for manual re-translation after dynamic DOM changes (e.g. a tool
