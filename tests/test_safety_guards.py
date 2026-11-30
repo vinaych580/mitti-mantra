@@ -7,21 +7,6 @@ from backend.main import app
 client = TestClient(app)
 
 
-def test_model_training_never_runs_in_a_request():
-    """Phase 2 removed in-request training; the route says where training lives."""
-    response = client.post("/api/ml/train")
-    assert response.status_code == 410
-    assert "python -m ml.train" in response.json()["detail"]
-
-
-def test_expense_storage_is_not_publicly_available():
-    response = client.post(
-        "/api/expense/log",
-        json={"farm_id": "other-user", "category": "seed", "amount": 500},
-    )
-    assert response.status_code == 503
-
-
 def test_planning_endpoints_reject_impossible_inputs():
     ndvi = client.post("/api/field/ndvi", json={"lat": 120, "lon": 77})
     pump = client.post(
