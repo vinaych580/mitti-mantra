@@ -611,11 +611,22 @@
         return;
       }
       const set = hasFarm();
-      if (set) textEl.innerHTML = summaryText(); else textEl.textContent = "Not set up yet";
+      if (set) textEl.innerHTML = summaryText(); else textEl.textContent = emptyText();
       textEl.classList.toggle("is-empty", !set);
       editBtn.textContent = set ? "Change" : "Set up my farm";
       retranslateIfNeeded();
     }
+    // textEl is data-no-translate (district names must stay as they are), so
+    // the page pass never translated "Not set up yet": hi/te/kn/ta showed it in
+    // English. Translate it here, and again on a switch. No retranslate() call
+    // in the listener: that re-announces mm:lang-changed.
+    function emptyText() {
+      try { return window.AgriSimI18n ? window.AgriSimI18n.t("Not set up yet") : "Not set up yet"; }
+      catch (_) { return "Not set up yet"; }
+    }
+    document.addEventListener("mm:lang-changed", () => {
+      if (textEl.classList.contains("is-empty")) textEl.textContent = emptyText();
+    });
     editBtn.addEventListener("click", () => setMode("edit"));
     bar.querySelector(".mm-farm-bar__cancel").addEventListener("click", () => { setMode("summary"); editBtn.focus(); });
     bar.addEventListener("keydown", (e) => {
