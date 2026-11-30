@@ -37,6 +37,19 @@
 /* Inline field + microphone. */
 .season-inline-field { display: flex; align-items: center; gap: 8px; }
 .season-inline-field input, .season-inline-field select { flex: 1; min-width: 0; }
+/* The region select is replaced by the district picker (mm-setup.js), which is
+   ~4x taller. Production paints a first frame before that script runs, so the
+   swap pushed the rest of the form down (Lighthouse CLS 0.11-0.13). Until the
+   swap, hold the picker's height -- measured with its coverage line filled:
+   two lines wide, three in a narrow two-column row, fields stacked on phones. */
+.season-inline-field:has(> select[data-district-picker]:not([hidden])) { min-height: 183px; }
+.season-inline-field > select[data-district-picker]:not([hidden]) { align-self: flex-start; }
+@media (max-width: 900px) {
+  .season-inline-field:has(> select[data-district-picker]:not([hidden])) { min-height: 204px; }
+}
+@media (max-width: 640px) {
+  .season-inline-field:has(> select[data-district-picker]:not([hidden])) { min-height: 299px; }
+}
 .voice-btn {
   flex: 0 0 auto; display: inline-grid; place-items: center;
   width: 44px; height: 44px; border-radius: 999px; cursor: pointer;
