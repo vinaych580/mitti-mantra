@@ -205,6 +205,9 @@ class BenchmarkRequest(BaseModel):
     crop_id: Id
     user_yield_kg_per_acre: float
     user_profit_per_acre: float
+    # Optional: which season's district record to compare with (default: the
+    # first season the crop grows in that has a record).
+    season: Optional[str] = None
 
 # --- New Flagship Feature Request Models ---
 class NDVIQuery(BaseModel):

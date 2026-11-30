@@ -1,0 +1,32 @@
+{
+  "_doc": "Price index used to carry crop_parameters.csv avg_input_cost_inr_per_acre (a 2021-22 cost-of-cultivation basis, DES/CACP farm surveys, see pipelines/sources/costs.py) forward to the price level of the mandi prices it is compared with. Read by utils/cost_index.py. Only values read directly from an official release are used; see 'not_used' for figures that were seen but not verified.",
+  "survey_year": "2021-22",
+  "index": "WPI all commodities (base 2011-12=100)",
+  "publisher": "Office of the Economic Adviser, DPIIT, Ministry of Commerce and Industry",
+  "base": {
+    "period": "2021-22",
+    "value": 139.4,
+    "kind": "financial-year average (April 2021 - March 2022)",
+    "source": "https://eaindustry.nic.in/ (WPI annual averages, 2011-12 series)",
+    "as_of": "final figures",
+    "verification": "From the maintainer's knowledge of the published series (FY2020-21 average 123.4, FY2021-22 inflation 13.0%), not re-read from the release during this change."
+  },
+  "current": {
+    "period": "2025-10",
+    "value": 154.8,
+    "kind": "monthly index, provisional",
+    "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251114693101.pdf",
+    "as_of": "2025-11-14 (PIB release of WPI for October 2025, Annex-I, ALL COMMODITIES)",
+    "verification": "Read directly from Annex-I of the release on 2026-11-30."
+  },
+  "not_used": [
+    {
+      "what": "WPI on the new 2022-23=100 base (October 2026: 113.3, +12.29% year on year, per press reports)",
+      "why": "The 2011-12 series was discontinued in June 2026 and the new base is not chain-linked here. The October 2026 figure was seen only in secondary reports (moneylife.in, policyedge.in), not in the official release, so it is not used. If it holds, costs in late 2026 are about 12% above the figure this file produces."
+    },
+    {
+      "what": "CPI for Agricultural Labourers (Labour Bureau)",
+      "why": "Rebased to 2019=100 in 2026 (June 2026 general index 140.06, Labour Bureau press release of 20 July 2026). No official link factor to the 1986-87 series was verified, so a 2021-22 to 2026 ratio cannot be formed from verified numbers."
+    }
+  ]
+}

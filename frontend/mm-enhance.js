@@ -65,7 +65,7 @@
   // --- helpers ---
   const SOURCES = {
     recommend: { label: "Crop recommendations", src: "District crop yield records (DES), mandi prices, soil and weather; yield ranges hold 8 seasons in 10" },
-    simulate:  { label: "Yield & profit simulation", src: "Physics-based yield model + cost breakdown (engine.simulator)" },
+    simulate:  { label: "Yield & profit simulation", src: "Rule-based yield model and the costs you entered; benchmark: this district's yield record" },
     forecast:  { label: "Price forecast",          src: "Agmarknet weekly mandi prices (India Data Portal); price model where it beat simple rules in testing" },
     rotation:  { label: "Rotation plan",           src: "Soil health projection + regional ML recommendations" },
     optimal:   { label: "Optimal crop mix",        src: "Smart-score weighted allocation across ML-ranked crops" },
@@ -73,18 +73,25 @@
     msp:       { label: "MSP data",                src: "Government-notified MSPs (CACP / Ministry of Agriculture)" },
     pest:      { label: "Pest & disease alerts",   src: "Weather triggers × crop-specific pest rules" },
     irrigate:  { label: "Irrigation schedule",     src: "Crop water-demand model × seasonal rainfall" },
-    arbitrage: { label: "Cross-mandi arbitrage",   src: "Mandi price gaps across markets" },
-    benchmark: { label: "Region benchmark",        src: "Regional yield history vs your inputs" },
+    arbitrage: { label: "Cross-mandi arbitrage",   src: "Agmarknet mandi prices; nearby mandis only, after assumed freight and mandi charges" },
+    benchmark: { label: "Region benchmark",        src: "This district's yield record vs your inputs" },
+    // rf-honesty: these used to print their raw tool id ("compare · updated").
+    compare:   { label: "Crop comparison",         src: "Same engine and numbers as Smart recommend" },
+    mix:       { label: "Crop mix",                src: "Up to 3 profitable crops from Smart recommend, risk-adjusted" },
+    score:     { label: "Farm score",              src: "Recommendation, risk and field health blended" },
     loan:      { label: "Loan calculator",         src: "Standard EMI formula (reducing balance)" },
     schemes:   { label: "Government schemes",      src: "Central + state scheme catalogue" },
     ml:        { label: "ML model status",         src: "Local models in ml/models" },
   };
 
+  // Each label and source is its own text node so the page's i18n pass can
+  // translate it; the date is kept out of the lookup. The date is when this
+  // answer was worked out, not when the data was updated, and says so.
   function asOfLine(kind) {
-    const s = SOURCES[kind] || { label: kind, src: "Mitti Mantra data" };
+    const s = SOURCES[kind] || { label: "Result", src: "Mitti Mantra data" };
     const now = new Date();
     const stamp = now.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-    return `<div class="mm-source"><span><b>${s.label}</b> · updated ${stamp}</span><span><b>Source:</b> ${s.src}</span></div>`;
+    return `<div class="mm-source"><span><b>${s.label}</b> · <span>Worked out</span> <span data-no-translate>${stamp}</span></span><span><b>Source:</b> <span>${s.src}</span></span></div>`;
   }
 
   function riskGauge(score0to100) {

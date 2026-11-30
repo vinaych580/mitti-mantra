@@ -1,0 +1,31 @@
+region_id,district_name,state_name,lat,lon
+ap_guntur,Guntur,Andhra Pradesh,16.30,80.44
+assam_nagaon,Nagaon,Assam,26.35,92.68
+bihar_patna,Patna,Bihar,25.59,85.14
+chhattisgarh_raipur,Raipur,Chhattisgarh,21.25,81.63
+goa_north,North Goa,Goa,15.49,73.83
+guj_anand,Anand,Gujarat,22.56,72.95
+guj_rajkot,Rajkot,Gujarat,22.30,70.80
+haryana_karnal,Karnal,Haryana,29.68,76.99
+hp_shimla,Shimla,Himachal Pradesh,31.10,77.17
+jharkhand_ranchi,Ranchi,Jharkhand,23.34,85.31
+jk_pulwama,Pulwama,Jammu And Kashmir,33.87,74.93
+kar_belagavi,Belagavi,Karnataka,15.85,74.50
+kar_mysuru,Mysuru,Karnataka,12.30,76.64
+kerala_palakkad,Palakkad,Kerala,10.78,76.65
+mh_nashik,Nashik,Maharashtra,20.00,73.79
+mh_pune,Pune,Maharashtra,18.52,73.86
+mh_yavatmal,Yavatmal,Maharashtra,20.39,78.13
+mp_indore,Indore,Madhya Pradesh,22.72,75.86
+mp_sehore,Sehore,Madhya Pradesh,23.20,77.08
+odisha_cuttack,Cuttack,Odisha,20.46,85.88
+punjab_ludhiana,Ludhiana,Punjab,30.90,75.85
+rajasthan_jaipur,Jaipur,Rajasthan,26.91,75.79
+telangana_medak,Medak,Telangana,17.61,78.26
+tn_coimbatore,Coimbatore,Tamil Nadu,11.02,76.96
+tn_thanjavur,Thanjavur,Tamil Nadu,10.79,79.14
+tripura_west,West Tripura,Tripura,23.83,91.28
+uk_udhamsinghnagar,Udham Singh Nagar,Uttarakhand,28.98,79.40
+up_lucknow,Lucknow,Uttar Pradesh,26.85,80.95
+up_varanasi,Varanasi,Uttar Pradesh,25.32,82.99
+wb_bardhaman,Purba Bardhaman,West Bengal,23.24,87.86
