@@ -194,13 +194,16 @@ def msp_vs_market(region_id: str, crop_id: str) -> dict[str, Any]:
         raise ValueError(f"No MSP data for {crop_id}")
     latest_msp = sorted(msp_rows, key=lambda x: x["year"], reverse=True)[0]
 
-    mandi_rows = _load_csv("mandi_prices.csv")
-    prices = [float(r["price_inr_per_kg"]) for r in mandi_rows
-              if r["region_id"] == region_id and r["crop_id"] == crop_id]
+    # One price reader (engine/price_store.py): weekly measured store first.
+    try:
+        monthly, meta = _monthly_price_rows(region_id, crop_id)
+    except NotFoundError:
+        monthly, meta = [], {}
+    prices = [m["price"] for m in monthly]
     if not prices:
         raise ValueError(f"No mandi price data for {crop_id} in {region_id}")
 
-    current_mandi = prices[-1]
+    current_mandi = float(meta.get("latest_price") or prices[-1])
     avg_mandi = mean(prices[-6:]) if len(prices) >= 6 else mean(prices)
     msp = latest_msp["msp_inr_per_kg"]
 
@@ -212,6 +215,10 @@ def msp_vs_market(region_id: str, crop_id: str) -> dict[str, Any]:
         "avg_mandi_6m": round(avg_mandi, 2),
         "mandi_above_msp": current_mandi > msp,
         "mandi_msp_gap_pct": round((current_mandi - msp) / msp * 100, 2),
+        "series_source": meta.get("source"),
+        "data_through": meta.get("data_through"),
+        "data_age_days": meta.get("data_age_days"),
+        "stale": meta.get("stale", True),
         "recommendation": (
             "Market price is above MSP. Sell in open market for better returns."
             if current_mandi > msp
@@ -244,6 +251,46 @@ def _price_rows(region_id: str, crop_id: str) -> list[dict[str, Any]]:
          for r in rows if r["region_id"] == region_id and r["crop_id"] == crop_id],
         key=lambda x: x["date"],
     )
+
+
+def _monthly_price_rows(region_id: str, crop_id: str,
+                        min_months: int = 0) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Monthly price history on engine/price_store.py's single reader.
+
+    price_store prefers the weekly measured store and falls back to the monthly
+    CSV. Weekly rows are averaged into calendar months, so callers built on a
+    monthly series (seasonal indices, 12-month trends, the monthly price model)
+    keep their meaning. Returns (rows oldest first as {"date": "YYYY-MM-01",
+    "price"}, the series' metadata: source / data_through / data_age_days / stale).
+    Unknown ids raise NotFoundError.
+
+    `min_months`: the weekly store only reaches back to 2025, so a caller that
+    needs a longer history (the 12-month forecast) gets the monthly CSV series
+    instead when the weekly one has fewer months; `source` says which was used.
+    """
+    from engine import price_store
+    if crop_id not in _load_crop_params():
+        raise NotFoundError(f"crop_id: unknown crop '{crop_id}'")
+    if not price_store.known_region(region_id):
+        raise NotFoundError(f"region_id: no mandi prices for region '{region_id}'")
+    series = price_store.latest_series(region_id, crop_id)
+    by_month: dict[str, list[float]] = {}
+    for r in series["rows"]:
+        try:
+            by_month.setdefault(str(r["date"])[:7], []).append(float(r["price_inr_per_kg"]))
+        except (TypeError, ValueError):
+            continue
+    rows = [{"date": f"{m}-01", "price": round(mean(v), 2)} for m, v in sorted(by_month.items())]
+    if len(rows) < min_months and series["source"] == price_store.SOURCE_WEEKLY:
+        csv_rows = price_store._monthly_rows(region_id, crop_id)
+        if len(csv_rows) > len(rows):
+            latest = csv_rows[-1]
+            series = {"source": price_store.SOURCE_MONTHLY, "latest_price": latest["price_inr_per_kg"],
+                      "stale_after_days": price_store.STALE_AFTER_DAYS, **price_store.freshness(latest["date"])}
+            rows = [{"date": r["date"], "price": float(r["price_inr_per_kg"])} for r in csv_rows]
+    meta = {k: series[k] for k in ("source", "data_through", "data_age_days", "stale", "stale_after_days")}
+    meta["latest_price"] = series["latest_price"]
+    return rows, meta
 
 
 def price_freshness(last_date: str, today: datetime | None = None) -> dict[str, Any]:
@@ -895,7 +942,8 @@ def price_forecast(region_id: str, crop_id: str, months_ahead: int = 6) -> dict[
     """
     if not 1 <= int(months_ahead) <= 24:
         raise ValueError("months_ahead must be between 1 and 24")
-    prices = _price_rows(region_id, crop_id)
+    # Weekly measured store first, averaged to months (engine/price_store.py).
+    prices, series_meta = _monthly_price_rows(region_id, crop_id, min_months=12)
     if len(prices) < 12:
         raise ValueError("Need at least 12 months of data for forecasting")
 
@@ -936,7 +984,9 @@ def price_forecast(region_id: str, crop_id: str, months_ahead: int = 6) -> dict[
     using_ml = False
     forecasts = []
     rolling_prices = list(price_vals)  # mutable copy for iterative ML prediction
-    freshness = price_freshness(last_date)
+    # Age from the newest actual row (a week, or a month on the CSV), stale after
+    # price_store.STALE_AFTER_DAYS, the same rule the chat and sell advisor use.
+    freshness = {k: series_meta[k] for k in ("data_through", "data_age_days", "stale")}
     now = datetime.now()
     # Months from the last data month to this month, which are skipped.
     gap = max(0, (now.year - last_dt.year) * 12 + (now.month - last_dt.month) - 1)
@@ -982,6 +1032,7 @@ def price_forecast(region_id: str, crop_id: str, months_ahead: int = 6) -> dict[
         "crop_id": crop_id,
         "current_price": price_vals[-1],
         **freshness,
+        "series_source": series_meta.get("source"),
         "trend_slope_per_month": round(slope, 3),
         "trend_direction": "rising" if slope > 0.2 else ("falling" if slope < -0.2 else "stable"),
         "forecasts": forecasts,
@@ -1244,6 +1295,17 @@ def _region_centroids() -> dict[str, tuple[float, float]]:
     return out
 
 
+def _arbitrage_series(crop_id: str) -> dict[str, list[dict[str, Any]]]:
+    """{region_id: price rows} for every district with a location, via price_store."""
+    from engine import price_store
+    out = {}
+    for rid in _region_centroids():
+        rows = price_store.latest_series(rid, crop_id)["rows"]
+        if rows:
+            out[rid] = rows
+    return out
+
+
 def road_km(a: tuple[float, float], b: tuple[float, float]) -> float:
     """Approximate road distance: great-circle km times ROAD_CIRCUITY."""
     import math
@@ -1273,33 +1335,38 @@ def cross_mandi_arbitrage(
     ``data_through`` / ``data_age_days`` / ``stale`` say how old the month is; a
     stale month is never actionable either.
     """
-    rows = _load_csv("mandi_prices.csv")
     max_distance_km = float(max_distance_km)
     if max_distance_km <= 0:
         raise ValueError("max_distance_km must be greater than 0")
 
-    by_date: dict[str, dict[str, dict]] = {}
-    for r in rows:
-        if r["crop_id"] != crop_id:
-            continue
-        try:
-            price = float(r["price_inr_per_kg"])
-        except (TypeError, ValueError):
-            continue
-        by_date.setdefault(r["date"], {})[r["region_id"]] = {
-            "region_id": r["region_id"],
-            "date": r["date"],
-            "price": price,
-            "market": r.get("market_name", r["region_id"]),
-        }
+    # One price reader (engine/price_store.py): each district's weekly measured
+    # series where it has one, else its monthly CSV row. Prices are compared by
+    # calendar month, each district's newest quote in that month.
+    by_month: dict[str, dict[str, dict]] = {}
+    for rid, rows in _arbitrage_series(crop_id).items():
+        for r in rows:
+            try:
+                price = float(r["price_inr_per_kg"])
+            except (TypeError, ValueError):
+                continue
+            month = str(r["date"])[:7]
+            prev = by_month.setdefault(month, {}).get(rid)
+            if prev is None or str(r["date"]) >= prev["date"]:
+                by_month[month][rid] = {
+                    "region_id": rid,
+                    "date": str(r["date"])[:10],
+                    "price": price,
+                    "market": r.get("market_name") or rid,
+                    "series_source": r.get("series_source"),
+                }
 
     # Newest month that at least two mandis actually quoted.
     region_prices: dict[str, dict] = {}
     as_of = None
-    for date in sorted(by_date, reverse=True):
-        if len(by_date[date]) >= 2:
-            region_prices = by_date[date]
-            as_of = date
+    for month in sorted(by_month, reverse=True):
+        if len(by_month[month]) >= 2:
+            region_prices = by_month[month]
+            as_of = max(p["date"] for p in region_prices.values())
             break
 
     base = {"crop_id": crop_id, "max_distance_km": max_distance_km, "assumptions": ARBITRAGE_ASSUMPTIONS}
@@ -1313,6 +1380,7 @@ def cross_mandi_arbitrage(
 
     fresh = price_freshness(as_of, today)
     stale = fresh["data_age_days"] is None or fresh["data_age_days"] > ARBITRAGE_STALE_AFTER_DAYS
+    series_sources = sorted({p["series_source"] for p in region_prices.values() if p.get("series_source")})
 
     sorted_regions = sorted(region_prices.values(), key=lambda x: x["price"])
     cheapest = sorted_regions[0]
@@ -1381,6 +1449,7 @@ def cross_mandi_arbitrage(
         **fresh,
         "stale": stale,
         "regions_compared": len(region_prices),
+        "series_sources": series_sources,
         "cheapest_market": cheapest,
         "costliest_market": costliest,
         "max_price_gap_per_kg": round(price_gap, 2),
@@ -1627,94 +1696,6 @@ def region_benchmark(
 def _season_ok(season: str, crop_season: str) -> bool:
     from ml.predict import _season_match
     return _season_match(season, crop_season)
-
-
-# ===========================================================================
-# 13. Input Cost Tracker
-# ===========================================================================
-
-import json
-import os
-import threading
-
-_expense_file = DATASET_DIR / "expense_store.json"
-_store_lock = threading.Lock()
-
-
-def _load_expenses() -> dict[str, list[dict[str, Any]]]:
-    if not _expense_file.exists():
-        return {}
-    try:
-        with _expense_file.open("r", encoding="utf-8") as f:
-            return json.load(f)
-    except Exception:
-        return {}
-
-
-def _save_expenses(store: dict[str, list[dict[str, Any]]]):
-    try:
-        temp_file = _expense_file.with_suffix(".tmp")
-        with temp_file.open("w", encoding="utf-8") as f:
-            json.dump(store, f, indent=2, ensure_ascii=False)
-        os.replace(temp_file, _expense_file)
-    except Exception:
-        pass
-
-
-def log_expense(
-    farm_id: str,
-    category: str,
-    amount: float,
-    date: str | None = None,
-    note: str = "",
-) -> dict[str, Any]:
-    """Log an actual expense against a farm/strategy."""
-    with _store_lock:
-        store = _load_expenses()
-        entries = store.get(farm_id, [])
-        entry = {
-            "id": len(entries) + 1,
-            "category": category,
-            "amount": round(amount, 2),
-            "date": date or datetime.now().strftime("%Y-%m-%d"),
-            "note": note,
-        }
-        entries.append(entry)
-        store[farm_id] = entries
-        _save_expenses(store)
-        return entry
-
-
-def get_expense_summary(farm_id: str, planned_budget: float | None = None) -> dict[str, Any]:
-    """Get all logged expenses and variance vs planned budget."""
-    with _store_lock:
-        store = _load_expenses()
-        entries = store.get(farm_id, [])
-    total_spent = sum(e["amount"] for e in entries)
-
-    by_category: dict[str, float] = {}
-    for e in entries:
-        by_category[e["category"]] = by_category.get(e["category"], 0) + e["amount"]
-
-    result: dict[str, Any] = {
-        "farm_id": farm_id,
-        "total_entries": len(entries),
-        "total_spent": round(total_spent, 2),
-        "by_category": {k: round(v, 2) for k, v in sorted(by_category.items())},
-        "entries": entries,
-    }
-
-    if planned_budget is not None:
-        variance = planned_budget - total_spent
-        result["planned_budget"] = planned_budget
-        result["variance"] = round(variance, 2)
-        result["utilization_pct"] = round(total_spent / max(planned_budget, 1) * 100, 2)
-        result["status"] = (
-            "Under budget" if variance > planned_budget * 0.1
-            else "On track" if variance >= 0
-            else "Over budget"
-        )
-    return result
 
 
 # ===========================================================================

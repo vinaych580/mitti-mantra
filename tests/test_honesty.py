@@ -105,10 +105,9 @@ def test_recommend_and_compare_show_the_same_numbers():
 # --- Arbitrage ------------------------------------------------------------------
 
 def _arb_rows(monkeypatch, prices, date="2026-11-01"):
-    rows = [{"region_id": rid, "crop_id": "rice", "date": date, "price_inr_per_kg": str(p),
-             "market_name": rid} for rid, p in prices.items()]
-    real = F._load_csv
-    monkeypatch.setattr(F, "_load_csv", lambda name: rows if name == "mandi_prices.csv" else real(name))
+    series = {rid: [{"date": date, "price_inr_per_kg": p, "market_name": rid, "series_source": "weekly_measured"}]
+              for rid, p in prices.items()}
+    monkeypatch.setattr(F, "_arbitrage_series", lambda crop_id: series)
 
 
 def test_arbitrage_net_margin_subtracts_freight_handling_and_charges(monkeypatch):
@@ -159,6 +158,7 @@ def test_arbitrage_stale_prices_are_flagged_and_not_actionable(monkeypatch):
     r = F.cross_mandi_arbitrage("rice", today=datetime(2026, 11, 30))
     assert r["data_through"] == "2026-05-01"
     assert r["data_age_days"] == 213
+    assert r["series_sources"] == ["weekly_measured"]
     assert r["stale"] is True
     assert r["opportunities"][0]["actionable"] is False
 
@@ -267,3 +267,31 @@ def test_percentile_inside_the_record_range():
     assert F._district_record_percentile(1000, 1000, 800, 1300) == pytest.approx(50)
     assert F._district_record_percentile(800, 1000, 800, 1300) == pytest.approx(10, abs=0.2)
     assert F._district_record_percentile(1300, 1000, 800, 1300) == pytest.approx(90, abs=0.2)
+
+
+def test_arbitrage_compares_each_districts_newest_quote_in_the_same_month(monkeypatch):
+    series = {
+        "mp_indore": [{"date": "2026-10-26", "price_inr_per_kg": 29.0}, {"date": "2026-11-02", "price_inr_per_kg": 30.0}],
+        "mp_sehore": [{"date": "2026-11-09", "price_inr_per_kg": 33.0}],
+        "kar_mysuru": [{"date": "2026-09-07", "price_inr_per_kg": 99.0}],
+    }
+    monkeypatch.setattr(F, "_arbitrage_series", lambda crop_id: series)
+    r = F.cross_mandi_arbitrage("rice", today=datetime(2026, 11, 20))
+    assert r["regions_compared"] == 2
+    assert r["data_through"] == "2026-11-09" and r["stale"] is False
+    (op,) = r["opportunities"]
+    assert op["buy_price"] == 30.0 and op["sell_price"] == 33.0
+
+
+def test_price_readers_share_price_store():
+    from engine import price_store
+    s = price_store.latest_series("haryana_karnal", "wheat")
+    # Karnal wheat has ~6 months in the weekly store: too short for a 12-month
+    # forecast, which then says it used the monthly CSV.
+    f = F.price_forecast("haryana_karnal", "wheat", 3)
+    assert f["series_source"] in (price_store.SOURCE_WEEKLY, price_store.SOURCE_MONTHLY)
+    if f["series_source"] == s["source"]:
+        assert f["data_through"] == s["data_through"]
+    m = F.msp_vs_market("haryana_karnal", "wheat")
+    assert m["series_source"] == s["source"] and m["current_mandi_price"] == s["latest_price"]
+    assert {"data_through", "data_age_days", "stale"} <= set(m)
