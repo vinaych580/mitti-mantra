@@ -49,7 +49,7 @@ Load order is now per-page rather than one global chain:
 |---|---|---|
 | `index.html` | three.js (on demand) | `mm-core` · `mm-analytics` · `mm-freshness` · `site-ui` · `mm-palette` · `state-data` · `farm-state` · `scene3d-loader` · `demo-recommender` · `i18n` · `toolbar` · `chatbot` |
 | `dashboard.html` | chart.js · leaflet (when the map nears view) | `mm-core` · `mm-analytics` · `mm-freshness` · `site-ui` · `mm-palette` · `offline-simulator` · `farm-state` · `mm-plots` · `dashboard` · `mm-enhance` · `i18n` · `toolbar` · `chatbot` |
-| `decide.html` | — | `mm-core` · `site-ui` · `mm-palette` · `offline-simulator` · `region-geo` · `decide` · `mm-enhance` · `i18n` · `toolbar` · `chatbot` |
+| `decide.html` | — | `farm-state` · `mm-setup` · `mm-core` · `season-plan` · `season-ui` · `decide` · `season-voice` · `i18n` · `site-ui` · `mm-palette` · `toolbar` |
 | `marketplace.html` | — | `mm-core` · `site-ui` · `mm-palette` · `farm-state` · `toolbar` · `Data/marketplace-listings` · `marketplace` |
 | `gyan-seva.html` | — | `mm-core` · `toolbar` · `site-ui` · `mm-palette` · `state-data` · `farm-state` · `Data/consultants` · `i18n` · `gyan-seva` |
 | `book-a-tractor.html` | leaflet | `mm-core` · `toolbar` · `site-ui` · `mm-palette` · `farm-state` · `Data/tractors` · `i18n` · `book-a-tractor` · `map-tractors` |
@@ -401,13 +401,13 @@ both can coexist. It also injects the dark-theme stylesheet (see below).
 | `Data/tractors.js` | `window.TRACTORS_DATA` — 528 tractors, incl. lat/lng (67 KB) |
 | `Data/marketplace-listings.js` | `window.MARKETPLACE_DATA` — 37 listings, 6 demand signals, 2 pool orders (`source: 'DEMO_DATA'`) |
 
-`generate_consultants.js` and `generate_tractors.js` in the same folder are
-the generators that produced those catalogs. Both write through
-`encode-columns.js`: records are stored column by column, repetitive columns
+`scripts/datagen/generate_consultants.js` and `scripts/datagen/generate_tractors.js`
+produce those catalogs (`node scripts/datagen/generate_tractors.js`); they live
+outside `frontend/` so they are not served. Both write through
+`scripts/datagen/encode-columns.js`: records are stored column by column, repetitive columns
 as a dictionary plus indexes, and a ten-line decoder at the top of the file
-rebuilds the plain array of objects the pages read. Note that
-`consultants.js` was hand-edited after generation (some bios), so re-running
-its generator would overwrite those edits.
+rebuilds the plain array of objects the pages read. Re-running either
+generator reproduces the committed file exactly (checked 2026-11-30).
 
 ### `sw.js` — service worker
 

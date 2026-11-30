@@ -231,7 +231,7 @@
     const recEl = document.querySelector('[data-ml="recommend"]');
     if (!yieldEl && !recEl) return;
     try {
-      const r = await fetch('/api/ml/status');
+      const r = await fetch('/api/ml/status?light=1');
       if (!r.ok) return;
       const models = ((await r.json()).training_report || {}).models || [];
       const find = (name) => models.find((m) => m.model === name);

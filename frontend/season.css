@@ -5,7 +5,7 @@
 .season-intro { margin-bottom: 32px; }
 .season-intro h1 { font-family: var(--font-display, 'Fraunces', serif); font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; margin: 12px 0; }
 .season-intro p, .season-note { color: var(--ink-soft); line-height: 1.6; }
-.season-step-label { color: var(--brand-deep); font-weight: 600; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+.season-step-label { color: var(--brand-deep); font-weight: 600; margin-bottom: 12px; font-variant-numeric: tabular-nums; min-height: 1lh; }
 .season-panel { background: var(--surface, var(--bg-soft)); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px; margin: 20px 0; }
 .season-panel h2, .season-panel h3 { margin: 0 0 16px; }
 .season-panel h2 { font-size: var(--fs-xl); line-height: 1.2; }

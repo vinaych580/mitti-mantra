@@ -5,7 +5,7 @@
 import logging
 import time
 import requests
-from typing import Any, Dict, Optional, Union
+from typing import Any, Dict, Optional
 
 logger = logging.getLogger(__name__)
 

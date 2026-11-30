@@ -780,7 +780,7 @@ for (const [state, districts] of Object.entries(DISTRICT_DATA)) {
 }
 
 // ── Write output ─────────────────────────────────────────────────────────────
-const outPath = path.join(__dirname, "consultants.js");
+const outPath = path.join(__dirname, "..", "..", "frontend", "Data", "consultants.js");
 
 // `photo` is generated but no longer written: the page draws initials
 // locally instead of loading a third-party avatar per expert.

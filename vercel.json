@@ -3,10 +3,13 @@
   "buildCommand": "node scripts/fetch_serving_store.cjs && rm -rf public && mkdir -p public && cp -r frontend public/frontend",
   "outputDirectory": "public",
   "installCommand": "",
+  "regions": [
+    "bom1"
+  ],
   "functions": {
     "api/index.py": {
       "includeFiles": "{dataset/*.csv,dataset/serving.sqlite,backend/**/*.py,backend/*.json,engine/**/*.py,utils/**/*.py,ml/**/*.py,ml/models/*.joblib,ml/models/*.json,ml/models/*.onnx,ml/models/*/current.joblib,ml/models/*/metrics.json,data_ingestion/**/*.py}",
-      "excludeFiles": "{.venv/**,venv/**,.vercel/**,public/**,node_modules/**,dataset/plantvillage/**}",
+      "excludeFiles": "{.venv/**,venv/**,.vercel/**,public/**,node_modules/**,dataset/plantvillage/**,ml/models/holdout_*}",
       "maxDuration": 30,
       "memory": 1024
     }
@@ -34,6 +37,15 @@
         {
           "key": "Content-Security-Policy-Report-Only",
           "value": "default-src 'self'; script-src 'self' 'inline-speculation-rules' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://nominatim.openstreetmap.org https://rest.isric.org https://raw.githubusercontent.com https://unpkg.com https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com https://images.unsplash.com https://*.tile.openstreetmap.org https://server.arcgisonline.com; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; report-uri /api/v1/csp-report"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
         }
       ]
     }
@@ -82,6 +94,14 @@
     {
       "source": "/about",
       "destination": "/frontend/about.html"
+    },
+    {
+      "source": "/decide",
+      "destination": "/frontend/decide.html"
+    },
+    {
+      "source": "/season",
+      "destination": "/frontend/season.html"
     },
     {
       "source": "/farm-boundary",

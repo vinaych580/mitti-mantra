@@ -229,7 +229,6 @@ def static_features(t: dict[str, Any]):
 
 def _attach_irrigation(df, irr):
     """Irrigated share for each row: same year, else the nearest year on record."""
-    import pandas as pd
 
     out = df.copy()
     out["irrigated_share"] = np.nan

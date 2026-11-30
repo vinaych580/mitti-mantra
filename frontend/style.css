@@ -422,12 +422,14 @@ section {
 /* The page you are on: every nav is generated from one list now, so the
    current page is marked the same way everywhere instead of by a one-off
    inline colour on some pages and nothing on others. */
-.nav__links a[aria-current="page"] {
+.nav__links a[aria-current="page"],
+.nav__links a[aria-current="true"] {
   color: var(--ink);
   font-weight: 600;
 }
 
-.nav__links a[aria-current="page"]::after {
+.nav__links a[aria-current="page"]::after,
+.nav__links a[aria-current="true"]::after {
   transform: scaleX(1);
 }
 
@@ -1336,15 +1338,6 @@ html[data-theme="dark"] .mm-where__locate:hover {
   font-size: var(--fs-sm);
 }
 
-.section-head--left {
-  text-align: left;
-  margin-left: 0;
-}
-
-.section-head--left .eyebrow::before {
-  display: none;
-}
-
 /* ================================================================
    Features — bento grid
    Two hero cards carry inline data previews; compact cards carry a
@@ -2054,14 +2047,6 @@ html[data-theme="dark"] .mm-where__locate:hover {
   align-items: center;
 }
 
-.showcase__grid--reverse {
-  direction: rtl;
-}
-
-.showcase__grid--reverse>* {
-  direction: ltr;
-}
-
 .showcase__media {
   position: relative;
   aspect-ratio: 4/5;
@@ -2181,10 +2166,6 @@ html[data-theme="dark"] .mm-where__locate:hover {
     gap: 48px;
   }
 
-  .showcase__grid--reverse {
-    direction: ltr;
-  }
-
   .showcase__media {
     aspect-ratio: 16/11;
   }
@@ -2278,10 +2259,6 @@ html[data-theme="dark"] .mm-where__locate:hover {
   }
 }
 
-/* ---------- Process ---------- */
-
-/* ---------- Demo section (live recommender lives here) ---------- */
-
 /* ---------- Testimonials ---------- */
 .testimonials {
   background: var(--bg);
@@ -2309,17 +2286,6 @@ html[data-theme="dark"] .mm-where__locate:hover {
   box-shadow: var(--shadow-md);
 }
 
-.quote__stars {
-  display: flex;
-  gap: 3px;
-  color: var(--accent);
-}
-
-.quote__stars svg {
-  width: 16px;
-  height: 16px;
-}
-
 .quote__text {
   font-family: var(--font-display);
   font-size: var(--fs-sm);
@@ -2328,30 +2294,6 @@ html[data-theme="dark"] .mm-where__locate:hover {
   font-weight: 400;
   font-style: italic;
   flex: 1;
-}
-
-.quote__author {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.quote__author img {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.quote__author__meta strong {
-  display: block;
-  font-size: var(--fs-xs);
-  font-weight: 600;
-}
-
-.quote__author__meta span {
-  font-size: var(--fs-2xs);
-  color: var(--ink-faint);
 }
 
 /* Worked-example cards (replaced the old testimonial stars/author block). */
@@ -2719,32 +2661,6 @@ body.mm-menu-open .qw-panel {
   padding: calc(var(--nav-h) + 40px) 0 80px;
 }
 
-.dash__head {
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: 0 24px 40px;
-}
-
-.dash__head h1 {
-  font-size: clamp(2rem, 3.5vw, 3rem);
-  margin-bottom: 10px;
-}
-
-.dash__head p {
-  color: var(--ink-soft);
-  max-width: 640px;
-}
-
-.dash__grid {
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: 0 24px;
-  display: grid;
-  grid-template-columns: 380px 1fr;
-  gap: 24px;
-  align-items: start;
-}
-
 .panel {
   background: var(--surface);
   padding: 28px;
@@ -2806,35 +2722,6 @@ body.mm-menu-open .qw-panel {
   border-radius: var(--r-md);
 }
 
-.result__card__lbl {
-  font-size: .78rem;
-  font-weight: 600;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  margin-bottom: 6px;
-}
-
-.result__card__val {
-  font-family: var(--font-display);
-  font-size: var(--fs-xl);
-  font-weight: 600;
-  color: var(--ink);
-  overflow-wrap: anywhere;
-}
-
-.result__card__sub {
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
-  margin-top: 4px;
-}
-
-.result__crops {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
 .crop-row {
   display: grid;
   grid-template-columns: auto 1fr auto auto;
@@ -2849,50 +2736,6 @@ body.mm-menu-open .qw-panel {
 .crop-row:hover {
   transform: translateX(4px);
   background: var(--brand-soft);
-}
-
-.crop-row__rank {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--brand);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--fs-2xs);
-  font-weight: 700;
-}
-
-.crop-row__name {
-  font-weight: 600;
-}
-
-.crop-row__name small {
-  display: block;
-  font-weight: 400;
-  color: var(--ink-faint);
-  font-size: var(--fs-2xs);
-}
-
-.crop-row__score {
-  font-family: var(--font-display);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--brand);
-}
-
-.crop-row__profit {
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
-  text-align: right;
-}
-
-.crop-row__profit strong {
-  display: block;
-  color: var(--ink);
-  font-weight: 600;
-  font-size: var(--fs-xs);
 }
 
 .loading {
@@ -2919,11 +2762,6 @@ body.mm-menu-open .qw-panel {
   }
 }
 
-@media (max-width: 860px) {
-  .dash__grid {
-    grid-template-columns: 1fr;
-  }
-}
 
 /* ========== Full dashboard with sidebar ========== */
 .dashx {
@@ -4065,27 +3903,6 @@ body.mm-menu-open .qw-panel {
   }
 }
 
-.chart__legend {
-  display: flex;
-  gap: 16px;
-  padding: 0 14px 10px;
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
-}
-
-.chart__legend span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.chart__legend i {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-}
-
 /* Severity reads from the tinted background, the icon colour, and a hairline
    border in the same hue — not a thick left bar. */
 .alert {
@@ -4369,11 +4186,6 @@ html[data-theme="dark"] .mm-season__eyebrow {
   font-size: var(--fs-xs);
   font-weight: 600;
   margin-bottom: 2px;
-}
-
-.timeline__desc {
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
 }
 
 @media (max-width: 860px) {
@@ -6176,9 +5988,7 @@ html {
   .nav,
   .footer,
   .mm-chat-fab,
-  .mm-chat-panel,
-  .mm-tools-fab,
-  .mm-tools-pop {
+  .mm-chat-panel {
     display: none !important;
   }
 
@@ -6307,36 +6117,6 @@ html {
 /* ================================================================
    Auth — Nav element
    ================================================================ */
-.nav-auth {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.nav-auth__user {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.nav-auth__avatar {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid var(--brand-soft);
-}
-
-.nav-auth__name {
-  font-size: var(--fs-2xs);
-  font-weight: 600;
-  color: var(--ink);
-  max-width: 120px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .btn--sm {
   padding: 8px 18px;
   font-size: var(--fs-2xs);
@@ -6393,172 +6173,9 @@ html {
   line-height: 1.5;
 }
 
-/* Google button */
-.login__google {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
-  padding: 13px 0;
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
-  border: 1.5px solid rgba(29, 26, 21, .14);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  cursor: pointer;
-  transition: background .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
-}
-
-.login__google:hover {
-  background: var(--bg-soft);
-  border-color: var(--ink-faint);
-  transform: translateY(-1px);
-}
-
-.login__google:disabled {
-  opacity: .6;
-  pointer-events: none;
-}
-
-/* Divider */
-.login__divider {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 22px 0;
-  color: var(--ink-faint);
-  font-size: .8rem;
-}
-
-.login__divider::before,
-.login__divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: rgba(29, 26, 21, .1);
-}
-
-/* Form */
-.login__field {
-  margin-bottom: 16px;
-}
-
-.login__field label {
-  display: block;
-  font-size: .8rem;
-  font-weight: 600;
-  color: var(--ink-soft);
-  margin-bottom: 5px;
-}
-
-.login__field input {
-  width: 100%;
-  padding: 12px 14px;
-  border-radius: var(--r-sm);
-  border: 1.5px solid rgba(29, 26, 21, .14);
-  font-size: var(--fs-xs);
-  font-family: inherit;
-  background: var(--bg);
-  color: var(--ink);
-  transition: border-color .2s, box-shadow .2s;
-}
-
-.login__field input:focus {
-  outline: none;
-  border-color: var(--brand);
-  box-shadow: 0 0 0 3px rgba(47, 107, 58, .12);
-}
-
-.login__field input::placeholder {
-  color: var(--ink-faint);
-}
-
-.login__submit {
-  width: 100%;
-  justify-content: center;
-  margin-top: 6px;
-}
-
-.login__submit:disabled {
-  opacity: .6;
-  pointer-events: none;
-}
-
-.login__error {
-  background: var(--danger-soft);
-  color: var(--danger);
-  font-size: var(--fs-2xs);
-  padding: 10px 14px;
-  border-radius: var(--r-sm);
-  margin-bottom: 12px;
-  line-height: 1.4;
-}
-
-/* Toggle */
-.login__toggle {
-  text-align: center;
-  margin-top: 20px;
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
-}
-
-.login__toggle-btn {
-  color: var(--brand);
-  font-weight: 600;
-  font-size: var(--fs-2xs);
-  text-decoration: underline;
-  cursor: pointer;
-  background: none;
-  border: none;
-  font-family: inherit;
-}
-
-.login__toggle-btn:hover {
-  color: var(--brand-deep);
-}
-
-.login__footer {
-  margin-top: 20px;
-  font-size: .75rem;
-  color: var(--ink-soft);
-  text-align: center;
-}
-
 /* =========================================================================
-   Book a Tractor (Upcoming) — nav badge + full page
+   Book a Tractor page
    ========================================================================= */
-
-/* --- Nav "Upcoming" pill (used on the API Docs-adjacent nav link) --- */
-.nav__tractor-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.nav__upcoming-badge {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: var(--fs-3xs);
-  font-weight: 700;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  line-height: 1.6;
-}
-
-.nav__tractor-link:hover .nav__upcoming-badge {
-  background: var(--accent);
-  color: #fff;
-}
-
-.mobile-panel .nav__upcoming-badge {
-  margin-left: 8px;
-}
 
 /* --- Tractor page hero --- */
 .tractor-hero {
@@ -6583,20 +6200,6 @@ html {
   max-width: 620px;
   margin: 0 auto 22px;
   font-size: var(--fs-sm);
-}
-
-.coming-soon-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: var(--shadow-sm);
-  font-size: var(--fs-2xs);
-  font-weight: 600;
-  color: var(--accent);
-  border: 1px solid var(--accent-soft);
 }
 
 /* --- Section wrapper shared by listing / comparison / performance --- */
@@ -6654,28 +6257,6 @@ html {
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-.tractor-card__availability {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: var(--fs-3xs);
-  font-weight: 700;
-  letter-spacing: .03em;
-  text-transform: uppercase;
-  background: rgba(255, 255, 255, .92);
-  color: var(--brand-deep);
-}
-
-.tractor-card__availability--limited {
-  color: var(--clay);
-}
-
-.tractor-card__availability--booked {
-  color: var(--danger);
 }
 
 .tractor-card__body {
@@ -6736,13 +6317,6 @@ html {
   display: flex;
   flex-direction: column;
   gap: 2px;
-}
-
-.tractor-spec__label {
-  font-size: var(--fs-3xs);
-  text-transform: uppercase;
-  letter-spacing: .05em;
-  color: var(--ink-faint);
 }
 
 .tractor-spec__val {
@@ -6832,23 +6406,7 @@ html {
   color: var(--ink);
 }
 
-.compare-table td.tractor-name-cell {
-  font-weight: 600;
-  color: var(--brand-deep);
-}
-
 /* --- Performance section --- */
-.perf-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 32px 48px;
-}
-
-@media (max-width: 700px) {
-  .perf-grid {
-    grid-template-columns: 1fr;
-  }
-}
 
 .perf-bar {
   margin-bottom: 22px;
@@ -6889,12 +6447,6 @@ html {
   transition: transform 1.2s var(--ease);
 }
 
-.perf-note {
-  font-size: var(--fs-2xs);
-  color: var(--ink-faint);
-  margin-top: 4px;
-}
-
 .perf-maint {
   display: flex;
   align-items: center;
@@ -6905,77 +6457,6 @@ html {
   font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--brand-deep);
-}
-
-/* --- Future feature notice --- */
-.future-card {
-  background: var(--surface);
-  border-radius: var(--r-xl);
-  padding: 44px;
-  box-shadow: var(--shadow-md);
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 40px;
-  align-items: center;
-}
-
-@media (max-width: 860px) {
-  .future-card {
-    grid-template-columns: 1fr;
-    padding: 32px;
-  }
-}
-
-.future-card__icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 18px;
-}
-
-.future-card__icon svg {
-  width: 26px;
-  height: 26px;
-}
-
-.future-card h3 {
-  margin-bottom: 10px;
-}
-
-.future-card p {
-  font-size: var(--fs-xs);
-}
-
-.future-card__list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 12px;
-}
-
-.future-card__list li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  color: var(--ink);
-  background: var(--bg-soft);
-  padding: 12px 16px;
-  border-radius: var(--r-md);
-}
-
-.future-card__list li svg {
-  width: 18px;
-  height: 18px;
-  color: var(--brand);
-  flex-shrink: 0;
 }
 
 /* =========================================================================
@@ -7097,41 +6578,6 @@ html {
   text-align: center;
   z-index: 2;
   position: relative;
-}
-
-.promo-experts-avatars {
-  display: flex;
-  gap: 20px;
-  justify-content: center;
-  flex-wrap: wrap;
-  z-index: 2;
-}
-
-.promo-expert-avatar {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.promo-expert-avatar img {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid var(--surface);
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.3s ease;
-}
-
-.promo-expert-avatar:hover img {
-  transform: scale(1.08) translateY(-2px);
-}
-
-.promo-expert-avatar span {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--brand-deep);
 }
 
 @media (max-width: 900px) {

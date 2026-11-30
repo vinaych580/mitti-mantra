@@ -43,7 +43,12 @@
 // v88: sample tractor listings carry operator phone numbers again (owner's call).
 // v89: sample bookings show the operator's name and number (as text, no
 // tel: link -- a generated number may belong to a real person).
-const VERSION = 'mittimantra-v89';
+// v90: performance sweep. Fonts no longer block first paint and only the shown
+// language's Noto faces load; logos re-encoded (251 KB -> 51 KB); dead
+// region-geo.js dropped. The 25 marketplace photos and the 512 px icon left the
+// precache (1.4 MB every first visit paid, on a farmer's data plan, before
+// opening the marketplace); they are cached the first time they are shown.
+const VERSION = 'mittimantra-v90';
 const CORE = [
   './',
   './index.html',
@@ -65,7 +70,6 @@ const CORE = [
   './style.css',
   './assets/logo-128.png',
   './assets/logo-192.png',
-  './assets/logo-512.png',
   './site-ui.js',
   './mm-palette.js',
   './vendor/lenis.min.js',
@@ -77,7 +81,6 @@ const CORE = [
   './mm-season-card.js',
   './mm-estimate.js',
   './decide.js',
-  './region-geo.js',
   './offline-simulator.js',
   './farm-boundary.js',
   './farm-state.js',
@@ -104,31 +107,6 @@ const CORE = [
   './about.js',
   './Data/marketplace-listings.js',
   './Data/india-states.geo.json',
-  './assets/marketplace/rice.webp',
-  './assets/marketplace/paddy_basmati.webp',
-  './assets/marketplace/wheat.webp',
-  './assets/marketplace/cotton.webp',
-  './assets/marketplace/maize.webp',
-  './assets/marketplace/soybean.webp',
-  './assets/marketplace/groundnut.webp',
-  './assets/marketplace/mustard.webp',
-  './assets/marketplace/tomato.webp',
-  './assets/marketplace/onion.webp',
-  './assets/marketplace/potato.webp',
-  './assets/marketplace/chilli.webp',
-  './assets/marketplace/turmeric.webp',
-  './assets/marketplace/sugarcane.webp',
-  './assets/marketplace/arhar.webp',
-  './assets/marketplace/pulses.webp',
-  './assets/marketplace/moong.webp',
-  './assets/marketplace/banana.webp',
-  './assets/marketplace/mango.webp',
-  './assets/marketplace/jute.webp',
-  './assets/marketplace/bajra.webp',
-  './assets/marketplace/jowar.webp',
-  './assets/marketplace/coconut.webp',
-  './assets/marketplace/sunflower.webp',
-  './assets/marketplace/ragi.webp',
   './manifest.webmanifest',
 ];
 

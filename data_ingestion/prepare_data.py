@@ -5,7 +5,6 @@ from __future__ import annotations
 # other live request-handling code. It is an offline/dev script only.
 
 import csv
-import os
 from pathlib import Path
 
 # Load .env if present (optional dependency)

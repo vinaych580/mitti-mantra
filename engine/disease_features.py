@@ -8,7 +8,6 @@ inference time.
 """
 from __future__ import annotations
 
-from typing import Any
 
 import numpy as np
 from PIL import Image
@@ -43,7 +42,6 @@ def extract_leaf_features(image: Image.Image) -> dict[str, float]:
     """
     image = image.convert("RGB").resize((128, 128))
     img_hsv = np.array(image.convert("HSV"), dtype=np.float32)
-    img_rgb = np.array(image, dtype=np.float32)
 
     H = img_hsv[:, :, 0]
     S = img_hsv[:, :, 1]

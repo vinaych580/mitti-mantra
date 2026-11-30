@@ -4,7 +4,7 @@
 import logging
 import os
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Optional
 from data_ingestion.cache import cached
 from data_ingestion.fetchers.base_client import BaseAPIClient
 

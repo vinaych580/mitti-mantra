@@ -420,7 +420,6 @@ def _ape(pred_gap, act_gap):
 
 def train_price(out_root: Path = RUNS / "price") -> Path:
     import joblib
-    import pandas as pd
     from sklearn.ensemble import HistGradientBoostingRegressor
     from ml import price_model as pm
 

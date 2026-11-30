@@ -14,6 +14,29 @@
     el.textContent = String(new Date().getFullYear());
   });
 
+  /* ---------- Web fonts (Phase 4.10) ----------
+     Each page links the Latin faces with media="print" so the Google Fonts
+     stylesheet never blocks first paint (it cost ~1 s of first paint on a
+     slow phone). This turns it on, and adds the Noto faces for the shown
+     language only -- every page used to request all eight Indic families. */
+  (() => {
+    const base = document.querySelector('link[data-mm-fonts]');
+    if (base) base.media = 'all';
+    const SCRIPT = { hi: 'Devanagari', te: 'Telugu', kn: 'Kannada', ta: 'Tamil' };
+    const loaded = new Set();
+    const load = (lang) => {
+      const s = SCRIPT[lang];
+      if (!s || loaded.has(s)) return;
+      loaded.add(s);
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = `https://fonts.googleapis.com/css2?family=Noto+Sans+${s}:wght@400;600&family=Noto+Serif+${s}:wght@500;600&display=swap`;
+      document.head.appendChild(link);
+    };
+    try { load(localStorage.getItem('agrisim_lang')); } catch (_) {}
+    document.addEventListener('mm:lang-changed', (e) => load(e.detail && e.detail.lang));
+  })();
+
   /* ---------- Motion preference (Phase 4.8) ----------
      One answer to "should this move?": the OS reduced-motion setting, or
      the in-app "Reduce motion" switch in the tools panel (stored by
