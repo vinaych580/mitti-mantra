@@ -502,6 +502,12 @@
         color: #9ed2a7 !important;
         border-color: rgba(255, 255, 255, 0.12) !important;
       }
+      /* "Listen" and answer links were --brand green on the dark bubble (2.5:1). */
+      html[data-theme="dark"] .mm-tts,
+      html[data-theme="dark"] .mm-msg.bot a {
+        color: #9ed2a7 !important;
+        border-color: rgba(255, 255, 255, 0.12) !important;
+      }
       html[data-theme="dark"] .mm-msg th {
         background: rgba(47, 107, 58, 0.2) !important;
         color: var(--ink) !important;
