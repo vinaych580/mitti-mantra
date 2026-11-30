@@ -10,7 +10,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" media="print" data-mm-fonts>
+  <meta name="mm-fonts" content="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600;700&amp;display=swap"></noscript>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="assets/logo-192.png" type="image/png">
@@ -1126,11 +1126,10 @@
 
   <!-- `defer` preserves execution order AFTER HTML parsing completes.
        This unblocks rendering while keeping mm-core → dashboard → mm-enhance ordering intact. -->
-  <!-- Chart.js is `async`, not `defer`: as the first deferred script, a slow
-       CDN fetch held back every script below it, so the page painted without
-       the farm bar and mobile layout and then jumped (CLS up to 0.8).
-       dashboard.js's makeChart waits for it if a chart is needed first. -->
-  <script async id="chartjs" src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- Chart.js (60 KB from jsdelivr) is not linked here: no chart is on the
+       first screen, and fetched during load it finished before first paint and
+       counted against FCP/LCP. dashboard.js adds it after first paint, or
+       sooner if a chart is asked for first (makeChart waits for it). -->
 
   <script defer src="mm-setup.js"></script>
   <script defer src="mm-core.js"></script>
@@ -1141,11 +1140,15 @@
   <script defer src="offline-simulator.js"></script>
   <script defer src="farm-state.js"></script>
   <script defer src="season-plan.js"></script>
+  <!-- Straight after its three dependencies (mm-core, farm-state,
+       season-plan): the card is My Farm's largest text, so the page's LCP.
+       Queued behind dashboard.js (81 KB) and the rest, it painted ~3.6 s after
+       first paint on Lighthouse's mobile profile. -->
+  <script defer src="mm-season-card.js"></script>
   <script defer src="mm-plots.js"></script>
   <script defer src="mm-results.js"></script>
   <script defer src="mm-estimate.js"></script>
   <script defer src="dashboard.js"></script>
-  <script defer src="mm-season-card.js"></script>
   <script defer src="mm-enhance.js"></script>
   <script defer src="i18n.js"></script>
   <script defer src="toolbar.js"></script>

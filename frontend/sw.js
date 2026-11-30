@@ -50,7 +50,7 @@
 // opening the marketplace); they are cached the first time they are shown.
 // v91: Chart.js loads async on the dashboard, so a slow CDN fetch no longer
 // holds back every page script (the page painted bare, then jumped).
-const VERSION = 'mittimantra-v93';
+const VERSION = 'mittimantra-v94';
 const CORE = [
   './',
   './index.html',

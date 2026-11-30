@@ -96,17 +96,32 @@
     Chart.defaults.animation.easing = 'easeOutCubic';
   };
   CHART_DEFAULTS();
-  // Chart.js loads `async` (see dashboard.html), so it may arrive after this
-  // file runs. Resolves once it is there, with the defaults applied.
+  // Chart.js is added after first paint (see dashboard.html), or now if a
+  // chart is needed first. Resolves once it is there, with the defaults
+  // applied; a failed fetch is forgotten, so the next chart tries again.
+  const CHART_SRC = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js';
   let chartReady = null;
   const whenChart = () => chartReady || (chartReady = window.Chart
     ? Promise.resolve()
     : new Promise((resolve, reject) => {
-        const s = document.getElementById('chartjs');
-        if (!s) { reject(new Error('Chart.js script tag missing')); return; }
+        let s = document.getElementById('chartjs');
+        if (!s) {
+          s = document.createElement('script');
+          s.id = 'chartjs';
+          s.src = CHART_SRC;
+          s.async = true;
+          document.head.appendChild(s);
+        }
         s.addEventListener('load', resolve, { once: true });
-        s.addEventListener('error', () => { chartReady = null; reject(new Error('Chart.js failed to load')); }, { once: true });
+        s.addEventListener('error', () => {
+          chartReady = null;
+          s.remove();
+          reject(new Error('Chart.js failed to load'));
+        }, { once: true });
       }).then(CHART_DEFAULTS));
+  // Fetch it once the first screen is up, so the first chart draws at once.
+  (window.mmAfterFirstPaint || ((fn) => window.addEventListener('load', fn, { once: true })))(
+    () => { whenChart().catch(() => {}); });
   // Charts already on screen re-resolve against the new defaults when the
   // theme is toggled, instead of keeping the old theme's ink until re-run.
   new MutationObserver(() => {
@@ -698,6 +713,9 @@
     // Capture the outgoing tool before the active class moves, so it can fade
     // out instead of vanishing the instant the incoming one appears.
     const outgoing = tools.find(t => t.classList.contains('active') && t.dataset.tool !== target);
+    // The toolIn fade is for switching (style.css); the tool open at load
+    // shows at once, since its text is the page's LCP.
+    tools[0]?.parentElement?.setAttribute('data-switched', '');
     tools.forEach(t => t.classList.toggle('active', t.dataset.tool === target));
     if (outgoing) {
       outgoing.classList.add('tool--leaving');

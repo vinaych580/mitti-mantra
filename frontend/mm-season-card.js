@@ -45,8 +45,13 @@
   ];
   var MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
 
+  // This script runs before i18n.js (it paints the dashboard's largest text,
+  // so it loads early), so the first render reads the saved choice directly.
   function lang() {
-    try { return (window.AgriSimI18n && window.AgriSimI18n.getLanguage()) || 'en'; } catch (_) { return 'en'; }
+    try {
+      if (window.AgriSimI18n) return window.AgriSimI18n.getLanguage() || 'en';
+      return localStorage.getItem('agrisim_lang') || 'en';
+    } catch (_) { return 'en'; }
   }
   function fmt(d) {
     var tag = { en: 'en-IN', hi: 'hi-IN', te: 'te-IN', kn: 'kn-IN', ta: 'ta-IN' }[lang()] || 'en-IN';

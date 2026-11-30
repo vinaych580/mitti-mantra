@@ -2986,7 +2986,7 @@ body.mm-menu-open .qw-panel {
   padding: 32px;
   box-shadow: var(--shadow-sm);
   border: 1px solid rgba(29, 26, 21, .05);
-  animation: toolIn .4s var(--ease);
+  /* toolIn plays on switching only: see .toolbox[data-switched] below. */
   transition: opacity .18s var(--ease);
   min-width: 0;
   /* prevent overflow in grid */
@@ -5819,8 +5819,11 @@ html.mm-rm::view-transition-new(*) {
   animation-delay: .32s;
 }
 
-/* ---- Tool panels: smoother entry ---- */
-.tool.active {
+/* ---- Tool panels: smoother entry ----
+   Only when switching (dashboard.js sets data-switched on the first switch).
+   The tool open at load used to fade in from opacity 0 too, which held back
+   My Farm's text -- the dashboard's LCP -- until after first paint. */
+.toolbox[data-switched] .tool.active {
   animation: toolIn .45s var(--ease);
 }
 

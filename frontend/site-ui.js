@@ -14,26 +14,67 @@
     el.textContent = String(new Date().getFullYear());
   });
 
+  /* ---------- After first paint ----------
+     Runs fn once the page has painted content (the browser's own
+     first-contentful-paint entry), for downloads the first screen doesn't
+     need. Lighthouse's mobile model counts every request that finishes before
+     first paint against FCP and LCP, and on a real slow connection they take
+     bandwidth from the CSS and the first screen. A requestAnimationFrame
+     proved too early: it fired for a frame that painted nothing countable,
+     ~140 ms before FCP. Falls back to `load` (no paint timing, or a background
+     tab that never paints). */
+  window.mmAfterFirstPaint = (() => {
+    let painted = false;
+    const queue = [];
+    const flush = () => {
+      if (painted) return;
+      painted = true;
+      setTimeout(() => queue.splice(0).forEach((fn) => { try { fn(); } catch (_) { /* one must not stop the rest */ } }), 0);
+    };
+    try {
+      if (performance.getEntriesByName('first-contentful-paint').length) flush();
+      else if ((PerformanceObserver.supportedEntryTypes || []).includes('paint')) {
+        new PerformanceObserver((list, obs) => {
+          if (list.getEntriesByName('first-contentful-paint').length) { obs.disconnect(); flush(); }
+        }).observe({ type: 'paint', buffered: true });
+      }
+    } catch (_) { /* no paint timing: the load fallback below */ }
+    if (document.readyState === 'complete') flush();
+    else window.addEventListener('load', flush, { once: true });
+    return (fn) => { if (painted) setTimeout(fn, 0); else queue.push(fn); };
+  })();
+
   /* ---------- Web fonts (Phase 4.10) ----------
-     Each page links the Latin faces with media="print" so the Google Fonts
-     stylesheet never blocks first paint (it cost ~1 s of first paint on a
-     slow phone). This turns it on, and adds the Noto faces for the shown
-     language only -- every page used to request all eight Indic families. */
+     Requested after the first frame is painted, not before. The fonts cost
+     two new connections and ~250 KB, and fetched during load they sat on the
+     critical path: Lighthouse's mobile FCP was 3.5 s with them and 1.2 s with
+     them blocked. The page paints in metric-matched fallback faces
+     (style.css, "Inter Fallback" / "Fraunces Fallback"), so the later swap
+     changes letterforms but moves nothing. Each page names the Latin faces
+     in <meta name="mm-fonts"> (a <link> would be fetched at parse time, even
+     as media="print"), and only the shown language's Noto faces load --
+     every page used to request all eight Indic families. */
   (() => {
-    const base = document.querySelector('link[data-mm-fonts]');
-    if (base) base.media = 'all';
+    const css = (href) => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    };
     const SCRIPT = { hi: 'Devanagari', te: 'Telugu', kn: 'Kannada', ta: 'Tamil' };
     const loaded = new Set();
     const load = (lang) => {
       const s = SCRIPT[lang];
       if (!s || loaded.has(s)) return;
       loaded.add(s);
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = `https://fonts.googleapis.com/css2?family=Noto+Sans+${s}:wght@400;600&family=Noto+Serif+${s}:wght@500;600&display=swap`;
-      document.head.appendChild(link);
+      css(`https://fonts.googleapis.com/css2?family=Noto+Sans+${s}:wght@400;600&family=Noto+Serif+${s}:wght@500;600&display=swap`);
     };
-    try { load(localStorage.getItem('agrisim_lang')); } catch (_) {}
+    const start = () => {
+      const meta = document.querySelector('meta[name="mm-fonts"]');
+      if (meta && meta.content) css(meta.content);
+      try { load(localStorage.getItem('agrisim_lang')); } catch (_) {}
+    };
+    window.mmAfterFirstPaint(start);
     document.addEventListener('mm:lang-changed', (e) => load(e.detail && e.detail.lang));
   })();
 
