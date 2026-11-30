@@ -1,6 +1,7 @@
 {
   "name": "agrisim",
   "private": true,
+  "license": "MIT",
   "description": "Front-end vendor dependencies. There is no build step: files are copied from node_modules into frontend/vendor/ and committed.",
   "scripts": {
     "test:e2e": "playwright test -c tests/e2e"

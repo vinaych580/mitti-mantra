@@ -109,3 +109,7 @@ Pushing to `master` deploys production on Vercel; every pull request gets a prev
 2. Keep the frontend build-free: no bundler, no framework.
 3. Pass the test commands above; bump `sw.js` for frontend changes.
 4. Read [`docs/HANDOFF.md`](./docs/HANDOFF.md) for what is done, what is open, and the decisions still pending.
+
+## License
+
+The code is under the [MIT License](./LICENSE). The data keeps its source licences: DES, Agmarknet, Soil Health Card and cost-of-cultivation data via India Data Portal are ODC-By 1.0, which requires attribution; NASA POWER is open data with attribution requested; MSP figures are Government of India announcements.
