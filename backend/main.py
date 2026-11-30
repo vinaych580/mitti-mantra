@@ -458,13 +458,17 @@ def get_crop_comparison(region_id: str, season: str, budget_per_acre: float = 15
 def batch_simulate(req: BatchSimRequest):
     """Simulate multiple crops in one call, returning ranked results."""
     # Pre-filter to the region once so each crop lookup is O(k) not O(n).
-    region_rows = _csv_index("mandi_prices.csv", "region_id").get(req.region_id, [])
+    # Latest price from engine.price_store (weekly measured store first, the
+    # monthly CSV only where the weekly store has nothing), the same reader the
+    # sell advisor and the chat use.
+    from engine import price_store
     results = []
     errors = []
     for crop_id in req.crop_ids:
         try:
-            crop_prices = [float(r["price_inr_per_kg"]) for r in region_rows if r["crop_id"] == crop_id]
-            price = crop_prices[-1] if crop_prices else _reference_price(crop_id)
+            price = price_store.latest_series(req.region_id, crop_id)["latest_price"]
+            if price is None:
+                price = _reference_price(crop_id)
             if price is None:
                 raise ValueError(f"Unknown crop_id: {crop_id!r}")
             budget = req.budget_per_acre
@@ -800,10 +804,14 @@ def get_msp_comparison(region_id: str, crop_id: str):
 
 @app.get("/api/sell-advisor/{region_id}/{crop_id}")
 def get_sell_advice(region_id: str, crop_id: str):
-    """Get best time to sell recommendation."""
+    """Best time to sell, on engine.price_store's series (weekly measured prices
+    first), so it reports the same price as /api/v1/districts/{id}/prices and the
+    chat. Carries `data_through`, `data_age_days`, `stale` (> 30 days), `source`;
+    a stale series gets action "check_price" instead of any "sell now"."""
     from engine.features import NotFoundError
+    from engine import price_store
     try:
-        return best_time_to_sell(region_id, crop_id)
+        return price_store.sell_advice(region_id, crop_id)
     except NotFoundError as e:
         raise HTTPException(status_code=404, detail=str(e))
     except Exception as e:
@@ -2012,18 +2020,22 @@ def get_market_pricing_api(region_id: str, crop_id: str):
     if cached is not None:
         return cached
     try:
-        results = _csv_index("mandi_prices.csv", "region_id").get(region_id, [])
-        results = [row for row in results if row["crop_id"] == crop_id]
-        
+        from engine import price_store
+        series = price_store.latest_series(region_id, crop_id)
+        results = series["rows"]
+
         if results:
-            latest_price = float(results[-1]["price_inr_per_kg"])
+            latest_price = float(series["latest_price"])
             price_source = "mandi_history"
         else:
             latest_price = _reference_price(crop_id)
             if latest_price is None:
                 raise HTTPException(status_code=404, detail=f"Unknown crop_id: {crop_id!r}")
             price_source = "crop_reference"
-        prices = [float(r["price_inr_per_kg"]) for r in results]
+        # Volatility over the last year of whichever series price_store chose
+        # (52 weekly or 12 monthly points), so the two stores stay comparable.
+        window = 52 if series["source"] == price_store.SOURCE_WEEKLY else 12
+        prices = [float(r["price_inr_per_kg"]) for r in results][-window:]
         volatility = np.std(prices) if len(prices) > 1 else 0.0
 
         # price_forecast() needs 12+ months of history for this region/crop and
@@ -2042,6 +2054,11 @@ def get_market_pricing_api(region_id: str, crop_id: str):
             # "crop_reference" = no local mandi history; the price is the crop's
             # national reference band midpoint, not a reading from this region.
             "price_source": price_source,
+            # rf-chat: which store the price came from and how old it is.
+            "series_source": series["source"],
+            "data_through": series["data_through"] if results else None,
+            "data_age_days": series["data_age_days"] if results else None,
+            "stale": series["stale"] if results else None,
             "volatility_std": round(float(volatility), 2),
             "forecast": forecast_data
         }
