@@ -66,7 +66,7 @@ def test_score_single_crop_and_recommendation_dataset_derive_identical_values(mo
     `_build_recommendation_dataset` inner scoring block must never silently
     drift apart on budget_fit/roi_normalized/soil_health -- the same class
     of bug that motivated extracting compute_smart_score into this shared
-    module (see docs/superpowers/specs/2026-09-06-ml-model-accuracy-design.md,
+    module (see docs/specs/2026-09-06-ml-model-accuracy-design.md,
     section 10). Both call sites now route through compute_budget_fit,
     compute_roi_normalized, and compute_soil_health above; this test proves
     the wiring holds for identical crop/soil/weather/budget inputs, not just

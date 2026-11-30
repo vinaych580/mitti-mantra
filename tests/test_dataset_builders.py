@@ -59,7 +59,7 @@ def test_build_recommendation_dataset_staples_are_recommendable():
     #
     # A bare "wins at least once" bar is satisfied by a single lucky draw
     # from the 35% synthetic weather tail (see
-    # docs/superpowers/specs/2026-09-11-rabi-rainfall-sampling-design.md)
+    # docs/specs/2026-09-11-rabi-rainfall-sampling-design.md)
     # without the crop being genuinely representable in training data --
     # requiring >=10 wins (the deployed dataset's actual weakest staple,
     # maize, wins 24/60000 at random_state=42) still catches the original

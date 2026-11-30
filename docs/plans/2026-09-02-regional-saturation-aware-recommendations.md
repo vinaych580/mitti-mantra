@@ -8,7 +8,7 @@
 
 **Tech Stack:** FastAPI + Pydantic (backend), scikit-learn-backed heuristic/ML blend (`ml/predict.py`), CSV-as-datastore (`utils/csv_cache.py` pattern), vanilla JS + zero-build frontend (`frontend/dashboard.js`, `frontend/mm-core.js`), pytest + `fastapi.testclient.TestClient`.
 
-**Spec:** [docs/superpowers/specs/2026-09-02-regional-saturation-aware-recommendations-design.md](../specs/2026-09-02-regional-saturation-aware-recommendations-design.md)
+**Spec:** [docs/specs/2026-09-02-regional-saturation-aware-recommendations-design.md](../specs/2026-09-02-regional-saturation-aware-recommendations-design.md)
 
 ## Global Constraints
 
@@ -39,7 +39,7 @@ Note on a spec deviation: the spec (§5.1) suggested delegating reads to `utils/
 tests/test_commitment_log.py
 Unit tests for utils/commitment_log.py -- the regional-saturation commit
 log written to by /api/commit-crop and read by ml/predict.py's saturation
-scoring (see docs/superpowers/specs/2026-09-02-regional-saturation-aware-recommendations-design.md).
+scoring (see docs/specs/2026-09-02-regional-saturation-aware-recommendations-design.md).
 """
 from __future__ import annotations
 
@@ -115,7 +115,7 @@ utils/commitment_log.py
 
 Append-only log of farmers' "I'm planting this" commitments, used by
 ml/predict.py to compute a regional crop-saturation signal (see
-docs/superpowers/specs/2026-09-02-regional-saturation-aware-recommendations-design.md).
+docs/specs/2026-09-02-regional-saturation-aware-recommendations-design.md).
 
 Lives in dataset/dynamic/ rather than dataset/ because, unlike the static
 seed CSVs, this file is written to at runtime.

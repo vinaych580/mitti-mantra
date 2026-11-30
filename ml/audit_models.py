@@ -56,7 +56,7 @@ class ModelAuditor:
         The split still matters for an older holdout file that mixed in
         deliberately-tiny "synthetic_mismatch" rows, whose near-zero
         denominators blow up percentage error -- see
-        docs/superpowers/specs/2026-09-06-ml-model-accuracy-design.md
+        docs/specs/2026-09-06-ml-model-accuracy-design.md
         section 7. Without `source_test` there's nothing to split and both
         values are the plain full-set figure.
         """

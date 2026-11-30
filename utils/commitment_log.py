@@ -3,7 +3,7 @@ utils/commitment_log.py
 
 Farmers' "I'm planting this" commitments, used by ml/predict.py to compute
 a regional crop-saturation signal (see
-docs/superpowers/specs/2026-09-02-regional-saturation-aware-recommendations-design.md).
+docs/specs/2026-09-02-regional-saturation-aware-recommendations-design.md).
 
 Backed by the shared SQLite database in utils/db.py rather than a flat CSV
 -- see that module's docstring for why. read_all()/upsert() intentionally

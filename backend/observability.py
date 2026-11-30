@@ -1,4 +1,4 @@
-"""Observability without a vendor (Phase 3.6, docs/superpowers/specs/2026-11-11-phase3-architecture-design.md).
+"""Observability without a vendor (Phase 3.6, docs/specs/2026-11-11-phase3-architecture-design.md).
 
 - ``RequestLog``: one JSON line per request on stdout (Vercel keeps function stdout as
   its runtime log). Fields: request id, method, route template, status, duration,

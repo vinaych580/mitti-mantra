@@ -5,7 +5,7 @@ crop-recommendation models. ml/train_models.py (production training,
 wired to POST /api/ml/train) and ml/evaluate_models.py (algorithm
 comparison only) both import from here, so they train and compare on
 literally the same data -- see
-docs/superpowers/specs/2026-09-06-ml-model-accuracy-design.md for why two
+docs/specs/2026-09-06-ml-model-accuracy-design.md for why two
 separately-maintained copies of this code had drifted apart and made
 ml/evaluate_models.py's benchmarks meaningless.
 """
@@ -282,7 +282,7 @@ _SOIL_NUTRIENT_SPREAD = 0.3   # N, P, K, OC drawn within +/-30% of the region's 
 # observed rainfall/temp range (widened, to cover years the 3-year record
 # didn't happen to include) and (b) a minority "tail" drawn from the old
 # shared range, standing in for real-but-unobserved extreme years. See
-# docs/superpowers/specs/2026-09-11-rabi-rainfall-sampling-design.md for why
+# docs/specs/2026-09-11-rabi-rainfall-sampling-design.md for why
 # a pure widened-real-range fix over-corrects (it makes wheat/maize/barley
 # unrecommendable outright, since their ROI disadvantage in
 # compute_smart_score was only ever overcome by the old range's occasional,
@@ -316,7 +316,7 @@ def _recommendation_context() -> dict:
     soil_data = {r["region_id"]: r for r in _load_csv("soil.csv", required=True)}
     # All observed years per (region, season) -- not just one -- so sampling
     # reflects each region's actual seasonal climate. See
-    # docs/superpowers/specs/2026-09-11-rabi-rainfall-sampling-design.md.
+    # docs/specs/2026-09-11-rabi-rainfall-sampling-design.md.
     weather_by_region_season: dict[tuple[str, str], list[dict]] = {}
     for r in _load_csv("weather.csv", required=True):
         weather_by_region_season.setdefault((r["region_id"], r["season"].lower()), []).append(r)
@@ -367,7 +367,7 @@ def _draw_labeled_scenario(ctx: dict, cell: dict, rng: np.random.RandomState):
     Returns (features, crop_id), with crop_id None if no crop is eligible.
     The label is the argmax of the same compute_smart_score() weighting
     ml/predict.py::_score_single_crop uses to rank crops for a real farmer --
-    see docs/superpowers/specs/2026-09-06-ml-model-accuracy-design.md section 6.
+    see docs/specs/2026-09-06-ml-model-accuracy-design.md section 6.
     """
     budget = float(rng.choice(_BUDGET_CHOICES))
     irr = float(rng.uniform(0.05, 0.95))

@@ -2,7 +2,7 @@
 tests/test_commitment_log.py
 Unit tests for utils/commitment_log.py -- the regional-saturation commit
 log written to by /api/commit-crop and read by ml/predict.py's saturation
-scoring (see docs/superpowers/specs/2026-09-02-regional-saturation-aware-recommendations-design.md).
+scoring (see docs/specs/2026-09-02-regional-saturation-aware-recommendations-design.md).
 """
 from __future__ import annotations
 

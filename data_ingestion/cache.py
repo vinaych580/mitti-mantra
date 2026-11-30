@@ -33,7 +33,7 @@ MAX_CACHE_SIZE = 1000
 _memory: collections.OrderedDict[str, tuple[float, Any]] = collections.OrderedDict()
 _memory_lock = threading.Lock()
 
-# Disk cache eviction (see AUDIT_REPORT.md M-25): unlike the in-memory cache,
+# Disk cache eviction (see docs/history/AUDIT_REPORT.md M-25): unlike the in-memory cache,
 # which is bounded by MAX_CACHE_SIZE + LRU eviction, the on-disk JSON cache
 # previously grew without bound -- entries were only ever added
 # (`_write_disk`) or removed on an explicit `clear_bucket()`/`clear_all()`

@@ -1,7 +1,7 @@
 """
 tests/test_zaid_season.py
 Regression tests for zaid-season support (crop catalog, weather data,
-ML season vocabulary) -- see docs/superpowers/specs/2026-09-11-zaid-season-completion-design.md.
+ML season vocabulary) -- see docs/specs/2026-09-11-zaid-season-completion-design.md.
 """
 from __future__ import annotations
 

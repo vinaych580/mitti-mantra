@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-# NOT WIRED INTO PRODUCTION -- see AUDIT_REPORT.md M-22.
+# NOT WIRED INTO PRODUCTION -- see docs/history/AUDIT_REPORT.md M-22.
 # This module is not imported by backend/main.py, backend/routers/*, or any
 # other live request-handling code. It is an offline/dev script only.
 

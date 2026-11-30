@@ -1,7 +1,8 @@
 # Development
 
-Create a virtual environment, install `requirements.txt`, then run
-`pytest -q tests` before making changes. Start local development with:
+Create a virtual environment, install `requirements.txt`, then
+download the serving store with `node scripts/fetch_serving_store.cjs`, and run
+`pytest -m "not slow"` before making changes. Start local development with:
 
 ```bash
 uvicorn backend.main:app --reload --port 8000

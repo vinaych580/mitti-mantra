@@ -360,7 +360,7 @@ def compute_budget_fit(budget_per_acre: float, avg_input_cost_inr_per_acre: floa
     """The budget-adequacy term `compute_smart_score` blends in, shared by
     `ml/predict.py::_score_single_crop` and `ml/dataset_builders.py`'s
     recommendation label generator so they can never drift apart (see
-    docs/superpowers/specs/2026-09-06-ml-model-accuracy-design.md).
+    docs/specs/2026-09-06-ml-model-accuracy-design.md).
     """
     return clamp((budget_per_acre / max(avg_input_cost_inr_per_acre, 1.0)) * 100.0, 0.0, 120.0)
 
@@ -399,7 +399,7 @@ def compute_smart_score(
     crop for a farmer's request, and `ml/dataset_builders.py` uses to label
     what "best crop" means for training -- extracted here so both call
     sites can never drift apart the way they had (see
-    docs/superpowers/specs/2026-09-06-ml-model-accuracy-design.md).
+    docs/specs/2026-09-06-ml-model-accuracy-design.md).
     """
     return clamp(
         0.35 * roi_normalized
