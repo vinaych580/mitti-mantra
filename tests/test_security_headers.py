@@ -106,3 +106,18 @@ def test_cache_stats_needs_the_admin_key(monkeypatch):
     assert client.get("/api/_cache/stats").status_code == 401
     assert client.get("/api/_cache/stats", headers={"x-admin-key": "nope"}).status_code == 401
     assert client.get("/api/_cache/stats", headers={"x-admin-key": "k"}).status_code == 200
+
+
+def test_district_list_is_cached_at_the_edge():
+    """Only rebuilt on deploy; the 30 s API default re-ran the function per visitor."""
+    from fastapi.testclient import TestClient
+    from backend.main import app
+    from utils import store
+    if not store.available():
+        import pytest
+        pytest.skip("district store not built here")
+    r = TestClient(app).get("/api/v1/districts")
+    assert r.status_code == 200
+    assert "s-maxage=86400" in r.headers["cache-control"]
+    other = TestClient(app).get("/api/regions")
+    assert other.headers["cache-control"] == "private, max-age=30"

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Response
 from typing import Optional
 from statistics import mean
 
@@ -139,10 +139,18 @@ def _require_store():
     return store
 
 
+#: The district list changes only when the data store is rebuilt, which is a
+#: deploy, and a Vercel deploy starts with an empty edge cache. So the edge may
+#: keep it a day and the phone an hour, instead of the API's 30 s default: the
+#: first-run district picker no longer waits on a function call per visitor.
+DISTRICTS_CACHE = "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"
+
+
 @router.get("/v1/districts")
-def list_districts(state: Optional[str] = None):
+def list_districts(response: Response, state: Optional[str] = None):
     """State, district, point and which datasets cover it (spec 1.8)."""
     store = _require_store()
+    response.headers["Cache-Control"] = DISTRICTS_CACHE
     rows = list(store.districts())
     if state:
         s = state.strip().lower()
