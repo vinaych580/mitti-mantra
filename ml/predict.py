@@ -318,6 +318,11 @@ def _load_crop_parameters() -> dict[str, CropParameter]:
         if _cache_crop_params is not None:
             return _cache_crop_params
         rows = _load_csv("crop_parameters.csv")
+        # Input costs are on the 2021-22 cost-of-cultivation basis; prices are
+        # 2025-26. Carry costs to the latest verified WPI month so profit is not
+        # flattered by four years of input inflation (utils/cost_index.py).
+        # ml/dataset_builders.py keeps the survey basis its training labels used.
+        from utils.cost_index import index_cost as _index_cost
         data: dict[str, CropParameter] = {}
         for row in rows:
             crop_id = row["crop_id"]
@@ -329,7 +334,7 @@ def _load_crop_parameters() -> dict[str, CropParameter]:
                 water_requirement_mm=float(row["water_requirement_mm"]),
                 temp_min_c=float(row["temp_min_c"]),
                 temp_max_c=float(row["temp_max_c"]),
-                avg_input_cost_inr_per_acre=float(row["avg_input_cost_inr_per_acre"]),
+                avg_input_cost_inr_per_acre=_index_cost(row["avg_input_cost_inr_per_acre"]),
                 mandi_price_min_inr_per_kg=float(row["mandi_price_min_inr_per_kg"]),
                 mandi_price_max_inr_per_kg=float(row["mandi_price_max_inr_per_kg"]),
                 npk_n_kg_per_acre=float(row["npk_n_kg_per_acre"]),
@@ -1639,6 +1644,13 @@ def _score_single_crop(
             for k in ("low", "high")
         ]
         rec_entry["profit_range"] = [round(min(ends), 2), round(max(ends), 2)]
+        # The district's record itself, at full inputs: the one benchmark the
+        # simulator's /api/benchmark compares against too (engine/features.py
+        # region_benchmark). yield_range_kg_per_acre above is that range scaled to
+        # what this budget can buy, which is a different number.
+        rec_entry["district_yield_kg_per_acre"] = round(float(yield_detail["yield_kg_per_acre"]), 1)
+        rec_entry["district_yield_range_kg_per_acre"] = [
+            round(float(yield_detail["low"]), 1), round(float(yield_detail["high"]), 1)]
         rec_entry["yield_basis"] = {
             "source": yield_detail.get("source"),
             "model_version": yield_detail.get("model_version"),
@@ -1829,4 +1841,65 @@ def recommend_crops(
     ranked = rank_recommendations(recommendations)
     if not include_losses:
         ranked = apply_loss_guard(ranked, season)
-    return ranked[:top_k]
+    return annotate_picks(ranked[:top_k])
+
+
+#: Rank 1 is not called a top pick when another listed crop is expected to earn
+#: at least this multiple of its profit (shared API field contract).
+TOP_PICK_MAX_PROFIT_RATIO = 2.0
+
+#: "Most grown here" needs at least this share of the district's season area on
+#: record; otherwise a crop on 0.1% of the area could be "most grown" just because
+#: the real staple was left off a short list.
+MOST_GROWN_MIN_SHARE = 0.05
+
+
+def annotate_picks(recs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Badges, a top-pick flag and the cost basis on every listed crop.
+
+    The ranking blends profit with risk and with how much of the district already
+    grows the crop, so rank 1 can be a staple earning a tenth of a listed
+    alternative (Medak kharif, Rs 15,000/acre: rice Rs 5,104 at rank 1, soybean
+    Rs 50,749 at rank 2). Calling that a "top pick" hides the trade-off. Instead:
+
+    - ``badges``: "most_grown" on the listed crop with the largest share of this
+      district's area (at least MOST_GROWN_MIN_SHARE), "most_profitable" on the one with the highest expected
+      profit (only when it makes money). One crop can carry both.
+    - ``top_pick``: True on rank 1 only when it makes money, not every option loses,
+      and no listed alternative's expected profit is >= TOP_PICK_MAX_PROFIT_RATIO x
+      its own. Otherwise False everywhere, with ``top_pick_withheld`` saying why.
+    - ``most_profitable`` / ``most_grown``: those crop ids, repeated on every row
+      (the response is a bare list, so there is no top level to put them on).
+    - ``cost_basis``: which cost year the profit rests on (utils/cost_index.py).
+    """
+    from utils.cost_index import cost_basis
+
+    if not recs:
+        return recs
+    basis = cost_basis()
+    earning = [r for r in recs if r["expected_profit"] > 0]
+    best = max(earning, key=lambda r: r["expected_profit"]) if earning else None
+    grown = [r for r in recs if (r.get("adoption_share") or 0) >= MOST_GROWN_MIN_SHARE]
+    most_grown = max(grown, key=lambda r: r["adoption_share"]) if grown else None
+
+    first = recs[0]
+    withheld = None
+    if first.get("all_options_lose") or first["expected_profit"] <= 0:
+        withheld = "no_profitable_option"
+    elif best is not None and best is not first and             best["expected_profit"] >= TOP_PICK_MAX_PROFIT_RATIO * first["expected_profit"]:
+        withheld = "alternative_pays_more"
+
+    for i, r in enumerate(recs):
+        badges = []
+        if most_grown is not None and r is most_grown:
+            badges.append("most_grown")
+        if best is not None and r is best:
+            badges.append("most_profitable")
+        r["badges"] = badges
+        r["top_pick"] = i == 0 and withheld is None
+        if withheld is not None:
+            r["top_pick_withheld"] = withheld
+        r["most_profitable"] = best["crop_id"] if best is not None else None
+        r["most_grown"] = most_grown["crop_id"] if most_grown is not None else None
+        r["cost_basis"] = basis
+    return recs

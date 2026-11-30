@@ -5,6 +5,7 @@ Unit tests for ml/predict.py algorithms, parameter validation, and fallback hand
 from __future__ import annotations
 
 import pytest
+from utils.cost_index import index_cost
 from ml.predict import (
     predict_yield_kg_per_acre,
     smart_risk_score,
@@ -68,7 +69,8 @@ def test_profit_estimator_full_budget_uses_full_yield():
         crop_id="wheat",
         predicted_yield_kg_per_acre=1500.0,
         area_acres=4.0,
-        budget_per_acre=22000.0,
+        # wheat's typical cost, indexed from the 2021-22 survey basis (utils/cost_index.py)
+        budget_per_acre=index_cost(22000.0),
         mandi_price_per_kg=22.75,
     )
     assert res["budget_yield_multiplier"] == 1.0

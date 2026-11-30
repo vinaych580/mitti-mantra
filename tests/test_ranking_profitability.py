@@ -35,6 +35,7 @@ def test_live_ranking_has_no_loss_above_profit():
 # "profitable" at almost any budget.
 
 import pytest
+from utils.cost_index import index_cost
 
 LOW_COVERAGE = 0.25
 UNDERFUNDED_CASES = [
@@ -53,7 +54,8 @@ def test_budget_below_establishment_cost_cannot_show_a_profit():
     # 22% of turmeric's typical input cost can't buy its planting material,
     # so no harvest can be booked against it.
     res = P.profit_estimator("turmeric", 9500.0, 4.0, 15000.0, mandi_price_per_kg=95.0)
-    assert res["budget_coverage"] == pytest.approx(15000 / 68000, abs=1e-4)
+    # 68,000 is turmeric's cost on the 2021-22 survey basis, indexed (utils/cost_index.py).
+    assert res["budget_coverage"] == pytest.approx(15000 / index_cost(68000), abs=1e-4)
     assert res["expected_profit"] < 0
     assert res["roi_percent"] <= 0
 
@@ -97,11 +99,11 @@ def test_live_ranking_top_pick_is_not_low_coverage(region_id, budget):
 
 def test_reason_reports_budget_coverage_not_yield_multiplier():
     # The note used to print the yield multiplier (coverage**2): "covers only
-    # 5%" for a budget that covers 22%.
+    # 5%" for a budget that covers 22% (20% once the cost is indexed to today).
     recs = P.recommend_crops("telangana_medak", "kharif", 15000, 4, top_k=50, include_losses=True)
     turmeric = next(r for r in recs if r["crop_id"] == "turmeric")
     assert turmeric["budget_adequate"] is False
-    assert "22%" in turmeric["reason"]
+    assert f"{round(15000 / index_cost(68000) * 100)}%" in turmeric["reason"]
 
 
 # --- Yields must be in the form the crop is sold (2026-09-25) ---
@@ -185,11 +187,14 @@ def test_measured_yields_never_exceed_the_potential_by_much():
 # 2021 cost basis the other crops use (checked 2026-11-27, Phase 3 notes). The high ROI
 # is a high-yield district at a high price against 2021-basis costs, so live ROI passes
 # 300% while staying under the 400% data-error ceiling below.
-KNOWN_COST_BASIS_GAPS = {"turmeric"}
+# rf-honesty (2026-11-30): costs are now indexed from the 2021-22 basis to the latest
+# verified WPI month (utils/cost_index.py), which brings Medak turmeric to ~298%, so
+# it leaves the known-gap set as this test asks.
+KNOWN_COST_BASIS_GAPS: set[str] = set()
 
 
 def test_live_fully_funded_turmeric_roi_is_plausible():
-    recs = P.recommend_crops("telangana_medak", "kharif", 70000, 4, top_k=50, include_losses=True)
+    recs = P.recommend_crops("telangana_medak", "kharif", index_cost(70000), 4, top_k=50, include_losses=True)
     turmeric = next(r for r in recs if r["crop_id"] == "turmeric")
     assert turmeric["budget_adequate"] is True
     if "turmeric" in KNOWN_COST_BASIS_GAPS:

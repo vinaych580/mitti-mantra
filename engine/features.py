@@ -11,6 +11,7 @@ from statistics import mean
 from typing import Any
 
 from utils.calculations import CropParameter
+from utils.cost_index import cost_basis, index_cost
 
 DATASET_DIR = Path(__file__).resolve().parents[1] / "dataset"
 
@@ -45,7 +46,8 @@ def _load_crop_params() -> dict[str, CropParameter]:
             water_requirement_mm=float(row["water_requirement_mm"]),
             temp_min_c=float(row["temp_min_c"]),
             temp_max_c=float(row["temp_max_c"]),
-            avg_input_cost_inr_per_acre=float(row["avg_input_cost_inr_per_acre"]),
+            # Same indexed cost basis as ml/predict.py (utils/cost_index.py).
+            avg_input_cost_inr_per_acre=index_cost(row["avg_input_cost_inr_per_acre"]),
             mandi_price_min_inr_per_kg=float(row["mandi_price_min_inr_per_kg"]),
             mandi_price_max_inr_per_kg=float(row["mandi_price_max_inr_per_kg"]),
             npk_n_kg_per_acre=float(row["npk_n_kg_per_acre"]),
@@ -1189,17 +1191,92 @@ def calculate_carbon_credits(
 # 10. Cross-Mandi Arbitrage
 # ===========================================================================
 
-def cross_mandi_arbitrage(crop_id: str) -> dict[str, Any]:
-    """Compare prices across regions *on one date* to find arbitrage opportunities.
+#: --- Arbitrage cost assumptions (returned with every answer, shown to the farmer) ---
+#: Road freight, Rs per quintal per km of road. Rs 0.40/q/km is Rs 4 per tonne-km:
+#: the upper half of the Rs 2.5-5/tonne-km commonly quoted for full-truckload road
+#: freight in India in 2024-26 (freight-exchange and transporter rate cards). It is an
+#: assumption, not an official index; a small farmer hiring a tractor-trolley or a
+#: part load usually pays more, so the net margin below is if anything optimistic.
+FREIGHT_INR_PER_QUINTAL_KM = 0.40
+#: Road distance is the straight-line distance between district centres times this
+#: circuity factor (Indian road networks run ~1.2-1.4x the crow-fly distance).
+ROAD_CIRCUITY = 1.3
+#: Loading, unloading and bagging at both ends, Rs per kg (Rs 30 per quintal).
+HANDLING_INR_PER_KG = 0.30
+#: Mandi charges at the selling market as a share of the sale price: market fee
+#: (0.5-2% across states) plus commission agent (1-2.5% for foodgrains). An assumption
+#: from the published APMC fee ranges, not one state's schedule.
+MARKET_CHARGES_PCT = 4.0
+#: Default search radius: further than this is not a trip a farmer makes with a crop.
+ARBITRAGE_MAX_DISTANCE_KM = 300.0
+#: A gross gap above this share of the lower price between two mandis in the same
+#: month is more likely a different grade or variety (fine vs coarse paddy, FAQ vs
+#: below-FAQ) than money left on the table; such pairs are flagged, not offered.
+GRADE_MISMATCH_GAP_PCT = 30.0
+#: Arbitrage acts on today's gap: a price month older than this is stale.
+ARBITRAGE_STALE_AFTER_DAYS = 30
 
-    This used to take each region's own most-recent row, which is not the same
-    thing: mandi_prices.csv does not end on the same month for every region, so
-    a region last quoted in Dec-2024 was being compared against one quoted in
-    Dec-2025. The resulting "52% spread" was mostly a year of drift, and a
-    farmer acting on it would truck grain toward a price that no longer exists.
-    Compare a single month, and say which month it was.
+ARBITRAGE_ASSUMPTIONS = {
+    "freight_inr_per_quintal_km": FREIGHT_INR_PER_QUINTAL_KM,
+    "freight_basis": "Rs 4 per tonne-km: upper half of commonly quoted Indian full-truckload road "
+                     "freight (Rs 2.5-5/tonne-km, 2024-26 rate cards); an assumption, not an official "
+                     "index. Part loads cost more.",
+    "road_circuity": ROAD_CIRCUITY,
+    "distance_basis": "straight line between district centres x 1.3",
+    "handling_inr_per_kg": HANDLING_INR_PER_KG,
+    "market_charges_pct": MARKET_CHARGES_PCT,
+    "market_charges_basis": "market fee 0.5-2% plus commission agent 1-2.5% at the selling mandi "
+                            "(APMC ranges)",
+    "grade_mismatch_gap_pct": GRADE_MISMATCH_GAP_PCT,
+    "stale_after_days": ARBITRAGE_STALE_AFTER_DAYS,
+}
+
+
+def _region_centroids() -> dict[str, tuple[float, float]]:
+    """District-centre coordinates (dataset/region_centroids.csv, copied from the
+    pilot region reference pipelines/reference/pilot_regions.csv, which is not deployed)."""
+    out = {}
+    for r in _load_csv("region_centroids.csv"):
+        try:
+            out[r["region_id"]] = (float(r["lat"]), float(r["lon"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out
+
+
+def road_km(a: tuple[float, float], b: tuple[float, float]) -> float:
+    """Approximate road distance: great-circle km times ROAD_CIRCUITY."""
+    import math
+    lat1, lon1, lat2, lon2 = map(math.radians, (*a, *b))
+    h = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+    return 2 * 6371.0 * math.asin(math.sqrt(h)) * ROAD_CIRCUITY
+
+
+def cross_mandi_arbitrage(
+    crop_id: str,
+    max_distance_km: float = ARBITRAGE_MAX_DISTANCE_KM,
+    region_id: str | None = None,
+    today: datetime | None = None,
+) -> dict[str, Any]:
+    """Price gaps between nearby mandis in one month, net of the cost of moving the crop.
+
+    Compares a single month (the newest that at least two mandis quoted), because
+    regions' series end on different months and a year of drift is not a gap.
+
+    Each pair within ``max_distance_km`` of road gets freight, handling and the
+    selling mandi's charges taken off (ARBITRAGE_ASSUMPTIONS, returned with the
+    answer). A gross gap above GRADE_MISMATCH_GAP_PCT is flagged
+    ``likely_grade_mismatch`` and is never ``actionable``: two mandis 124% apart in
+    the same month (Raipur Rs 18.98 vs Sehore Rs 42.55 for rice, May 2026) are almost
+    certainly quoting different varieties. With ``region_id``, only pairs starting in
+    that district are returned (where could this farmer sell for more?).
+    ``data_through`` / ``data_age_days`` / ``stale`` say how old the month is; a
+    stale month is never actionable either.
     """
     rows = _load_csv("mandi_prices.csv")
+    max_distance_km = float(max_distance_km)
+    if max_distance_km <= 0:
+        raise ValueError("max_distance_km must be greater than 0")
 
     by_date: dict[str, dict[str, dict]] = {}
     for r in rows:
@@ -1225,12 +1302,17 @@ def cross_mandi_arbitrage(crop_id: str) -> dict[str, Any]:
             as_of = date
             break
 
+    base = {"crop_id": crop_id, "max_distance_km": max_distance_km, "assumptions": ARBITRAGE_ASSUMPTIONS}
     if len(region_prices) < 2:
         return {
-            "crop_id": crop_id,
+            **base,
             "message": "Need at least 2 mandis quoting this crop in the same month for arbitrage analysis.",
             "opportunities": [],
+            "data_through": None, "data_age_days": None, "stale": True,
         }
+
+    fresh = price_freshness(as_of, today)
+    stale = fresh["data_age_days"] is None or fresh["data_age_days"] > ARBITRAGE_STALE_AFTER_DAYS
 
     sorted_regions = sorted(region_prices.values(), key=lambda x: x["price"])
     cheapest = sorted_regions[0]
@@ -1238,37 +1320,77 @@ def cross_mandi_arbitrage(crop_id: str) -> dict[str, Any]:
     price_gap = costliest["price"] - cheapest["price"]
     gap_pct = round(price_gap / max(cheapest["price"], 1) * 100, 2)
 
+    centroids = _region_centroids()
     opportunities = []
+    beyond_radius = 0
+    no_location = 0
     for i, low in enumerate(sorted_regions):
         for high in sorted_regions[i + 1:]:
+            if region_id and low["region_id"] != region_id:
+                continue
             diff = high["price"] - low["price"]
-            if diff > 2.0:  # Only flag if gap > ₹2/kg
-                opportunities.append({
-                    "buy_region": low["region_id"],
-                    "buy_market": low["market"],
-                    "buy_price": low["price"],
-                    "sell_region": high["region_id"],
-                    "sell_market": high["market"],
-                    "sell_price": high["price"],
-                    "price_gap_per_kg": round(diff, 2),
-                    "gap_pct": round(diff / max(low["price"], 1) * 100, 2),
-                })
+            if diff <= 0:
+                continue
+            a, b = centroids.get(low["region_id"]), centroids.get(high["region_id"])
+            if a is None or b is None:
+                no_location += 1
+                continue
+            km = road_km(a, b)
+            if km > max_distance_km:
+                beyond_radius += 1
+                continue
+            freight = FREIGHT_INR_PER_QUINTAL_KM * km / 100.0  # Rs per kg
+            charges = high["price"] * MARKET_CHARGES_PCT / 100.0
+            net = diff - freight - HANDLING_INR_PER_KG - charges
+            gross_pct = diff / max(low["price"], 0.01) * 100
+            mismatch = gross_pct > GRADE_MISMATCH_GAP_PCT
+            opportunities.append({
+                "buy_region": low["region_id"],
+                "buy_market": low["market"],
+                "buy_price": low["price"],
+                "sell_region": high["region_id"],
+                "sell_market": high["market"],
+                "sell_price": high["price"],
+                "price_gap_per_kg": round(diff, 2),
+                "gap_pct": round(gross_pct, 2),
+                "distance_km": round(km),
+                "freight_inr_per_kg": round(freight, 2),
+                "handling_inr_per_kg": HANDLING_INR_PER_KG,
+                "market_charges_inr_per_kg": round(charges, 2),
+                "net_margin_inr_per_kg": round(net, 2),
+                "net_margin_pct": round(net / max(low["price"], 0.01) * 100, 2),
+                "likely_grade_mismatch": mismatch,
+                "actionable": net > 0 and not mismatch and not stale,
+            })
 
-    opportunities.sort(key=lambda x: x["price_gap_per_kg"], reverse=True)
+    # Same-grade gaps first, best net margin first.
+    opportunities.sort(key=lambda x: (x["likely_grade_mismatch"], -x["net_margin_inr_per_kg"]))
+    actionable = [o for o in opportunities if o["actionable"]]
+
+    note = (f"Prices compared for {as_of}. Net margin takes off road freight at Rs "
+            f"{FREIGHT_INR_PER_QUINTAL_KM:.2f}/quintal/km (an assumption), Rs {HANDLING_INR_PER_KG:.2f}/kg "
+            f"handling and {MARKET_CHARGES_PCT:.0f}% mandi charges at the selling market. Only mandis within "
+            f"{max_distance_km:.0f} km by road are paired. Gaps above {GRADE_MISMATCH_GAP_PCT:.0f}% are "
+            "most likely different grades or varieties, not opportunities.")
+    if stale:
+        note += f" These prices are {fresh['data_age_days']} days old; today's gap may be different."
 
     return {
-        "crop_id": crop_id,
+        **base,
         "as_of": as_of,
+        **fresh,
+        "stale": stale,
         "regions_compared": len(region_prices),
         "cheapest_market": cheapest,
         "costliest_market": costliest,
         "max_price_gap_per_kg": round(price_gap, 2),
         "max_gap_pct": gap_pct,
+        "pairs_beyond_radius": beyond_radius,
+        "pairs_without_location": no_location,
+        "actionable_count": len(actionable),
+        "best_net_margin_inr_per_kg": actionable[0]["net_margin_inr_per_kg"] if actionable else None,
         "opportunities": opportunities[:10],
-        "note": (
-            f"All prices compared as of {as_of}. Transport costs typically "
-            "₹1-3/kg depending on distance. Factor this before acting."
-        ),
+        "note": note,
     }
 
 
@@ -1380,58 +1502,110 @@ def get_strategy_templates(profile_filter: str | None = None) -> list[dict[str, 
 # 12. Region Benchmark
 # ===========================================================================
 
+def _district_record_percentile(user: float, mid: float, low: float, high: float) -> float:
+    """Where `user` falls in a district record summarised by its median and 80% range.
+
+    Log-yield is taken as normal on each side of the median, with the low/high ends
+    as its 10th/90th percentiles (z = 1.2816), so the answer stays inside 0-100 and
+    agrees with the "8 seasons in 10" range the recommendation shows.
+    """
+    import math
+    from statistics import NormalDist
+    if user <= 0 or mid <= 0:
+        return 0.0
+    z10 = 1.2815515655446004
+    lo_s = (math.log(mid) - math.log(max(low, 1e-6))) / z10 if low and low < mid else None
+    hi_s = (math.log(max(high, 1e-6)) - math.log(mid)) / z10 if high and high > mid else None
+    d = math.log(user) - math.log(mid)
+    sigma = (lo_s if d < 0 else hi_s) or lo_s or hi_s
+    if not sigma:
+        return 50.0 if d == 0 else (100.0 if d > 0 else 0.0)
+    return round(NormalDist().cdf(d / sigma) * 100, 1)
+
+
 def region_benchmark(
     region_id: str,
     crop_id: str,
     user_yield_kg_per_acre: float,
     user_profit_per_acre: float,
+    season: str | None = None,
 ) -> dict[str, Any]:
-    """Compare user's results against regional historical averages."""
-    history = _load_csv("yield_history.csv")
-    region_data = [
-        float(r["yield_kg_per_acre"]) for r in history
-        if r["region_id"] == region_id and r["crop_id"] == crop_id
-    ]
-    all_data = [
-        float(r["yield_kg_per_acre"]) for r in history
-        if r["crop_id"] == crop_id
-    ]
+    """Compare a farmer's result with the district's own record.
 
-    if not region_data and not all_data:
+    One benchmark for the whole dashboard: where the district has a measured yield
+    record (the Phase 2 artifact ml/predict.measured_yields, the same numbers Smart
+    recommend's "8 seasons in 10" range uses), that record is the benchmark, at full
+    inputs, and the percentile is read off its 80% range. Only where the district has
+    no record does it fall back to dataset/yield_history.csv (the district's rows,
+    else every region's), and the answer says which (`benchmark_source`).
+
+    The regional average profit uses the same indexed input cost (utils/cost_index.py)
+    and the district's mandi price where one is on record.
+    """
+    crop_params = _load_crop_params()
+    if crop_id not in crop_params:
         raise ValueError(f"No benchmark data for {crop_id}")
+    crop = crop_params[crop_id]
+    seasons = [season] if season else [s for s in ("kharif", "rabi", "zaid", "annual") if _season_ok(s, crop.season)]
 
-    ref_data = region_data if region_data else all_data
-    avg_yield = mean(ref_data)
-    max_yield = max(ref_data)
-    min_yield = min(ref_data)
+    measured = None
+    try:
+        from ml.predict import measured_yields
+        for s in seasons:
+            measured = measured_yields(region_id, s, [crop_id]).get(crop_id)
+            if measured is not None:
+                season = s
+                break
+    except Exception:  # no artifact or a bad region: fall back to the CSV history
+        measured = None
+
+    if measured is not None:
+        avg_yield = float(measured["yield_kg_per_acre"])
+        min_yield = float(measured["low"])
+        max_yield = float(measured["high"])
+        percentile = _district_record_percentile(user_yield_kg_per_acre, avg_yield, min_yield, max_yield)
+        n_points = int(measured.get("years_on_record") or 0)
+        source = "district_record"
+        range_basis = "8 seasons in 10 (district yield record, full inputs)"
+    else:
+        history = _load_csv("yield_history.csv")
+        region_data = [float(r["yield_kg_per_acre"]) for r in history
+                       if r["region_id"] == region_id and r["crop_id"] == crop_id]
+        all_data = [float(r["yield_kg_per_acre"]) for r in history if r["crop_id"] == crop_id]
+        if not region_data and not all_data:
+            raise ValueError(f"No benchmark data for {crop_id}")
+        ref_data = region_data if region_data else all_data
+        avg_yield = mean(ref_data)
+        max_yield = max(ref_data)
+        min_yield = min(ref_data)
+        below_user = sum(1 for y in ref_data if y <= user_yield_kg_per_acre)
+        percentile = round(below_user / len(ref_data) * 100, 1)
+        n_points = len(ref_data)
+        source = "yield_history_region" if region_data else "yield_history_all_regions"
+        range_basis = "lowest to highest season on record"
 
     yield_vs_avg = round((user_yield_kg_per_acre - avg_yield) / max(avg_yield, 1) * 100, 2)
 
-    # Estimate regional avg profit from avg yield and crop params
-    crop_params = _load_crop_params()
-    if crop_id in crop_params:
-        crop = crop_params[crop_id]
-        avg_price = (crop.mandi_price_min_inr_per_kg + crop.mandi_price_max_inr_per_kg) / 2
-        avg_revenue = avg_yield * avg_price
-        avg_profit = avg_revenue - crop.avg_input_cost_inr_per_acre
-    else:
-        avg_profit = 0
-        avg_price = 0
+    from utils.csv_cache import index_by as _index_by
+    region_prices = [float(r["price_inr_per_kg"]) for r in _index_by("mandi_prices.csv", "region_id").get(region_id, [])
+                     if r["crop_id"] == crop_id]
+    avg_price = region_prices[-1] if region_prices else (
+        crop.mandi_price_min_inr_per_kg + crop.mandi_price_max_inr_per_kg) / 2
+    avg_profit = avg_yield * avg_price - crop.avg_input_cost_inr_per_acre
 
     profit_vs_avg = round((user_profit_per_acre - avg_profit) / max(abs(avg_profit), 1) * 100, 2) if avg_profit else 0
-
-    # Percentile rank
-    below_user = sum(1 for y in ref_data if y <= user_yield_kg_per_acre)
-    percentile = round(below_user / len(ref_data) * 100, 1)
 
     return {
         "region_id": region_id,
         "crop_id": crop_id,
+        "season": season,
         "user_yield_kg_per_acre": user_yield_kg_per_acre,
         "user_profit_per_acre": user_profit_per_acre,
         "regional_avg_yield": round(avg_yield, 2),
         "regional_max_yield": round(max_yield, 2),
         "regional_min_yield": round(min_yield, 2),
+        "benchmark_source": source,
+        "range_basis": range_basis,
         "yield_vs_avg_pct": yield_vs_avg,
         "estimated_regional_avg_profit_per_acre": round(avg_profit, 2),
         "profit_vs_avg_pct": profit_vs_avg,
@@ -1445,8 +1619,14 @@ def region_benchmark(
             if percentile >= 25 else
             "Below Average — Review soil health, seed variety, and irrigation strategy."
         ),
-        "data_points": len(ref_data),
+        "data_points": n_points,
+        "cost_basis": cost_basis(),
     }
+
+
+def _season_ok(season: str, crop_season: str) -> bool:
+    from ml.predict import _season_match
+    return _season_match(season, crop_season)
 
 
 # ===========================================================================

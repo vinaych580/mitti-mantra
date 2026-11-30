@@ -31,6 +31,7 @@ from utils.csv_cache import load as _csv_load, index_by as _csv_index, first_by 
 from utils.calculations import calculate_ndvi_and_field_health
 from engine.farm_score import compute_farm_score
 from engine.simulator import simulate
+from utils.cost_index import cost_basis, entered_cost_basis
 from backend.chatbot import answer as chatbot_answer
 from ml.predict import recommend_crops, location_based_insights, mandi_price_analytics, rotation_planner, predict_disease_ml
 from engine.disease_features import extract_leaf_features, severity_from_lesion_frac
@@ -403,6 +404,9 @@ def run_simulation(request: SimulationRequest):
     try:
         strategy = request.model_dump()
         result = simulate(strategy)
+        # The simulator prices the costs the farmer typed in, not the survey basis.
+        if isinstance(result, dict):
+            result.setdefault("cost_basis", entered_cost_basis())
         return result
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
@@ -414,11 +418,13 @@ def compare_strategies(req: CompareRequest):
         for strategy in req.strategies:
             strat_dict = strategy.model_dump()
             res = simulate(strat_dict)
+            if isinstance(res, dict):
+                res.setdefault("cost_basis", entered_cost_basis())
             results.append({
                 "strategy": strat_dict,
                 "result": res
             })
-        return {"comparisons": results}
+        return {"comparisons": results, "cost_basis": entered_cost_basis()}
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
 
@@ -486,7 +492,9 @@ def batch_simulate(req: BatchSimRequest):
         except Exception as e:
             errors.append({"crop_id": crop_id, "error": str(e)})
     results.sort(key=lambda x: x["profit"], reverse=True)
-    return {"results": results, "errors": errors, "total_simulated": len(results)}
+    # Costs here are the budget the caller passed, split into inputs.
+    return {"results": results, "errors": errors, "total_simulated": len(results),
+            "cost_basis": entered_cost_basis()}
 
 # --- Flagship Feature REST API Endpoints ---
 @app.post("/api/field/ndvi")
@@ -762,6 +770,7 @@ def optimal_crop_mix(req: CropMixRequest):
             "Up to 3 profitable crops, ranked by risk-adjusted profit per acre; "
             "no crop takes more than 60% of the land."
         ),
+        "cost_basis": cost_basis(),
     }
 
 # ---------------------------------------------------------------------------
@@ -868,10 +877,18 @@ def get_price_forecast(region_id: str, crop_id: str, months_ahead: int = 6):
         raise HTTPException(status_code=400, detail=str(e))
 
 @app.get("/api/arbitrage/{crop_id}")
-def get_arbitrage(crop_id: str):
-    """Find cross-mandi price arbitrage opportunities."""
+def get_arbitrage(crop_id: str, max_distance_km: float = 300.0, region_id: Optional[str] = None):
+    """Price gaps between nearby mandis, net of freight and mandi charges.
+
+    `max_distance_km` (default 300) limits pairs to mandis within that road
+    distance; `region_id` keeps only pairs that start in that district. Gaps
+    above 30% are flagged as likely grade/variety mismatches, and the answer
+    carries data_through / data_age_days / stale (engine/features.py).
+    """
+    if max_distance_km <= 0 or max_distance_km > 3000:
+        raise HTTPException(status_code=400, detail="max_distance_km must be between 0 and 3000")
     try:
-        return cross_mandi_arbitrage(crop_id)
+        return cross_mandi_arbitrage(crop_id, max_distance_km=max_distance_km, region_id=region_id)
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
 
@@ -889,6 +906,7 @@ def get_benchmark(req: BenchmarkRequest):
             crop_id=req.crop_id,
             user_yield_kg_per_acre=req.user_yield_kg_per_acre,
             user_profit_per_acre=req.user_profit_per_acre,
+            season=req.season,
         )
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
@@ -1829,6 +1847,7 @@ def post_profit_estimation_api(req: ProfitEstRequest):
             budget_per_acre=req.budget_per_acre,
             mandi_price_per_kg=req.mandi_price_per_kg
         )
+        res["cost_basis"] = cost_basis()
         
         crop_params = _load_crop_parameters()
         cp = crop_params.get(req.crop_id)
