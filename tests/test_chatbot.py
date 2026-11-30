@@ -269,10 +269,13 @@ def test_unusable_profile_numbers_fall_back():
 
 def test_prices_without_a_district_say_so_and_are_the_newest():
     """With no district the chat showed one district's 2023-24 rows as 'recent'."""
-    from backend.chatbot import answer, _mandi
+    from backend.chatbot import answer, _regions
+    from engine import price_store
     reply = answer("price of cotton", {})["reply"]
-    assert reply.startswith("No district is set")
-    newest = max(str(r.get("date") or r.get("month")) for r in _mandi() if r["crop_id"] == "cotton")
+    # The freshness line leads; the "no district" note follows it.
+    assert "No district is set" in reply.split("\n\n")[1]
+    newest = max(s["data_through"] for s in (price_store.latest_series(r, "cotton") for r in _regions())
+                 if s["data_through"])
     assert newest in reply
     own = answer("price of cotton", {"region_id": "telangana_medak"})["reply"]
-    assert own.startswith("Recent mandi prices") and "Medak" in own
+    assert "Recent mandi prices" in own and "Medak" in own
