@@ -32,8 +32,8 @@ jobs:
         run: node scripts/ci/check_sw_version.cjs "${BASE_REF}"
         env:
           BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || 'origin/master' }}
-      - name: Translatable strings exist in hi and te
-        run: node scripts/ci/check_i18n.cjs "${BASE_REF}"
+      - name: Translatable strings exist in hi, te, kn and ta (every page)
+        run: node scripts/ci/check_i18n.cjs --all --strict
         env:
           BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || 'origin/master' }}
 
