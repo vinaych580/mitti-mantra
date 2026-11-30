@@ -174,7 +174,7 @@
       background: var(--surface); border: 1px solid rgba(29,26,21,.07); border-radius: var(--r-lg);
       padding: 20px; display: flex; flex-direction: column; gap: 14px; position: sticky; top: calc(var(--nav-h) + 56px);
     }
-    .mkt-filters h4 { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); margin: 0 0 2px; }
+    .mkt-filters h2 { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); margin: 0 0 2px; }
     .mkt-filters label { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: var(--ink-soft); font-weight: 600; }
     .mkt-filters select, .mkt-filters input[type="number"] {
       width: 100%; max-width: 100%; box-sizing: border-box;
@@ -780,7 +780,7 @@
       <button type="button" id="mktFilterToggle">⚙️ Filters</button>
       <div class="mkt-browse-layout">
         <aside class="mkt-filters" id="mktFilters">
-          <h4>Price (₹ / quintal)</h4>
+          <h2>Price (₹ / quintal)</h2>
           <div class="mkt-range">
             <input type="number" id="fPriceMin" placeholder="₹ Min" min="0" inputmode="numeric">
             <input type="number" id="fPriceMax" placeholder="₹ Max" min="0" inputmode="numeric">
@@ -811,7 +811,7 @@
 
           <label class="mkt-check"><input type="checkbox" id="fVerified"> Verified sellers only</label>
 
-          <h4>Sort by</h4>
+          <h2>Sort by</h2>
           <select id="fSort" aria-label="Sort listings">
             <option value="recent">Recently listed</option>
             <option value="price_asc">Price: Low → High</option>
