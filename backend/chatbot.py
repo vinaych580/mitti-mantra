@@ -7,7 +7,7 @@ recommendations, simulation, rotation, irrigation, pests, loans) and answers
 using the EXACT same engine + datasets the rest of the app uses — no
 hallucinations, no external LLM required.
 
-Multilingual support (Hindi, Telugu, Kannada, plus Hinglish/romanized Hindi)
+Multilingual support (Hindi, Telugu, Kannada, Tamil, plus Hinglish/romanized Hindi)
 lives in engine/chatbot_i18n.py: script + keyword-based language detection,
 native-script crop/season/state synonym tables, extra intent-trigger regex
 alternations, and the localized reply strings pulled in via T(lang, key).
@@ -18,10 +18,10 @@ from __future__ import annotations
 
 import re
 from datetime import datetime
+from statistics import mean
 from typing import Any, Dict, List, Optional, Tuple
 
 from engine.features import (
-    best_time_to_sell,
     fertilizer_recommendation,
     get_crop_calendar,
     get_msp_data,
@@ -42,6 +42,7 @@ from engine.chatbot_i18n import (
     find_season as find_season_native,
     normalize_region_text,
 )
+from engine import price_store
 from ml.predict import recommend_crops, rotation_planner, typical_budget_per_acre
 from utils.calculations import region_display_name
 from utils.csv_cache import load as _csv_load
@@ -248,10 +249,11 @@ _NUM_RE = re.compile(r"(\d[\d,]*\.?\d*)")
 # isn't re-claimed by a later, broader one (e.g. "cost" inside "budget").
 # "per acre" / "/acre" / "an acre" name a rate, not the farm size: "spend 20000
 # per acre" was read as 20,000 acres. Those forms count as budget words instead.
-_AREA_KW = re.compile(r"(?<!per )(?<!/)(?<!an )(?<!each )\bacres?\b|\bhectares?\b", re.I)
+_AREA_KW = re.compile(r"(?<!per )(?<!/)(?<!an )(?<!each )\bacres?\b|\bhectares?\b|"
+                      r"एकड़|ఎకరా|ಎಕರೆ|ஏக்கர்", re.I)
 _PROFIT_KW = re.compile(r"\bprofit\b", re.I)
 _BUDGET_KW = re.compile(r"\bbudget\b|\bcost\b|₹|\brs\.?\b|\brupees?\b|\bper acre\b|/acre\b|"
-                        r"\bspend\b|\binvest\b", re.I)
+                        r"\bspend\b|\binvest\b|बजट|लागत|బడ్జెట్|ಬಜೆಟ್|பட்ஜெட்", re.I)
 # A bare four-digit year ("kharif 2026") is a date, not an amount. Only untagged
 # numbers are dropped, so "₹2026 budget" is still a budget.
 _YEAR_RE = re.compile(r"(19|20)\d\d")
@@ -347,10 +349,34 @@ def _find_tagged_numbers(text: str) -> Dict[str, float]:
     return tags
 
 
+# "1 lakh budget" used to reach the recommender as Rs 1: the lakh word was only
+# understood by the plain-EMI branch. Amount words are expanded to digits before
+# any number is bound to a role ("1.5 lakh" -> 150000, "15k" -> 15000).
+_AMOUNT_WORDS = re.compile(
+    r"(\d+(?:\.\d+)?)\s*(crores?|करोड़|करोड|lakhs?|lacs?|लाख|లక్షలు|లక్ష|ಲಕ್ಷ|லட்சம்|லட்ச|"
+    r"thousand|k\b|हज़ार|हजार|వేలు|వేల|ಸಾವಿರ|ஆயிரம்)", re.I)
+_THOUSAND_WORDS = {"thousand", "k", "हज़ार", "हजार", "వేలు", "వేల", "ಸಾವಿರ", "ஆயிரம்"}
+
+
+def _amount_multiplier(word: str) -> int:
+    w = word.lower()
+    if w.startswith("crore") or w.startswith("करोड"):
+        return 10_000_000
+    if w in _THOUSAND_WORDS:
+        return 1_000
+    return 100_000
+
+
+def _expand_amount_words(text: str) -> str:
+    return _AMOUNT_WORDS.sub(
+        lambda m: str(int(round(float(m.group(1)) * _amount_multiplier(m.group(2))))), text)
+
+
 def _extract_amounts(text: str) -> Tuple[Dict[str, float], List[float]]:
     """Returns (role-tagged numbers, remaining untagged numbers in order)
     for callers that need positional fallback for whichever roles weren't
     tagged by a keyword."""
+    text = _expand_amount_words(text)
     tagged = _find_tagged_numbers(text)
     tagged_values = set(tagged.values())
     leftover: List[float] = []
@@ -526,37 +552,76 @@ def _intent_about_crop(crop: Dict[str, str], lang: str) -> Reply:
     ]
 
 
+def _msp_season_label(lang: str, season: str, year: int) -> str:
+    """'Kharif 2026-27': a kharif year is its marketing season, a rabi year the
+    season that marketing year opens (CACP's own labels)."""
+    name = T(lang, f"season_{season}") if season in _VALID_SEASONS else season.title()
+    return f"{name} {year}-{(year + 1) % 100:02d}"
+
+
 def _intent_msp(crop: Optional[Dict[str, str]], lang: str) -> Reply:
-    data = get_msp_data(crop["crop_id"] if crop else None)
+    # No crop named: ask for one. This used to dump a Python repr of the first
+    # six rows of the file (arhar, 1998-2003) under a "json" label.
+    if not crop:
+        sug = (["MSP of paddy", "MSP of wheat", "MSP of cotton"] if lang == "en"
+               else [T(lang, "sug_msp_rice"), T(lang, "sug_msp_wheat2")])
+        return T(lang, "msp_need_crop"), sug
+    data = get_msp_data(crop["crop_id"])
     if not data:
         msg = "I couldn't find MSP data for that crop." if lang == "en" else T(lang, "msp_not_found")
         sug = ["MSP of wheat", "MSP of rice"] if lang == "en" else [T(lang, "sug_msp_wheat2"), T(lang, "sug_msp_rice")]
         return msg, sug
-    if crop:
-        latest = data[-1] if isinstance(data, list) else data
-        if isinstance(latest, dict):
-            price = latest.get("msp_inr_per_quintal") or latest.get("msp_per_quintal") or latest
-            if lang == "en":
-                return (
-                    f"**MSP for {crop['crop_name']}** (latest): ₹{price}/quintal.",
-                    [f"MSP vs market for {crop['crop_id']}", f"Best time to sell {crop['crop_id']}"],
-                )
-            return (
-                T(lang, "msp_for", crop=crop["crop_name"], price=price),
-                [T(lang, "sug_msp_vs_of", crop=crop["crop_id"]), T(lang, "sug_sell_time_of", crop=crop["crop_id"])],
-            )
-    sample = data[:6] if isinstance(data, list) else [data]
+    # The latest season on file, whatever order the file is in.
+    latest_year = max(r["year"] for r in data)
+    rows = [r for r in data if r["year"] == latest_year]
+    lines = [T(lang, "msp_for", crop=crop["crop_name"],
+               season=_msp_season_label(lang, r["season"], r["year"]),
+               price=_fmt_inr(r["msp_inr_per_quintal"])[1:],
+               per_kg=f"{r['msp_inr_per_kg']:.2f}") for r in rows]
     if lang == "en":
-        return f"Here's the MSP data I have:\n\n```json\n{sample}\n```", []
-    return T(lang, "msp_data_intro", data=sample), []
+        return "\n".join(lines), [f"MSP vs market for {crop['crop_id']}", f"Best time to sell {crop['crop_id']}"]
+    return "\n".join(lines), [T(lang, "sug_msp_vs_of", crop=crop["crop_id"]),
+                              T(lang, "sug_sell_time_of", crop=crop["crop_id"])]
+
+
+def _freshness_lead(lang: str, data_through: Optional[str], age: Optional[int], stale: bool) -> str:
+    """The first line of every price or sell reply: how old the newest price is,
+    and when it is stale, a plain warning to check today's mandi price."""
+    days = age if age is not None else "?"
+    key = "price_stale_lead" if stale else "price_asof"
+    return T(lang, key, date=data_through or "?", days=days)
+
+
+def _source_line(lang: str, source: Optional[str]) -> str:
+    if source == price_store.SOURCE_WEEKLY:
+        return T(lang, "src_weekly")
+    if source == price_store.SOURCE_MONTHLY:
+        return T(lang, "src_monthly")
+    return ""
 
 
 def _intent_mandi_price(crop: Optional[Dict[str, str]], region: Optional[str], lang: str) -> Reply:
-    rows = _mandi()
-    if crop:
-        rows = [r for r in rows if r["crop_id"] == crop["crop_id"]]
-    if region:
-        rows = [r for r in rows if r["region_id"] == region]
+    # Every price comes from engine.price_store, the same reader as the sell
+    # advisor and the district prices API, so the three agree. Rows are listed
+    # newest first (the "newest first" fix used to sort them oldest -> newest).
+    if region and crop:
+        series = price_store.latest_series(region, crop["crop_id"])
+        rows = list(reversed(series["rows"][-6:]))
+        source = series["source"]
+    elif region:
+        rows = price_store.latest_by_crop(region)[:8]
+        source = rows[0]["series_source"] if rows else None
+    elif crop:
+        # No district: each pilot district's newest quote for this crop.
+        rows = []
+        for rid in _regions():
+            s = price_store.latest_series(rid, crop["crop_id"])
+            if s["rows"]:
+                rows.append(s["rows"][-1])
+        rows = sorted(rows, key=lambda r: str(r["date"]), reverse=True)[:6]
+        source = rows[0]["series_source"] if rows else None
+    else:
+        rows, source = [], None
     if not rows:
         if lang == "en":
             return (
@@ -565,27 +630,23 @@ def _intent_mandi_price(crop: Optional[Dict[str, str]], region: Optional[str], l
                 ["Mandi price of onion in MP Sehore", "List regions"],
             )
         return T(lang, "mandi_not_found"), [T(lang, "sug_mandi_onion"), T(lang, "sug_list_regions")]
-    # Newest by date, not file order: with no district the file's last rows were
-    # one district's 2023-24 prices, shown as "recent" with no word that they
-    # came from someone else's market.
-    by_date = lambda r: str(r.get("date") or r.get("month") or "")
-    rows = sorted(rows, key=by_date)
+    newest = max(rows, key=lambda r: str(r["date"]))
+    fresh = price_store.freshness(newest["date"])
+    lines = [_freshness_lead(lang, fresh["data_through"], fresh["data_age_days"], fresh["stale"])]
     if region:
-        rows = rows[-6:]
-        lines = ["Recent mandi prices:\n"] if lang == "en" else [T(lang, "mandi_recent")]
+        lines.append("Recent mandi prices (newest first):\n" if lang == "en" else T(lang, "mandi_recent"))
     else:
-        latest: Dict[str, Dict[str, str]] = {}
-        for r in rows:                       # each district's newest quote
-            latest[r.get("region_id", "")] = r
-        rows = sorted(latest.values(), key=by_date)[-6:]
-        lines = (["No district is set, so these are the latest prices from different districts:\n"]
-                 if lang == "en" else [T(lang, "mandi_recent_any")])
+        lines.append("No district is set, so these are the latest prices from different districts:\n"
+                     if lang == "en" else T(lang, "mandi_recent_any"))
     for r in rows:
         lines.append(
             f"- **{_crop_label(r.get('crop_id',''))}** @ "
             f"{region_display_name(r.get('region_id','')) or '?'} "
-            f"({r.get('date') or r.get('month','')}): ₹{r.get('price_inr_per_kg','?')}/kg"
+            f"({r.get('date', '')}): ₹{float(r['price_inr_per_kg']):.2f}/kg"
         )
+    src = _source_line(lang, source)
+    if src:
+        lines.append("\n" + src)
     tips = []
     if crop:
         if lang == "en":
@@ -722,7 +783,8 @@ def _intent_sell_advice(crop: Dict[str, str], region: Optional[str], lang: str) 
             return "Which region? e.g. _\"best time to sell cotton in Maharashtra Yavatmal\"_.", []
         return T(lang, "sell_need_region"), []
     try:
-        res = best_time_to_sell(region, crop["crop_id"])
+        # Same series as the sell advisor endpoint and the district prices API.
+        res = price_store.sell_advice(region, crop["crop_id"])
     except Exception as e:
         return (f"Couldn't compute sell advice: {e}" if lang == "en" else T(lang, "sell_error", err=e)), []
     rtxt = region_display_name(region)
@@ -731,8 +793,26 @@ def _intent_sell_advice(crop: Dict[str, str], region: Optional[str], lang: str) 
     if isinstance(res, dict) and _cannot_wait_for_peak(res):
         res = {k: v for k, v in res.items()
                if k not in ("best_month", "best_month_avg_price", "potential_gain_pct")}
+    sug = ([f"Price forecast for {crop['crop_id']}", f"MSP vs market for {crop['crop_id']}"] if lang == "en"
+           else [T(lang, "sug_forecast_of", crop=crop["crop_id"]), T(lang, "sug_msp_vs_of", crop=crop["crop_id"])])
+    lead = _freshness_lead(lang, res.get("data_through"), res.get("data_age_days"), res.get("stale", True))
+    src = _source_line(lang, res.get("source"))
+    header = (f"### Sell advice — {crop['crop_name']} @ {rtxt}\n" if lang == "en"
+              else T(lang, "sell_header", crop=crop["crop_name"], region=rtxt))
+    month = (lambda m: _month_name(m)) if lang == "en" else (lambda m: m)
+    # Stale prices: lead with that, and never say "sell now" or "sell 50% now" on
+    # a price that may be months out of date. Only the last recorded price and the
+    # usual peak month (a seasonal pattern, not today's market) are shown.
+    if res.get("stale", True):
+        lines = [lead, header, T(lang, "sell_stale_advice"),
+                 T(lang, "sell_last_price", date=res.get("data_through") or "?", price=f"{res['current_price']:.2f}")]
+        if "best_month" in res:
+            lines.append(T(lang, "sell_usual_peak", month=month(res["best_month"])))
+        if src:
+            lines.append("\n" + src)
+        return "\n".join(lines), sug
     if lang == "en":
-        lines = [f"### Sell advice — {crop['crop_name']} @ {rtxt}\n"]
+        lines = [lead, header]
         if isinstance(res, dict):
             if "advice" in res:
                 lines.append(f"**Advice:** {res['advice']}\n")
@@ -743,20 +823,22 @@ def _intent_sell_advice(crop: Dict[str, str], region: Optional[str], lang: str) 
             if "best_month_avg_price" in res:
                 lines.append(f"- **Expected peak price:** ₹{res['best_month_avg_price']:.2f}/kg")
             if "current_price" in res:
-                lines.append(f"- **Current price:** ₹{res['current_price']:.2f}/kg")
+                lines.append(f"- **Current price ({res.get('data_through')}):** ₹{res['current_price']:.2f}/kg")
             if "potential_gain_pct" in res:
                 lines.append(f"- **Uplift vs today:** {res['potential_gain_pct']:+.1f}%")
             if "recent_trend" in res:
                 lines.append(f"- **Recent trend:** {res['recent_trend']}")
         else:
             lines.append(str(res))
-        return "\n".join(lines), [
-            f"Price forecast for {crop['crop_id']}",
-            f"MSP vs market for {crop['crop_id']}",
-        ]
-    lines = [T(lang, "sell_header", crop=crop["crop_name"], region=rtxt)]
+        if src:
+            lines.append("\n" + src)
+        return "\n".join(lines), sug
+    lines = [lead, header]
     if isinstance(res, dict):
-        if "advice" in res:
+        act_key = f"sell_act_{res.get('action')}"
+        if act_key in ("sell_act_sell", "sell_act_hold", "sell_act_hold_short", "sell_act_partial_sell"):
+            lines.append(T(lang, act_key, month=res.get("best_month", "?"), advice=res.get("advice", "")))
+        elif "advice" in res:
             lines.append(T(lang, "sell_advice_line", advice=res["advice"]))
         if "best_month" in res:
             lines.append(T(lang, "sell_best_month", month=res["best_month"]))
@@ -770,10 +852,41 @@ def _intent_sell_advice(crop: Dict[str, str], region: Optional[str], lang: str) 
             lines.append(T(lang, "sell_trend", trend=res["recent_trend"]))
     else:
         lines.append(str(res))
-    return "\n".join(lines), [
-        T(lang, "sug_forecast_of", crop=crop["crop_id"]),
-        T(lang, "sug_msp_vs_of", crop=crop["crop_id"]),
-    ]
+    if src:
+        lines.append("\n" + src)
+    return "\n".join(lines), sug
+
+
+def _intent_yield(crop: Dict[str, str], region: Optional[str], season: Optional[str], lang: str) -> Reply:
+    """District yield record per acre, newest season first (DES APY, the same
+    yield_history.csv the recommender's district prior is built from)."""
+    if not region:
+        return T(lang, "yield_need_region"), []
+    rows = [r for r in _csv_load("yield_history.csv")
+            if r.get("region_id") == region and r.get("crop_id") == crop["crop_id"]]
+    if season in _VALID_SEASONS and any(r.get("season") == season for r in rows):
+        rows = [r for r in rows if r.get("season") == season]
+    vals = []
+    for r in rows:
+        try:
+            vals.append((int(r["year"]), r.get("season", ""), float(r["yield_kg_per_acre"])))
+        except (KeyError, TypeError, ValueError):
+            continue
+    rtxt = region_display_name(region)
+    if not vals:
+        return T(lang, "yield_none", crop=crop["crop_name"], region=rtxt), []
+    vals.sort(key=lambda v: (v[0], v[1]), reverse=True)
+    lines = [T(lang, "yield_header", crop=crop["crop_name"], region=rtxt)]
+    for year, ssn, kg in vals[:5]:
+        sname = T(lang, f"season_{ssn}") if ssn in _VALID_SEASONS else ssn
+        lines.append(T(lang, "yield_line", year=year, season=sname, kg=f"{round(kg):,}"))
+    recent = [kg for _, _, kg in vals[:10]]
+    lines.append(T(lang, "yield_avg", n=len(recent), avg=f"{round(mean(recent)):,}",
+                   lo=f"{round(min(recent)):,}", hi=f"{round(max(recent)):,}"))
+    lines.append(T(lang, "yield_source"))
+    sug = ([f"Recommend crops for {rtxt}", f"Best time to sell {crop['crop_id']}"] if lang == "en"
+           else [T(lang, "sug_recommend"), T(lang, "sug_sell_time_of", crop=crop["crop_id"])])
+    return "\n".join(lines), sug
 
 
 def _intent_pest(crop: Dict[str, str], lang: str, region: Optional[str] = None,
@@ -1432,6 +1545,9 @@ def _matches(intent_key: str, text: str, english_pattern: str) -> bool:
     return bool(re.search(pattern, text))
 
 
+_LANGS = ("en", "hi", "te", "kn", "ta")
+
+
 def answer(message: str, context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     context = context or {}
     raw = (message or "").strip()
@@ -1461,8 +1577,11 @@ def answer(message: str, context: Optional[Dict[str, Any]] = None) -> Dict[str, 
     # bare "15000" answering a follow-up question) and therefore carries no
     # detectable signal of its own; a message with actual Devanagari/Telugu/
     # Kannada script or English words is always trusted over the memory.
+    # The page may also send its UI language as context["ui_lang"]; it is used
+    # the same way (only for a message that carries no language of its own), so a
+    # Tamil page's bare "15000" gets a Tamil reply.
     detected_lang = detect_lang(raw)
-    prev_lang = context.get("lang")
+    prev_lang = next((l for l in (context.get("lang"), context.get("ui_lang")) if l in _LANGS), None)
     if prev_lang and detected_lang == "en" and not re.search(r"[a-zA-Z]", raw):
         lang = prev_lang
     else:
@@ -1487,7 +1606,9 @@ def answer(message: str, context: Optional[Dict[str, Any]] = None) -> Dict[str, 
     # the ENTIRE message is made of greeting words (+ punctuation) — a
     # greeting word appearing anywhere in a short message used to swallow
     # real questions like "hey what is msp".
-    _greeting_tokens = re.findall(r"\w+", text)
+    # Split on whitespace/punctuation, not \w: Indic vowel signs are not \w, so
+    # \w+ cut "வணக்கம்" into pieces that never matched a greeting word.
+    _greeting_tokens = re.findall(r"[^\s!?.,;:।॥'\"()\-]+", text)
     _native_greeting_words = {g.lower() for g in sum(GREETING_WORDS.values(), [])}
     is_greeting = bool(_greeting_tokens) and all(
         tok in GREETINGS or tok in _native_greeting_words for tok in _greeting_tokens
@@ -1670,6 +1791,14 @@ def answer(message: str, context: Optional[Dict[str, Any]] = None) -> Dict[str, 
             return _pack(reply, sug, "forecast", region=region)
         reply, sug = _intent_sell_advice(crop, region, lang)
         return _pack(reply, sug, "forecast", crop, region)
+
+    # District yield ("yield of rice in Medak")
+    if _matches("yield", text, r"\byields?\b|\bproductivity\b|\b(kg|quintals?) per acre\b|\bpaidavar\b"):
+        if not crop:
+            reply, sug = _need_crop("yield of")
+            return _pack(reply, sug, region=region)
+        reply, sug = _intent_yield(crop, region, season, lang)
+        return _pack(reply, sug, "simulate", crop, region)
 
     # Mandi prices
     if _matches("mandi_price", text, r"\bmandi\b|\bmarket price\b|\bprice of\b|\bprice in\b|\bprices?\b") and (crop or region):

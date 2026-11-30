@@ -10,7 +10,7 @@ the one place still deaf to anything but English.
 
 This module supplies everything chatbot.py needs to fix that:
 
-  detect_lang(text)          — guess en/hi/te/kn from script + Hinglish cues
+  detect_lang(text)          — guess en/hi/te/kn/ta from script + Hinglish cues
   find_crop_id(text)         — native-script + Hinglish crop name -> crop_id
   find_season(text)          — native-script + Hinglish season name -> season
   normalize_region_text(text)— swap native state names for their English
@@ -25,6 +25,9 @@ Numbers, crop names as returned by the CSV (crop_name), and region display
 names are deliberately left untranslated here, same scoping decision as the
 frontend catalog: getting the surrounding scaffold right in three languages
 beats attempting per-value translation of everything the engine returns.
+
+Tamil (ta) was added in the rf-chat review fixes: script detection, crop /
+state / district / season synonyms, intent keywords and a full REPLY table.
 """
 from __future__ import annotations
 
@@ -37,6 +40,7 @@ from typing import Dict, List, Optional
 _DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 _TELUGU = re.compile(r"[ఀ-౿]")
 _KANNADA = re.compile(r"[ಀ-೿]")
+_TAMIL = re.compile(r"[஀-௿]")
 
 # Common romanized (Hinglish) function words — enough to catch a Hindi
 # sentence typed in Latin script, which is how a large share of Indian
@@ -79,13 +83,15 @@ _HINGLISH_WORDS = {
 
 
 def detect_lang(text: str) -> str:
-    """Best-effort guess at en/hi/te/kn from a raw user message."""
+    """Best-effort guess at en/hi/te/kn/ta from a raw user message."""
     if _DEVANAGARI.search(text):
         return "hi"
     if _TELUGU.search(text):
         return "te"
     if _KANNADA.search(text):
         return "kn"
+    if _TAMIL.search(text):
+        return "ta"
     words = set(re.findall(r"[a-zA-Z]+", text.lower()))
     if words & _HINGLISH_WORDS:
         return "hi"
@@ -100,6 +106,7 @@ GREETING_WORDS: Dict[str, List[str]] = {
     "hi": ["नमस्ते", "नमस्कार", "हाय", "हैलो", "प्रणाम"],
     "te": ["నమస్తే", "హాయ్", "హలో", "వందనాలు"],
     "kn": ["ನಮಸ್ತೆ", "ನಮಸ್ಕಾರ", "ಹಾಯ್", "ಹಲೋ"],
+    "ta": ["வணக்கம்", "ஹாய்", "ஹலோ"],
 }
 
 # ---------------------------------------------------------------------------
@@ -120,8 +127,13 @@ CROP_SYNONYMS: Dict[str, str] = {
     "आलू": "potato",
     "प्याज": "onion", "प्याज़": "onion",
     "दाल": "pulses", "दालें": "pulses",
-    "अरहर": "pulses", "तूर": "pulses",
-    "चना": "chickpea",
+    # arhar is its own crop_id; "chickpea" never was one (crop "pulses" is Chickpea/Tur).
+    "अरहर": "arhar", "तूर": "arhar", "तुअर": "arhar",
+    "चना": "pulses",
+    "मूंग": "moong", "उड़द": "urad", "उड़द": "urad",
+    "हल्दी": "turmeric", "मिर्च": "chilli", "रागी": "ragi",
+    "सूरजमुखी": "sunflower", "केला": "banana", "नारियल": "coconut",
+    "अदरक": "ginger", "पटसन": "jute", "जूट": "jute",
     "सरसों": "mustard",
     "बाजरा": "bajra",
     "ज्वार": "jowar",
@@ -136,15 +148,20 @@ CROP_SYNONYMS: Dict[str, str] = {
     "టమాటా": "tomato", "టమోటా": "tomato",
     "బంగాళదుంప": "potato", "ఆలుగడ్డ": "potato",
     "ఉల్లిపాయ": "onion",
-    "పప్పు": "pulses", "కందిపప్పు": "pulses",
-    "శనగ": "chickpea",
+    "పప్పు": "pulses", "కందిపప్పు": "arhar", "కంది": "arhar",
+    "శనగ": "pulses", "శనగలు": "pulses",
+    "పసుపు": "turmeric", "మిరప": "chilli", "మిర్చి": "chilli", "రాగి": "ragi",
+    "మినుము": "urad", "మినుములు": "urad", "పెసర": "moong", "పెసలు": "moong",
+    "అరటి": "banana", "కొబ్బరి": "coconut", "అల్లం": "ginger",
+    "పొద్దుతిరుగుడు": "sunflower", "మామిడి": "mango",
     "ఆవాలు": "mustard",
     "సజ్జ": "bajra",
     "జొన్న": "jowar",
     # Kannada
     "ಅಕ್ಕಿ": "rice", "ಭತ್ತ": "rice",
     "ಗೋಧಿ": "wheat",
-    "ಜೋಳ": "maize",
+    # ಜೋಳ alone is sorghum (jowar); maize is ಮೆಕ್ಕೆಜೋಳ (longest match wins).
+    "ಮೆಕ್ಕೆಜೋಳ": "maize", "ಮೆಕ್ಕೆ ಜೋಳ": "maize", "ಜೋಳ": "jowar",
     "ಕಬ್ಬು": "sugarcane",
     "ಹತ್ತಿ": "cotton",
     "ಸೋಯಾಬೀನ್": "soybean",
@@ -152,11 +169,32 @@ CROP_SYNONYMS: Dict[str, str] = {
     "ಟೊಮ್ಯಾಟೊ": "tomato", "ಟೊಮೇಟೊ": "tomato",
     "ಆಲೂಗಡ್ಡೆ": "potato",
     "ಈರುಳ್ಳಿ": "onion",
-    "ಬೇಳೆ": "pulses", "ತೊಗರಿ": "pulses",
-    "ಕಡಲೆ": "chickpea",
+    "ಬೇಳೆ": "pulses", "ತೊಗರಿ": "arhar",
+    "ಕಡಲೆ": "pulses",
+    "ಅರಿಶಿನ": "turmeric", "ಮೆಣಸಿನಕಾಯಿ": "chilli", "ರಾಗಿ": "ragi", "ಉದ್ದು": "urad",
+    "ಬಾಳೆ": "banana", "ತೆಂಗು": "coconut", "ಶುಂಠಿ": "ginger",
+    "ಸೂರ್ಯಕಾಂತಿ": "sunflower", "ಮಾವು": "mango",
     "ಸಾಸಿವೆ": "mustard",
     "ಸಜ್ಜೆ": "bajra",
-    "ಜೋಳ_ಬಿಳಿ": "jowar",
+    # Tamil
+    "நெல்": "rice", "அரிசி": "rice",
+    "கோதுமை": "wheat",
+    "மக்காச்சோளம்": "maize", "சோளம்": "jowar",
+    "கரும்பு": "sugarcane",
+    "பருத்தி": "cotton",
+    "சோயாபீன்": "soybean", "சோயா": "soybean",
+    "நிலக்கடலை": "groundnut", "வேர்க்கடலை": "groundnut",
+    "தக்காளி": "tomato",
+    "உருளைக்கிழங்கு": "potato",
+    "வெங்காயம்": "onion",
+    "பருப்பு": "pulses", "கொண்டைக்கடலை": "pulses", "துவரை": "arhar",
+    "கடுகு": "mustard",
+    "கம்பு": "bajra",
+    "கேழ்வரகு": "ragi", "ராகி": "ragi",
+    "உளுந்து": "urad", "பாசிப்பயறு": "moong",
+    "மஞ்சள்": "turmeric", "மிளகாய்": "chilli", "இஞ்சி": "ginger",
+    "வாழை": "banana", "தேங்காய்": "coconut", "சூரியகாந்தி": "sunflower",
+    "மாம்பழம்": "mango",
     # Hinglish (romanized Hindi — the actual English crop_id already matches
     # English names, so only the distinctly Hindi spellings are listed here)
     "chawal": "rice", "dhaan": "rice",
@@ -168,8 +206,8 @@ CROP_SYNONYMS: Dict[str, str] = {
     "tamatar": "tomato",
     "aloo": "potato",
     "pyaz": "onion", "pyaaz": "onion",
-    "dal": "pulses", "daal": "pulses", "arhar": "pulses", "toor": "pulses",
-    "chana": "chickpea",
+    "dal": "pulses", "daal": "pulses", "toor": "arhar",
+    "chana": "pulses", "haldi": "turmeric", "urad": "urad", "moong": "moong",
     "sarson": "mustard",
     "bajra": "bajra",
     "jowar": "jowar",
@@ -212,6 +250,7 @@ SEASON_SYNONYMS: Dict[str, str] = {
     "खरीफ": "kharif", "रबी": "rabi", "जायद": "zaid", "ज़ायद": "zaid",
     "ఖరీఫ్": "kharif", "రబీ": "rabi", "జాయద్": "zaid",
     "ಖರೀಫ್": "kharif", "ರಬಿ": "rabi", "ಜಾಯಿದ್": "zaid",
+    "காரீஃப்": "kharif", "காரிஃப்": "kharif", "காரீப்": "kharif", "ராபி": "rabi", "ஜைத்": "zaid",
     "kharif": "kharif", "rabi": "rabi", "zaid": "zaid",
 }
 
@@ -268,6 +307,35 @@ STATE_SYNONYMS: Dict[str, str] = {
     "ಛತ್ತೀಸ್‌ಗಢ": "chhattisgarh", "ಗೋವಾ": "goa",
     "ಹಿಮಾಚಲ ಪ್ರದೇಶ": "hp", "ಜಮ್ಮು ಕಾಶ್ಮೀರ": "jk", "ತ್ರಿಪುರ": "tripura",
     "ಉತ್ತರಾಖಂಡ": "uk",
+    # Tamil (rf-chat)
+    "தமிழ்நாடு": "tn", "தெலங்கானா": "telangana", "தெலுங்கானா": "telangana",
+    "கர்நாடகா": "kar", "கேரளா": "kerala", "கேரளம்": "kerala",
+    "ஆந்திரப் பிரதேசம்": "ap", "ஆந்திரா": "ap", "மகாராஷ்டிரா": "mh",
+    "பஞ்சாப்": "punjab", "குஜராத்": "guj", "பீகார்": "bihar", "ராஜஸ்தான்": "rajasthan",
+    "ஹரியானா": "haryana", "மேற்கு வங்காளம்": "wb", "உத்தரப் பிரதேசம்": "up",
+    "மத்தியப் பிரதேசம்": "mp", "ஒடிசா": "odisha", "ஜார்க்கண்ட்": "jharkhand",
+    "அசாம்": "assam", "அஸ்ஸாம்": "assam", "கோவா": "goa", "திரிபுரா": "tripura",
+    "உத்தரகாண்ட்": "uk", "இமாச்சலப் பிரதேசம்": "hp", "சத்தீஸ்கர்": "chhattisgarh",
+    "ஜம்மு காஷ்மீர்": "jk",
+}
+
+# District names in native script for the districts the bot's own examples
+# and suggestion chips name. Swapped for the English district token so the
+# district-suffix matcher in backend/chatbot.py resolves them ("मेडक" -> medak).
+DISTRICT_SYNONYMS: Dict[str, str] = {
+    "मेडक": "medak", "మెదక్": "medak", "ಮೆದಕ್": "medak", "மேடக்": "medak", "மெதக்": "medak",
+    "सीहोर": "sehore", "सेहोर": "sehore", "సెహోర్": "sehore", "ಸೆಹೋರ್": "sehore", "செஹோர்": "sehore",
+    "यवतमाल": "yavatmal", "యవత్మాల్": "yavatmal", "ಯವತ್ಮಾಲ್": "yavatmal", "யவத்மால்": "yavatmal",
+    "गुंटूर": "guntur", "గుంటూరు": "guntur", "ಗುಂಟೂರು": "guntur", "குண்டூர்": "guntur",
+    "मैसूर": "mysuru", "మైసూరు": "mysuru", "ಮೈಸೂರು": "mysuru", "மைசூர்": "mysuru",
+    "बेलगावी": "belagavi", "ಬೆಳಗಾವಿ": "belagavi",
+    "कोयंबटूर": "coimbatore", "కోయంబత్తూరు": "coimbatore", "ಕೊಯಮತ್ತೂರು": "coimbatore",
+    "கோயம்புத்தூர்": "coimbatore", "கோவை": "coimbatore",
+    "तंजावुर": "thanjavur", "తంజావూరు": "thanjavur", "தஞ்சாவூர்": "thanjavur",
+    "पुणे": "pune", "పూణే": "pune", "ಪುಣೆ": "pune", "புனே": "pune",
+    "नासिक": "nashik", "నాసిక్": "nashik", "ನಾಸಿಕ್": "nashik", "நாசிக்": "nashik",
+    "इंदौर": "indore", "लुधियाना": "ludhiana", "లుధియానా": "ludhiana",
+    "पलक्कड़": "palakkad", "பாலக்காடு": "palakkad",
 }
 
 
@@ -277,6 +345,9 @@ def normalize_region_text(text: str) -> str:
     for native, prefix in sorted(STATE_SYNONYMS.items(), key=lambda kv: -len(kv[0])):
         if native in out:
             out = out.replace(native, f" {prefix} ")
+    for native, district in sorted(DISTRICT_SYNONYMS.items(), key=lambda kv: -len(kv[0])):
+        if native in out:
+            out = out.replace(native, f" {district} ")
     return out
 
 
@@ -307,11 +378,13 @@ def find_region_by_state_prefix(normalized_text: str, region_ids: List[str]) -> 
 # call site wraps it), covering native script + common Hinglish.
 # ---------------------------------------------------------------------------
 INTENT_PATTERNS: Dict[str, str] = {
-    "help": r"मदद|सहायता|क्या कर सकते|సహాయం|ఏమి చేయగలవు|ಸಹಾಯ|ಏನು ಮಾಡಬಲ್ಲೆ|madad|sahayata",
-    "list_crops": r"फ़सलों की सूची|कौन सी फ़सल|పంటల జాబితా|ఏ పంటలు|ಬೆಳೆಗಳ ಪಟ್ಟಿ|ಯಾವ ಬೆಳೆ|fasal list|konsi fasal",
-    "list_regions": r"क्षेत्रों की सूची|कौन से क्षेत्र|ప్రాంతాల జాబితా|ఏ ప్రాంతాలు|ಪ್ರದೇಶಗಳ ಪಟ್ಟಿ|ಯಾವ ಪ್ರದೇಶ",
-    "msp_vs_market": r"एमएसपी.{0,10}(बनाम|और).{0,10}(मंडी|बाज़ार)|MSP.{0,10}(vs|మరియు).{0,10}మార్కెట్|MSP.{0,10}(vs|ಮತ್ತು).{0,10}ಮಾರುಕಟ್ಟೆ",
-    "msp": r"एमएसपी|न्यूनतम समर्थन मूल्य|కనీస మద్దతు ధర|ಕನಿಷ್ಠ ಬೆಂಬಲ ಬೆಲೆ",
+    "help": r"मदद|सहायता|क्या कर सकते|సహాయం|ఏమి చేయగలవు|ಸಹಾಯ|ಏನು ಮಾಡಬಲ್ಲೆ|உதவி|என்ன செய்ய முடியும்|madad|sahayata",
+    "list_crops": r"फ़सलों की सूची|कौन सी फ़सल|పంటల జాబితా|ఏ పంటలు|ಬೆಳೆಗಳ ಪಟ್ಟಿ|ಯಾವ ಬೆಳೆ|பயிர்களின் பட்டியல்|எந்த பயிர்கள்|fasal list|konsi fasal",
+    "list_regions": r"क्षेत्रों की सूची|कौन से क्षेत्र|ప్రాంతాల జాబితా|ఏ ప్రాంతాలు|ಪ್ರದೇಶಗಳ ಪಟ್ಟಿ|ಯಾವ ಪ್ರದೇಶ|பகுதிகளின் பட்டியல்|எந்த பகுதிகள்",
+    "msp_vs_market": r"एमएसपी.{0,10}(बनाम|और).{0,10}(मंडी|बाज़ार)|MSP.{0,10}(vs|మరియు).{0,10}మార్కెట్|MSP.{0,10}(vs|ಮತ್ತು).{0,10}ಮಾರುಕಟ್ಟೆ|MSP.{0,10}(vs|மற்றும்).{0,10}சந்தை",
+    "msp": r"एमएसपी|न्यूनतम समर्थन मूल्य|కనీస మద్దతు ధర|ಕನಿಷ್ಠ ಬೆಂಬಲ ಬೆಲೆ|குறைந்தபட்ச ஆதரவு விலை|எம்எஸ்பி",
+    # rf-chat: "yield of rice in Medak" had no intent at all.
+    "yield": r"उपज|पैदावार|దిగుబడి|ಇಳುವರಿ|மகசூல்|விளைச்சல்|paidavar|upaj",
     # C-14 fix: a bare "सुझाव" (suggestion) used to hijack unrelated
     # questions like "चावल में कीट के लिए सुझाव" (suggestion for pest in
     # rice) into the crop-recommendation flow, before the pest/irrigation/
@@ -320,15 +393,17 @@ INTENT_PATTERNS: Dict[str, str] = {
     # (requiring it to co-occur with a crop/grow/plant/sow word). "सिफारिश"
     # (recommendation) is unambiguous on its own and stays bare, same as
     # English "recommend(ation)?" is never gated either.
-    "recommend": r"सिफारिश|सुझाव.*(फ़सल|फसल|उगा|रोप|बुवाई)|(फ़सल|फसल|उगा|रोप|बुवाई).*सुझाव|कौन सी फ़सल लगाऊं|क्या बोऊं|సిఫారసు|ఏ పంట వేయాలి|ಶಿಫಾರಸು|ಯಾವ ಬೆಳೆ ಬೆಳೆಯಲಿ|sifarish|kaunsi fasal|kya boyein",
-    "sell_advice": r"बेचने का सही समय|कब बेचूं|అమ్మడానికి సరైన సమయం|ఎప్పుడు అమ్మాలి|ಮಾರಾಟಕ್ಕೆ ಸೂಕ್ತ ಸಮಯ|ಯಾವಾಗ ಮಾರಬೇಕು|kab bechu",
-    "mandi_price": r"मंडी भाव|बाज़ार भाव|भाव क्या|మండీ ధర|మార్కెట్ ధర|ధర ఎంత|ಮಂಡಿ ಬೆಲೆ|ಮಾರುಕಟ್ಟೆ ಬೆಲೆ|ಬೆಲೆ ಎಷ್ಟು|mandi bhav|bhav kya",
-    "pest": r"कीट|रोग|बीमारी|पुरుగు|వ్యాధి|ಕೀಟ|ರೋಗ",
+    "recommend": r"सिफारिश|सुझाव.*(फ़सल|फसल|उगा|रोप|बुवाई)|(फ़सल|फसल|उगा|रोप|बुवाई).*सुझाव|कौन सी फ़सल लगाऊं|क्या बोऊं|సిఫారసు|ఏ పంట వేయాలి|ಶಿಫಾರಸು|ಯಾವ ಬೆಳೆ ಬೆಳೆಯಲಿ|பரிந்துரை|எந்த பயிர் பயிரிட|sifarish|kaunsi fasal|kya boyein",
+    "sell_advice": r"बेचने का सही समय|बेचने का समय|कब बेचूं|कब बेचें|అమ్మడానికి సరైన సమయం|ఎప్పుడు అమ్మాలి|ಮಾರಾಟಕ್ಕೆ ಸೂಕ್ತ ಸಮಯ|ಯಾವಾಗ ಮಾರಬೇಕು|விற்க சரியான நேரம்|எப்போது விற்க|kab bechu",
+    # rf-chat: the bare price word in each language ("कपास का भाव", "పత్తి ధర",
+    # "ಹತ್ತಿ ಬೆಲೆ", "பருத்தி விலை"); the mandi branch still needs a crop or region.
+    "mandi_price": r"मंडी भाव|बाज़ार भाव|भाव|दाम|कीमत|మండీ ధర|మార్కెట్ ధర|ధర|ಮಂಡಿ ಬೆಲೆ|ಮಾರುಕಟ್ಟೆ ಬೆಲೆ|ಬೆಲೆ|மண்டி விலை|சந்தை விலை|விலை|mandi bhav|bhav kya",
+    "pest": r"कीट|रोग|बीमारी|पुरుగు|పురుగు|వ్యాధి|ಕೀಟ|ರೋಗ|பூச்சி|நோய்",
     "irrigation": r"सिंचाई|पानी|నీటిపారుదల|నీరు|నీటి|ನೀರಾವರಿ|ನೀರು|தண்ணீர்|பாசன|sinchai|paani",
-    "calendar": r"बुवाई|कटाई.{0,5}(तारीख|समय)|విత్తనం|కోత సమయం|ಬಿತ್ತನೆ|ಕೊಯ್ಲು ಸಮಯ",
-    "schemes": r"योजना|सब्सिडी|బీమా|పథకం|సబ్సిడీ|ಯೋಜನೆ|ಸಬ್ಸಿಡಿ",
-    "loan": r"ऋण|कर्ज|लोन|రుణం|అప్పు|ಸಾಲ",
-    "about": r"बताओ|बताइए|जानकारी|గురించి చెప్పు|వివరాలు|ಬಗ್ಗೆ ಹೇಳಿ|ಮಾಹಿತಿ",
+    "calendar": r"बुवाई|कटाई.{0,5}(तारीख|समय)|విత్తనం|కోత సమయం|ಬಿತ್ತನೆ|ಕೊಯ್ಲು ಸಮಯ|விதைப்பு|அறுவடை நேரம்",
+    "schemes": r"योजना|सब्सिडी|బీమా|పథకం|సబ్సిడీ|ಯೋಜನೆ|ಸಬ್ಸಿಡಿ|திட்டம்|மானியம்|காப்பீடு",
+    "loan": r"ऋण|कर्ज|लोन|రుణం|అప్పు|ಸಾಲ|கடன்",
+    "about": r"बताओ|बताइए|जानकारी|గురించి చెప్పు|వివరాలు|ಬಗ್ಗೆ ಹೇಳಿ|ಮಾಹಿತಿ|பற்றி சொல்|தகவல்",
 }
 
 
@@ -336,6 +411,32 @@ INTENT_PATTERNS: Dict[str, str] = {
 # Reply localization
 # ---------------------------------------------------------------------------
 REPLY: Dict[str, Dict[str, str]] = {
+    # rf-chat: English for the keys added with the price-freshness work; the
+    # older English replies are still written inline in backend/chatbot.py.
+    "en": {
+        "msp_need_crop": "Which crop's MSP? e.g. _\"MSP of paddy\"_ or _\"MSP of wheat\"_.",
+        "msp_for": "**MSP for {crop}** ({season}): ₹{price}/quintal (₹{per_kg}/kg).",
+        "season_kharif": "Kharif",
+        "season_rabi": "Rabi",
+        "season_zaid": "Zaid",
+        "price_stale_lead": "⚠️ **These prices are old:** the newest is from {date} ({days} days ago). Check today's price at your mandi before you sell.\n",
+        "price_asof": "_Newest price: {date} ({days} days ago)._\n",
+        "src_weekly": "_Source: weekly mandi prices (Agmarknet)._",
+        "src_monthly": "_Source: monthly average mandi prices; no weekly series for this crop here._",
+        "sell_stale_advice": "**Advice:** these prices are too old to say whether to sell or hold today. Check today's mandi price before you sell.\n",
+        "sell_last_price": "- **Last recorded price ({date}):** ₹{price}/kg",
+        "sell_usual_peak": "- **Usually the best-priced month in past years:** {month}",
+        "sell_act_sell": "**Advice:** {advice}\n",
+        "sell_act_hold": "**Advice:** {advice}\n",
+        "sell_act_hold_short": "**Advice:** {advice}\n",
+        "sell_act_partial_sell": "**Advice:** {advice}\n",
+        "yield_header": "### Yield — {crop} @ {region}\n",
+        "yield_line": "- **{year} {season}:** {kg} kg/acre",
+        "yield_avg": "\n**Average of the last {n} seasons:** {avg} kg/acre (lowest {lo}, highest {hi}).",
+        "yield_none": "I have no yield record for {crop} in {region}.",
+        "yield_need_region": "Which district? e.g. _\"yield of rice in Medak\"_.",
+        "yield_source": "\n_Source: district crop statistics (DES APY)._",
+    },
     "hi": {
         "greeting": (
             "नमस्ते! मैं **मिट्टी मंत्र का सहायक** हूं — फ़सल सिफारिशें, मंडी भाव, "
@@ -376,16 +477,14 @@ REPLY: Dict[str, Dict[str, str]] = {
         "msp_not_found": "मुझे उस फ़सल का MSP डेटा नहीं मिला।",
         "sug_msp_wheat2": "गेहूं का MSP",
         "sug_msp_rice": "चावल का MSP",
-        "msp_for": "**{crop} का MSP** (नवीनतम): ₹{price}/क्विंटल।",
         "sug_msp_vs_of": "{crop} के लिए MSP बनाम बाज़ार",
         "sug_sell_time_of": "{crop} बेचने का सही समय",
-        "msp_data_intro": "यह रहा MSP डेटा जो मेरे पास है:\n\n```json\n{data}\n```",
         "mandi_not_found": (
             "मुझे उस संयोजन के लिए मंडी भाव नहीं मिले। कोई विशेष फ़सल और "
             "क्षेत्र बताएं।"
         ),
         "sug_mandi_onion": "एमपी सेहोर में प्याज का मंडी भाव",
-        "mandi_recent": "हाल के मंडी भाव:\n",
+        "mandi_recent": "हाल के मंडी भाव (सबसे नए पहले):\n",
         "mandi_recent_any": "आपका ज़िला तय नहीं है, इसलिए ये अलग-अलग ज़िलों के सबसे नए भाव हैं:\n",
         "sug_forecast_of": "{crop} का मूल्य पूर्वानुमान",
         "sug_sell_time_of2": "{crop} बेचने का सही समय",
@@ -464,6 +563,29 @@ REPLY: Dict[str, Dict[str, str]] = {
         "sug_msp_wheat3": "गेहूं का MSP",
         "sug_pest_rice2": "चावल के लिए कीट चेतावनी",
         "generic_error": "पूरा नहीं हो सका: {err}",
+        # rf-chat: price freshness, MSP season, localized sell actions, yield
+        "msp_need_crop": "किस फ़सल का MSP? जैसे _\"धान का MSP\"_ या _\"गेहूं का MSP\"_।",
+        "msp_for": "**{crop} का MSP** ({season}): ₹{price}/क्विंटल (₹{per_kg}/किग्रा)।",
+        "season_kharif": "खरीफ़",
+        "season_rabi": "रबी",
+        "season_zaid": "ज़ायद",
+        "price_stale_lead": "⚠️ **ये भाव पुराने हैं:** सबसे नया भाव {date} का है ({days} दिन पुराना)। बेचने से पहले अपनी मंडी का आज का भाव ज़रूर पता करें।\n",
+        "price_asof": "_सबसे नया भाव: {date} ({days} दिन पहले)।_\n",
+        "src_weekly": "_स्रोत: साप्ताहिक मंडी भाव (Agmarknet)।_",
+        "src_monthly": "_स्रोत: मासिक औसत मंडी भाव; इस फ़सल का साप्ताहिक भाव उपलब्ध नहीं है।_",
+        "sell_stale_advice": "**सलाह:** भाव पुराने हैं, इसलिए यह नहीं बताया जा सकता कि आज बेचें या रोकें। बेचने से पहले मंडी का आज का भाव देखें।\n",
+        "sell_last_price": "- **आख़िरी दर्ज भाव ({date}):** ₹{price}/किग्रा",
+        "sell_usual_peak": "- **पिछले वर्षों में अक्सर सबसे अच्छे भाव का महीना:** महीना {month}",
+        "sell_act_sell": "**सलाह:** अभी बेचें — रोकने से फ़ायदा नहीं दिखता।\n",
+        "sell_act_hold": "**सलाह:** रोकें — भाव आमतौर पर महीना {month} में सबसे ऊंचे होते हैं।\n",
+        "sell_act_hold_short": "**सलाह:** थोड़े समय रोकें — भाव अभी बढ़ रहे हैं; हर हफ़्ते देखें और रुझान पलटने पर बेचें।\n",
+        "sell_act_partial_sell": "**सलाह:** धीरे-धीरे बेचें — आधा अभी, आधा महीना {month} तक रखें।\n",
+        "yield_header": "### उपज — {crop} @ {region}\n",
+        "yield_line": "- **{year} {season}:** {kg} किग्रा/एकड़",
+        "yield_avg": "\n**पिछले {n} सीज़न का औसत:** {avg} किग्रा/एकड़ (सबसे कम {lo}, सबसे ज़्यादा {hi})।",
+        "yield_none": "{region} में {crop} की उपज का रिकॉर्ड नहीं मिला।",
+        "yield_need_region": "किस ज़िले की उपज? जैसे _\"मेडक में धान की उपज\"_।",
+        "yield_source": "\n_स्रोत: ज़िला फ़सल आंकड़े (DES APY)।_",
     },
     "te": {
         "greeting": (
@@ -506,16 +628,14 @@ REPLY: Dict[str, Dict[str, str]] = {
         "msp_not_found": "ఆ పంటకు MSP డేటా కనుగొనబడలేదు.",
         "sug_msp_wheat2": "గోధుమల MSP",
         "sug_msp_rice": "వరి MSP",
-        "msp_for": "**{crop} MSP** (తాజా): ₹{price}/క్వింటాల్.",
         "sug_msp_vs_of": "{crop}కి MSP vs మార్కెట్",
         "sug_sell_time_of": "{crop} అమ్మడానికి సరైన సమయం",
-        "msp_data_intro": "నా వద్ద ఉన్న MSP డేటా ఇదిగో:\n\n```json\n{data}\n```",
         "mandi_not_found": (
             "ఆ కలయిక కోసం మండీ ధరలు కనుగొనబడలేదు. నిర్దిష్ట పంట మరియు "
             "ప్రాంతం చెప్పండి."
         ),
         "sug_mandi_onion": "MP సెహోర్‌లో ఉల్లిపాయ మండీ ధర",
-        "mandi_recent": "ఇటీవలి మండీ ధరలు:\n",
+        "mandi_recent": "ఇటీవలి మండీ ధరలు (తాజావి ముందు):\n",
         "mandi_recent_any": "మీ జిల్లా ఎంచుకోలేదు, కాబట్టి ఇవి వేర్వేరు జిల్లాల తాజా ధరలు:\n",
         "sug_forecast_of": "{crop} ధర అంచనా",
         "sug_sell_time_of2": "{crop} అమ్మడానికి సరైన సమయం",
@@ -595,6 +715,29 @@ REPLY: Dict[str, Dict[str, str]] = {
         "sug_msp_wheat3": "గోధుమల MSP",
         "sug_pest_rice2": "వరికి పురుగు హెచ్చరికలు",
         "generic_error": "పూర్తి కాలేదు: {err}",
+        # rf-chat: price freshness, MSP season, localized sell actions, yield
+        "msp_need_crop": "ఏ పంట MSP? ఉదా. _\"వరి MSP\"_ లేదా _\"గోధుమల MSP\"_.",
+        "msp_for": "**{crop} MSP** ({season}): ₹{price}/క్వింటాల్ (₹{per_kg}/కిలో).",
+        "season_kharif": "ఖరీఫ్",
+        "season_rabi": "రబీ",
+        "season_zaid": "జాయద్",
+        "price_stale_lead": "⚠️ **ఈ ధరలు పాతవి:** తాజా ధర {date} నాటిది ({days} రోజుల క్రితం). అమ్మే ముందు మీ మండీలో ఈరోజు ధర తప్పకుండా తెలుసుకోండి.\n",
+        "price_asof": "_తాజా ధర: {date} ({days} రోజుల క్రితం)._\n",
+        "src_weekly": "_మూలం: వారపు మండీ ధరలు (Agmarknet)._",
+        "src_monthly": "_మూలం: నెలవారీ సగటు మండీ ధరలు; ఈ పంటకు వారపు ధరలు లేవు._",
+        "sell_stale_advice": "**సలహా:** ధరలు పాతవి, కాబట్టి ఈరోజు అమ్మాలా ఆగాలా అని చెప్పలేము. అమ్మే ముందు మండీలో ఈరోజు ధర చూడండి.\n",
+        "sell_last_price": "- **చివరిగా నమోదైన ధర ({date}):** ₹{price}/కిలో",
+        "sell_usual_peak": "- **గత సంవత్సరాల్లో సాధారణంగా ఉత్తమ ధర నెల:** నెల {month}",
+        "sell_act_sell": "**సలహా:** ఇప్పుడే అమ్మండి — ఆగడం వల్ల లాభం కనిపించడం లేదు.\n",
+        "sell_act_hold": "**సలహా:** ఆగండి — ధరలు సాధారణంగా నెల {month}లో అత్యధికంగా ఉంటాయి.\n",
+        "sell_act_hold_short": "**సలహా:** కొద్ది రోజులు ఆగండి — ధరలు ఇప్పుడు పెరుగుతున్నాయి; ప్రతి వారం చూసి, ధోరణి మారినప్పుడు అమ్మండి.\n",
+        "sell_act_partial_sell": "**సలహా:** కొంచెం కొంచెంగా అమ్మండి — సగం ఇప్పుడు, సగం నెల {month} వరకు ఉంచండి.\n",
+        "yield_header": "### దిగుబడి — {crop} @ {region}\n",
+        "yield_line": "- **{year} {season}:** {kg} కిలో/ఎకరం",
+        "yield_avg": "\n**గత {n} సీజన్ల సగటు:** {avg} కిలో/ఎకరం (కనిష్ఠం {lo}, గరిష్ఠం {hi}).",
+        "yield_none": "{region}లో {crop} దిగుబడి రికార్డు కనుగొనబడలేదు.",
+        "yield_need_region": "ఏ జిల్లా దిగుబడి? ఉదా. _\"మెదక్‌లో వరి దిగుబడి\"_.",
+        "yield_source": "\n_మూలం: జిల్లా పంట గణాంకాలు (DES APY)._",
     },
     "kn": {
         "greeting": (
@@ -637,16 +780,14 @@ REPLY: Dict[str, Dict[str, str]] = {
         "msp_not_found": "ಆ ಬೆಳೆಗೆ MSP ಡೇಟಾ ಕಂಡುಬಂದಿಲ್ಲ.",
         "sug_msp_wheat2": "ಗೋಧಿಯ MSP",
         "sug_msp_rice": "ಅಕ್ಕಿಯ MSP",
-        "msp_for": "**{crop} MSP** (ಇತ್ತೀಚಿನ): ₹{price}/ಕ್ವಿಂಟಲ್.",
         "sug_msp_vs_of": "{crop}ಗೆ MSP vs ಮಾರುಕಟ್ಟೆ",
         "sug_sell_time_of": "{crop} ಮಾರಾಟಕ್ಕೆ ಸೂಕ್ತ ಸಮಯ",
-        "msp_data_intro": "ನನ್ನ ಬಳಿ ಇರುವ MSP ಡೇಟಾ ಇಲ್ಲಿದೆ:\n\n```json\n{data}\n```",
         "mandi_not_found": (
             "ಆ ಸಂಯೋಜನೆಗೆ ಮಂಡಿ ಬೆಲೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ. ನಿರ್ದಿಷ್ಟ ಬೆಳೆ ಮತ್ತು "
             "ಪ್ರದೇಶ ತಿಳಿಸಿ."
         ),
         "sug_mandi_onion": "MP ಸೆಹೋರ್‌ನಲ್ಲಿ ಈರುಳ್ಳಿ ಮಂಡಿ ಬೆಲೆ",
-        "mandi_recent": "ಇತ್ತೀಚಿನ ಮಂಡಿ ಬೆಲೆಗಳು:\n",
+        "mandi_recent": "ಇತ್ತೀಚಿನ ಮಂಡಿ ಬೆಲೆಗಳು (ಹೊಸದು ಮೊದಲು):\n",
         "mandi_recent_any": "ನಿಮ್ಮ ಜಿಲ್ಲೆ ಆಯ್ಕೆಯಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ಇವು ಬೇರೆ ಬೇರೆ ಜಿಲ್ಲೆಗಳ ಇತ್ತೀಚಿನ ಬೆಲೆಗಳು:\n",
         "sug_forecast_of": "{crop} ಬೆಲೆ ಮುನ್ಸೂಚನೆ",
         "sug_sell_time_of2": "{crop} ಮಾರಾಟಕ್ಕೆ ಸೂಕ್ತ ಸಮಯ",
@@ -726,13 +867,165 @@ REPLY: Dict[str, Dict[str, str]] = {
         "sug_msp_wheat3": "ಗೋಧಿಯ MSP",
         "sug_pest_rice2": "ಅಕ್ಕಿಗೆ ಕೀಟ ಎಚ್ಚರಿಕೆಗಳು",
         "generic_error": "ಪೂರ್ಣಗೊಳ್ಳಲಿಲ್ಲ: {err}",
+        # rf-chat: price freshness, MSP season, localized sell actions, yield
+        "msp_need_crop": "ಯಾವ ಬೆಳೆಯ MSP? ಉದಾ. _\"ಭತ್ತದ MSP\"_ ಅಥವಾ _\"ಗೋಧಿಯ MSP\"_.",
+        "msp_for": "**{crop} MSP** ({season}): ₹{price}/ಕ್ವಿಂಟಲ್ (₹{per_kg}/ಕೆಜಿ).",
+        "season_kharif": "ಖರೀಫ್",
+        "season_rabi": "ರಬಿ",
+        "season_zaid": "ಜಾಯಿದ್",
+        "price_stale_lead": "⚠️ **ಈ ಬೆಲೆಗಳು ಹಳೆಯವು:** ಇತ್ತೀಚಿನ ಬೆಲೆ {date} ರದ್ದು ({days} ದಿನಗಳ ಹಿಂದೆ). ಮಾರುವ ಮೊದಲು ನಿಮ್ಮ ಮಂಡಿಯಲ್ಲಿ ಇಂದಿನ ಬೆಲೆ ಖಂಡಿತ ತಿಳಿಯಿರಿ.\n",
+        "price_asof": "_ಇತ್ತೀಚಿನ ಬೆಲೆ: {date} ({days} ದಿನಗಳ ಹಿಂದೆ)._\n",
+        "src_weekly": "_ಮೂಲ: ವಾರದ ಮಂಡಿ ಬೆಲೆಗಳು (Agmarknet)._",
+        "src_monthly": "_ಮೂಲ: ಮಾಸಿಕ ಸರಾಸರಿ ಮಂಡಿ ಬೆಲೆಗಳು; ಈ ಬೆಳೆಗೆ ವಾರದ ಬೆಲೆ ಲಭ್ಯವಿಲ್ಲ._",
+        "sell_stale_advice": "**ಸಲಹೆ:** ಬೆಲೆಗಳು ಹಳೆಯವು, ಆದ್ದರಿಂದ ಇಂದು ಮಾರಬೇಕೇ ಕಾಯಬೇಕೇ ಎಂದು ಹೇಳಲಾಗದು. ಮಾರುವ ಮೊದಲು ಮಂಡಿಯಲ್ಲಿ ಇಂದಿನ ಬೆಲೆ ನೋಡಿ.\n",
+        "sell_last_price": "- **ಕೊನೆಯದಾಗಿ ದಾಖಲಾದ ಬೆಲೆ ({date}):** ₹{price}/ಕೆಜಿ",
+        "sell_usual_peak": "- **ಹಿಂದಿನ ವರ್ಷಗಳಲ್ಲಿ ಸಾಮಾನ್ಯವಾಗಿ ಉತ್ತಮ ಬೆಲೆಯ ತಿಂಗಳು:** ತಿಂಗಳು {month}",
+        "sell_act_sell": "**ಸಲಹೆ:** ಈಗಲೇ ಮಾರಿ — ಕಾಯುವುದರಿಂದ ಲಾಭ ಕಾಣುತ್ತಿಲ್ಲ.\n",
+        "sell_act_hold": "**ಸಲಹೆ:** ಕಾಯಿರಿ — ಬೆಲೆಗಳು ಸಾಮಾನ್ಯವಾಗಿ ತಿಂಗಳು {month} ರಲ್ಲಿ ಅತಿ ಹೆಚ್ಚು.\n",
+        "sell_act_hold_short": "**ಸಲಹೆ:** ಸ್ವಲ್ಪ ದಿನ ಕಾಯಿರಿ — ಬೆಲೆಗಳು ಈಗ ಏರುತ್ತಿವೆ; ಪ್ರತಿ ವಾರ ನೋಡಿ, ಪ್ರವೃತ್ತಿ ಬದಲಾದಾಗ ಮಾರಿ.\n",
+        "sell_act_partial_sell": "**ಸಲಹೆ:** ಸ್ವಲ್ಪ ಸ್ವಲ್ಪವಾಗಿ ಮಾರಿ — ಅರ್ಧ ಈಗ, ಅರ್ಧ ತಿಂಗಳು {month} ವರೆಗೆ ಇಡಿ.\n",
+        "yield_header": "### ಇಳುವರಿ — {crop} @ {region}\n",
+        "yield_line": "- **{year} {season}:** {kg} ಕೆಜಿ/ಎಕರೆ",
+        "yield_avg": "\n**ಕಳೆದ {n} ಋತುಗಳ ಸರಾಸರಿ:** {avg} ಕೆಜಿ/ಎಕರೆ (ಕನಿಷ್ಠ {lo}, ಗರಿಷ್ಠ {hi}).",
+        "yield_none": "{region}ನಲ್ಲಿ {crop} ಇಳುವರಿ ದಾಖಲೆ ಕಂಡುಬಂದಿಲ್ಲ.",
+        "yield_need_region": "ಯಾವ ಜಿಲ್ಲೆಯ ಇಳುವರಿ? ಉದಾ. _\"ಮೆದಕ್‌ನಲ್ಲಿ ಭತ್ತದ ಇಳುವರಿ\"_.",
+        "yield_source": "\n_ಮೂಲ: ಜಿಲ್ಲಾ ಬೆಳೆ ಅಂಕಿಅಂಶಗಳು (DES APY)._",
+    },
+    # rf-chat: Tamil. Machine-quality first pass; listed for native review in the
+    # CHAT notes. Every key here mirrors the Hindi table (tests check parity).
+    "ta": {
+        "greeting": "வணக்கம்! நான் **மிட்டி மந்த்ரா உதவியாளர்** — பயிர் பரிந்துரைகள், மண்டி விலைகள், MSP, பாசனம், பூச்சிகள் மற்றும் அரசுத் திட்டங்களில் உண்மையான இந்திய வேளாண் தரவுகளுடன் உதவ முடியும்.\n\nஇப்படிக் கேளுங்கள்: _\"தெலங்கானா மேடக்கிற்கு காரீஃப் பருவத்தில் ₹15000 பட்ஜெட், 3 ஏக்கருக்கு பயிர் பரிந்துரை செய்யுங்கள்\"_ அல்லது _\"கோதுமையின் MSP என்ன?\"_",
+        "sug_help": "நீங்கள் என்ன செய்ய முடியும்?",
+        "sug_recommend_region": "என் பகுதிக்கு பயிர் பரிந்துரை",
+        "sug_msp_wheat": "கோதுமை MSP",
+        "sug_list_regions": "பகுதிகளின் பட்டியல்",
+        "help_intro": "**மிட்டி மந்த்ரா**வில் நான் செய்யக்கூடியவை:\n",
+        "help_outro": "\nஎளிய மொழியில் கேளுங்கள் — எ.கா. _\"நெல்லுக்கு பூச்சி எச்சரிக்கை\"_ அல்லது _\"மகாராஷ்டிரா யவத்மாலில் பருத்தி விற்க சரியான நேரம்\"_.",
+        "sug_recommend": "பயிர் பரிந்துரை",
+        "sug_mandi_tomato": "தக்காளி மண்டி விலை",
+        "sug_pest_rice": "நெல்லுக்கு பூச்சி எச்சரிக்கை",
+        "sug_schemes": "அரசுத் திட்டங்கள்",
+        "no_crop_data": "சர்வரில் பயிர் தரவு ஏற்றப்படவில்லை.",
+        "crops_intro": "என்னிடம் **{n} பயிர்களின்** தரவு உள்ளது:\n\n",
+        "sug_about_rice": "நெல் பற்றி சொல்லுங்கள்",
+        "no_region_data": "சர்வரில் பகுதி தரவு ஏற்றப்படவில்லை.",
+        "regions_intro": "என்னிடம் **{n} பகுதிகளுக்கு** மண் + வானிலை தரவு உள்ளது:\n\n",
+        "sug_recommend_medak": "தெலங்கானா மேடக்கிற்கு பரிந்துரை செய்யுங்கள்",
+        "sug_mandi_sehore": "MP செஹோரில் மண்டி விலைகள்",
+        "lbl_season": "பருவம்",
+        "lbl_base_yield": "அடிப்படை மகசூல்",
+        "lbl_water_need": "நீர் தேவை",
+        "lbl_npk": "NPK (கிலோ/ஏக்கர்)",
+        "lbl_temp_band": "வெப்பநிலை வரம்பு",
+        "lbl_avg_cost": "சராசரி இடுபொருள் செலவு",
+        "lbl_price_range": "மண்டி விலை வரம்பு",
+        "sug_msp_of": "{crop} MSP",
+        "sug_pest_of": "{crop}க்கு பூச்சி எச்சரிக்கை",
+        "sug_irrigation_of": "{crop}க்கு பாசன அட்டவணை",
+        "msp_not_found": "அந்தப் பயிருக்கு MSP தரவு கிடைக்கவில்லை.",
+        "sug_msp_wheat2": "கோதுமை MSP",
+        "sug_msp_rice": "நெல் MSP",
+        "sug_msp_vs_of": "{crop}க்கு MSP vs சந்தை",
+        "sug_sell_time_of": "{crop} விற்க சரியான நேரம்",
+        "mandi_not_found": "அந்தக் கலவைக்கு மண்டி விலைகள் கிடைக்கவில்லை. ஒரு குறிப்பிட்ட பயிரையும் பகுதியையும் சொல்லுங்கள்.",
+        "sug_mandi_onion": "MP செஹோரில் வெங்காயம் மண்டி விலை",
+        "mandi_recent": "சமீபத்திய மண்டி விலைகள் (புதியவை முதலில்):\n",
+        "mandi_recent_any": "உங்கள் மாவட்டம் தேர்ந்தெடுக்கப்படவில்லை, எனவே இவை வெவ்வேறு மாவட்டங்களின் சமீபத்திய விலைகள்:\n",
+        "sug_forecast_of": "{crop} விலை முன்னறிவிப்பு",
+        "sug_sell_time_of2": "{crop} விற்க சரியான நேரம்",
+        "recommend_need_region": "**பகுதியை** சொல்லுங்கள் (எ.கா. _தெலங்கானா மேடக்_ அல்லது _MP செஹோர்_), நான் சிறந்த பயிர்களைப் பரிந்துரைக்கிறேன்.",
+        "need_crop": "எந்தப் பயிர்? எ.கா. `{example} rice`",
+        "sug_recommend_medak_kharif": "தெலங்கானா மேடக்கிற்கு காரீஃப் பருவத்தில் பரிந்துரை செய்யுங்கள்",
+        "recommend_no_strong": "{region}இல் {season}க்கு வலுவான பரிந்துரை இல்லை.",
+        "recommend_header": "**{region}**இல் **{season}**க்கு சிறந்த பயிர்கள் (பட்ஜெட் {budget}/ஏக்கர், {area} ஏக்கர்):\n",
+        "recommend_line": "{i}. **{name}** — லாபம் {profit}, ROI {roi}%, அபாயம் {risk}/100",
+        "sug_open_dashboard": "டாஷ்போர்டைத் திறக்கவும்",
+        "sug_rotation_for": "{region}க்கு பயிர் சுழற்சி திட்டம்",
+        "sug_pest_of2": "{crop}க்கு பூச்சி எச்சரிக்கை",
+        "sell_need_region": "எந்தப் பகுதி? எ.கா. _\"மகாராஷ்டிரா யவத்மாலில் பருத்தி விற்க சரியான நேரம்\"_.",
+        "sell_error": "விற்பனை ஆலோசனையைக் கணக்கிட முடியவில்லை: {err}",
+        "sell_header": "### விற்பனை ஆலோசனை — {crop} @ {region}\n",
+        "sell_advice_line": "**ஆலோசனை:** {advice}\n",
+        "sell_best_month": "- **விற்க சிறந்த மாதம்:** மாதம் {month}",
+        "sell_peak_price": "- **எதிர்பார்க்கப்படும் உச்ச விலை:** ₹{price}/கிலோ",
+        "sell_current_price": "- **தற்போதைய விலை:** ₹{price}/கிலோ",
+        "sell_uplift": "- **இன்றுடன் ஒப்பிடும்போது உயர்வு:** {pct}%",
+        "sell_trend": "- **சமீபத்திய போக்கு:** {trend}",
+        "pest_header": "### பூச்சி மற்றும் நோய் அபாயம் — {crop}\n",
+        "pest_none": "_இந்த நிலைமைகளுக்கு செயலில் உள்ள பூச்சி அபாய அறிகுறிகள் இல்லை._",
+        "pest_severity": "_(தீவிரம்: {sev})_",
+        "pest_action": "- _நடவடிக்கை:_ {mgmt}",
+        "sug_irrigation_of2": "{crop}க்கு பாசன அட்டவணை",
+        "sug_fertilizer_of": "{crop}க்கு உரம்",
+        "irrigation_header": "### பாசன அட்டவணை — {crop}",
+        "irrigation_sub": "_ஜூன் 15 விதைப்பு · {rain} மிமீ பருவ மழை_\n",
+        "irrigation_table_hdr": "| வாரம் | நிலை | நீர் தேவை (மிமீ) | மழை (மிமீ) | பாசனம் (மிமீ) |",
+        "irrigation_none": "_அட்டவணை கிடைக்கவில்லை._",
+        "irrigation_total": "\n**மொத்த பருவ பாசனத் தேவை:** {mm} மிமீ",
+        "sug_calendar_of": "{crop}க்கு பயிர் நாள்காட்டி",
+        "calendar_header": "### பயிர் நாள்காட்டி — {crop}\n",
+        "calendar_season": "**பருவம்: {season}**",
+        "schemes_error": "திட்டங்களைப் பொருத்த முடியவில்லை: {err}",
+        "schemes_none": "இந்த விவரங்களுக்குப் பொருந்தும் அரசுத் திட்டம் கிடைக்கவில்லை.",
+        "schemes_header": "### {area} ஏக்கர் நிலத்திற்குத் தகுதியான திட்டங்கள்\n",
+        "schemes_benefit": "- **பயன்:** {benefit}",
+        "schemes_apply": "- [இங்கே விண்ணப்பிக்கவும்]({link})",
+        "loan_need_input": "**மொத்தச் செலவு** மற்றும் **எதிர்பார்க்கும் லாபம்** சொல்லுங்கள், எ.கா. _\"செலவு 80000 லாபம் 120000க்கு கடன்\"_.",
+        "loan_error": "கணிப்பானை இயக்க முடியவில்லை: {err}",
+        "loan_header": "### கடன் சாத்தியம்\n",
+        "lbl_loan_amount": "கடன் தொகை",
+        "lbl_emi": "EMI / மாதம்",
+        "lbl_interest_rate": "வட்டி விகிதம் (%)",
+        "lbl_tenure": "காலம் (மாதங்கள்)",
+        "lbl_total_interest": "மொத்த வட்டி",
+        "lbl_total_repayment": "மொத்தத் திருப்பிச் செலுத்துதல்",
+        "lbl_profit_after_loan": "கடனுக்குப் பின் லாபம்",
+        "lbl_verdict": "முடிவு",
+        "msp_vs_need_region": "MSP vs சந்தையை எந்தப் பகுதியில் ஒப்பிட வேண்டும்?",
+        "msp_vs_error": "ஒப்பிட முடியவில்லை: {err}",
+        "msp_vs_header": "### MSP vs சந்தை — {crop} @ {region}\n",
+        "lbl_msp_year": "MSP ஆண்டு",
+        "lbl_msp_per_kg": "MSP (₹/கிலோ)",
+        "lbl_current_mandi": "தற்போதைய மண்டி விலை",
+        "lbl_avg_mandi_6m": "சராசரி மண்டி விலை (6 மாதம்)",
+        "lbl_gap_pct": "வேறுபாடு (%)",
+        "lbl_recommendation": "பரிந்துரை",
+        "fallback": "எனக்குப் புரியவில்லை. நான் **மிட்டி மந்த்ரா**வுக்காகவே உருவாக்கப்பட்டவன், எனவே பயிர்கள், பகுதிகள், மண்டி விலைகள், MSP, பரிந்துரைகள், பாசனம், பூச்சிகள் அல்லது அரசுத் திட்டங்கள் பற்றிக் கேளுங்கள்.\n\nஎல்லாவற்றையும் பார்க்க **help** என்று தட்டச்சு செய்யுங்கள், அல்லது `/recommend`, `/msp`, `/mandi`, `/pest`, `/sell`, `/schemes` போன்ற கட்டளைகளை முயற்சிக்கவும்.",
+        "sug_help2": "உதவி",
+        "sug_recommend_medak2": "தெலங்கானா மேடக்கிற்கு பயிர் பரிந்துரை செய்யுங்கள்",
+        "sug_msp_wheat3": "கோதுமை MSP",
+        "sug_pest_rice2": "நெல்லுக்கு பூச்சி எச்சரிக்கை",
+        "generic_error": "முடிக்க முடியவில்லை: {err}",
+        "msp_need_crop": "எந்தப் பயிரின் MSP? எ.கா. _\"நெல் MSP\"_ அல்லது _\"கோதுமை MSP\"_.",
+        "msp_for": "**{crop} MSP** ({season}): ₹{price}/குவிண்டால் (₹{per_kg}/கிலோ).",
+        "season_kharif": "காரீஃப்",
+        "season_rabi": "ராபி",
+        "season_zaid": "ஜைத்",
+        "price_stale_lead": "⚠️ **இந்த விலைகள் பழையவை:** சமீபத்திய விலை {date} அன்றையது ({days} நாட்களுக்கு முன்). விற்கும் முன் உங்கள் மண்டியில் இன்றைய விலையைக் கட்டாயம் தெரிந்துகொள்ளுங்கள்.\n",
+        "price_asof": "_சமீபத்திய விலை: {date} ({days} நாட்களுக்கு முன்)._\n",
+        "src_weekly": "_ஆதாரம்: வாராந்திர மண்டி விலைகள் (Agmarknet)._",
+        "src_monthly": "_ஆதாரம்: மாதாந்திர சராசரி மண்டி விலைகள்; இந்தப் பயிருக்கு வாராந்திர விலை இல்லை._",
+        "sell_stale_advice": "**ஆலோசனை:** விலைகள் பழையவை, எனவே இன்று விற்கலாமா காத்திருக்கலாமா என்று சொல்ல முடியாது. விற்கும் முன் மண்டியில் இன்றைய விலையைப் பாருங்கள்.\n",
+        "sell_last_price": "- **கடைசியாகப் பதிவான விலை ({date}):** ₹{price}/கிலோ",
+        "sell_usual_peak": "- **கடந்த ஆண்டுகளில் பொதுவாக அதிக விலை இருந்த மாதம்:** மாதம் {month}",
+        "sell_act_sell": "**ஆலோசனை:** இப்போதே விற்கவும் — காத்திருப்பதால் லாபம் தெரியவில்லை.\n",
+        "sell_act_hold": "**ஆலோசனை:** காத்திருங்கள் — விலைகள் பொதுவாக மாதம் {month}இல் அதிகமாக இருக்கும்.\n",
+        "sell_act_hold_short": "**ஆலோசனை:** சில நாட்கள் காத்திருங்கள் — விலைகள் இப்போது உயர்கின்றன; வாரந்தோறும் பார்த்து, போக்கு மாறும்போது விற்கவும்.\n",
+        "sell_act_partial_sell": "**ஆலோசனை:** படிப்படியாக விற்கவும் — பாதி இப்போது, பாதியை மாதம் {month} வரை வைத்திருங்கள்.\n",
+        "yield_header": "### மகசூல் — {crop} @ {region}\n",
+        "yield_line": "- **{year} {season}:** {kg} கிலோ/ஏக்கர்",
+        "yield_avg": "\n**கடந்த {n} பருவங்களின் சராசரி:** {avg} கிலோ/ஏக்கர் (குறைந்தது {lo}, அதிகம் {hi}).",
+        "yield_none": "{region}இல் {crop} மகசூல் பதிவு கிடைக்கவில்லை.",
+        "yield_need_region": "எந்த மாவட்டத்தின் மகசூல்? எ.கா. _\"மேடக்கில் நெல் மகசூல்\"_.",
+        "yield_source": "\n_ஆதாரம்: மாவட்ட பயிர் புள்ளிவிவரங்கள் (DES APY)._",
     },
 }
 
 
 def T(lang: str, key: str, **kwargs) -> str:
-    """Localized string lookup with English fallback. Missing keys return the
-    key itself (visibly wrong, never a crash) so a gap is easy to spot."""
+    """Localized string lookup. Missing keys return the key itself (visibly
+    wrong, never a crash) so a gap is easy to spot; tests keep every language's
+    table at parity with Hindi."""
     table = REPLY.get(lang, {})
     template = table.get(key)
     if template is None:
