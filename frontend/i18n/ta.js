@@ -829,7 +829,7 @@ Object.assign(window.MM_I18N_CATALOG.ta, {
   "Speak irrigation availability": "பாசன வசதியைச் சொல்லுங்கள்",
   "Season comparisons and task progress": "பருவ ஒப்பீடுகளும் பணி முன்னேற்றமும்",
   "Tap a microphone to speak a value in the page language. Review spoken values before applying them. Voice may need an internet connection.": "பக்கத்தின் மொழியில் மதிப்பைச் சொல்ல மைக்ரோஃபோனைத் தட்டுங்கள். பயன்படுத்தும் முன் சொன்ன மதிப்புகளைச் சரிபாருங்கள். குரலுக்கு இணையம் தேவைப்படலாம்.",
-  "Typical cost here": "இங்கே வழக்கமான செலவு",
+  "Typical cost this season": "இந்தப் பருவத்தின் வழக்கமான செலவு",
   "All states": "அனைத்து மாநிலங்கள்",
   "District records:": "மாவட்டப் பதிவுகள்:",
   "Yields": "மகசூல்",

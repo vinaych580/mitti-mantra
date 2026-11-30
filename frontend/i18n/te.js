@@ -846,7 +846,7 @@ Object.assign(window.MM_I18N_CATALOG.te, {
 // Season planner, Phase 0 additions.
 Object.assign(window.MM_I18N_CATALOG.te, {
   "Tap a microphone to speak a value in the page language. Review spoken values before applying them. Voice may need an internet connection.": "పేజీ భాషలో విలువ చెప్పడానికి మైక్రోఫోన్ నొక్కండి. వర్తింపజేసే ముందు చెప్పిన విలువలను సరిచూసుకోండి. వాయిస్‌కు ఇంటర్నెట్ అవసరం కావచ్చు.",
-  "Typical cost here": "ఇక్కడ సాధారణ ఖర్చు",
+  "Typical cost this season": "ఈ సీజన్ సాధారణ ఖర్చు",
   "All states": "అన్ని రాష్ట్రాలు",
   "District records:": "జిల్లా రికార్డులు:",
   "Yields": "దిగుబడి",

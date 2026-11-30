@@ -871,7 +871,7 @@ Object.assign(window.MM_I18N_CATALOG.hi, {
 // Season planner, Phase 0 additions.
 Object.assign(window.MM_I18N_CATALOG.hi, {
   "Tap a microphone to speak a value in the page language. Review spoken values before applying them. Voice may need an internet connection.": "पेज की भाषा में मान बोलने के लिए माइक्रोफ़ोन दबाएँ। लागू करने से पहले बोले गए मान जाँच लें। आवाज़ के लिए इंटरनेट की ज़रूरत हो सकती है।",
-  "Typical cost here": "यहाँ की सामान्य लागत",
+  "Typical cost this season": "इस मौसम की सामान्य लागत",
   "All states": "सभी राज्य",
   "District records:": "ज़िले के रिकॉर्ड:",
   "Yields": "उपज",

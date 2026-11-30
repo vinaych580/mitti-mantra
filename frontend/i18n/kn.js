@@ -829,7 +829,7 @@ Object.assign(window.MM_I18N_CATALOG.kn, {
   "Speak irrigation availability": "ನೀರಾವರಿ ಲಭ್ಯತೆ ಹೇಳಿ",
   "Season comparisons and task progress": "ಹಂಗಾಮಿನ ಹೋಲಿಕೆಗಳು ಮತ್ತು ಕೆಲಸದ ಪ್ರಗತಿ",
   "Tap a microphone to speak a value in the page language. Review spoken values before applying them. Voice may need an internet connection.": "ಪುಟದ ಭಾಷೆಯಲ್ಲಿ ಮೌಲ್ಯ ಹೇಳಲು ಮೈಕ್ರೊಫೋನ್ ಒತ್ತಿ. ಅನ್ವಯಿಸುವ ಮೊದಲು ಹೇಳಿದ ಮೌಲ್ಯಗಳನ್ನು ಪರಿಶೀಲಿಸಿ. ಧ್ವನಿಗೆ ಇಂಟರ್ನೆಟ್ ಬೇಕಾಗಬಹುದು.",
-  "Typical cost here": "ಇಲ್ಲಿನ ಸಾಮಾನ್ಯ ವೆಚ್ಚ",
+  "Typical cost this season": "ಈ ಹಂಗಾಮಿನ ಸಾಮಾನ್ಯ ವೆಚ್ಚ",
   "All states": "ಎಲ್ಲಾ ರಾಜ್ಯಗಳು",
   "District records:": "ಜಿಲ್ಲೆಯ ದಾಖಲೆಗಳು:",
   "Yields": "ಇಳುವರಿ",
