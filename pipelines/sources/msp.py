@@ -73,9 +73,19 @@ def stage(raw_file: Path = RAW_FILE, out: Path | None = None):
     frp = frp.assign(source="CCEA sugarcane FRP announcements (pipelines/reference/sugarcane_frp.csv)",
                      source_version="reference", fetched_at=meta["fetched_at"],
                      licence="Government of India public announcement")
+    # CCEA announcements the portal mirror has not caught up with (it lagged a
+    # kharif and two rabi seasons in Nov 2026). The portal wins once it has a year.
+    ann = pd.DataFrame(read_reference("msp_announced.csv"))
+    ann["year"] = ann["year"].astype(int)
+    ann["msp_inr_per_quintal"] = ann["msp_inr_per_quintal"].astype(float)
+    have = set(zip(df["crop_id"], df["year"], df["season"]))
+    ann = ann[[(c, y, s) not in have for c, y, s in zip(ann["crop_id"], ann["year"], ann["season"])]]
+    ann = ann.assign(source="CCEA MSP announcements (pipelines/reference/msp_announced.csv)",
+                     source_version="reference", fetched_at=meta["fetched_at"],
+                     licence="Government of India public announcement")
     cols = ["crop_id", "msp_variety", "year", "season", "msp_inr_per_quintal", "source",
             "source_version", "fetched_at", "licence"]
-    df = pd.concat([df[cols], frp[cols]], ignore_index=True)
+    df = pd.concat([df[cols], frp[cols], ann[cols]], ignore_index=True)
     df["msp_inr_per_kg"] = df["msp_inr_per_quintal"] / 100.0
     df["is_synthetic"] = False
     df = df.sort_values(["crop_id", "year"]).reset_index(drop=True)
