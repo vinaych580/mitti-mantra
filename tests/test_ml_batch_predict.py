@@ -45,6 +45,12 @@ profit_range and yield_basis; the legacy forest is no longer consulted, so the
 adoption_share and grown_in_state. Risk is measured revenue variability where
 the district has a record. The ranking is checked against agronomy in
 tests/test_agronomic_acceptance.py rather than against these fixtures.
+
+Regenerated again on 2026-11-30 for the 2026-11-29 data refresh. No code
+changed: NASA POWER revised 30 provisional 2026 season rows. Two crops a
+district has no record of (Nagaon bajra, Patna groundnut, kharif) moved from
+just under the climate guard's 0.65 threshold to just over it, so their
+10%-of-formula cap lifted; elsewhere the median yield change is about 4%.
 """
 from __future__ import annotations
 
