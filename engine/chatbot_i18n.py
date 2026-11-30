@@ -386,6 +386,7 @@ REPLY: Dict[str, Dict[str, str]] = {
         ),
         "sug_mandi_onion": "एमपी सेहोर में प्याज का मंडी भाव",
         "mandi_recent": "हाल के मंडी भाव:\n",
+        "mandi_recent_any": "आपका ज़िला तय नहीं है, इसलिए ये अलग-अलग ज़िलों के सबसे नए भाव हैं:\n",
         "sug_forecast_of": "{crop} का मूल्य पूर्वानुमान",
         "sug_sell_time_of2": "{crop} बेचने का सही समय",
         "recommend_need_region": (
@@ -515,6 +516,7 @@ REPLY: Dict[str, Dict[str, str]] = {
         ),
         "sug_mandi_onion": "MP సెహోర్‌లో ఉల్లిపాయ మండీ ధర",
         "mandi_recent": "ఇటీవలి మండీ ధరలు:\n",
+        "mandi_recent_any": "మీ జిల్లా ఎంచుకోలేదు, కాబట్టి ఇవి వేర్వేరు జిల్లాల తాజా ధరలు:\n",
         "sug_forecast_of": "{crop} ధర అంచనా",
         "sug_sell_time_of2": "{crop} అమ్మడానికి సరైన సమయం",
         "recommend_need_region": (
@@ -645,6 +647,7 @@ REPLY: Dict[str, Dict[str, str]] = {
         ),
         "sug_mandi_onion": "MP ಸೆಹೋರ್‌ನಲ್ಲಿ ಈರುಳ್ಳಿ ಮಂಡಿ ಬೆಲೆ",
         "mandi_recent": "ಇತ್ತೀಚಿನ ಮಂಡಿ ಬೆಲೆಗಳು:\n",
+        "mandi_recent_any": "ನಿಮ್ಮ ಜಿಲ್ಲೆ ಆಯ್ಕೆಯಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ಇವು ಬೇರೆ ಬೇರೆ ಜಿಲ್ಲೆಗಳ ಇತ್ತೀಚಿನ ಬೆಲೆಗಳು:\n",
         "sug_forecast_of": "{crop} ಬೆಲೆ ಮುನ್ಸೂಚನೆ",
         "sug_sell_time_of2": "{crop} ಮಾರಾಟಕ್ಕೆ ಸೂಕ್ತ ಸಮಯ",
         "recommend_need_region": (

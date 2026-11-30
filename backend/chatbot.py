@@ -565,8 +565,21 @@ def _intent_mandi_price(crop: Optional[Dict[str, str]], region: Optional[str], l
                 ["Mandi price of onion in MP Sehore", "List regions"],
             )
         return T(lang, "mandi_not_found"), [T(lang, "sug_mandi_onion"), T(lang, "sug_list_regions")]
-    rows = rows[-6:]
-    lines = ["Recent mandi prices:\n"] if lang == "en" else [T(lang, "mandi_recent")]
+    # Newest by date, not file order: with no district the file's last rows were
+    # one district's 2023-24 prices, shown as "recent" with no word that they
+    # came from someone else's market.
+    by_date = lambda r: str(r.get("date") or r.get("month") or "")
+    rows = sorted(rows, key=by_date)
+    if region:
+        rows = rows[-6:]
+        lines = ["Recent mandi prices:\n"] if lang == "en" else [T(lang, "mandi_recent")]
+    else:
+        latest: Dict[str, Dict[str, str]] = {}
+        for r in rows:                       # each district's newest quote
+            latest[r.get("region_id", "")] = r
+        rows = sorted(latest.values(), key=by_date)[-6:]
+        lines = (["No district is set, so these are the latest prices from different districts:\n"]
+                 if lang == "en" else [T(lang, "mandi_recent_any")])
     for r in rows:
         lines.append(
             f"- **{_crop_label(r.get('crop_id',''))}** @ "

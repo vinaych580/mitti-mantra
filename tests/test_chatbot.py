@@ -265,3 +265,14 @@ def test_unusable_profile_numbers_fall_back():
     b, a = _recommend_amounts("which crop?", "telangana_medak", "kharif",
                               {"budget_per_acre": "lots", "area_acres": -1})
     assert b == _default_budget("telangana_medak", "kharif") and a == 3.0
+
+
+def test_prices_without_a_district_say_so_and_are_the_newest():
+    """With no district the chat showed one district's 2023-24 rows as 'recent'."""
+    from backend.chatbot import answer, _mandi
+    reply = answer("price of cotton", {})["reply"]
+    assert reply.startswith("No district is set")
+    newest = max(str(r.get("date") or r.get("month")) for r in _mandi() if r["crop_id"] == "cotton")
+    assert newest in reply
+    own = answer("price of cotton", {"region_id": "telangana_medak"})["reply"]
+    assert own.startswith("Recent mandi prices") and "Medak" in own
