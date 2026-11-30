@@ -547,26 +547,31 @@
     if (stored) sessionCtx = JSON.parse(stored) || {};
   } catch (_) { }
   try {
-    // Bootstrap region from unified Farm Profile, if present.
-    const mp = window.MM && MM.profile && MM.profile.get();
-    if (mp && mp.region_id && !sessionCtx.region_id) sessionCtx.region_id = mp.region_id;
     const r = localStorage.getItem("mm_region_id");
     if (r && !sessionCtx.region_id) sessionCtx.region_id = r;
   } catch (_) { }
   const persistCtx = () => { try { localStorage.setItem("mm_chat_ctx", JSON.stringify(sessionCtx)); } catch (_) { } };
-  // The region was only ever seeded once, so after switching farms (or
-  // plots) the assistant kept answering for the old one.
-  const syncRegionFromProfile = () => {
+  // The farm profile is the one source of district, season, area and budget:
+  // the chat used to send only the district, so "which crop?" answered with a
+  // different budget and area from the tools on the same screen.
+  const PROFILE_KEYS = ["region_id", "season", "area_acres", "budget_per_acre"];
+  const syncFromProfile = () => {
     try {
       const mp = window.MM && MM.profile && MM.profile.get();
-      if (mp && mp.region_id && mp.region_id !== sessionCtx.region_id) {
-        sessionCtx.region_id = mp.region_id;
-        persistCtx();
+      if (!mp) return;
+      let changed = false;
+      for (const k of PROFILE_KEYS) {
+        const v = mp[k];
+        const usable = typeof v === "number" ? v > 0 : !!v;
+        if (usable && v !== sessionCtx[k]) { sessionCtx[k] = v; changed = true; }
+        else if (!usable && k !== "region_id" && k in sessionCtx) { delete sessionCtx[k]; changed = true; }
       }
+      if (changed) persistCtx();
     } catch (_) { }
   };
-  document.addEventListener("mm:profile-changed", syncRegionFromProfile);
-  document.addEventListener("mm:plot-changed", syncRegionFromProfile);
+  syncFromProfile();
+  document.addEventListener("mm:profile-changed", syncFromProfile);
+  document.addEventListener("mm:plot-changed", syncFromProfile);
 
   // --------------- API ---------------
   // FIX (5.2): Mutex guard to prevent concurrent send() calls
