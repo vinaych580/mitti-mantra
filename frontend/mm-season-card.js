@@ -216,14 +216,31 @@
   function render() {
     var mySeq = ++seq;
     var plan = planNow();
-    if (!plan) { paint(emptyHtml()); return; }
+    if (!plan) { if (patchEmpty()) retranslate(); else paint(emptyHtml()); return; }
     calendarFor(plan).then(function (cal) {
       if (mySeq !== seq) return;
       paint(planHtml(plan, position(plan, cal)));
     });
   }
+  // dashboard.html paints the empty card before any script runs, and its lede
+  // is the page's LCP element. Rewriting the card would make a new lede node,
+  // and the LCP would move to after every deferred script. Keep the node: change
+  // only the title and the button.
+  function patchEmpty() {
+    var card = host.querySelector('.mm-season--empty');
+    var title = card && card.querySelector('.mm-season__title');
+    var actions = card && card.querySelector('.mm-season__actions');
+    if (!title || !actions || !card.querySelector('.mm-season__lede')) return false;
+    title.removeAttribute('data-i18n');
+    title.innerHTML = text('No season plan yet');
+    actions.innerHTML = '<a class="btn btn-primary" href="decide.html">' + text('Plan your season') + '</a>';
+    return true;
+  }
   function paint(html) {
     host.innerHTML = html;
+    retranslate();
+  }
+  function retranslate() {
     if (window.AgriSimI18n && lang() !== 'en') {
       painting = true;
       try { window.AgriSimI18n.retranslate(); } finally { painting = false; }

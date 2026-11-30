@@ -11,8 +11,10 @@
  *   - literal arguments of text('…'), t('…'), U.text('…'), U.t('…'),
  *     note('…') and status('…') in JS
  *
- * Usage: node scripts/ci/check_i18n.cjs [base-ref] [--all]
+ * Usage: node scripts/ci/check_i18n.cjs [base-ref] [--all] [--strict]
  *   --all checks every frontend file instead of only the changed ones.
+ *   --strict makes Kannada and Tamil gaps failures too (CI runs --all --strict:
+ *   scanning only changed files let 98 kn/ta gaps build up unseen).
  */
 'use strict';
 const { execFileSync } = require('node:child_process');
@@ -24,13 +26,14 @@ const args = process.argv.slice(2);
 const all = args.includes('--all');
 const base = args.find(a => !a.startsWith('--')) || process.env.BASE_REF || 'origin/master';
 const FRONT = 'frontend';
-const REQUIRED = ['hi', 'te'];
-const WARN = ['kn', 'ta'];
+const strict = args.includes('--strict');
+const REQUIRED = strict ? ['hi', 'te', 'kn', 'ta'] : ['hi', 'te'];
+const WARN = strict ? [] : ['kn', 'ta'];
 
 function catalogs() {
   const ctx = { window: {} };
   vm.createContext(ctx);
-  for (const lang of [...REQUIRED, ...WARN]) {
+  for (const lang of ['hi', 'te', 'kn', 'ta']) {
     vm.runInContext(fs.readFileSync(path.join(FRONT, 'i18n', lang + '.js'), 'utf8'), ctx);
   }
   return ctx.window.MM_I18N_CATALOG;
@@ -83,5 +86,5 @@ for (const file of files()) {
     else if (soft.length) { warnings++; console.warn(`warn ${soft.join(',')}  ${file}: ${JSON.stringify(s)}`); }
   }
 }
-console.log(`check_i18n: ${checked} strings checked, ${failures} missing in hi/te, ${warnings} warnings for kn/ta.`);
+console.log(`check_i18n: ${checked} strings checked, ${failures} missing in ${REQUIRED.join('/')}, ${warnings} warnings for kn/ta.`);
 process.exit(failures ? 1 : 0);

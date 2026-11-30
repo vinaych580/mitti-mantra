@@ -235,3 +235,44 @@ def test_unstated_budget_is_the_regions_typical_cost():
     reply = answer("what should I grow in medak this kharif", {})["reply"]
     typical = round(P.typical_budget_per_acre("telangana_medak", "kharif"))
     assert f"₹{typical:,}/acre" in reply
+
+
+@pytest.mark.parametrize("text, budget, area", [
+    ("recommend crop, I can spend 20000 per acre", 20000.0, None),   # was 20,000 acres
+    ("which crop for 3 acres at 18000/acre", 18000.0, 3.0),
+    ("what to sow in kharif 2026", None, None),                       # was a Rs 2,026 budget
+])
+def test_rates_and_years_are_not_misread(text, budget, area):
+    from backend.chatbot import _recommend_amounts
+    ctx = {"budget_per_acre": 25000, "area_acres": 2.5}
+    b, a = _recommend_amounts(text, "telangana_medak", "kharif", ctx)
+    assert b == (budget if budget is not None else 25000.0)
+    assert a == (area if area is not None else 2.5)
+
+
+def test_chat_uses_the_farm_profile_and_its_link_agrees():
+    """The chat answered with a different budget from the tools on the same page."""
+    from backend.chatbot import answer
+    res = answer("which crop should I grow?", {"region_id": "telangana_medak", "season": "kharif",
+                                               "budget_per_acre": 25000, "area_acres": 2})
+    assert "₹25,000/acre" in res["reply"] and "2.0 acres" in res["reply"]
+    href = res["actions"][0]["href"]
+    assert "budget_per_acre=25000" in href and "area_acres=2" in href
+
+
+def test_unusable_profile_numbers_fall_back():
+    from backend.chatbot import _recommend_amounts, _default_budget
+    b, a = _recommend_amounts("which crop?", "telangana_medak", "kharif",
+                              {"budget_per_acre": "lots", "area_acres": -1})
+    assert b == _default_budget("telangana_medak", "kharif") and a == 3.0
+
+
+def test_prices_without_a_district_say_so_and_are_the_newest():
+    """With no district the chat showed one district's 2023-24 rows as 'recent'."""
+    from backend.chatbot import answer, _mandi
+    reply = answer("price of cotton", {})["reply"]
+    assert reply.startswith("No district is set")
+    newest = max(str(r.get("date") or r.get("month")) for r in _mandi() if r["crop_id"] == "cotton")
+    assert newest in reply
+    own = answer("price of cotton", {"region_id": "telangana_medak"})["reply"]
+    assert own.startswith("Recent mandi prices") and "Medak" in own

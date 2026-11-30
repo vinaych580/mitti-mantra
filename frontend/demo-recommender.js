@@ -259,7 +259,7 @@
       const typical = await window.MM.defaultBudget(regionSel.value, seasonSel.value);
       if (!budgetTyped) budgetInp.value = typical;
       if (hintEl) {
-        hintEl.innerHTML = `<span>Typical cost here</span>: ${esc(inr(typical))}/acre`;
+        hintEl.innerHTML = `<span>Typical cost this season</span>: ${esc(inr(typical))}/acre`;
         retranslate();
       }
     } catch (_) { /* offline: keep the field as it is */ }

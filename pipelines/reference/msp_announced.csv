@@ -1,0 +1,26 @@
+# CCEA MSP announcements newer than the India Data Portal mirror (Rs per quintal).
+# year = start of the marketing year, as in msp_prices.csv (kharif 2026 = KMS 2026-27,
+# rabi 2027 = RMS 2027-28). Only crops whose figure was printed in the announcement.
+# Kharif 2026-27: CCEA 13 May 2026 (DD News). Rabi 2027-28: CCEA 30 Sep 2026 (DD News).
+# Rabi 2026-27: CCEA Oct 2025, as restated beside the 2027-28 figures (Kalkine, 1 Oct 2026);
+# each 2027-28 increase DD News gives matches it.
+crop_id,year,season,msp_inr_per_quintal,msp_variety,announcement
+arhar,2026,kharif,8450,Arhar(Tur),CCEA 2026-05-13 KMS 2026-27
+bajra,2026,kharif,2900,Bajra,CCEA 2026-05-13 KMS 2026-27
+cotton,2026,kharif,8267,Cotton - Medium Staple,CCEA 2026-05-13 KMS 2026-27
+groundnut,2026,kharif,7517,Groundnut In Shell,CCEA 2026-05-13 KMS 2026-27
+maize,2026,kharif,2410,Maize,CCEA 2026-05-13 KMS 2026-27
+moong,2026,kharif,8780,Moong,CCEA 2026-05-13 KMS 2026-27
+ragi,2026,kharif,5205,Ragi,CCEA 2026-05-13 KMS 2026-27
+rice,2026,kharif,2441,Paddy - Common,CCEA 2026-05-13 KMS 2026-27
+soybean,2026,kharif,5708,Soyabean - Yellow,CCEA 2026-05-13 KMS 2026-27
+sunflower,2026,kharif,8343,Sunflower Seed,CCEA 2026-05-13 KMS 2026-27
+urad,2026,kharif,8200,Urad,CCEA 2026-05-13 KMS 2026-27
+barley,2026,rabi,2150,Barley,CCEA 2025-10 RMS 2026-27
+mustard,2026,rabi,6200,Rapeseed/Mustard,CCEA 2025-10 RMS 2026-27
+pulses,2026,rabi,5875,Gram,CCEA 2025-10 RMS 2026-27
+wheat,2026,rabi,2585,Wheat,CCEA 2025-10 RMS 2026-27
+barley,2027,rabi,2286,Barley,CCEA 2026-09-30 RMS 2027-28
+mustard,2027,rabi,6613,Rapeseed/Mustard,CCEA 2026-09-30 RMS 2027-28
+pulses,2027,rabi,5958,Gram,CCEA 2026-09-30 RMS 2027-28
+wheat,2027,rabi,2610,Wheat,CCEA 2026-09-30 RMS 2027-28

@@ -614,7 +614,7 @@
       </div>
       <div class="mkt-card__body">
         <div class="mkt-card__head">
-          <h3>${esc(l.name)}<small>${esc(l.variety || '')}</small></h3>
+          <h2>${esc(l.name)}<small>${esc(l.variety || '')}</small></h2>
           <span class="mkt-card__grade">${esc(l.grade)}</span>
         </div>
         <div class="mkt-card__price">${inr(l.pricePerUnit)}<small>/ ${esc(l.unit)}</small>${l.priceNegotiable ? '<span class="mkt-card__nego">Negotiable</span>' : ''}</div>

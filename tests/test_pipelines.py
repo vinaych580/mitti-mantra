@@ -236,13 +236,31 @@ def test_msp_stage_uses_fallback_names_and_sugarcane_frp(tmp_path):
     write_fetch_meta(raw, resource="fixture")
     df = msp.stage(raw / "m.csv", tmp_path / "out.parquet")
     cot = df[df.crop_id == "cotton"].set_index("year")
-    assert list(cot.index) == [2020, 2021]  # one row per year, preferred name wins 2021
+    assert list(cot.index) == [2020, 2021, 2026]  # one row per year, preferred name wins 2021;
+    # 2026 comes from pipelines/reference/msp_announced.csv
     assert cot.loc[2021, "msp_variety"] == "Cotton - Medium Staple"
     assert df[(df.crop_id == "rice") & (df.year == 2025)].iloc[0].msp_inr_per_kg == pytest.approx(23.69)
     cane = df[df.crop_id == "sugarcane"].set_index("year")
     assert cane.loc[2017, "season"] == "annual" and cane.loc[2017, "msp_variety"] == "Sugarcane"
     assert cane.loc[2025, "msp_variety"] == "FRP"  # filled from the reference table
     assert "paddy_basmati" not in set(df.crop_id)  # no MSP exists for basmati
+
+
+def test_msp_announcements_fill_years_the_portal_lacks(tmp_path):
+    """The portal mirror lagged CCEA by a kharif and two rabi seasons (Nov 2026)."""
+    raw = tmp_path / "msp"
+    raw.mkdir()
+    pd.DataFrame([
+        {"year": "2025-2026", "crop": "Wheat", "season": "Rabi", "min_support_price": 2425},
+        {"year": "2026-2027", "crop": "Wheat", "season": "Rabi", "min_support_price": 9999},
+    ]).to_csv(raw / "m.csv", index=False)
+    write_fetch_meta(raw, resource="fixture")
+    df = msp.stage(raw / "m.csv", tmp_path / "out.parquet")
+    wheat = df[df.crop_id == "wheat"].set_index("year")
+    assert wheat.loc[2026, "msp_inr_per_quintal"] == 9999  # the portal wins a year it has
+    assert wheat.loc[2027, "msp_inr_per_quintal"] == 2610  # RMS 2027-28, from the reference
+    rice = df[(df.crop_id == "rice") & (df.year == 2026)].iloc[0]
+    assert rice.msp_inr_per_quintal == 2441 and "reference" in rice.source
 
 
 def test_irrigation_stage_sums_seasons_into_years(tmp_path):

@@ -228,9 +228,9 @@
   .mm-farm-bar[data-mode="edit"] .mm-farm-bar__text,
   .mm-farm-bar[data-mode="edit"] .mm-farm-bar__edit{display:none;}
   .mm-farm-bar__field{display:flex;flex-direction:column;gap:2px;min-width:130px;}
-  .mm-farm-bar__field small{font-size:.65rem;color:var(--ink-soft);font-weight:600;text-transform:uppercase;letter-spacing:.08em;}
-  .mm-farm-bar select,.mm-farm-bar input{border:1.5px solid rgba(29,26,21,.1);background:var(--bg);color:var(--ink);
-    border-radius:8px;padding:6px 8px;font-size:13px;font-family:inherit;min-width:120px;}
+  .mm-farm-bar__field small{font-size:var(--fs-3xs);color:var(--ink-soft);font-weight:600;text-transform:uppercase;letter-spacing:.08em;}
+  .mm-farm-bar select,.mm-farm-bar input{border:1.5px solid var(--border-strong);background:var(--bg);color:var(--ink);
+    border-radius:var(--r-sm);padding:6px 8px;font-size:var(--fs-2xs);font-family:inherit;min-width:120px;}
   .mm-farm-bar__edit,.mm-farm-bar__cancel{margin-left:auto;background:transparent;color:var(--brand-deep);
     border:1.5px solid color-mix(in srgb, var(--brand) 35%, transparent);border-radius:999px;
     padding:6px 14px;font-weight:600;font-size:12.5px;cursor:pointer;}
@@ -253,7 +253,7 @@
     .mm-farm-bar__field{min-width:0;flex:1 1 calc(50% - 4px);}
     .mm-farm-bar select,.mm-farm-bar input{min-width:0;width:100%;}
     .mm-farm-bar__hint{display:none;}
-    .mm-farm-bar__cancel,.mm-farm-bar__save{flex:1 1 calc(50% - 4px);font-size:14px;margin-left:0;}
+    .mm-farm-bar__cancel,.mm-farm-bar__save{flex:1 1 calc(50% - 4px);font-size:var(--fs-xs);margin-left:0;}
     /* Label on its own line, then the farm in full, then the actions -- beside
        the label the summary was squeezed into four ragged lines. */
     .mm-farm-bar__summary{flex:1 1 100%;gap:8px;}
@@ -278,7 +278,7 @@
 
   /* ---- Toast ---- */
   .mm-toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);
-    background:var(--brand-deep);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;
+    background:var(--brand-deep);color:#fff;padding:10px 16px;border-radius:999px;font-size:var(--fs-2xs);
     box-shadow:0 8px 24px rgba(29,26,21,.25);z-index:10000;opacity:0;transition:opacity .25s, transform .25s;
     font-family:var(--font-body, 'Inter', system-ui, sans-serif);}
   .mm-toast.show{opacity:1;transform:translateX(-50%) translateY(-4px);}
@@ -611,11 +611,22 @@
         return;
       }
       const set = hasFarm();
-      if (set) textEl.innerHTML = summaryText(); else textEl.textContent = "Not set up yet";
+      if (set) textEl.innerHTML = summaryText(); else textEl.textContent = emptyText();
       textEl.classList.toggle("is-empty", !set);
       editBtn.textContent = set ? "Change" : "Set up my farm";
       retranslateIfNeeded();
     }
+    // textEl is data-no-translate (district names must stay as they are), so
+    // the page pass never translated "Not set up yet": hi/te/kn/ta showed it in
+    // English. Translate it here, and again on a switch. No retranslate() call
+    // in the listener: that re-announces mm:lang-changed.
+    function emptyText() {
+      try { return window.AgriSimI18n ? window.AgriSimI18n.t("Not set up yet") : "Not set up yet"; }
+      catch (_) { return "Not set up yet"; }
+    }
+    document.addEventListener("mm:lang-changed", () => {
+      if (textEl.classList.contains("is-empty")) textEl.textContent = emptyText();
+    });
     editBtn.addEventListener("click", () => setMode("edit"));
     bar.querySelector(".mm-farm-bar__cancel").addEventListener("click", () => { setMode("summary"); editBtn.focus(); });
     bar.addEventListener("keydown", (e) => {

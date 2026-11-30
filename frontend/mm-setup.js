@@ -26,7 +26,7 @@
      the original <select> is left exactly as it was.
 
    Typical-cost helper: MMSetup.typicalCost(budgetInput, getRegion, getSeason)
-   adds the "Typical cost here: ₹…/acre" line under a budget field, the same
+   adds the "Typical cost this season: ₹…/acre" line under a budget field, the same
    figure decide.js and the landing page already show (MM.defaultBudget,
    /api/budget-default, dataset/crop_parameters.csv).
    ========================================================= */
@@ -407,7 +407,7 @@
       if (!region || !season) { hint.textContent = ''; return; }
       window.MM.defaultBudget(region, season).then(function (v) {
         if (!(v > 0)) { hint.textContent = ''; return; }
-        hint.innerHTML = text('Typical cost here') + ': ' + NUM('₹' + Math.round(v).toLocaleString('en-IN') + '/acre');
+        hint.innerHTML = text('Typical cost this season') + ': ' + NUM('₹' + Math.round(v).toLocaleString('en-IN') + '/acre');
         retranslate();
       }).catch(function () { hint.textContent = ''; });
     };

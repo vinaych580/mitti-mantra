@@ -503,3 +503,22 @@ wheat,Wheat,2022,rabi,2015,20.15,Wheat,CACP Minimum Support Prices via India Dat
 wheat,Wheat,2023,rabi,2125,21.25,Wheat,CACP Minimum Support Prices via India Data Portal,false
 wheat,Wheat,2024,rabi,2275,22.75,Wheat,CACP Minimum Support Prices via India Data Portal,false
 wheat,Wheat,2025,rabi,2425,24.25,Wheat,CACP Minimum Support Prices via India Data Portal,false
+arhar,Pigeon Pea (Arhar/Tur),2026,kharif,8450,84.50,Arhar(Tur),CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+bajra,Pearl Millet (Bajra),2026,kharif,2900,29.00,Bajra,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+cotton,Cotton,2026,kharif,8267,82.67,Cotton - Medium Staple,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+groundnut,Groundnut,2026,kharif,7517,75.17,Groundnut In Shell,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+maize,Maize,2026,kharif,2410,24.10,Maize,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+moong,Green Gram (Moong),2026,kharif,8780,87.80,Moong,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+ragi,Finger Millet (Ragi),2026,kharif,5205,52.05,Ragi,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+rice,Rice (Paddy),2026,kharif,2441,24.41,Paddy - Common,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+soybean,Soybean,2026,kharif,5708,57.08,Soyabean - Yellow,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+sunflower,Sunflower,2026,kharif,8343,83.43,Sunflower Seed,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+urad,Black Gram (Urad),2026,kharif,8200,82.00,Urad,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+barley,Barley,2026,rabi,2150,21.50,Barley,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+mustard,Mustard (Sarson),2026,rabi,6200,62.00,Rapeseed/Mustard,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+pulses,Pulses (Chickpea/Tur),2026,rabi,5875,58.75,Gram,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+wheat,Wheat,2026,rabi,2585,25.85,Wheat,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+barley,Barley,2027,rabi,2286,22.86,Barley,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+mustard,Mustard (Sarson),2027,rabi,6613,66.13,Rapeseed/Mustard,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+pulses,Pulses (Chickpea/Tur),2027,rabi,5958,59.58,Gram,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+wheat,Wheat,2027,rabi,2610,26.10,Wheat,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false

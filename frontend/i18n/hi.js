@@ -636,7 +636,7 @@
   "Yield and weather history for 22 of 30 regions were random numbers.": "30 में से 22 इलाक़ों का उपज और मौसम इतिहास बेतरतीब संख्याएं था।",
   "Replaced with public records: district yields (DES), mandi prices (Agmarknet) and weather (NASA POWER). A validation gate rejects synthetic rows.": "सार्वजनिक रिकॉर्ड से बदला गया: ज़िले की उपज (DES), मंडी भाव (Agmarknet) और मौसम (NASA POWER)। एक जाँच चरण कृत्रिम पंक्तियों को रोकता है।",
   "The default budget was below the cost of growing most major crops.": "पहले से भरा बजट ज़्यादातर बड़ी फ़सलों की लागत से कम था।",
-  "The default is now the typical cost for the district and season.": "अब पहले से भरा बजट ज़िले और मौसम की सामान्य लागत है।",
+  "The default is now the typical cost of the season's crops.": "अब पहले से भरा बजट इस मौसम की फ़सलों की सामान्य लागत है।",
   "Price forecasts ran from data a year old and were marked high confidence.": "भाव पूर्वानुमान साल भर पुराने डेटा से चलते थे और उन पर ऊँचा भरोसा लिखा होता था।",
   "Forecasts say how old their data is, and confidence is capped at low when it is stale.": "पूर्वानुमान बताते हैं कि उनका डेटा कितना पुराना है, और पुराना होने पर भरोसा कम ही रखा जाता है।",
   "No security headers on any response.": "किसी भी जवाब में सुरक्षा हेडर नहीं थे।",
@@ -647,7 +647,7 @@
   "It now shows the answer that every option loses money.": "अब यह जवाब दिखाता है कि हर विकल्प में घाटा है।",
   "Sample tractor listings carried realistic mobile numbers, and the booking screen said to call them.": "नमूना ट्रैक्टर लिस्टिंग में असली जैसे मोबाइल नंबर थे, और बुकिंग स्क्रीन उन्हें कॉल करने को कहती थी।",
   "Sample listings show no phone number, and a sample booking says that nothing was booked.": "नमूना लिस्टिंग में अब कोई फ़ोन नंबर नहीं दिखता, और नमूना बुकिंग बताती है कि कुछ भी बुक नहीं हुआ।",
-  "Still open: Kannada and Tamil lack some newer strings, and crop costs are on a 2021 basis while prices are from 2025–26, which flatters every return a little. The full register and the notes for each phase are in the repository.": "अभी बाक़ी: कन्नड़ और तमिल में कुछ नए वाक्य नहीं हैं, और फ़सल लागत 2021 के आधार पर है जबकि भाव 2025–26 के हैं, जिससे हर रिटर्न थोड़ा बेहतर दिखता है। पूरी सूची और हर चरण के नोट रिपॉज़िटरी में हैं।",
+  "Still open: crop costs are on a 2021 basis while prices are from 2025–26, which flatters every return a little. The full register and the notes for each phase are in the repository.": "अभी बाक़ी: फ़सल लागत 2021 के आधार पर है जबकि भाव 2025–26 के हैं, जिससे हर रिटर्न थोड़ा बेहतर दिखता है। पूरी सूची और हर चरण के नोट रिपॉज़िटरी में हैं।",
   "Mitti Mantra has no accounts. Everything you save stays on this phone, in this browser. Back it up to keep it safe, or to move it to a new phone.": "मिट्टी मंत्र में कोई खाता नहीं होता। आप जो भी सहेजते हैं, वह इसी फ़ोन के इसी ब्राउज़र में रहता है। इसे सुरक्षित रखने या नए फ़ोन में ले जाने के लिए बैकअप लें।",
   "Saved on this phone": "इस फ़ोन पर सहेजा गया",
   "Nothing saved yet. Set up your farm on the dashboard and it will appear here.": "अभी कुछ भी सहेजा नहीं गया है। डैशबोर्ड पर अपना खेत सेट करें, वह यहां दिखेगा।",
@@ -871,7 +871,7 @@ Object.assign(window.MM_I18N_CATALOG.hi, {
 // Season planner, Phase 0 additions.
 Object.assign(window.MM_I18N_CATALOG.hi, {
   "Tap a microphone to speak a value in the page language. Review spoken values before applying them. Voice may need an internet connection.": "पेज की भाषा में मान बोलने के लिए माइक्रोफ़ोन दबाएँ। लागू करने से पहले बोले गए मान जाँच लें। आवाज़ के लिए इंटरनेट की ज़रूरत हो सकती है।",
-  "Typical cost here": "यहाँ की सामान्य लागत",
+  "Typical cost this season": "इस मौसम की सामान्य लागत",
   "All states": "सभी राज्य",
   "District records:": "ज़िले के रिकॉर्ड:",
   "Yields": "उपज",
@@ -1061,4 +1061,9 @@ Object.assign(window.MM_I18N_CATALOG.hi, {
   "Must be sold within days of harvest; holding is not an option.": "कटाई के कुछ ही दिनों में बेचना होता है; रोककर रखना संभव नहीं।",
   "Keeps without cold storage:": "कोल्ड स्टोरेज के बिना टिकता है:",
   "Longer holds are not shown: the price forecast says nothing about produce that has spoiled.": "इससे लंबे समय तक रोकने के विकल्प नहीं दिखाए गए: खराब हो चुकी उपज के दाम का अनुमान नहीं होता।",
+});
+// Data dates (final pass, 2026-11-30)
+Object.assign(window.MM_I18N_CATALOG.hi, {
+  "Scheme details as of": "योजना की जानकारी इस तारीख तक की है:",
+  "Check the official site before you apply.": "आवेदन से पहले आधिकारिक साइट देख लें।",
 });

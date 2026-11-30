@@ -274,19 +274,19 @@
 
         <!-- REGIONAL TELEMETRY INSIGHTS -->
         <div id="regionalTelemetry" class="telemetry-box" style="display: none;">
-          <h3 class="telemetry-box__title">
+          <h2 class="telemetry-box__title">
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round"
                 d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z">
               </path>
             </svg>
             <span>Agri-Telemetry Insights &mdash; <span id="telemetryRegionName">...</span></span>
-          </h3>
+          </h2>
           <div class="telemetry-grid">
 
             <!-- Weather Card -->
             <div class="telemetry-card">
-              <h4 class="telemetry-card__title">⛅ Weather</h4>
+              <h3 class="telemetry-card__title">⛅ Weather</h3>
               <div id="telemetryWeatherBody">
                 <div class="skeleton skeleton--line"></div>
                 <div class="skeleton skeleton--line skeleton--short"></div>
@@ -295,7 +295,7 @@
 
             <!-- Soil Card -->
             <div class="telemetry-card">
-              <h4 class="telemetry-card__title">🌱 Soil Properties</h4>
+              <h3 class="telemetry-card__title">🌱 Soil Properties</h3>
               <div id="telemetrySoilBody">
                 <div class="skeleton skeleton--line"></div>
                 <div class="skeleton skeleton--line skeleton--short"></div>
@@ -304,7 +304,7 @@
 
             <!-- Market Card -->
             <div class="telemetry-card">
-              <h4 class="telemetry-card__title">📈 Mandi Prices</h4>
+              <h3 class="telemetry-card__title">📈 Mandi Prices</h3>
               <div id="telemetryMarketBody">
                 <div class="skeleton skeleton--line"></div>
                 <div class="skeleton skeleton--line skeleton--short"></div>
@@ -313,7 +313,7 @@
 
             <!-- Satellite Card -->
             <div class="telemetry-card">
-              <h4 class="telemetry-card__title">🛰️ Satellite Insights</h4>
+              <h3 class="telemetry-card__title">🛰️ Satellite Insights</h3>
               <div id="telemetrySatelliteBody">
                 <div class="skeleton skeleton--line"></div>
                 <div class="skeleton skeleton--line skeleton--short"></div>
@@ -337,8 +337,19 @@
               <p>The six things that matter most, before you sow and through the week — no jargon, no digging through tools.</p>
             </div>
           </div>
+          <!-- Painted before any script runs: the lede is the page's LCP element, and
+               deferred scripts wait for the whole bundle (~280 KB) on a slow line.
+               Same markup as emptyHtml() in mm-season-card.js, whose patchEmpty()
+               keeps this lede node, so the LCP stays at first paint. The title
+               stays neutral: a farmer with a saved plan sees this until the
+               script paints the plan. -->
           <div class="mm-season-card" data-season-card>
-            <p><a class="btn btn-primary" href="season.html" data-i18n>My season</a> <a class="btn btn-ghost" href="decide.html" data-i18n>Plan your season</a></p>
+            <div class="mm-season mm-season--empty">
+              <p class="mm-season__eyebrow" data-i18n>My season</p>
+              <h3 class="mm-season__title" data-i18n>Plan your season</h3>
+              <p class="mm-season__lede" data-i18n>Compare crops for your field and save the one you choose. This card then follows it from sowing to sale.</p>
+              <div class="mm-season__actions"><a class="btn btn-primary" href="season.html" data-i18n>Open My season</a></div>
+            </div>
           </div>
           <div class="output" data-out="home"></div>
         </section>
@@ -820,7 +831,7 @@
                   </path>
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
                 </svg>
-                <h4 style="font-weight: 600; color: var(--ink); margin-bottom: 6px;">Click or Drag Leaf Photo Here</h4>
+                <p style="font-family: var(--font-display); font-size: 1rem; line-height: 1.08; font-weight: 600; color: var(--ink); margin-bottom: 6px;">Click or Drag Leaf Photo Here</p>
                 <p style="font-size: var(--fs-2xs); color: var(--ink-soft);">Supports JPEG, PNG. Resized to 224x224
                   client-side.</p>
               </div>

@@ -246,9 +246,15 @@ _NUM_RE = re.compile(r"(\d[\d,]*\.?\d*)")
 # means, instead of trusting sentence position. Checked in this order
 # (area, profit, then budget/cost) so a number tagged by an earlier rule
 # isn't re-claimed by a later, broader one (e.g. "cost" inside "budget").
-_AREA_KW = re.compile(r"\bacres?\b|\bhectares?\b", re.I)
+# "per acre" / "/acre" / "an acre" name a rate, not the farm size: "spend 20000
+# per acre" was read as 20,000 acres. Those forms count as budget words instead.
+_AREA_KW = re.compile(r"(?<!per )(?<!/)(?<!an )(?<!each )\bacres?\b|\bhectares?\b", re.I)
 _PROFIT_KW = re.compile(r"\bprofit\b", re.I)
-_BUDGET_KW = re.compile(r"\bbudget\b|\bcost\b|₹|\brs\.?\b|\brupees?\b", re.I)
+_BUDGET_KW = re.compile(r"\bbudget\b|\bcost\b|₹|\brs\.?\b|\brupees?\b|\bper acre\b|/acre\b|"
+                        r"\bspend\b|\binvest\b", re.I)
+# A bare four-digit year ("kharif 2026") is a date, not an amount. Only untagged
+# numbers are dropped, so "₹2026 budget" is still a budget.
+_YEAR_RE = re.compile(r"(19|20)\d\d")
 _WINDOW = 18  # chars of context scanned on either side of a number
 
 
@@ -349,9 +355,15 @@ def _extract_amounts(text: str) -> Tuple[Dict[str, float], List[float]]:
     tagged_values = set(tagged.values())
     leftover: List[float] = []
     consumed = {v: False for v in tagged_values}
-    for n in _find_numbers(text):
+    for m in _NUM_RE.finditer(text):
+        try:
+            n = float(m.group(1).replace(",", ""))
+        except ValueError:
+            continue
         if n in consumed and not consumed[n]:
             consumed[n] = True
+            continue
+        if _YEAR_RE.fullmatch(m.group(1)):
             continue
         leftover.append(n)
     return tagged, leftover
@@ -553,8 +565,21 @@ def _intent_mandi_price(crop: Optional[Dict[str, str]], region: Optional[str], l
                 ["Mandi price of onion in MP Sehore", "List regions"],
             )
         return T(lang, "mandi_not_found"), [T(lang, "sug_mandi_onion"), T(lang, "sug_list_regions")]
-    rows = rows[-6:]
-    lines = ["Recent mandi prices:\n"] if lang == "en" else [T(lang, "mandi_recent")]
+    # Newest by date, not file order: with no district the file's last rows were
+    # one district's 2023-24 prices, shown as "recent" with no word that they
+    # came from someone else's market.
+    by_date = lambda r: str(r.get("date") or r.get("month") or "")
+    rows = sorted(rows, key=by_date)
+    if region:
+        rows = rows[-6:]
+        lines = ["Recent mandi prices:\n"] if lang == "en" else [T(lang, "mandi_recent")]
+    else:
+        latest: Dict[str, Dict[str, str]] = {}
+        for r in rows:                       # each district's newest quote
+            latest[r.get("region_id", "")] = r
+        rows = sorted(latest.values(), key=by_date)[-6:]
+        lines = (["No district is set, so these are the latest prices from different districts:\n"]
+                 if lang == "en" else [T(lang, "mandi_recent_any")])
     for r in rows:
         lines.append(
             f"- **{_crop_label(r.get('crop_id',''))}** @ "
@@ -572,7 +597,36 @@ def _intent_mandi_price(crop: Optional[Dict[str, str]], region: Optional[str], l
     return "\n".join(lines), tips
 
 
-def _intent_recommend(region: Optional[str], season: Optional[str], text: str, lang: str) -> Reply:
+def _context_number(context: Optional[Dict[str, Any]], key: str, sane) -> Optional[float]:
+    """A number from the farm profile the page sent, if it is usable."""
+    try:
+        v = float((context or {}).get(key))
+    except (TypeError, ValueError):
+        return None
+    return v if v == v and sane(v) else None
+
+
+def _recommend_amounts(text: str, region: Optional[str], season: str,
+                       context: Optional[Dict[str, Any]] = None) -> Tuple[float, float]:
+    """Budget per acre and area for a recommendation: what the message says, then
+    the farm profile the page sent, then the district's typical cost (N-7) and 3
+    acres. The reply and its dashboard link both read from here, so they agree."""
+    tagged, leftover = _extract_amounts(text)
+    budget = tagged.get("budget")
+    area = tagged.get("area")
+    if budget is None and leftover:
+        budget = leftover.pop(0)
+    if area is None and leftover:
+        area = leftover.pop(0)
+    if budget is None:
+        budget = _context_number(context, "budget_per_acre", _sane_budget) or _default_budget(region, season)
+    if area is None:
+        area = _context_number(context, "area_acres", _sane_area) or 3.0
+    return budget, area
+
+
+def _intent_recommend(region: Optional[str], season: Optional[str], text: str, lang: str,
+                      context: Optional[Dict[str, Any]] = None) -> Reply:
     if not region:
         if lang == "en":
             return (
@@ -589,16 +643,7 @@ def _intent_recommend(region: Optional[str], season: Optional[str], text: str, l
     # H-7 fix: bind budget/area to nearby keywords instead of trusting
     # sentence position; fall back to positional order only for whichever
     # one wasn't tagged.
-    tagged, leftover = _extract_amounts(text)
-    budget = tagged.get("budget")
-    area = tagged.get("area")
-    if budget is None:
-        # Unstated budget: what crops typically cost here this season, as the
-        # dashboard and season planner default to (N-7). The old flat Rs 15,000 sat
-        # below rice and cotton, so the chat ranked them underfunded.
-        budget = leftover.pop(0) if leftover else _default_budget(region, season)
-    if area is None:
-        area = leftover.pop(0) if leftover else 3.0
+    budget, area = _recommend_amounts(text, region, season, context)
     if not _sane_budget(budget) or not _sane_area(area):
         msg = (
             f"That budget/area doesn't look right ({_fmt_inr(budget)} budget, {area} acres). "
@@ -1349,12 +1394,12 @@ def _default_budget(region: Optional[str], season: str) -> float:
 
 
 def _build_actions(intent: str, crop: Optional[Dict[str, str]], region: Optional[str],
-                   season: Optional[str], nums: List[float]) -> List[Dict[str, str]]:
+                   season: Optional[str], nums: List[float], text: str = "",
+                   context: Optional[Dict[str, Any]] = None) -> List[Dict[str, str]]:
     """Build deep-link buttons into the dashboard for the given intent."""
     acts: List[Dict[str, str]] = []
     if intent == "recommend":
-        budget = nums[0] if nums else _default_budget(region, season if season in _VALID_SEASONS else "kharif")
-        area = nums[1] if len(nums) > 1 else 3
+        budget, area = _recommend_amounts(text, region, season if season in _VALID_SEASONS else "kharif", context)
         acts.append(_action(
             "Open in dashboard →",
             _dashboard_link("recommend", region_id=region,
@@ -1431,7 +1476,7 @@ def answer(message: str, context: Optional[Dict[str, Any]] = None) -> Dict[str, 
         if region: new_ctx["region_id"] = region
         if crop:   new_ctx["crop_id"] = crop["crop_id"]
         if season: new_ctx["season"] = season
-        actions = _build_actions(intent, crop, region, season, nums or []) if intent else []
+        actions = _build_actions(intent, crop, region, season, nums or [], text, context) if intent else []
         return {"reply": reply, "suggestions": sug, "actions": actions, "context": new_ctx}
 
     if unknown_slash:
@@ -1601,7 +1646,7 @@ def answer(message: str, context: Optional[Dict[str, Any]] = None) -> Dict[str, 
     # "growing" or "planting" (a very natural way to phrase this) missed the
     # gate entirely and fell through to the generic fallback reply.
     if _matches("recommend", text, r"\brecommend(ation)?s?\b|\bwhich crops?\b|\bbest crops?\b|\bwhat (should|to) (i )?(grow(ing)?|plant(ing)?|sow(ing)?)\b|\bsuggest(ion)?s?\b.*\b(crops?|grow(ing)?|plant(ing)?|sow(ing)?)\b|\b(crops?|grow(ing)?|plant(ing)?|sow(ing)?)\b.*\bsuggest(ion)?s?\b"):
-        reply, sug = _intent_recommend(region, season, text, lang)
+        reply, sug = _intent_recommend(region, season, text, lang, context)
         return _pack(reply, sug, "recommend", region=region, season=season, nums=nums)
 
     # Rotation planning

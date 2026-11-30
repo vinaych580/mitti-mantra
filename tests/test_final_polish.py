@@ -1,4 +1,5 @@
 """Regression tests for the pre-presentation polish pass (2026-11-27)."""
+import pytest
 from backend.chatbot import _fmt_inr, answer
 from engine.intelligence_layer import explain_crop_recommendation
 
@@ -79,3 +80,21 @@ def test_healthy_leaf_is_not_severe():
     r = TestClient(app).post("/api/disease/predict", json=body).json()
     if "healthy" in r["disease"].lower():
         assert r["severity"] == "healthy"
+
+
+@pytest.mark.parametrize("page", ["index.html", "gyan-seva.html"])
+def test_footer_counts_match_the_data(page):
+    """The footer's counts are typed in; they must follow the data they link to."""
+    import csv, re
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    html = (root / "frontend" / page).read_text(encoding="utf-8")
+    rows = lambda f: sum(1 for _ in csv.DictReader((root / "dataset" / f).open(encoding="utf-8")))
+    regions = {r["region_id"] for r in csv.DictReader((root / "dataset" / "soil.csv").open(encoding="utf-8"))}
+    assert f'>{rows("crop_parameters.csv")} crops<' in html
+    assert f'>{len(regions)} districts with full plans<' in html
+    assert f'>{rows("government_schemes.csv")} govt. schemes<' in html
+    from utils import store
+    if store.available():
+        n = len(list(store.districts()))
+        assert re.search(rf">{n} districts on record<", html), n

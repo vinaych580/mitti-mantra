@@ -68,7 +68,7 @@
     try {
       const typical = await window.MM.defaultBudget($('#region').value, $('#season').value);
       if (!budgetTyped) $('#budget').value = typical;
-      $('#budgetHint').innerHTML = `${U.text('Typical cost here')}: ${U.esc(U.money(typical))}/acre`;
+      $('#budgetHint').innerHTML = `${U.text('Typical cost this season')}: ${U.esc(U.money(typical))}/acre`;
     } catch (_) {
       if (!$('#budget').value) $('#budget').value = 20000;
       $('#budgetHint').textContent = '';

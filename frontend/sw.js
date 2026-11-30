@@ -50,7 +50,7 @@
 // opening the marketplace); they are cached the first time they are shown.
 // v91: Chart.js loads async on the dashboard, so a slow CDN fetch no longer
 // holds back every page script (the page painted bare, then jumped).
-const VERSION = 'mittimantra-v94';
+const VERSION = 'mittimantra-v95';
 const CORE = [
   './',
   './index.html',
@@ -161,8 +161,13 @@ self.addEventListener('fetch', (event) => {
   if (url.origin === location.origin && isHtmlNav(req, url)) {
     event.respondWith(
       fetch(req).then((res) => {
-        const clone = res.clone();
-        caches.open(VERSION).then((c) => c.put(req, clone)).catch(() => null);
+        // Only a good page replaces the offline copy: a 404 or a 5xx from a
+        // cold or failing deploy used to overwrite it, and the farmer then saw
+        // that error page offline.
+        if (res && res.ok) {
+          const clone = res.clone();
+          caches.open(VERSION).then((c) => c.put(req, clone)).catch(() => null);
+        }
         return res;
       }).catch(() => caches.match(req).then((c) => c || caches.match('./index.html')))
     );
@@ -211,13 +216,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin immutable assets (images, fonts): cache-first
+  // Same-origin immutable assets (images, fonts): cache-first. A failed
+  // response is not kept, or a missing image would stay missing until the
+  // next VERSION.
   if (url.origin === location.origin) {
     event.respondWith(
       caches.match(req).then((cached) =>
         cached || fetch(req).then((res) => {
-          const clone = res.clone();
-          caches.open(VERSION).then((c) => c.put(req, clone)).catch(() => null);
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(VERSION).then((c) => c.put(req, clone)).catch(() => null);
+          }
           return res;
         }).catch(() => cached)
       )
