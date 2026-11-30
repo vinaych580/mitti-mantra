@@ -8,7 +8,7 @@
 
 **Tech Stack:** Vanilla JS (no framework, no bundler, no TypeScript — `<script defer>` only), FastAPI backend (unchanged), existing "clay" design system in `style.css`.
 
-**Spec:** [`docs/superpowers/specs/2026-08-31-guided-decision-flow-design.md`](../specs/2026-08-31-guided-decision-flow-design.md)
+**Spec:** [`docs/specs/2026-08-31-guided-decision-flow-design.md`](../specs/2026-08-31-guided-decision-flow-design.md)
 
 ## Global Constraints
 
@@ -17,7 +17,7 @@
 - EN/HI/TE/KN must all work from the first commit — not retrofitted (`PRODUCT.md` binding constraint #3; the real catalog already covers Kannada too, see Task 6).
 - Offline/PWA capability must keep working — every new file added to `sw.js`'s precache with a `VERSION` bump (`PRODUCT.md` binding constraint #4).
 - No fabricated numbers — every figure shown comes from a real endpoint response; a failed call shows an honest error, never an invented fallback value (`PRODUCT.md` principle 4), except where the codebase's own existing offline-simulator fallback already applies (Task 1).
-- No JS test runner exists in this repository — verification is manual, via a browser, exactly as the rest of this codebase is verified (confirmed in `AUDIT_REPORT.md`'s remediation notes). Each task's "test" steps are concrete browser checks, not `pytest` invocations.
+- No JS test runner exists in this repository — verification is manual, via a browser, exactly as the rest of this codebase is verified (confirmed in `docs/history/AUDIT_REPORT.md`'s remediation notes). Each task's "test" steps are concrete browser checks, not `pytest` invocations.
 
 ---
 

@@ -20,7 +20,7 @@ then runs a fair algorithm comparison to pick what actually gets deployed.
 
 Measured against `ml/models/holdout_recommend.joblib` /
 `holdout_yield.joblib` (the genuinely-unseen rows persisted at training
-time — see `AUDIT_REPORT.md` B-2/C-3 for why these, not a freshly-rebuilt
+time — see `docs/history/AUDIT_REPORT.md` B-2/C-3 for why these, not a freshly-rebuilt
 split, are the trustworthy thing to evaluate against):
 
 - **Crop recommendation: F1-macro 0.117, and 21 of 32 crops score exactly
@@ -87,7 +87,7 @@ split, are the trustworthy thing to evaluate against):
   Running the "evaluation" script by hand silently redeploys a model
   trained on the easier dataset, with no manifest/hash update and no audit
   refresh. `evaluation_manifest.json` is already ~92hr-stale evidence this
-  has happened before (see `AUDIT_REPORT.md` B-1).
+  has happened before (see `docs/history/AUDIT_REPORT.md` B-1).
 
 ## 3. Users & Success Criteria
 
@@ -172,7 +172,7 @@ retraining on the corrected pipeline:
   production says, not more.
 - Vercel bundle-size remediation. §9 measures and reports the delta if a
   new algorithm is promoted; actually fixing deployment/bundling (already
-  flagged and left open as B-14 in `AUDIT_REPORT.md`) is a separate
+  flagged and left open as B-14 in `docs/history/AUDIT_REPORT.md`) is a separate
   decision for the user.
 - Any change to the regional-saturation commit log or `/api/commit-crop`
   (shipped immediately prior to this spec). Saturation is a real-time,
@@ -431,7 +431,7 @@ its package moves from `requirements-dev.txt` (currently guarded behind a
 as a hard production dependency, following this repo's existing
 comment-the-why convention in that file.
 
-`AUDIT_REPORT.md` (B-14) already flags `recommend_model.joblib` at 82.5MB
+`docs/history/AUDIT_REPORT.md` (B-14) already flags `recommend_model.joblib` at 82.5MB
 against Vercel's bundle constraints. This spec does not fix that
 constraint, but the implementation must measure and report the new
 model's serialized size and the new dependency's installed size as part of

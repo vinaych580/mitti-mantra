@@ -72,7 +72,7 @@ Each defect names the phase spec that fixes it.
 
 B-9, B-16, B-17, C-18, C-19, C-20, C-24, C-25, D-3, D-4, D-5, D-12, D-13, F-5, F-6,
 F-7, F-8, F-9 (79 `innerHTML` sites in `dashboard.js`), F-10, F-11, T-1, T-2.
-See `AUDIT_REPORT.md`. Phase 3 and Phase 4 specs assign them.
+See `docs/history/AUDIT_REPORT.md`. Phase 3 and Phase 4 specs assign them.
 
 ## Checks that passed
 

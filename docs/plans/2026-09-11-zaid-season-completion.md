@@ -8,7 +8,7 @@
 
 **Tech Stack:** Python (FastAPI backend, pandas-free CSV handling via `utils/csv_cache`), vanilla JS frontend, pytest.
 
-**Spec:** [docs/superpowers/specs/2026-09-11-zaid-season-completion-design.md](../specs/2026-09-11-zaid-season-completion-design.md)
+**Spec:** [docs/specs/2026-09-11-zaid-season-completion-design.md](../specs/2026-09-11-zaid-season-completion-design.md)
 
 ## Global Constraints
 
@@ -16,7 +16,7 @@
 - Do not add `yield_history.csv`, `msp_prices.csv`, or `mandi_prices.csv` zaid data — no real historical data exists to backfill from, and fabricating it is out of scope (spec §8).
 - Do not expand the zaid crop catalog beyond the 3 crops below, or audit other crops for possible zaid variants beyond the existing `moong = Kharif/Zaid` tag.
 - The full pytest suite must stay green after every task's final step. Run `python -m pytest -q tests` from the repo root (no venv prefix needed in this repo's normal setup — if `python` doesn't resolve to the project's venv, use `venv/Scripts/python.exe` on Windows).
-- Match this repo's existing code style: plain prose comments explaining *why*, not `// FIX (ID)`-style tags (those IDs belong to `AUDIT_REPORT.md` findings this work doesn't originate from).
+- Match this repo's existing code style: plain prose comments explaining *why*, not `// FIX (ID)`-style tags (those IDs belong to `docs/history/AUDIT_REPORT.md` findings this work doesn't originate from).
 
 ---
 
@@ -59,7 +59,7 @@ Create `tests/test_zaid_season.py`:
 """
 tests/test_zaid_season.py
 Regression tests for zaid-season support (crop catalog, weather data,
-ML season vocabulary) -- see docs/superpowers/specs/2026-09-11-zaid-season-completion-design.md.
+ML season vocabulary) -- see docs/specs/2026-09-11-zaid-season-completion-design.md.
 """
 from __future__ import annotations
 
@@ -445,7 +445,7 @@ this change."
 - Consumes: the 3 crop_ids from Task 1 (`watermelon`, `cucumber`, `muskmelon`) for `offline-simulator.js`'s new `CROPS` entries.
 - Produces: nothing consumed by a later task — this is the last task in the plan.
 
-No backend/Python test can cover HTML/JS UI changes (this repo has no JS test runner — see `AUDIT_REPORT.md`'s own note on this). Verification here is browser-based, done in Step 4 below, plus a plain Python HTML-parsing check in Step 1 for the parts of the fix a text search can verify reliably (option presence).
+No backend/Python test can cover HTML/JS UI changes (this repo has no JS test runner — see `docs/history/AUDIT_REPORT.md`'s own note on this). Verification here is browser-based, done in Step 4 below, plus a plain Python HTML-parsing check in Step 1 for the parts of the fix a text search can verify reliably (option presence).
 
 - [ ] **Step 1: Write a failing test for the HTML select options**
 

@@ -1,6 +1,6 @@
 name: CI
 
-# Phase 0 safety net (docs/superpowers/specs/2026-11-11-phase0-stabilise-design.md, 0.7).
+# Phase 0 safety net (docs/specs/2026-11-11-phase0-stabilise-design.md, 0.7).
 # Every push runs the fast Python set and all frontend checks; pull requests
 # also run the full Python suite, including the model-loading tests.
 on:

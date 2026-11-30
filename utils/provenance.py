@@ -189,7 +189,7 @@ def _entry(
 
 
 def _mandi_entry() -> Dict[str, Any]:
-    # NOTE (AUDIT_REPORT.md M-23): mandi.get_mandi_price() is the only function
+    # NOTE (docs/history/AUDIT_REPORT.md M-23): mandi.get_mandi_price() is the only function
     # that ever records mode="live" (via last_resolution()/_record()), but
     # nothing in the live request path calls it — the app only ever calls
     # into `mandi_prices.csv` directly. That makes a "live" mandi-price

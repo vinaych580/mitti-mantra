@@ -44,7 +44,7 @@ Three things a neighboring product could not truthfully copy:
 
 **Confirmed capabilities.** 35+ API endpoints across core data, simulation, market intelligence, farm advisory, and ML management. Three trained scikit-learn models (yield RandomForest, price GradientBoosting, recommendation RandomForestClassifier) plus a trained disease classifier and NDVI field-health endpoint. Site-aware chatbot with slash commands, voice input, session memory, and deep-link actions back into the dashboard. Three.js India globe with suitability overlays. Leaflet polygon draw with SoilGrids centroid fetch. Marketplace with buy/sell flows, cart, pooled collective selling, and a simulated order lifecycle.
 
-**Data scale.** 32 crops and 30 regions in the current seed data — note that `docs/PROJECT_OVERVIEW.txt` still claims 8 crops and 3 regions and is stale on this and on the frontend file layout.
+**Data scale.** 765 districts in the serving store (DES yields, NASA POWER weather, Agmarknet prices); 35 crops; the planner CSVs cover 30 pilot districts. `docs/history/PROJECT_OVERVIEW.txt` is the original brief (8 crops, 3 regions) and is kept for history only.
 
 **Binding constraints — future work must not break these:**
 

@@ -1,4 +1,4 @@
-"""Security headers (Phase 3.4, docs/superpowers/specs/2026-11-11-phase3-architecture-design.md).
+"""Security headers (Phase 3.4, docs/specs/2026-11-11-phase3-architecture-design.md).
 
 One source for both places that set them: the API middleware below, and the
 static-file headers in vercel.json (tests/test_security_headers.py checks the two

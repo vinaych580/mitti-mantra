@@ -1507,7 +1507,7 @@ def _score_single_crop(
     # the argmax of this same compute_smart_score, with ml_term set to
     # roi_normalized (ml/dataset_builders.py) -- so the best it can do is
     # agree with the formula, never add to it (see the "Approach C" note in
-    # docs/superpowers/specs/2026-09-06-ml-model-accuracy-design.md). What it
+    # docs/specs/2026-09-06-ml-model-accuracy-design.md). What it
     # did add was distortion: trained on widened synthetic weather with the
     # district as a feature, it voted for one crop per district at ~100%
     # confidence and 0% for everything else, and that vote was worth a flat

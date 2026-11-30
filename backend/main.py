@@ -997,7 +997,7 @@ def model_status(light: bool = False):
     # Read manifest.json (written by ml/train_models.py), which describes the models
     # actually loaded and serving predictions -- NOT evaluation_manifest.json, which
     # describes a different, unwired model produced by ml/evaluate_models.py. See
-    # AUDIT_REPORT.md finding C-2.
+    # docs/history/AUDIT_REPORT.md finding C-2.
     manifest_path = os.path.join(model_dir, "manifest.json")
     audit_path = os.path.join(model_dir, "audit_metrics.json")
     
@@ -1460,7 +1460,7 @@ def predict_disease_api(req: DiseasePredictQuery, request: Request):
         # base64 payload by byte length, but that alone doesn't bound the
         # decoded pixel dimensions (e.g. a tiny, highly-compressible PNG can
         # still unpack to a huge bitmap). Reject anything above ~16 megapixels
-        # (e.g. 4000x4000) before running feature extraction. See AUDIT_REPORT.md M-5.
+        # (e.g. 4000x4000) before running feature extraction. See docs/history/AUDIT_REPORT.md M-5.
         width, height = image.size
         if width * height > 16_000_000:
             raise HTTPException(
@@ -1678,7 +1678,7 @@ def set_cached_response(key: str, data: Any):
 def get_crop_recommendations_api(q: CropRecQuery = Depends()):
     """Retrieves ranked crop suggestions with expected profits, risk scores, and ML confidence."""
     # Query params are validated via the CropRecQuery Pydantic model (positive
-    # budget/area) instead of hand-rolled checks -- see AUDIT_REPORT.md M-2.
+    # budget/area) instead of hand-rolled checks -- see docs/history/AUDIT_REPORT.md M-2.
     region_id, season, budget_per_acre, area_acres = q.region_id, q.season, q.budget_per_acre, q.area_acres
     logger.info(f"Crop rec request received for: region={region_id}, season={season}, budget={budget_per_acre}, area={area_acres}")
 
@@ -1736,7 +1736,7 @@ def post_crop_recommendations_api(req: CropRecQuery):
 def get_yield_prediction_api(q: YieldPredQuery = Depends()):
     """Predicts yield output in kg/acre with 95% confidence intervals and agronomic drivers."""
     # Validated via the YieldPredQuery Pydantic model (irrigation_level bounded
-    # 0.0-1.0) instead of a hand-rolled check -- see AUDIT_REPORT.md M-2.
+    # 0.0-1.0) instead of a hand-rolled check -- see docs/history/AUDIT_REPORT.md M-2.
     crop_id, region_id, season, irrigation_level = q.crop_id, q.region_id, q.season, q.irrigation_level
     logger.info(f"Yield prediction request: crop={crop_id}, region={region_id}, irrigation={irrigation_level}")
 
@@ -1798,7 +1798,7 @@ def get_yield_prediction_api(q: YieldPredQuery = Depends()):
                 "upper_bound": round(upper_bound, 2),
                 "level": level,
             },
-            # Honest per-call label instead of a hardcoded claim (AUDIT_REPORT.md
+            # Honest per-call label instead of a hardcoded claim (docs/history/AUDIT_REPORT.md
             # H-11 / B-15).
             "algorithm": {
                 "yield_model": "Gradient-boosted departure from the district trend",
@@ -1847,7 +1847,7 @@ def get_irrigation_api(q: IrrigationQuery = Depends()):
     """Retrieves week-by-week scheduling parameters and supplemental reasoning."""
     # Validated via the IrrigationQuery Pydantic model (irrigation_level bounded
     # 0.0-1.0, rainfall_mm non-negative) instead of a hand-rolled check -- see
-    # AUDIT_REPORT.md M-2.
+    # docs/history/AUDIT_REPORT.md M-2.
     crop_id, sowing_date, rainfall_mm, irrigation_level = q.crop_id, q.sowing_date, q.rainfall_mm, q.irrigation_level
     from backend.models import parse_sowing_date
     try:
@@ -1872,7 +1872,7 @@ def get_irrigation_api(q: IrrigationQuery = Depends()):
 def get_fertilizer_api(q: FertilizerQuery = Depends()):
     """Computes replenishment dosage based on soil NPK indicators and government guidelines."""
     # Validated via the FertilizerQuery Pydantic model (all NPK values ge=0)
-    # instead of a hand-rolled check -- see AUDIT_REPORT.md M-2.
+    # instead of a hand-rolled check -- see docs/history/AUDIT_REPORT.md M-2.
     crop_id, n_kg_per_acre, p_kg_per_acre, k_kg_per_acre = q.crop_id, q.n_kg_per_acre, q.p_kg_per_acre, q.k_kg_per_acre
     logger.info(f"Fertilizer requirements calculation: crop={crop_id}, n={n_kg_per_acre}")
     try:

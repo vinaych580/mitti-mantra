@@ -1,7 +1,7 @@
 # Shared base class for agmarknet.py, isro_bhuvan.py, nasa_power.py, and
 # soil_grids.py. agmarknet.py is reachable from production via
 # data_ingestion/fetchers/mandi.py; the other three remain unwired dead code
-# -- see AUDIT_REPORT.md D-4.
+# -- see docs/history/AUDIT_REPORT.md D-4.
 import logging
 import time
 import requests

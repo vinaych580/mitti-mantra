@@ -15,7 +15,7 @@ untouched; this is a second, narrower entry point that hands off into it.
 This is the first of two sub-projects identified in this session (the
 second, a **Climate Stress-Test** scenario comparison, is deliberately
 deferred — see §9). It was also independently flagged as a planned next
-build in `AUDIT_REPORT.md`'s closing remediation note.
+build in `docs/history/AUDIT_REPORT.md`'s closing remediation note.
 
 ## 2. Why
 
@@ -235,7 +235,7 @@ existing entries — done from the first commit, not retrofitted later.
 ## 8. Testing Plan
 
 No JS test runner exists in this repository today (confirmed in
-`AUDIT_REPORT.md`'s remediation notes — verification there was done by
+`docs/history/AUDIT_REPORT.md`'s remediation notes — verification there was done by
 code trace, not automated test). This feature follows the same practice:
 manual verification through the browser preview, covering the golden path
 plus geolocation-denied, offline, and region-outside-coverage cases. This

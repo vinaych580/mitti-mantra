@@ -1,7 +1,7 @@
 """
 tests/test_phase0_guards.py
 
-Regression tests for Phase 0 (docs/superpowers/specs/2026-11-11-phase0-stabilise-design.md):
+Regression tests for Phase 0 (docs/specs/2026-11-11-phase0-stabilise-design.md):
 ranking guards (N-3, N-4, N-6), budget spend cap (N-7), input bounds and
 errors (N-8, N-17 to N-20), and the stale price forecast (N-9).
 """

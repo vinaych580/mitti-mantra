@@ -1,4 +1,4 @@
-# NOT WIRED INTO PRODUCTION -- see AUDIT_REPORT.md M-22.
+# NOT WIRED INTO PRODUCTION -- see docs/history/AUDIT_REPORT.md M-22.
 # Only imported by soil_health_card.py, which is itself unwired dead code;
 # not reachable from any live request-handling code.
 import logging

@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-11
 **Status:** Draft for review. Nothing here is built or approved yet.
-**Superseded in detail by the specs** in `docs/superpowers/specs/2026-11-11-*`: the defect
+**Superseded in detail by the specs** in `docs/specs/2026-11-11-*`: the defect
 register (`-00-`), the dataset list (`-01-`) and one design per phase. Where this overview
 and a spec disagree, the spec is right. Two corrections found while writing them: the
 clutter in the repo root is untracked, not committed; and the seed yield and weather rows

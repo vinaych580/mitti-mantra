@@ -8,7 +8,7 @@
 
 **Tech Stack:** Python, scikit-learn (RandomForest, with CatBoost/XGBoost/LightGBM as optional comparison-only dependencies), joblib, pytest.
 
-**Spec:** [docs/superpowers/specs/2026-09-06-ml-model-accuracy-design.md](../specs/2026-09-06-ml-model-accuracy-design.md)
+**Spec:** [docs/specs/2026-09-06-ml-model-accuracy-design.md](../specs/2026-09-06-ml-model-accuracy-design.md)
 
 ## Global Constraints
 
@@ -18,7 +18,7 @@
 - The recommendation bake-off's (Task 7) decision metric is **F1-macro**, not raw accuracy — this codebase's whole bug history here is accuracy looking fine while F1-macro was 0.117.
 - The full pytest suite (144 tests as of this plan) must stay green after every task's final step. Run `venv/Scripts/python.exe -m pytest -q tests` (Windows venv — this repo's tests do not use a `python -m pytest` without the venv prefix).
 - `ml/models/*.joblib`, `*.json` model artifacts are tracked in git (not gitignored) — this repo's established pattern is to commit retrained binaries directly. Any task that retrains commits the resulting artifact changes.
-- Match this repo's existing code style: plain prose comments explaining *why*, not `// FIX (ID)`-style tags (those IDs belong to `AUDIT_REPORT.md` findings this work doesn't originate from).
+- Match this repo's existing code style: plain prose comments explaining *why*, not `// FIX (ID)`-style tags (those IDs belong to `docs/history/AUDIT_REPORT.md` findings this work doesn't originate from).
 
 ---
 
@@ -115,7 +115,7 @@ def compute_smart_score(
     crop for a farmer's request, and `ml/dataset_builders.py` uses to label
     what "best crop" means for training -- extracted here so both call
     sites can never drift apart the way they had (see
-    docs/superpowers/specs/2026-09-06-ml-model-accuracy-design.md).
+    docs/specs/2026-09-06-ml-model-accuracy-design.md).
     """
     return clamp(
         0.35 * roi_normalized
@@ -295,7 +295,7 @@ crop-recommendation models. ml/train_models.py (production training,
 wired to POST /api/ml/train) and ml/evaluate_models.py (algorithm
 comparison only) both import from here, so they train and compare on
 literally the same data -- see
-docs/superpowers/specs/2026-09-06-ml-model-accuracy-design.md for why two
+docs/specs/2026-09-06-ml-model-accuracy-design.md for why two
 separately-maintained copies of this code had drifted apart and made
 ml/evaluate_models.py's benchmarks meaningless.
 """
@@ -667,7 +667,7 @@ def _build_recommendation_dataset() -> tuple[np.ndarray, np.ndarray, LabelEncode
     simulate randomized conditions and label the best crop using the same
     compute_smart_score() weighting ml/predict.py's _score_single_crop
     uses to rank crops for a real farmer -- see
-    docs/superpowers/specs/2026-09-06-ml-model-accuracy-design.md section 6.
+    docs/specs/2026-09-06-ml-model-accuracy-design.md section 6.
 
     Candidate eligibility matches recommend_crops's own filter exactly:
     true perennials (season == "Perennial") are excluded from kharif/rabi
@@ -1078,7 +1078,7 @@ tests/test_ml_pipeline_isolation.py
 Regression test for the bug where ml/evaluate_models.py (a dev-only
 benchmarking script) silently overwrote the same production model files
 ml/train_models.py writes, using a different, easier synthetic dataset --
-see docs/superpowers/specs/2026-09-06-ml-model-accuracy-design.md.
+see docs/specs/2026-09-06-ml-model-accuracy-design.md.
 
 After this fix, running evaluate_models.py's pipeline must never change
 what /api/ml/train would later load.
@@ -1336,7 +1336,7 @@ Add this static method to the `ModelAuditor` class (near `_load_holdout`):
         blow up percentage error) and conflates "the model is bad at real
         yields" with "this metric is unfair to rows never meant to look
         realistic" -- see
-        docs/superpowers/specs/2026-09-06-ml-model-accuracy-design.md
+        docs/specs/2026-09-06-ml-model-accuracy-design.md
         section 7. When `source_test` isn't available (an old-format
         holdout file predating this field), both values are the same
         full-set figure -- there's nothing to split.
@@ -1594,7 +1594,7 @@ If the winning algorithm isn't already a production dependency
 in `requirements.txt`), move its package from `requirements-dev.txt` to
 `requirements.txt`, following this repo's existing comment-the-why
 convention in that file (see e.g. the `numpy==2.5.1` comment there citing
-`AUDIT_REPORT.md H-10`) — state which model uses it and why it won.
+`docs/history/AUDIT_REPORT.md H-10`) — state which model uses it and why it won.
 
 Measure the size consequence before committing to it:
 ```bash
@@ -1605,7 +1605,7 @@ for f in ['recommend_model.joblib', 'yield_model.joblib']:
     print(f, f'{os.path.getsize(p)/1e6:.1f} MB' if os.path.exists(p) else 'missing')
 "
 ```
-`AUDIT_REPORT.md` (B-14) already flags `recommend_model.joblib` at 82.5MB
+`docs/history/AUDIT_REPORT.md` (B-14) already flags `recommend_model.joblib` at 82.5MB
 against Vercel's bundle constraints — if the new model is meaningfully
 larger, note the before/after sizes in the commit message so this is
 visible, not discovered later at deploy time.
