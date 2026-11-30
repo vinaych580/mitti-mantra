@@ -515,7 +515,10 @@
         <button type="button" class="mm-farm-bar__cancel">Cancel</button>
         <button type="button" class="mm-farm-bar__save">Save</button>
       </div>`;
-    host.insertBefore(bar, host.firstChild);
+    // dashboard.html reserves the bar's space with an empty slot so its arrival
+    // doesn't push the page down; take that place if it is there.
+    const slot = host.querySelector(":scope > .mm-farm-bar-slot");
+    if (slot) slot.replaceWith(bar); else host.insertBefore(bar, host.firstChild);
 
     // Populate regions from API (same endpoint dashboard.js uses)
     let regions = [];

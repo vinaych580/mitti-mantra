@@ -71,11 +71,107 @@
      whatever the phone had installed and the serif voice vanished for the
      very farmers the translations are for. Google Fonts serves these with
      unicode-range subsets: an English page downloads none of them. */
-  --font-display: 'Fraunces', 'Noto Serif Devanagari', 'Noto Serif Telugu',
+  --font-display: 'Fraunces', 'Fraunces Fallback', 'Fraunces Fallback Noto',
+    'Noto Serif Devanagari', 'Noto Serif Telugu',
     'Noto Serif Kannada', 'Noto Serif Tamil', Georgia, serif;
-  --font-body: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Telugu',
+  --font-body: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto',
+    'Noto Sans Devanagari', 'Noto Sans Telugu',
     'Noto Sans Kannada', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont,
     'Segoe UI', sans-serif;
+}
+
+/* Metric-matched stand-ins for the web fonts.
+   The Google Fonts stylesheet no longer blocks first paint, so every page
+   paints in a system font and swaps when Inter and Fraunces arrive. Unadjusted,
+   the swap re-wrapped lines and moved whole forms (Lighthouse CLS 0.13 on
+   decide, 0.1 on the dashboard footer). These faces scale a local font to the
+   web font's advance widths (size-adjust) and line box (ascent/descent), so
+   the swap changes the letterforms but not the layout.
+   Widths were measured on English UI text at each weight; ascent/descent are
+   the web fonts' hhea metrics divided by size-adjust. A face whose local()
+   font is missing is skipped and the next family is tried: Arial and Georgia
+   cover Windows and macOS, Roboto and Noto Serif cover Android. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 100 549;
+  size-adjust: 107.1%;
+  ascent-override: 90.46%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 550 900;
+  size-adjust: 101.12%;
+  ascent-override: 95.8%;
+  descent-override: 23.85%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback Roboto';
+  src: local('Roboto'), local('Roboto-Regular');
+  font-weight: 100 549;
+  size-adjust: 107.45%;
+  ascent-override: 90.16%;
+  descent-override: 22.45%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback Roboto';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 550 900;
+  size-adjust: 108.12%;
+  ascent-override: 89.6%;
+  descent-override: 22.31%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia');
+  font-weight: 100 549;
+  size-adjust: 105.52%;
+  ascent-override: 92.68%;
+  descent-override: 24.17%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia Italic'), local('Georgia-Italic');
+  font-style: italic;
+  font-weight: 100 549;
+  size-adjust: 96.59%;
+  ascent-override: 101.25%;
+  descent-override: 26.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia Bold'), local('Georgia-Bold');
+  font-weight: 550 900;
+  size-adjust: 93.57%;
+  ascent-override: 104.52%;
+  descent-override: 27.25%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Fraunces Fallback Noto';
+  src: local('Noto Serif'), local('NotoSerif-Regular');
+  font-weight: 100 549;
+  size-adjust: 97.86%;
+  ascent-override: 99.94%;
+  descent-override: 26.06%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Fraunces Fallback Noto';
+  src: local('Noto Serif Bold'), local('NotoSerif-Bold');
+  font-weight: 550 900;
+  size-adjust: 97.46%;
+  ascent-override: 100.35%;
+  descent-override: 26.16%;
+  line-gap-override: 0%;
 }
 
 /* Indic scripts need room above and below the line for matras and vowel
@@ -957,6 +1053,19 @@ html[data-theme="dark"] .mm-where__locate:hover {
   margin: 0;
 }
 
+/* The coverage line fills in when the district record arrives, after first
+   paint. Hold the room it takes for a new visitor's default district (two
+   lines; three on a phone) so the fields below it don't drop when it does. */
+.mm-where__cover:empty {
+  min-height: 2.9em;
+}
+
+@media (max-width: 520px) {
+  .mm-where__cover:empty {
+    min-height: 4.35em;
+  }
+}
+
 .mm-where__covlbl {
   font-weight: 600;
 }
@@ -1230,6 +1339,16 @@ html[data-theme="dark"] .mm-where__locate:hover {
 }
 
 @media (max-width: 960px) {
+  /* One column is taller than the screen, so centring never moved it in the
+     finished page -- but the parser paints early while it fetches
+     hero-title.js, and that first frame (eyebrow and headline only) was
+     centred in the 100vh hero. When the rest arrived the whole block jumped
+     ~290px up: Lighthouse CLS 0.30 on every mobile run. Top-anchored, the
+     early frame is already where the headline ends up. */
+  .hero--ask {
+    align-items: flex-start;
+  }
+
   .hero--ask .hero__wrap {
     grid-template-columns: 1fr;
   }
@@ -5905,6 +6024,28 @@ html.mm-rm::view-transition-new(*) {
 
 .logo:hover .logo__img {
   transform: scale(1.04);
+}
+
+/* ---- Farm-profile bar: reserved place ----
+   dashboard.html carries this empty slot where mm-core.js puts the bar, sized
+   to the bar's one-line summary (47px; 58px once its buttons grow to 44px
+   touch targets), with the bar's own margins and full-width grid column. */
+.mm-farm-bar-slot {
+  grid-column: 1 / -1;
+  margin: 12px 0 16px;
+  min-height: 47px;
+}
+
+@media (max-width: 860px) {
+  .mm-farm-bar-slot {
+    min-height: 58px;
+  }
+
+  /* Until dashboard.js draws My Farm the tool area is ~370px tall, so the
+     footer painted on screen and was then pushed off it (CLS 0.1). */
+  .toolbox {
+    min-height: 100vh;
+  }
 }
 
 /* ---- Farm-profile bar: focus-within glow ---- */

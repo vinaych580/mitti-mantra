@@ -68,6 +68,10 @@
     <!-- Auto-injected when a farm boundary was drawn on farm-boundary.html -->
     <div id="farmPickup" class="farm-pickup" hidden></div>
     <div class="dashx__wrap">
+      <!-- Holds the farm bar's place until mm-core.js builds it here. Inserted
+           from nothing, the bar pushed every tool down ~118px after first
+           paint (Lighthouse CLS up to 0.8 on phones). -->
+      <div class="mm-farm-bar-slot" aria-hidden="true"></div>
 
       <!-- ========== SIDEBAR ========== -->
       <aside class="sidebar" id="dashTools">

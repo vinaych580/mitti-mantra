@@ -165,7 +165,18 @@
       select.tabIndex = -1;
       if (anchor !== select) anchor.hidden = true;
       var outer = select.id && document.querySelector('label[for="' + CSS.escape(select.id) + '"]');
-      if (outer) outer.htmlFor = input.id;
+      if (outer) { outer.htmlFor = input.id; outerLabel = outer; }
+    }
+    var outerLabel = null;
+    // Undo showPicker: the district store is unreachable, so the region
+    // select is the only control that works.
+    function hidePicker() {
+      wrap.hidden = true;
+      select.hidden = false;
+      select.removeAttribute('aria-hidden');
+      select.removeAttribute('tabindex');
+      if (anchor !== select) anchor.hidden = false;
+      if (outerLabel) { outerLabel.htmlFor = select.id; outerLabel = null; }
     }
 
     function setCover(d) {
@@ -363,16 +374,19 @@
       if (current) setCover(current.d);
     });
 
-    // Show the picker once the store answers for the current region; if it
-    // cannot, the original select stays.
+    // Show the picker now and fill it when the store answers; if the store
+    // cannot answer, put the original select back. Deferred scripts run before
+    // the first paint, so shown here the picker is in the first frame. Waiting
+    // for the store instead swapped a 50px select for a ~300px picker after
+    // paint and pushed the planner's form down (Lighthouse CLS 0.09-0.13).
+    showPicker();
     var first = select.value || (window.MM && window.MM.defaultRegion ? window.MM.defaultRegion() : '');
     districtRecord(first || 'telangana_medak').then(function () {
-      showPicker();
       fromSelect();
       retranslate();
       var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 2500); };
       idle(function () { loadList().catch(function () {}); });
-    }).catch(function () { /* store unavailable: the plain select remains */ });
+    }).catch(function () { hidePicker(); /* store unavailable: the plain select works on its own */ });
 
     return { choose: choose, refresh: fromSelect };
   }

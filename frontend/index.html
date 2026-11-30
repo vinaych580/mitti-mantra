@@ -12,6 +12,11 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600;700&amp;display=swap"></noscript>
 
   <link rel="stylesheet" href="style.css">
+  <!-- hero-title.js is a blocking script mid-hero (it must split the headline
+       before first paint). Fetched from here, it is usually in hand by the
+       time the parser reaches it, so the parser doesn't stall and paint half
+       a hero. -->
+  <link rel="preload" href="hero-title.js" as="script">
   <link rel="icon" href="assets/logo-192.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/logo-192.png">
 </head>
