@@ -337,8 +337,19 @@
               <p>The six things that matter most, before you sow and through the week — no jargon, no digging through tools.</p>
             </div>
           </div>
+          <!-- Painted before any script runs: the lede is the page's LCP element, and
+               deferred scripts wait for the whole bundle (~280 KB) on a slow line.
+               Same markup as emptyHtml() in mm-season-card.js, whose patchEmpty()
+               keeps this lede node, so the LCP stays at first paint. The title
+               stays neutral: a farmer with a saved plan sees this until the
+               script paints the plan. -->
           <div class="mm-season-card" data-season-card>
-            <p><a class="btn btn-primary" href="season.html" data-i18n>My season</a> <a class="btn btn-ghost" href="decide.html" data-i18n>Plan your season</a></p>
+            <div class="mm-season mm-season--empty">
+              <p class="mm-season__eyebrow" data-i18n>My season</p>
+              <h3 class="mm-season__title" data-i18n>Plan your season</h3>
+              <p class="mm-season__lede" data-i18n>Compare crops for your field and save the one you choose. This card then follows it from sowing to sale.</p>
+              <div class="mm-season__actions"><a class="btn btn-primary" href="season.html" data-i18n>Open My season</a></div>
+            </div>
           </div>
           <div class="output" data-out="home"></div>
         </section>

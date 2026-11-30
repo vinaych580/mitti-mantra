@@ -4260,6 +4260,9 @@ html[data-theme="dark"] .mm-season__eyebrow {
     justify-content: center;
   }
 }
+    /* .btn is nowrap; a full-width Telugu or Tamil label ran out of the button. */
+    white-space: normal;
+    text-align: center;
 
 .timeline {
   position: relative;
