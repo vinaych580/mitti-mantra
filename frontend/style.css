@@ -189,6 +189,24 @@
   font-style: normal;
 }
 
+/* .btn is nowrap; labels in these scripts run 20-40% longer than English and
+   ran out of their buttons at 360 px (Tamil "Open dashboard" 272 px in 253). */
+/* One Telugu, Kannada or Tamil word can be wider than a phone column at the
+   2.4rem h1 floor (Tamil "உங்களுடையது," 359 px in 312 px at 360 px wide), and a
+   word cannot wrap. Scale the floor with the screen, never above 2.4rem. */
+@media (max-width: 480px) {
+  :root:is(:lang(te), :lang(kn), :lang(ta)) h1 {
+    font-size: min(8.4vw, 2.4rem);
+  }
+}
+
+:root:is(:lang(hi), :lang(te), :lang(kn), :lang(ta)) .btn {
+  white-space: normal;
+  text-wrap: balance;
+  text-align: center;
+  line-height: 1.25;
+}
+
 /* ---------- Reset ---------- */
 *,
 *::before,
@@ -7378,6 +7396,18 @@ body {
   }
   .mm-farm-bar[data-mode="summary"] .mm-farm-bar__state {
     display: none;
+  }
+  /* With no farm the one-line bar showed "Not set u…" beside a "Set up my farm"
+     button that says the same. Keep the text for screen readers only; the bar's
+     height (the .mm-farm-bar-slot reservation) does not change. */
+  .mm-farm-bar[data-mode="summary"] .mm-farm-bar__text.is-empty {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    padding: 0;
   }
   .mm-farm-bar[data-mode="summary"] .mm-farm-bar__fresh {
     flex: none;
