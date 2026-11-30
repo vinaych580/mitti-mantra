@@ -41,7 +41,9 @@
 // instead of leaving My Farm open.
 // v87: sample tractor listings ship with no operator phone numbers.
 // v88: sample tractor listings carry operator phone numbers again (owner's call).
-const VERSION = 'mittimantra-v88';
+// v89: sample bookings show the operator's name and number (as text, no
+// tel: link -- a generated number may belong to a real person).
+const VERSION = 'mittimantra-v89';
 const CORE = [
   './',
   './index.html',

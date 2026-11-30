@@ -20,7 +20,7 @@
     'Sample listing: no operator to call': 'नमूना लिस्टिंग: कॉल करने के लिए कोई ऑपरेटर नहीं',
     'Sample listings marked Limited or Booked': 'सीमित या बुक चिह्नित नमूना लिस्टिंग',
     'Districts with sample listings': 'नमूना लिस्टिंग वाले ज़िले',
-    'Demo: this tractor and its operator are sample data, so there is nobody to call.': 'डेमो: यह ट्रैक्टर और इसका ऑपरेटर नमूना डेटा हैं, इसलिए कॉल करने के लिए कोई नहीं है।',
+    'Demo: this tractor, its operator and the number above are sample data. Nobody was contacted.': 'डेमो: यह ट्रैक्टर, इसका ऑपरेटर और ऊपर दिया नंबर नमूना डेटा हैं। किसी से संपर्क नहीं किया गया।',
     'API Docs': 'API दस्तावेज़',
     'Back to site': 'साइट पर वापस',
     'Try it free': 'मुफ़्त आज़माएं',

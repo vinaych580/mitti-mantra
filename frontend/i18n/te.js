@@ -19,7 +19,7 @@
     'Sample listing: no operator to call': 'నమూనా జాబితా: కాల్ చేయడానికి ఆపరేటర్ లేరు',
     'Sample listings marked Limited or Booked': 'పరిమితం లేదా బుక్ అయినట్లు గుర్తించిన నమూనా జాబితాలు',
     'Districts with sample listings': 'నమూనా జాబితాలు ఉన్న జిల్లాలు',
-    'Demo: this tractor and its operator are sample data, so there is nobody to call.': 'డెమో: ఈ ట్రాక్టర్, దాని ఆపరేటర్ నమూనా డేటా, కాబట్టి కాల్ చేయడానికి ఎవరూ లేరు.',
+    'Demo: this tractor, its operator and the number above are sample data. Nobody was contacted.': 'డెమో: ఈ ట్రాక్టర్, దాని ఆపరేటర్, పైన ఉన్న నంబర్ నమూనా డేటా. ఎవరినీ సంప్రదించలేదు.',
     'API Docs': 'API డాక్స్',
     'Back to site': 'సైట్‌కు తిరిగి వెళ్ళండి',
     'Try it free': 'ఉచితంగా ప్రయత్నించండి',
