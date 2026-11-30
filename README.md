@@ -92,7 +92,7 @@ Open http://localhost:8000. One process serves the API and the pages. Copy `.env
 ```bash
 pytest -m "not slow"                  # Python suite
 node --test tests/*.cjs               # frontend logic
-node scripts/ci/check_i18n.cjs        # no missing Hindi/Telugu strings
+node scripts/ci/check_i18n.cjs --all --strict  # no missing hi/te/kn/ta strings on any page
 node scripts/ci/check_sw_version.cjs  # sw.js bumped when frontend files change
 npm run test:e2e                      # Playwright + axe (needs npm install)
 ```

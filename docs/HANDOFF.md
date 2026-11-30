@@ -16,8 +16,8 @@ price forecasts, sell advice, season planner, chatbot, multilingual EN/HI/TE/KN/
   changes frontend files bumps the `sw.js` version; CI checks it with `check_sw_version`).
 - **Deploy:** Vercel. Production URL: **https://mitti-mantra-drab.vercel.app** (NOT mitti-mantra.vercel.app,
   that is someone else's). See `vercel.json` — `installCommand: ""` is deliberate (avoids the 500 MB limit).
-- **Tests:** `pytest -m "not slow"` (~518 pass), Node `season-plan` tests, `node --check` on frontend JS,
-  `check_i18n` (must show 0 missing). CI runs these plus pip-audit.
+- **Tests:** `pytest -m "not slow"` (~529 pass), Node `season-plan` tests, `node --check` on frontend JS,
+  `check_i18n --all --strict` (every page, all four languages; must show 0 missing). CI runs these plus pip-audit.
 
 ## Workflow conventions
 
@@ -55,12 +55,17 @@ price forecasts, sell advice, season planner, chatbot, multilingual EN/HI/TE/KN/
 | Audit | Production audit: dashboard froze in hi/te/kn/ta (i18n re-announce loop); API moved to Mumbai (`bom1`, ~300 → ~90 ms); fonts non-blocking and only the active script's Noto faces; logos 251 → 51 KB; marketplace photos out of the precache; dead files and lint (v90) | #37 |
 | Data | 2026-11-29 scheduled refresh, with the golden recommendation fixtures regenerated for it | #39 |
 | Fix | Chart.js `async` on the dashboard: a slow CDN no longer holds back every page script (layout jump up to CLS 0.8) (v91) | #40 |
+| Repo | README rewritten, docs in one tree, dead script out; MIT licence with both copyright holders | #41–#43 |
+| Perf | Layout shifts on hero, farm bar, district picker and font swap (v92, v93); fonts and Chart.js after first paint, LCP-first priorities (v94). Production home perf 74–76 → 96–97, LCP 4.4–4.6 → 2.3–2.7 s (Lighthouse mobile, 3 runs) | direct commits 38b2260, 8e512a2, fef8bfb |
+| Final pass | Chat reads the farm profile's budget/area/season (no more "20000 per acre" = 20,000 acres or "kharif 2026" = ₹2,026); dashboard season card in the HTML (LCP at first paint); headings in order (a11y 98 → 100 on home, dashboard, marketplace); all 98 kn/ta gaps filled and CI checks every page in four languages; MSP KMS 2026-27 and RMS 2026-27/2027-28; schemes show an as-of date; districts list edge-cached; buttons and headlines fit at 360 px in hi/te/kn/ta; chat and farm-bar styles on DESIGN.md tokens (v95) | #44 |
 
 ## In flight
 
-Nothing: everything above is on `master` (2026-11-30, sw.js v91).
+Nothing: everything above is on `master` (2026-11-30, sw.js v95).
 
-GitHub has only `master`: merged and scratch branches were deleted on 2026-11-30.
+GitHub and the local clone have only `master`: merged and scratch branches, and the finished sessions' worktrees
+under `.claude/worktrees/`, were deleted on 2026-11-30. (`fix-chart-width`, PR #30, was dropped: its fix is on
+`master` from a later commit.)
 
 The scheduled data refresh cannot open its own PR ("GitHub Actions is not permitted to create or approve pull
 requests"). Until that is allowed (Settings → Actions → General), open the PR from `data-refresh/auto` by hand.
@@ -71,10 +76,15 @@ next free version number. Check `check_sw_version` and `check_i18n` before mergi
 ## Still to do (Phase 4 plan pieces not started)
 
 - **4.9 Language (rest):** chatbot greeting, aria-labels, errors and injected DOM re-translate on switch (C-18);
-  Marketplace i18n; keyed strings with parameters. Kannada/Tamil gaps (N-12).
-- **4.10 Performance (rest):** split `style.css`; load Leaflet / Three.js on open and self-host the CDN libraries;
-  local hero images. Done in #37/#40: active-language fonts only, non-blocking fonts, Chart.js async on the
-  dashboard. Lighthouse CI needs owner OK (new dev dependency).
+  Marketplace i18n; keyed strings with parameters. The chat has no Tamil replies (`engine/chatbot_i18n.py` covers
+  hi/te/kn). Kannada/Tamil page gaps (N-12) are closed (#44).
+- **4.10 Performance (rest):** split `style.css` (~180 KB; Lighthouse estimates ~21 KB unused on home); load Leaflet
+  / Three.js on open and self-host the CDN libraries; self-host the hero photo (now hotlinked from Unsplash) as
+  WebP/AVIF and the Inter/Fraunces latin subsets; load `chatbot.js` on first interaction or idle (dashboard TBT
+  120–210 ms; it evaluates for ~53 ms at startup). Done in #37/#40/fef8bfb/#44: active-language fonts only,
+  fonts after first paint, Chart.js on demand, season card in the HTML. Lighthouse CI needs owner OK (new dev
+  dependency). Several layout reservations are typed-in heights (`.mm-farm-bar-slot` 47/58 px, the decide
+  region field 183/204/299 px, `.mm-where__cover:empty`): add a check before copy changes break them silently.
 - **4.7/4.8 Playwright suite (rest):** five states for the other 23 tools; make the e2e job blocking (owner OK).
 - **4.5 Low-literacy path:** voice on setup/planner fields, "listen" on answers, icon-led crop cards, WhatsApp
   plan card. Wait for research sessions.
@@ -87,7 +97,11 @@ next free version number. Check `check_sw_version` and `check_i18n` before mergi
 ## Owner decisions / outside inputs still pending
 
 - Confidence-word thresholds for `<mm-estimate>` (Strong / Fair / Weak).
-- Native-speaker review of new section/tab names (hi/te) and the agronomic glossary.
+- Native-speaker review of new section/tab names (hi/te) and the agronomic glossary, and of the 98 kn/ta strings
+  added in #44 (machine-drafted, not yet reviewed).
+- The home hero's word-by-word entrance motion delays its LCP; keep it or drop it (design trade-off).
+- Jowar, jute and sugarcane MSP/FRP for 2026-27: not in the announcements read for #44; add them to
+  `pipelines/reference/msp_announced.csv` (or `sugarcane_frp.csv`) with the source once confirmed.
 - Whether "My season" replaces "My Farm" as the first screen.
 - Providers: Postgres (3.1), SMS (3.5), error tracking (3.6). Turn on GitHub secret scanning.
 - Costs are on a 2021 basis while prices are 2025–26: decide whether to re-base. Review storage weeks in
@@ -108,7 +122,16 @@ The repo was made public for the presentation. Before making it private:
 - Preview/team Vercel URLs are behind Vercel Authentication; use `vercel curl` or the production URL.
 - `frontend/Data/` must be included in deploys (it was missing until #12 — check `.vercelignore`).
 - CI fetches the data store too (Phase 2 ranking tests need it).
-- Local git worktrees under `.claude/worktrees/` belong to finished sessions; everything in them is on `master`.
+- MSP: the India Data Portal mirror lags the CCEA announcements by a season or more. Newer figures go in
+  `pipelines/reference/msp_announced.csv` (sourced in its header); the pipeline uses them only for years the
+  portal lacks. `dataset/msp_prices.csv` carries the same rows for the app. Scheme terms carry
+  `engine.features.SCHEMES_AS_OF`: update it whenever `dataset/government_schemes.csv` changes.
+- Testing the frontend locally: unregister the service worker and clear its caches between changes. It serves
+  JS/CSS stale-while-revalidate, so the first reload after an edit runs the old file.
+- Lighthouse: run each page at least 3 times; simulated mobile scores swing (home 74–96 across runs). Simulated
+  LCP charges every request made before the LCP paint, so a change that moves the LCP before the scripts shows
+  only with `--throttling-method=devtools` or in the observed timings.
+- The chat's dark-mode colours live in `frontend/toolbar.js` (the dark theme block), not in `chatbot.js`.
 
 ## Where the detail lives
 
