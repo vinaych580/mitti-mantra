@@ -1062,3 +1062,8 @@ Object.assign(window.MM_I18N_CATALOG.hi, {
   "Keeps without cold storage:": "कोल्ड स्टोरेज के बिना टिकता है:",
   "Longer holds are not shown: the price forecast says nothing about produce that has spoiled.": "इससे लंबे समय तक रोकने के विकल्प नहीं दिखाए गए: खराब हो चुकी उपज के दाम का अनुमान नहीं होता।",
 });
+// Data dates (final pass, 2026-11-30)
+Object.assign(window.MM_I18N_CATALOG.hi, {
+  "Scheme details as of": "योजना की जानकारी इस तारीख तक की है:",
+  "Check the official site before you apply.": "आवेदन से पहले आधिकारिक साइट देख लें।",
+});

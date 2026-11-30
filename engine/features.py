@@ -1580,6 +1580,11 @@ def _humanise_benefit(benefit_type: str, benefit_value: str) -> str:
                                     raw.replace("_", " ").capitalize() or "See scheme details")
 
 
+#: When dataset/government_schemes.csv was last checked against the scheme sites.
+#: Update it with the CSV (tests/test_schemes_data.py checks it is set).
+SCHEMES_AS_OF = "2026-09-23"
+
+
 def match_government_schemes(
     crop_id: str,
     region_id: str = "all",
@@ -1632,4 +1637,6 @@ def match_government_schemes(
         "area_acres": area_acres,
         "eligible_schemes": eligible,
         "total_matched": len(eligible),
+        # Scheme terms change by notification; the farmer is told how old ours are.
+        "as_of": SCHEMES_AS_OF,
     }

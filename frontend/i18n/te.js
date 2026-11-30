@@ -1037,3 +1037,8 @@ Object.assign(window.MM_I18N_CATALOG.te, {
   "Keeps without cold storage:": "కోల్డ్ స్టోరేజ్ లేకుండా నిల్వ ఉండే కాలం:",
   "Longer holds are not shown: the price forecast says nothing about produce that has spoiled.": "ఇంతకంటే ఎక్కువ కాలం నిల్వ ఎంపికలు చూపబడలేదు: పాడైపోయిన పంటకు ధర అంచనా ఉండదు.",
 });
+// Data dates (final pass, 2026-11-30)
+Object.assign(window.MM_I18N_CATALOG.te, {
+  "Scheme details as of": "పథకం వివరాలు ఈ తేదీ నాటికి:",
+  "Check the official site before you apply.": "దరఖాస్తు చేసే ముందు అధికారిక సైట్ చూడండి.",
+});

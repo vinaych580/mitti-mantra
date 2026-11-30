@@ -866,3 +866,8 @@ Object.assign(window.MM_I18N_CATALOG.kn, {
   "kg/acre": "ಕೆಜಿ/ಎಕರೆ",
   "acres": "ಎಕರೆ",
 });
+// Data dates (final pass, 2026-11-30)
+Object.assign(window.MM_I18N_CATALOG.kn, {
+  "Scheme details as of": "ಯೋಜನೆಯ ವಿವರಗಳು ಈ ದಿನಾಂಕದವರೆಗೆ:",
+  "Check the official site before you apply.": "ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಮೊದಲು ಅಧಿಕೃತ ಸೈಟ್ ನೋಡಿ.",
+});

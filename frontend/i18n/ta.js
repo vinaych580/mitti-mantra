@@ -866,3 +866,8 @@ Object.assign(window.MM_I18N_CATALOG.ta, {
   "kg/acre": "கிகி/ஏக்கர்",
   "acres": "ஏக்கர்",
 });
+// Data dates (final pass, 2026-11-30)
+Object.assign(window.MM_I18N_CATALOG.ta, {
+  "Scheme details as of": "திட்ட விவரங்கள் இந்தத் தேதி வரை:",
+  "Check the official site before you apply.": "விண்ணப்பிக்கும் முன் அதிகாரப்பூர்வ தளத்தைப் பாருங்கள்.",
+});

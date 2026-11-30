@@ -3746,6 +3746,7 @@
       }
       out.innerHTML = `
         <div style="margin-bottom:16px;"><span class="chip chip--green">${r.total_matched} eligible schemes</span></div>
+        ${r.as_of ? `<p class="mm-asof"><span>Scheme details as of</span> ${esc(new Date(r.as_of + 'T00:00:00').toLocaleDateString(document.documentElement.lang === 'en' ? 'en-IN' : document.documentElement.lang + '-IN', { day: 'numeric', month: 'short', year: 'numeric' }))}. <span>Check the official site before you apply.</span></p>` : ''}
         ${schemes.map(s => `
           <div class="alert alert--green">
             <svg class="alert__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M9 15l2 2 4-4"/></svg>

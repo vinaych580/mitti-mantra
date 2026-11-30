@@ -8385,3 +8385,10 @@ mm-estimate {
   max-width: 100%;
   line-height: 1.35;
 }
+
+/* "Data as of" line under a tool result (schemes). */
+.mm-asof {
+  font-size: var(--fs-2xs);
+  color: var(--ink-soft);
+  margin: -8px 0 14px;
+}
