@@ -48,7 +48,9 @@
 // region-geo.js dropped. The 25 marketplace photos and the 512 px icon left the
 // precache (1.4 MB every first visit paid, on a farmer's data plan, before
 // opening the marketplace); they are cached the first time they are shown.
-const VERSION = 'mittimantra-v90';
+// v91: Chart.js loads async on the dashboard, so a slow CDN fetch no longer
+// holds back every page script (the page painted bare, then jumped).
+const VERSION = 'mittimantra-v91';
 const CORE = [
   './',
   './index.html',

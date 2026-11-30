@@ -96,6 +96,17 @@
     Chart.defaults.animation.easing = 'easeOutCubic';
   };
   CHART_DEFAULTS();
+  // Chart.js loads `async` (see dashboard.html), so it may arrive after this
+  // file runs. Resolves once it is there, with the defaults applied.
+  let chartReady = null;
+  const whenChart = () => chartReady || (chartReady = window.Chart
+    ? Promise.resolve()
+    : new Promise((resolve, reject) => {
+        const s = document.getElementById('chartjs');
+        if (!s) { reject(new Error('Chart.js script tag missing')); return; }
+        s.addEventListener('load', resolve, { once: true });
+        s.addEventListener('error', () => { chartReady = null; reject(new Error('Chart.js failed to load')); }, { once: true });
+      }).then(CHART_DEFAULTS));
   // Charts already on screen re-resolve against the new defaults when the
   // theme is toggled, instead of keeping the old theme's ink until re-run.
   new MutationObserver(() => {
@@ -107,6 +118,10 @@
   const CHART_REGISTRY = new Map();
   function makeChart(canvasEl, config) {
     if (!canvasEl) return null;
+    if (!window.Chart) {
+      whenChart().then(() => makeChart(canvasEl, config), () => {});
+      return null;
+    }
     const prev = CHART_REGISTRY.get(canvasEl);
     if (prev) prev.destroy();
     const chart = new Chart(canvasEl.getContext('2d'), config);
