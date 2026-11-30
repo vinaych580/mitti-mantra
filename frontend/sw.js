@@ -40,7 +40,8 @@
 // v86: a deep link to a tool opened before the rail was wired retries
 // instead of leaving My Farm open.
 // v87: sample tractor listings ship with no operator phone numbers.
-const VERSION = 'mittimantra-v87';
+// v88: sample tractor listings carry operator phone numbers again (owner's call).
+const VERSION = 'mittimantra-v88';
 const CORE = [
   './',
   './index.html',

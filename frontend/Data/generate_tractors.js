@@ -430,11 +430,7 @@ for (const [state, districts] of Object.entries(DISTRICT_DATA)) {
 
       const model = pick(TRACTOR_MODELS, rng);
       const operator = pick(OPERATOR_NAMES, rng);
-      // Sample listings carry no phone number: a realistic 10-digit mobile could
-      // belong to a real person. genPhone still runs so the seeded sequence, and
-      // every field after it, stays the same as before.
-      genPhone(rng);
-      const operatorPhone = null;
+      const operatorPhone = genPhone(rng);
       const availability = AVAILABILITY_OPTIONS[Math.floor(rng() * AVAILABILITY_OPTIONS.length)];
 
       // Slight coordinate offset so two tractors in same district aren't identical
