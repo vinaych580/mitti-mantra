@@ -1,13 +1,8 @@
 """
 ml/dataset_builders.py
 Shared dataset-construction code for the yield-prediction and
-crop-recommendation models. ml/train_models.py (production training,
-wired to POST /api/ml/train) and ml/evaluate_models.py (algorithm
-comparison only) both import from here, so they train and compare on
-literally the same data -- see
-docs/specs/2026-09-06-ml-model-accuracy-design.md for why two
-separately-maintained copies of this code had drifted apart and made
-ml/evaluate_models.py's benchmarks meaningless.
+crop-recommendation models (the legacy training scripts that used it were
+removed; season_evidence and the tests still import from here).
 """
 from __future__ import annotations
 

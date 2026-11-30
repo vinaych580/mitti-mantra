@@ -1,7 +1,7 @@
 """
 tests/test_dataset_builders.py
 Unit tests for ml/dataset_builders.py -- the shared dataset-construction
-code used by ml/train_models.py and ml/evaluate_models.py.
+code (formerly shared with the removed legacy training scripts).
 """
 from __future__ import annotations
 
@@ -45,6 +45,7 @@ def test_yield_time_split_holds_out_the_latest_harvest_year():
     assert not np.any(train & test)
 
 
+@pytest.mark.nightly
 @pytest.mark.slow
 def test_build_recommendation_dataset_staples_are_recommendable():
     X, y, source, crop_le, region_le, season_le = _build_recommendation_dataset()
@@ -71,6 +72,7 @@ def test_build_recommendation_dataset_staples_are_recommendable():
         )
 
 
+@pytest.mark.nightly
 @pytest.mark.slow
 def test_build_recommendation_dataset_excludes_true_perennials():
     X, y, source, crop_le, region_le, season_le = _build_recommendation_dataset()
@@ -82,6 +84,7 @@ def test_build_recommendation_dataset_excludes_true_perennials():
         assert perennial not in labeled_crops, f"{perennial} is perennial and must not be a seasonal label"
 
 
+@pytest.mark.nightly
 @pytest.mark.slow
 def test_build_recommendation_dataset_tags_row_source():
     X, y, source, *_ = _build_recommendation_dataset()

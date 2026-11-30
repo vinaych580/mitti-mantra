@@ -60,6 +60,33 @@ from backend.routers.data import router as data_router
 
 logger = logging.getLogger("FastAPIIntegration")
 
+
+def _api_error(exc: Exception, route: str) -> HTTPException:
+    """Map an exception caught in a route handler to the HTTPException to raise.
+
+    Input errors (ValueError / KeyError, raised deliberately by the engine for
+    bad crop/region/season ids and out-of-range values) stay 4xx and carry a
+    safe message. Anything else is a server fault: it is logged with the route
+    and exception type and surfaces as a generic 500 -- never the raw message,
+    which can leak file paths, SQL or library internals.
+    """
+    if isinstance(exc, HTTPException):
+        return exc
+    from engine.features import NotFoundError
+    if isinstance(exc, NotFoundError):
+        return HTTPException(status_code=404, detail=str(exc))
+    if isinstance(exc, KeyError):
+        key = exc.args[0] if exc.args else ""
+        return HTTPException(status_code=400, detail=f"Unknown or missing value: {key}")
+    if isinstance(exc, ValueError):
+        return HTTPException(status_code=400, detail=str(exc))
+    logger.error(
+        "unhandled error in route",
+        extra={"route": route, "exc_type": type(exc).__name__},
+        exc_info=exc,
+    )
+    return HTTPException(status_code=500, detail="Something went wrong on our side. Please try again.")
+
 app = FastAPI(title="AgriSim - Farm Intelligence Platform")
 from backend.season_routes import router as season_router
 app.include_router(season_router)
@@ -188,7 +215,6 @@ from backend.models import (
     LoanRequest,
     DiseasePredictQuery,
     SoilProjectionRequest,
-    ExpenseLogRequest,
     BenchmarkRequest,
     CropRecQuery,
     YieldPredQuery,
@@ -288,7 +314,7 @@ def get_location_insights(region_id: str, season: str = "kharif"):
     try:
         return location_based_insights(region_id, season)
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_location_insights")
 
 @app.get("/api/budget-default")
 def get_budget_default(region_id: str, season: str, crop_id: Optional[str] = None):
@@ -317,62 +343,104 @@ def get_recommendations(req: RecommendationRequest):
             area_acres=req.area_acres
         )
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_recommendations")
 
 # ---------------------------------------------------------------------------
-# Minimal per-IP rate limit for /api/commit-crop, mirroring the
-# `_disease_rate_limit_check` pattern used for /api/disease/predict below.
-# A farmer legitimately commits a handful of times per session at most, so
-# this is deliberately tighter than the disease-scan limit. Same honest
-# limitation applies: this is a process-local, best-effort speed bump, not
-# a distributed guarantee (see the disease rate-limit comment for details).
+# Per-IP rate limiting (shared helper for /api/commit-crop, /api/sensors/upload
+# and /api/disease/predict).
+#
+# IMPORTANT LIMITATION: the counters are plain process-local dicts. They reset
+# on every cold start and are NOT shared between serverless instances, so on
+# Vercel this only throttles repeat calls that land on the same warm instance.
+# It is a best-effort speed bump against accidental abuse, not a guarantee
+# against a determined or distributed caller; a real limit needs a shared store
+# (e.g. Redis) in front of all instances.
 # ---------------------------------------------------------------------------
-import time as _commit_time_mod
-import threading as _commit_threading_mod
+import time
+import threading
+
+_RATE_LIMIT_MAX_TRACKED_IPS = 5000
+
+
+def _client_ip(request: Request) -> str:
+    """Caller address. Prefers X-Forwarded-For: on Vercel the edge sets it and
+    refuses a caller-supplied value, so it is the real client there;
+    request.client.host is the fallback for local runs and tests."""
+    xff = request.headers.get("x-forwarded-for")
+    if xff:
+        return xff.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
+def _rate_limit_allow(log: Dict[str, List[float]], lock: Any, client_ip: str,
+                      window_sec: float, max_requests: int) -> bool:
+    """Fixed-window per-IP counter. Records the call and returns True if
+    `client_ip` made fewer than `max_requests` calls in the trailing
+    `window_sec`; returns False (without recording) if it should get a 429."""
+    now = time.time()
+    window_start = now - window_sec
+    with lock:
+        # Cap tracked IPs so a long-lived instance can't grow without bound.
+        if len(log) >= _RATE_LIMIT_MAX_TRACKED_IPS:
+            log.clear()
+        timestamps = [t for t in log.get(client_ip, []) if t > window_start]
+        if len(timestamps) >= max_requests:
+            log[client_ip] = timestamps
+            return False
+        timestamps.append(now)
+        log[client_ip] = timestamps
+        return True
+
+
+def _enforce_rate_limit(allowed: bool, what: str, max_requests: int, window_sec: int) -> None:
+    if not allowed:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=(
+                f"Too many {what} requests from this address. Limit is "
+                f"{max_requests} per {window_sec}s "
+                f"-- please wait a moment and try again."
+            ),
+        )
+
 
 _COMMIT_RATE_LIMIT_WINDOW_SEC = 60
 _COMMIT_RATE_LIMIT_MAX_REQUESTS = 10
-_commit_rate_limit_lock = _commit_threading_mod.Lock()
+_commit_rate_limit_lock = threading.Lock()
 _commit_rate_limit_log: Dict[str, List[float]] = {}
 
 
 def _commit_rate_limit_check(client_ip: str) -> bool:
-    """Record a call from `client_ip` and report whether it's within budget.
+    return _rate_limit_allow(_commit_rate_limit_log, _commit_rate_limit_lock, client_ip,
+                             _COMMIT_RATE_LIMIT_WINDOW_SEC, _COMMIT_RATE_LIMIT_MAX_REQUESTS)
 
-    Returns True (and records the call) if `client_ip` has made fewer than
-    `_COMMIT_RATE_LIMIT_MAX_REQUESTS` calls in the trailing
-    `_COMMIT_RATE_LIMIT_WINDOW_SEC` seconds; False if it should be rejected
-    with 429 (in which case the call is NOT recorded again).
-    """
-    now = _commit_time_mod.time()
-    window_start = now - _COMMIT_RATE_LIMIT_WINDOW_SEC
-    with _commit_rate_limit_lock:
-        if len(_commit_rate_limit_log) >= 5000:
-            _commit_rate_limit_log.clear()
-        timestamps = [t for t in _commit_rate_limit_log.get(client_ip, []) if t > window_start]
-        if len(timestamps) >= _COMMIT_RATE_LIMIT_MAX_REQUESTS:
-            _commit_rate_limit_log[client_ip] = timestamps
-            return False
-        timestamps.append(now)
-        _commit_rate_limit_log[client_ip] = timestamps
-        return True
+
+_SENSOR_UPLOAD_RATE_LIMIT_WINDOW_SEC = 60
+_SENSOR_UPLOAD_RATE_LIMIT_MAX_REQUESTS = 10
+_sensor_upload_rate_limit_lock = threading.Lock()
+_sensor_upload_rate_limit_log: Dict[str, List[float]] = {}
+
+
+def _sensor_upload_rate_limit_check(client_ip: str) -> bool:
+    return _rate_limit_allow(_sensor_upload_rate_limit_log, _sensor_upload_rate_limit_lock, client_ip,
+                             _SENSOR_UPLOAD_RATE_LIMIT_WINDOW_SEC, _SENSOR_UPLOAD_RATE_LIMIT_MAX_REQUESTS)
+
+
+_DISEASE_RATE_LIMIT_WINDOW_SEC = 60
+_DISEASE_RATE_LIMIT_MAX_REQUESTS = 15
+_disease_rate_limit_lock = threading.Lock()
+_disease_rate_limit_log: Dict[str, List[float]] = {}
+
+
+def _disease_rate_limit_check(client_ip: str) -> bool:
+    return _rate_limit_allow(_disease_rate_limit_log, _disease_rate_limit_lock, client_ip,
+                             _DISEASE_RATE_LIMIT_WINDOW_SEC, _DISEASE_RATE_LIMIT_MAX_REQUESTS)
 
 
 @app.post("/api/commit-crop")
 def commit_crop(req: CommitmentRequest, request: Request):
-    # Prefer X-Forwarded-For (see _disease_rate_limit_check above for why);
-    # request.client.host is the correct fallback for local/dev and tests.
-    _xff = request.headers.get("x-forwarded-for")
-    client_ip = _xff.split(",")[0].strip() if _xff else (request.client.host if request.client else "unknown")
-    if not _commit_rate_limit_check(client_ip):
-        raise HTTPException(
-            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            detail=(
-                f"Too many commit requests from this address. Limit is "
-                f"{_COMMIT_RATE_LIMIT_MAX_REQUESTS} per {_COMMIT_RATE_LIMIT_WINDOW_SEC}s "
-                f"-- please wait a moment and try again."
-            ),
-        )
+    _enforce_rate_limit(_commit_rate_limit_check(_client_ip(request)), "commit",
+                        _COMMIT_RATE_LIMIT_MAX_REQUESTS, _COMMIT_RATE_LIMIT_WINDOW_SEC)
 
     try:
         from ml.predict import _load_crop_parameters, _load_soil_by_region, GROWING_SEASONS
@@ -396,7 +464,7 @@ def commit_crop(req: CommitmentRequest, request: Request):
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "commit_crop")
 
 @app.post("/api/simulate")
 def run_simulation(request: SimulationRequest):
@@ -405,7 +473,7 @@ def run_simulation(request: SimulationRequest):
         result = simulate(strategy)
         return result
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "run_simulation")
 
 @app.post("/api/compare-strategies")
 def compare_strategies(req: CompareRequest):
@@ -420,7 +488,7 @@ def compare_strategies(req: CompareRequest):
             })
         return {"comparisons": results}
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "compare_strategies")
 
 @app.get("/api/price-analytics/{region_id}/{crop_id}")
 def get_price_analytics(region_id: str, crop_id: str):
@@ -428,7 +496,7 @@ def get_price_analytics(region_id: str, crop_id: str):
     try:
         return mandi_price_analytics(region_id, crop_id)
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_price_analytics")
 
 @app.post("/api/rotation-plan")
 def get_rotation_plan(req: RotationRequest):
@@ -436,7 +504,7 @@ def get_rotation_plan(req: RotationRequest):
     try:
         return rotation_planner(req.region_id, req.budget_per_acre, req.area_acres)
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_rotation_plan")
 
 @app.get("/api/crop-comparison/{region_id}/{season}")
 def get_crop_comparison(region_id: str, season: str, budget_per_acre: float = 15000, area_acres: float = 3):
@@ -446,7 +514,7 @@ def get_crop_comparison(region_id: str, season: str, budget_per_acre: float = 15
     try:
         return recommend_crops(region_id, season, budget_per_acre, area_acres, top_k=50, include_losses=True)
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_crop_comparison")
 
 @app.post("/api/batch-simulate")
 def batch_simulate(req: BatchSimRequest):
@@ -507,7 +575,7 @@ def get_field_ndvi(req: NDVIQuery):
             area_acres=req.area_acres or 4.0
         )
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_field_ndvi")
 
 @app.post("/api/farm-score")
 def get_farm_score(req: FarmScoreQuery):
@@ -526,7 +594,7 @@ def get_farm_score(req: FarmScoreQuery):
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_farm_score")
 
 @app.post("/api/climate/alerts")
 def get_climate_alerts(req: ClimateAlertQuery):
@@ -538,7 +606,7 @@ def get_climate_alerts(req: ClimateAlertQuery):
             weather=req.weather
         )
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_climate_alerts")
 
 @app.post("/api/carbon-credits")
 def get_carbon_credits(req: CarbonCreditQuery):
@@ -552,7 +620,7 @@ def get_carbon_credits(req: CarbonCreditQuery):
             biochar_application=req.biochar_application or False
         )
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_carbon_credits")
 
 @app.post("/api/iot/telemetry")
 def get_iot_telemetry(req: Optional[IoTTelemetryQuery] = None):
@@ -601,7 +669,7 @@ def get_iot_telemetry(req: Optional[IoTTelemetryQuery] = None):
 
         return payload
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_iot_telemetry")
 
 
 _SQM_PER_ACRE = 4046.86
@@ -635,33 +703,7 @@ def trigger_smart_pump(req: IoTTriggerRequest):
             "estimated_electricity_kwh": round(runtime_minutes * 0.08, 2),
         }
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
-
-
-# ---------------------------------------------------------------------------
-# Minimal per-IP rate limit for /api/sensors/upload, mirroring
-# _commit_rate_limit_check above -- a farmer uploads a sensor export a
-# handful of times per session, not in a tight loop.
-# ---------------------------------------------------------------------------
-_SENSOR_UPLOAD_RATE_LIMIT_WINDOW_SEC = 60
-_SENSOR_UPLOAD_RATE_LIMIT_MAX_REQUESTS = 10
-_sensor_upload_rate_limit_lock = _commit_threading_mod.Lock()
-_sensor_upload_rate_limit_log: Dict[str, List[float]] = {}
-
-
-def _sensor_upload_rate_limit_check(client_ip: str) -> bool:
-    now = _commit_time_mod.time()
-    window_start = now - _SENSOR_UPLOAD_RATE_LIMIT_WINDOW_SEC
-    with _sensor_upload_rate_limit_lock:
-        if len(_sensor_upload_rate_limit_log) >= 5000:
-            _sensor_upload_rate_limit_log.clear()
-        timestamps = [t for t in _sensor_upload_rate_limit_log.get(client_ip, []) if t > window_start]
-        if len(timestamps) >= _SENSOR_UPLOAD_RATE_LIMIT_MAX_REQUESTS:
-            _sensor_upload_rate_limit_log[client_ip] = timestamps
-            return False
-        timestamps.append(now)
-        _sensor_upload_rate_limit_log[client_ip] = timestamps
-        return True
+        raise _api_error(e, "trigger_smart_pump")
 
 
 @app.post("/api/sensors/upload")
@@ -671,17 +713,8 @@ def upload_sensor_readings(req: SensorUploadRequest, request: Request):
     which /api/iot/telemetry and the irrigation calculation prefer over the
     static seed data when present.
     """
-    _xff = request.headers.get("x-forwarded-for")
-    client_ip = _xff.split(",")[0].strip() if _xff else (request.client.host if request.client else "unknown")
-    if not _sensor_upload_rate_limit_check(client_ip):
-        raise HTTPException(
-            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            detail=(
-                f"Too many upload requests from this address. Limit is "
-                f"{_SENSOR_UPLOAD_RATE_LIMIT_MAX_REQUESTS} per {_SENSOR_UPLOAD_RATE_LIMIT_WINDOW_SEC}s "
-                f"-- please wait a moment and try again."
-            ),
-        )
+    _enforce_rate_limit(_sensor_upload_rate_limit_check(_client_ip(request)), "upload",
+                        _SENSOR_UPLOAD_RATE_LIMIT_MAX_REQUESTS, _SENSOR_UPLOAD_RATE_LIMIT_WINDOW_SEC)
 
     from ml.predict import _load_soil_by_region
     if req.region_id not in _load_soil_by_region():
@@ -738,7 +771,7 @@ def optimal_crop_mix(req: CropMixRequest):
     try:
         all_crops = recommend_crops(req.region_id, req.season, budget_per_acre, req.total_area_acres, top_k=50, include_losses=True)
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "optimal_crop_mix")
 
     if not all_crops:
         raise HTTPException(status_code=404, detail="No crops available for this region/season")
@@ -774,7 +807,7 @@ def get_fertilizer_rec(crop_id: str, n: float = 40, p: float = 20, k: float = 20
     try:
         return fertilizer_recommendation(crop_id, {"n_kg_per_acre": n, "p_kg_per_acre": p, "k_kg_per_acre": k})
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_fertilizer_rec")
 
 @app.get("/api/msp")
 async def get_msp(crop_id: Optional[str] = None, year: Optional[int] = None):
@@ -787,7 +820,7 @@ def get_msp_comparison(region_id: str, crop_id: str):
     try:
         return msp_vs_market(region_id, crop_id)
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_msp_comparison")
 
 @app.get("/api/sell-advisor/{region_id}/{crop_id}")
 def get_sell_advice(region_id: str, crop_id: str):
@@ -798,7 +831,7 @@ def get_sell_advice(region_id: str, crop_id: str):
     except NotFoundError as e:
         raise HTTPException(status_code=404, detail=str(e))
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_sell_advice")
 
 @app.get("/api/irrigation-schedule/{crop_id}")
 def get_irrigation_schedule(crop_id: str, sowing_date: Optional[str] = None, rainfall_mm: float = 800, irrigation_level: float = 0.5):
@@ -811,7 +844,7 @@ def get_irrigation_schedule(crop_id: str, sowing_date: Optional[str] = None, rai
     try:
         return irrigation_schedule(crop_id, sowing_date, rainfall_mm, irrigation_level)
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_irrigation_schedule")
 
 @app.get("/api/crop-calendar/{crop_id}")
 def get_calendar(crop_id: str, season: Optional[str] = None):
@@ -819,7 +852,7 @@ def get_calendar(crop_id: str, season: Optional[str] = None):
     try:
         return get_crop_calendar(crop_id, season)
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_calendar")
 
 @app.get("/api/pest-alerts/{crop_id}")
 def get_pest_alerts(crop_id: str, avg_temp_c: float = 28, rainfall_mm: float = 800):
@@ -827,7 +860,7 @@ def get_pest_alerts(crop_id: str, avg_temp_c: float = 28, rainfall_mm: float = 8
     try:
         return pest_disease_alerts(crop_id, {"avg_temp_c": avg_temp_c, "rainfall_mm": rainfall_mm})
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_pest_alerts")
 
 @app.post("/api/loan-calculator")
 def calculate_loan(req: LoanRequest):
@@ -841,7 +874,7 @@ def calculate_loan(req: LoanRequest):
             tenure_months=req.tenure_months,
         )
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "calculate_loan")
 
 @app.post("/api/soil-projection")
 def project_soil_health(req: SoilProjectionRequest):
@@ -854,7 +887,7 @@ def project_soil_health(req: SoilProjectionRequest):
             apply_fertilizer=req.apply_fertilizer,
         )
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "project_soil_health")
 
 @app.get("/api/price-forecast/{region_id}/{crop_id}")
 def get_price_forecast(region_id: str, crop_id: str, months_ahead: int = 6):
@@ -865,7 +898,7 @@ def get_price_forecast(region_id: str, crop_id: str, months_ahead: int = 6):
     except NotFoundError as e:
         raise HTTPException(status_code=404, detail=str(e))
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_price_forecast")
 
 @app.get("/api/arbitrage/{crop_id}")
 def get_arbitrage(crop_id: str):
@@ -873,7 +906,7 @@ def get_arbitrage(crop_id: str):
     try:
         return cross_mandi_arbitrage(crop_id)
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_arbitrage")
 
 @app.get("/api/strategy-templates")
 async def get_templates(profile: Optional[str] = None):
@@ -891,20 +924,15 @@ def get_benchmark(req: BenchmarkRequest):
             user_profit_per_acre=req.user_profit_per_acre,
         )
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
-
-@app.post("/api/expense/log")
-def post_expense(req: ExpenseLogRequest):
-    """Expense persistence requires authenticated, tenant-scoped storage."""
-    raise HTTPException(status_code=503, detail="Expense storage is disabled until authenticated storage is configured.")
-
-@app.get("/api/expense/{farm_id}")
-def get_expenses(farm_id: str, planned_budget: Optional[float] = None):
-    """Expense persistence requires authenticated, tenant-scoped storage."""
-    raise HTTPException(status_code=503, detail="Expense storage is disabled until authenticated storage is configured.")
+        raise _api_error(e, "get_benchmark")
 
 @app.get("/api/government-schemes")
-def get_schemes(crop_id: str = "all", region_id: str = "all", area_acres: float = 3, season: str = "all"):
+def get_schemes(
+    crop_id: str = "all",
+    region_id: str = "all",
+    area_acres: float = Query(3, gt=0, le=100_000),
+    season: str = "all",
+):
     """Match eligible government schemes for farmer profile."""
     return match_government_schemes(crop_id, region_id, area_acres, season)
 
@@ -954,16 +982,6 @@ def usage_summary(days: int = 30, x_admin_key: Optional[str] = Header(default=No
 # ML Model Endpoints
 # ---------------------------------------------------------------------------
 
-@app.post("/api/ml/train")
-def train_models():
-    """Removed in Phase 2 (spec 2.5): training cannot finish inside a 30 s serverless
-    call and must never run in a request. Models are trained offline and released."""
-    raise HTTPException(
-        status_code=status.HTTP_410_GONE,
-        detail="Training runs offline: python -m ml.train --model yield|price, "
-               "then python -m ml.release <model> <version>.",
-    )
-
 def _phase2_model_status() -> dict:
     """Released Phase 2 artifacts: version, what serves, and the gate outcome."""
     import json as _json
@@ -994,10 +1012,9 @@ def model_status(light: bool = False):
     if not light:
         pred._load_ml_models()
     model_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "ml", "models")
-    # Read manifest.json (written by ml/train_models.py), which describes the models
-    # actually loaded and serving predictions -- NOT evaluation_manifest.json, which
-    # describes a different, unwired model produced by ml/evaluate_models.py. See
-    # docs/history/AUDIT_REPORT.md finding C-2.
+    # Read manifest.json, which describes the models actually loaded and serving
+    # predictions (the legacy training scripts that wrote it were removed; the
+    # committed files remain the fallback). See docs/history/AUDIT_REPORT.md C-2.
     manifest_path = os.path.join(model_dir, "manifest.json")
     audit_path = os.path.join(model_dir, "audit_metrics.json")
     
@@ -1013,7 +1030,7 @@ def model_status(light: bool = False):
         with open(audit_path, "r") as f:
             audit = json.load(f)
 
-    # End-to-end scenario checks written by ml/train_models.py after training.
+    # End-to-end scenario checks committed beside the legacy models.
     validation = None
     validation_path = os.path.join(model_dir, "validation_report.json")
     if os.path.exists(validation_path):
@@ -1311,63 +1328,6 @@ def _disease_treatments(meta: Dict[str, Any]) -> List[str]:
         + [f"Chemical Escalation: {c}" for c in meta.get("chemical", [])]
     )
 
-# ---------------------------------------------------------------------------
-# D-8: minimal per-IP rate limit for /api/disease/predict.
-#
-# This endpoint is fully public and farmer-facing by design (unlike the
-# admin-gated training/expense endpoints elsewhere in this file, which use
-# an X-Admin-Key check) -- it must keep working with no login. It also does
-# real per-request work (base64 decode + image feature extraction), so it's
-# the one public ML endpoint worth throttling. There is no rate-limiting
-# library anywhere in requirements.txt, so this is a small dependency-free
-# fixed-window counter keyed by client IP.
-#
-# Honest limitation: `_disease_rate_limit_log` is a plain process-local
-# dict, not a shared store. It resets on every cold start and is NOT
-# shared across concurrent serverless instances, so this only throttles
-# repeat calls that land on the *same* warm instance -- it is a best-effort
-# speed bump against casual/accidental abuse, not a hard guarantee against
-# a determined or distributed caller. A real guarantee would need a shared
-# store (e.g. Redis) fronting all instances.
-# ---------------------------------------------------------------------------
-# `time`/`threading` are imported here (rather than assumed from the
-# `import time` / `import threading` further down in this file's "Phase 6"
-# section) so this block works correctly regardless of where in the file
-# it lives -- re-importing an already-imported stdlib module is a cheap,
-# safe no-op.
-import time
-import threading
-
-_DISEASE_RATE_LIMIT_WINDOW_SEC = 60
-_DISEASE_RATE_LIMIT_MAX_REQUESTS = 15
-_disease_rate_limit_lock = threading.Lock()
-_disease_rate_limit_log: Dict[str, List[float]] = {}
-
-
-def _disease_rate_limit_check(client_ip: str) -> bool:
-    """Record a call from `client_ip` and report whether it's within budget.
-
-    Returns True (and records the call) if `client_ip` has made fewer than
-    `_DISEASE_RATE_LIMIT_MAX_REQUESTS` calls in the trailing
-    `_DISEASE_RATE_LIMIT_WINDOW_SEC` seconds; False if it should be
-    rejected with 429 (in which case the call is NOT recorded again).
-    """
-    now = time.time()
-    window_start = now - _DISEASE_RATE_LIMIT_WINDOW_SEC
-    with _disease_rate_limit_lock:
-        # Cap distinct tracked IPs so a long-lived warm instance seeing many
-        # unique callers can't grow this dict without bound.
-        if len(_disease_rate_limit_log) >= 5000:
-            _disease_rate_limit_log.clear()
-        timestamps = [t for t in _disease_rate_limit_log.get(client_ip, []) if t > window_start]
-        if len(timestamps) >= _DISEASE_RATE_LIMIT_MAX_REQUESTS:
-            _disease_rate_limit_log[client_ip] = timestamps
-            return False
-        timestamps.append(now)
-        _disease_rate_limit_log[client_ip] = timestamps
-        return True
-
-
 SUPPORTED_DISEASE_CROPS = ("maize", "potato", "soybean", "tomato")
 
 
@@ -1378,29 +1338,10 @@ def predict_disease_api(req: DiseasePredictQuery, request: Request):
     This is not a validated diagnostic model and must not be used as a basis
     for pesticide use or other irreversible farm decisions.
     """
-    # D-8: enforced *before* the try/except below -- that except clause
-    # catches Exception broadly and re-raises everything as a 400, which
-    # would otherwise swallow a 429 (HTTPException is itself an Exception)
-    # and turn it into a misleading "Inference failure" 400.
-    #
-    # Prefer X-Forwarded-For: on Vercel (where this actually runs) the edge
-    # sets/overwrites this header itself and explicitly does not forward a
-    # caller-supplied value, specifically to prevent IP spoofing -- see
-    # https://vercel.com/docs/headers/request-headers#x-forwarded-for -- so
-    # it reflects the real client there. `request.client.host` is the
-    # correct fallback for local/dev runs and tests, where there's no
-    # Vercel edge in front and this header is simply absent.
-    _xff = request.headers.get("x-forwarded-for")
-    client_ip = _xff.split(",")[0].strip() if _xff else (request.client.host if request.client else "unknown")
-    if not _disease_rate_limit_check(client_ip):
-        raise HTTPException(
-            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            detail=(
-                f"Too many disease-scan requests from this address. Limit is "
-                f"{_DISEASE_RATE_LIMIT_MAX_REQUESTS} per {_DISEASE_RATE_LIMIT_WINDOW_SEC}s "
-                f"-- please wait a moment and try again."
-            ),
-        )
+    # Enforced before the try/except below so a 429 is not swallowed and
+    # re-raised as a misleading 4xx/5xx.
+    _enforce_rate_limit(_disease_rate_limit_check(_client_ip(request)), "disease-scan",
+                        _DISEASE_RATE_LIMIT_MAX_REQUESTS, _DISEASE_RATE_LIMIT_WINDOW_SEC)
 
     import base64
     import io
@@ -1629,7 +1570,7 @@ def predict_disease_api(req: DiseasePredictQuery, request: Request):
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Inference failure: {str(e)}")
+        raise _api_error(e, "predict_disease_api")
 
 
 # ---------------------------------------------------------------------------
@@ -1725,7 +1666,7 @@ def get_crop_recommendations_api(q: CropRecQuery = Depends()):
         return res
     except Exception as e:
         logger.error(f"Crop recommendation failure: {e}")
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_crop_recommendations_api")
 
 @app.post("/api/crop")
 def post_crop_recommendations_api(req: CropRecQuery):
@@ -1814,7 +1755,7 @@ def get_yield_prediction_api(q: YieldPredQuery = Depends()):
         return res
     except Exception as e:
         logger.error(f"Yield prediction failure: {e}")
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_yield_prediction_api")
 
 @app.post("/api/profit")
 def post_profit_estimation_api(req: ProfitEstRequest):
@@ -1840,7 +1781,7 @@ def post_profit_estimation_api(req: ProfitEstRequest):
         return res
     except Exception as e:
         logger.error(f"Profit estimation failure: {e}")
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "post_profit_estimation_api")
 
 @app.get("/api/irrigation")
 def get_irrigation_api(q: IrrigationQuery = Depends()):
@@ -1866,7 +1807,7 @@ def get_irrigation_api(q: IrrigationQuery = Depends()):
         schedule["reasons"] = reasons
         return schedule
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_irrigation_api")
 
 @app.get("/api/fertilizer")
 def get_fertilizer_api(q: FertilizerQuery = Depends()):
@@ -1884,7 +1825,7 @@ def get_fertilizer_api(q: FertilizerQuery = Depends()):
         rec["reasons"] = reasons
         return rec
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_fertilizer_api")
 
 @app.get("/api/soil")
 def get_soil_details_api(region_id: str):
@@ -1913,7 +1854,7 @@ def get_soil_details_api(region_id: str):
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_soil_details_api")
 
 @app.get("/api/weather")
 def get_weather_details_api(region_id: str, season: str = "kharif"):
@@ -1954,7 +1895,7 @@ def get_weather_details_api(region_id: str, season: str = "kharif"):
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_weather_details_api")
 
 @app.get("/api/forecast")
 def get_forecast(
@@ -2031,7 +1972,7 @@ def get_market_pricing_api(region_id: str, crop_id: str):
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise _api_error(e, "get_market_pricing_api")
 
 # ---------------------------------------------------------------------------
 # Chatbot
@@ -2047,7 +1988,7 @@ def chat(req: ChatRequest):
     try:
         return chatbot_answer(req.message, req.context or {})
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise _api_error(e, "chat")
 
 # Mount frontend files at /
 frontend_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "frontend")

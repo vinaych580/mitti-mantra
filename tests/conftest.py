@@ -28,6 +28,7 @@ def pytest_configure(config):
     # Tests that build training datasets or run the evaluation pipeline take
     # one to six minutes each. CI runs `-m "not slow"` on every push and the
     # whole suite on pull requests (.github/workflows/ci.yml).
+    config.addinivalue_line("markers", "nightly: 90 s+ dataset builds; excluded from CI (-m \"not nightly\"), run on a schedule")
     config.addinivalue_line("markers", "slow: builds datasets or trains models; minutes, not seconds")
 
 

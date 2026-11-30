@@ -93,18 +93,6 @@ def test_zaid_irrigation_still_matters():
     assert high > low
 
 
-def test_validation_report_checks_answers_not_just_shape():
-    from ml.train_models import evaluate_validation_cases
-
-    report = evaluate_validation_cases()
-    assert report["total"] == 5
-    for case in report["test_cases"]:
-        assert case["expected_any_of"]
-        assert (case["status"] == "PASS") == (not case["failures"])
-        assert len(case["top_three"]) <= 3
-    assert "Phase 2" in report["note"]
-
-
 # --- 0.3 budget default and overspend --------------------------------------
 
 def test_profit_rises_to_typical_cost_and_is_flat_beyond_the_spend_cap():

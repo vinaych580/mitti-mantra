@@ -115,13 +115,13 @@ Tool groups (the left sidebar in `dashboard.html`):
 
 ML status reads `/api/ml/status`, which returns `manifest.json` (models in
 use), `audit_metrics.json` (holdout metrics, including the crop-recommendation
-confusion matrix and per-crop precision/recall written by
-`ml/audit_models.py`) and `validation_report.json` (end-to-end scenario checks).
+confusion matrix and per-crop precision/recall, committed
+beside the legacy models) and `validation_report.json` (end-to-end scenario checks).
 
 Expense tracker (`data-tool="expense"`) is the one tool with no backend
 call at all: entries are stored in `localStorage` (`mm_expenses`), scoped
-to the browser. `/api/expense/*` is disabled server-side (see
-`docs/API.md`) because the old shared-file store had no tenant isolation.
+to the browser. The old `/api/expense/*` endpoints were removed because the
+shared-file store had no tenant isolation.
 
 ### `mm-enhance.js` — non-invasive UX layer
 

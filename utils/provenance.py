@@ -103,6 +103,56 @@ def _season_end_iso(season: str, year: int) -> Optional[str]:
     return None
 
 
+def _msp_as_of(today: Optional[date] = None) -> Optional[str]:
+    """When the newest MSP in the data was announced -- not the marketing year.
+
+    msp_prices.csv's `year` is the start of the *marketing* year, so the
+    2027-28 rabi MSP (announced 30 Sep 2026) carries year 2027. Treating that
+    bare year as a date made the data look like it was "as of 2027", i.e. age
+    0 from the future. Prefer the CCEA announcement date recorded in
+    pipelines/reference/msp_announced.csv; otherwise estimate it from the
+    newest (year, season) -- kharif Y is announced about 1 June of Y, rabi Y
+    about 1 Oct of Y-1. Never later than today.
+    """
+    today = today or date.today()
+    best: Optional[date] = None
+    ref = _ROOT / "pipelines" / "reference" / "msp_announced.csv"
+    try:
+        with ref.open("r", newline="", encoding="utf-8") as f:
+            lines = [ln for ln in f if not ln.lstrip().startswith("#")]
+        for row in csv.DictReader(lines):
+            parts = (row.get("announcement") or "").split()
+            if len(parts) < 2:
+                continue
+            stamp = parts[1]
+            try:
+                d = date.fromisoformat(stamp) if len(stamp) == 10 else date.fromisoformat(stamp + "-01")
+            except ValueError:
+                continue
+            if d <= today and (best is None or d > best):
+                best = d
+    except OSError:
+        pass
+    if best is None:
+        path = _DATASET_DIR / "msp_prices.csv"
+        try:
+            with path.open("r", newline="", encoding="utf-8") as f:
+                for row in csv.DictReader(f):
+                    try:
+                        year = int((row.get("year") or "").strip())
+                    except ValueError:
+                        continue
+                    season = (row.get("season") or "").strip().lower()
+                    d = date(year, 6, 1) if season == "kharif" else date(year - 1, 10, 1)
+                    if best is None or d > best:
+                        best = d
+        except OSError:
+            return None
+    if best is None:
+        return None
+    return min(best, today).isoformat()
+
+
 def _weather_as_of() -> Optional[str]:
     """Newest season-end date across dataset/weather.csv. A bare year (what
     _max_column would give) can't distinguish a kharif row (ends in October)
@@ -269,7 +319,7 @@ def describe_sources() -> Dict[str, Any]:
             "msp",
             "Minimum support price",
             "seed",
-            _max_column("msp_prices.csv", "year"),
+            _msp_as_of(),
             "CACP Minimum Support Prices 1998 onward (India Data Portal); sugarcane FRP from CCEA announcements",
             "MSP is announced once per season. Basmati has no MSP, so none is shown for it.",
             _synthetic_rows("msp_prices.csv"),
