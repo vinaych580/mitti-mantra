@@ -1985,6 +1985,28 @@
     const warn = r.grown_in_state === false || (r.adoption_share != null && r.adoption_share <= 0);
     return `<div class="mm-rec-basis${wide ? ' mm-rec-basis--wide' : ''}${warn ? ' mm-rec-basis--warn' : ''}">${parts.join(' · ')}</div>`;
   }
+  // rf-honesty: which cost year a profit figure rests on (API `cost_basis`,
+  // utils/cost_index.py). Shown under every profit figure in these tools.
+  const costMonth = p => {
+    const m = /^(\d{4})-(\d{2})/.exec(String(p || ''));
+    return m ? `${MONTH_NAMES[+m[2]] || m[2]} ${m[1]}` : String(p || '');
+  };
+  function costBasisLine(b) {
+    if (!b) return '';
+    if (!b.survey_year) return `<p class="mm-basis mm-cost-basis">${text('Costs: as you entered them')}</p>`;
+    return `<p class="mm-basis mm-cost-basis" title="${escHtml(b.index || '')}">${text('Costs:')} ${NUM(escHtml(b.survey_year))} ${text('cost-of-cultivation survey, indexed to')} ${NUM(escHtml(costMonth(b.indexed_to)))} ${text('prices (WPI)')}</p>`;
+  }
+  const REC_BADGE = {
+    most_grown: () => `<span class="chip chip--green mm-badge">${text('Most grown here')}</span>`,
+    most_profitable: () => `<span class="chip chip--gold mm-badge">${text('Most profitable')}</span>`,
+  };
+  const recBadges = r => (r.badges || []).map(b => (REC_BADGE[b] ? REC_BADGE[b]() : '')).join(' ');
+  // The district record itself (full inputs), the same one the simulator's
+  // benchmark reads; falls back to the budget-scaled range on older responses.
+  const recDistrictRange = r => {
+    const y = r.district_yield_range_kg_per_acre || r.yield_range_kg_per_acre;
+    return Array.isArray(y) && y.length === 2 ? `${Math.round(y[0]).toLocaleString('en-IN')}–${Math.round(y[1]).toLocaleString('en-IN')} kg/ac` : '';
+  };
 
   /* ==========================================================
      TOOL 1: Smart recommend — returns LIST directly
@@ -2059,14 +2081,36 @@
       const alreadyCommitted = (typeof window.FarmState !== 'undefined' && window.FarmState.getActiveCrop)
         ? window.FarmState.getActiveCrop() : null;
 
-      out.innerHTML = `
-        <div class="kpi-grid">
-          <div class="kpi kpi--good"><div class="kpi__lbl">Top pick</div>
+      // rf-honesty: rank 1 is only a "Top pick" when no listed crop is expected
+      // to earn twice as much (ml/predict.py annotate_picks). Otherwise the two
+      // answers a farmer weighs are shown side by side, not one crowned.
+      const isTopPick = top.top_pick !== false;
+      const grownRec = recs.find(r => (r.badges || []).includes('most_grown'));
+      const paysRec = recs.find(r => (r.badges || []).includes('most_profitable'));
+      const pickKpis = isTopPick ? `
+          <div class="kpi kpi--good"><div class="kpi__lbl">${text('Top pick')}</div>
             <div class="kpi__val" style="font-size:1.3rem;">${cropLabel(top.crop_id)}</div>
-            <div class="kpi__sub">Smart score ${FIX(top.smart_score, 1)} / 100</div></div>
-          <div class="kpi"><div class="kpi__lbl">Predicted yield</div>
+            <div class="kpi__sub">${text('Smart score')} ${NUM(FIX(top.smart_score, 1) + ' / 100')}</div></div>` : `
+          ${grownRec ? `<div class="kpi kpi--info"><div class="kpi__lbl">${text('Most grown here')}</div>
+            <div class="kpi__val" style="font-size:1.3rem;">${cropLabel(grownRec.crop_id)}</div>
+            <div class="kpi__sub">${NUM(INR(grownRec.expected_profit))} · ROI ${NUM(PCT(grownRec.roi_percent))}</div></div>` : ''}
+          ${paysRec ? `<div class="kpi kpi--good"><div class="kpi__lbl">${text('Most profitable')}</div>
+            <div class="kpi__val" style="font-size:1.3rem;">${cropLabel(paysRec.crop_id)}</div>
+            <div class="kpi__sub">${NUM(INR(paysRec.expected_profit))} · ROI ${NUM(PCT(paysRec.roi_percent))}</div></div>` : ''}`;
+      const noPickNote = isTopPick ? '' : `
+        <div class="alert alert--gold" style="margin-bottom:12px;">${INFO_ICO}
+          <div class="alert__body"><strong>${text('No single top pick.')}</strong>
+            ${text('A crop on this list is expected to earn at least twice as much as the first one. Weigh the higher profit against how few farms here grow it: fewer neighbours, seed dealers and buyers know it.')}</div>
+        </div>`;
+
+      out.innerHTML = `
+        ${noPickNote}
+        <div class="kpi-grid">
+          ${pickKpis}
+          <div class="kpi"><div class="kpi__lbl">${isTopPick ? text('Predicted yield') : `${text('Predicted yield')} · ${cropLabel(top.crop_id)}`}</div>
             <div class="kpi__val">${Math.round(top.predicted_yield_kg_per_acre)} <span style="font-size:.5em;color:var(--ink-faint)">kg/ac</span></div>
-            ${recYieldRange(top) ? `<div class="kpi__sub">${text('8 seasons in 10:')} ${NUM(recYieldRange(top))}</div>` : ''}</div>
+            <div class="kpi__sub">${text('On your budget')}</div>
+            ${recDistrictRange(top) ? `<div class="kpi__sub">${text('District record, 8 seasons in 10 (full inputs):')} ${NUM(recDistrictRange(top))}</div>` : ''}</div>
           ${top.good_farm ? `
           <div class="kpi kpi--info"><div class="kpi__lbl">${text('Good farm')} (${NUM(area)} ac)</div>
             <div class="kpi__val">${TT(top.good_farm.expected_profit, INR(top.good_farm.expected_profit))}</div>
@@ -2080,6 +2124,7 @@
             <div class="kpi__val">${TT(top.expected_profit, INR(top.expected_profit))}</div>
             ${recProfitRange(top) ? `<div class="kpi__sub">${text('8 seasons in 10:')} ${NUM(recProfitRange(top))}</div>` : ''}</div>`}
         ${recBasisLine(top, true)}
+        ${costBasisLine(top.cost_basis)}
 
         <div id="mm-planting-status">${alreadyCommitted ? plantingStatusHtml(alreadyCommitted.crop_id) : ''}</div>
 
@@ -2134,21 +2179,22 @@
 
         <div class="chart-grid">
           <div class="chart-box">
-            <div class="chart-box__title">Smart score comparison</div>
+            <div class="chart-box__title">${text('Smart score comparison')}</div>
             <canvas data-chart="rec-bar"></canvas>
           </div>
           <div class="chart-box">
-            <div class="chart-box__title">Top 3 crops · multi-factor radar</div>
+            <div class="chart-box__title">${text('Top 3 crops · multi-factor radar')}</div>
             <canvas data-chart="rec-radar"></canvas>
           </div>
         </div>
 
-        <h4 style="font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:16px 0 12px;">Ranked alternatives · pick the one you're planting</h4>
+        <h4 style="font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:16px 0 12px;">${text("Ranked alternatives · pick the one you're planting")}</h4>
         ${recs.slice(0, 5).map((r, i) => `
           <div class="list-row" data-yield="${Math.round(r.predicted_yield_kg_per_acre)}">
             <div class="list-row__bullet">${i + 1}</div>
-            <div class="list-row__name">${cropLabel(r.crop_id)}
-              <small>Yield ${recYieldRange(r) ? NUM(recYieldRange(r)) : `${Math.round(r.predicted_yield_kg_per_acre)} kg/ac`} · Risk ${Math.round(r.risk_score)}/100 · Score ${FIX(r.smart_score, 1)}</small>
+            <div class="list-row__name">${cropLabel(r.crop_id)} ${recBadges(r)}
+              <small>${text('Yield')} ${NUM(`${Math.round(r.predicted_yield_kg_per_acre)} kg/ac`)} ${text('on your budget')} · ${text('Risk')} ${NUM(`${Math.round(r.risk_score)}/100`)} · ${text('Score')} ${NUM(FIX(r.smart_score, 1))}</small>
+              ${recDistrictRange(r) ? `<small>${text('District record, 8 seasons in 10 (full inputs):')} ${NUM(recDistrictRange(r))}</small>` : ''}
               ${recBasisLine(r, false)}
               ${r.reasons ? `<div style="font-size: 0.76rem; color: var(--brand-deep); margin-top: 4px;">• ${r.reasons[0]}</div>` : ''}
               ${r.saturation_label ? `<div style="font-size: 0.76rem; color: var(--ink-soft); margin-top: 2px;">📊 ${r.saturation_label}</div>` : ''}
@@ -2161,8 +2207,9 @@
                 </button>
               </div>
             </div>
-            <div class="list-row__val">${INR(r.expected_profit)}<small>ROI ${PCT(r.roi_percent)}</small>${recProfitRange(r) ? `<small>${NUM(recProfitRange(r))}</small>` : ''}</div>
-          </div>`).join('')}`;
+            <div class="list-row__val">${INR(r.expected_profit)}<small>ROI ${NUM(PCT(r.roi_percent))}</small>${recProfitRange(r) ? `<small>${NUM(recProfitRange(r))}</small>` : ''}</div>
+          </div>`).join('')}
+        ${costBasisLine(top.cost_basis)}`;
 
       // Re-run the static-catalog i18n pass (see i18n.js) whenever this panel's
       // button text changes — it only translates DOM text present at the time
@@ -2380,29 +2427,30 @@
 
       out.innerHTML = `
         <div class="kpi-grid">
-          <div class="kpi kpi--good"><div class="kpi__lbl">Total yield</div>
+          <div class="kpi kpi--good"><div class="kpi__lbl">${text('Total yield')}</div>
             <div class="kpi__val">${Math.round(totalYield)} <span style="font-size:.5em">kg</span></div>
-            <div class="kpi__sub">${Math.round(yieldPerAc)} kg/ac</div></div>
-          <div class="kpi"><div class="kpi__lbl">Revenue</div>
+            <div class="kpi__sub">${NUM(`${Math.round(yieldPerAc)} kg/ac`)}</div></div>
+          <div class="kpi"><div class="kpi__lbl">${text('Revenue')}</div>
             <div class="kpi__val">${TT(r.revenue, INR(r.revenue || 0))}</div></div>
-          <div class="kpi"><div class="kpi__lbl">Total cost</div>
+          <div class="kpi"><div class="kpi__lbl">${text('Total cost')}</div>
             <div class="kpi__val">${TT(r.total_cost, INR(r.total_cost || 0))}</div>
-            <div class="kpi__sub">Breakeven ₹${FIX(r.break_even_price_per_kg, 2)}/kg</div></div>
-          <div class="kpi kpi--good"><div class="kpi__lbl">Profit</div>
+            <div class="kpi__sub">${text('Breakeven')} ${NUM(`₹${FIX(r.break_even_price_per_kg, 2)}/kg`)}</div></div>
+          <div class="kpi kpi--good"><div class="kpi__lbl">${text('Profit')}</div>
             <div class="kpi__val">${TT(r.profit, INR(r.profit || 0))}</div>
-            <div class="kpi__sub">ROI ${PCT(r.roi_percent || 0)}</div></div>
-          <div class="kpi kpi--warn"><div class="kpi__lbl">Risk score</div>
+            <div class="kpi__sub">ROI ${NUM(PCT(r.roi_percent || 0))}</div></div>
+          <div class="kpi kpi--warn"><div class="kpi__lbl">${text('Risk score')}</div>
             <div class="kpi__val">${Math.round(r.risk_score || 0)}<span style="font-size:.5em;color:var(--ink-faint)">/100</span></div></div>
-          <div class="kpi kpi--info"><div class="kpi__lbl">Water / kg</div>
+          <div class="kpi kpi--info"><div class="kpi__lbl">${text('Water / kg')}</div>
             <div class="kpi__val">${Math.round(water.water_per_kg_yield_liters || 0)} <span style="font-size:.5em">L</span></div>
-            <div class="kpi__sub">${Math.round(water.irrigation_coverage_percent || 0)}% covered</div></div>
+            <div class="kpi__sub">${NUM(`${Math.round(water.irrigation_coverage_percent || 0)}%`)} ${text('covered')}</div></div>
         </div>
+        ${costBasisLine(r.cost_basis || { survey_year: null })}
 
-        <p class="tool-note">What-if result for a well-managed field at the costs and price you entered. Smart recommend and Compare crops use this district's recorded yields instead, so their numbers are usually lower.</p>
+        <p class="tool-note">${text("What-if result for a well-managed field at the costs and price you entered. The benchmark below compares it with this district's yield record, the same record Smart recommend and Compare crops use.")}</p>
 
         <div class="chart-box" data-benchmark-card style="margin-top:14px;">
-          <div class="chart-box__title">Regional benchmark</div>
-          <div data-benchmark-body class="benchmark-loading">Comparing against ${f.region_id.replace(/_/g, ' ')} history…</div>
+          <div class="chart-box__title">${text('Regional benchmark')}</div>
+          <div data-benchmark-body class="benchmark-loading">${text("Comparing against this district's yield record…")}</div>
         </div>
 
         ${r.intelligence_report ? `
@@ -2546,6 +2594,7 @@
         body: JSON.stringify({
           region_id: f.region_id,
           crop_id: f.crop_id,
+          season: f.season,
           user_yield_kg_per_acre: yieldPerAc,
           user_profit_per_acre: (r.profit || 0) / (area || 1)
         })
@@ -2553,26 +2602,32 @@
         const body = out.querySelector('[data-benchmark-body]');
         if (!body) return; // tool re-run or navigated away
         const yieldGood = (b.yield_vs_avg_pct || 0) >= 0;
+        const isRecord = b.benchmark_source === 'district_record';
         const profitGood = (b.profit_vs_avg_pct || 0) >= 0;
         body.classList.remove('benchmark-loading');
         body.innerHTML = `
           <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));">
             <div class="kpi ${yieldGood ? 'kpi--good' : 'kpi--warn'}">
-              <div class="kpi__lbl">Yield vs regional avg</div>
-              <div class="kpi__val">${yieldGood ? '+' : ''}${FIX(b.yield_vs_avg_pct, 1)}%</div>
-              <div class="kpi__sub">avg ${Math.round(b.regional_avg_yield || 0)} kg/ac (${b.data_points} yrs of data)</div>
+              <div class="kpi__lbl">${text('Yield vs district record')}</div>
+              <div class="kpi__val">${NUM(`${yieldGood ? '+' : ''}${FIX(b.yield_vs_avg_pct, 1)}%`)}</div>
+              <div class="kpi__sub">${text('Typical:')} ${NUM(`${Math.round(b.regional_avg_yield || 0)} kg/ac`)}</div>
+              ${isRecord ? `<div class="kpi__sub">${text('8 seasons in 10:')} ${NUM(`${Math.round(b.regional_min_yield).toLocaleString('en-IN')}–${Math.round(b.regional_max_yield).toLocaleString('en-IN')} kg/ac`)}</div>` : ''}
             </div>
             <div class="kpi ${profitGood ? 'kpi--good' : 'kpi--warn'}">
-              <div class="kpi__lbl">Profit vs regional avg</div>
-              <div class="kpi__val">${profitGood ? '+' : ''}${FIX(b.profit_vs_avg_pct, 1)}%</div>
-              <div class="kpi__sub">est. avg ${INR(b.estimated_regional_avg_profit_per_acre || 0)}/ac</div>
+              <div class="kpi__lbl">${text('Profit vs district typical')}</div>
+              <div class="kpi__val">${NUM(`${profitGood ? '+' : ''}${FIX(b.profit_vs_avg_pct, 1)}%`)}</div>
+              <div class="kpi__sub">${text('Typical:')} ${NUM(`${INR(b.estimated_regional_avg_profit_per_acre || 0)}/ac`)}</div>
             </div>
             <div class="kpi kpi--info">
-              <div class="kpi__lbl">Yield percentile</div>
-              <div class="kpi__val">${Math.round(b.yield_percentile || 0)}<span style="font-size:.5em;color:var(--ink-faint)">th</span></div>
+              <div class="kpi__lbl">${text('Yield percentile')}</div>
+              <div class="kpi__val">${NUM(Math.round(b.yield_percentile || 0))}<span style="font-size:.5em;color:var(--ink-faint)"> / 100</span></div>
+              <div class="kpi__sub">${NUM(b.data_points)} ${text('seasons on record')}</div>
             </div>
           </div>
-          <p style="margin:10px 2px 0;font-size:.9rem;color:var(--ink-faint)">${escHtml(b.rating || '')}</p>`;
+          <p style="margin:10px 2px 0;font-size:.9rem;color:var(--ink-faint)">${isRecord
+            ? text("Compared with this district's yield record at full inputs, the same record Smart recommend shows.")
+            : text('No yield record for this crop in this district: compared with older yield history.')}</p>
+          ${costBasisLine(b.cost_basis)}`;
       }).catch(() => {
         const body = out.querySelector('[data-benchmark-body]');
         const card = out.querySelector('[data-benchmark-card]');
@@ -3066,40 +3121,77 @@
     showLoading(out);
     try {
       const f = formToObj(e.target);
-      const r = await api(`/api/arbitrage/${f.crop_id}`);
-      const cheapest = r.cheapest_market || {};
-      const costliest = r.costliest_market || {};
+      // rf-honesty: nearby mandis only, net of freight and mandi charges, gaps
+      // too big to be the same grade flagged, and the age of the prices said
+      // up front (engine/features.py cross_mandi_arbitrage).
+      const prof = (window.MM && window.MM.profile && window.MM.profile.get && window.MM.profile.get()) || {};
+      const arbQs = new URLSearchParams({ max_distance_km: 300 });
+      const r = await api(`/api/arbitrage/${encodeURIComponent(f.crop_id)}?${arbQs}`);
       const opps = r.opportunities || [];
+      const mine = prof.region_id ? opps.filter(o => o.buy_region === prof.region_id) : [];
+      const real = opps.filter(o => !o.likely_grade_mismatch);
+      const grade = opps.filter(o => o.likely_grade_mismatch);
+      const best = real.find(o => o.net_margin_inr_per_kg > 0) || null;
+      const A = r.assumptions || {};
 
       if (r.message && !opps.length) {
         out.innerHTML = `<div class="alert alert--gold"><svg class="alert__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-          <div class="alert__body"><strong>Not enough mandi data for ${cropLabel(f.crop_id)}</strong><p>${r.message}</p></div></div>`;
+          <div class="alert__body"><strong>${text('Not enough mandi data for this crop')}</strong><p>${text('Need at least 2 mandis quoting this crop in the same month for arbitrage analysis.')}</p></div></div>`;
         return;
       }
 
-      out.innerHTML = `
-        <div class="kpi-grid">
-          <div class="kpi kpi--good"><div class="kpi__lbl">Sell high</div>
-            <div class="kpi__val" style="font-size:1.1rem;">${costliest.market || costliest.region_id || '—'}</div>
-            <div class="kpi__sub">${INR2(costliest.price || 0)}/kg</div></div>
-          <div class="kpi kpi--warn"><div class="kpi__lbl">Buy low</div>
-            <div class="kpi__val" style="font-size:1.1rem;">${cheapest.market || cheapest.region_id || '—'}</div>
-            <div class="kpi__sub">${INR2(cheapest.price || 0)}/kg</div></div>
-          <div class="kpi kpi--info"><div class="kpi__lbl">Max spread</div>
-            <div class="kpi__val">${TT(r.max_price_gap_per_kg, INR2(r.max_price_gap_per_kg))}<span style="font-size:.5em">/kg</span></div>
-            <div class="kpi__sub">${FIX(r.max_gap_pct, 1)}% · ${r.regions_compared} mandis</div></div>
-        </div>
+      const staleBanner = r.stale ? `
+        <div class="alert alert--red" role="alert">${INFO_ICO}
+          <div class="alert__body"><strong>${text('These prices are old.')}</strong>
+            <p>${text('Prices are from')} ${NUM(escHtml(costMonth(r.data_through)))}${r.data_age_days != null ? ` (${NUM(r.data_age_days)} ${text('days ago')})` : ''}.</p>
+            <p>${text("Today's gap may be different: check both mandis' current price before moving any produce.")}</p></div>
+        </div>` : '';
 
-        <h4 style="font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:16px 0 12px;">Arbitrage opportunities</h4>
-        ${opps.map(op => `
-          <div class="alert alert--green">
+      const oppRow = op => `
+          <div class="alert ${op.likely_grade_mismatch ? 'alert--gold' : (op.net_margin_inr_per_kg > 0 ? 'alert--green' : '')}">
             <svg class="alert__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l10-10M17 7v10h-10"/></svg>
             <div class="alert__body">
-              <strong>${op.buy_market} → ${op.sell_market}</strong>
-              <p>Buy @ ${INR2(op.buy_price)}/kg, sell @ ${INR2(op.sell_price)}/kg · Gap <span class="chip chip--green">+${INR2(op.price_gap_per_kg)} (${FIX(op.gap_pct, 1)}%)</span></p>
-            </div></div>`).join('')}
+              <strong>${NUM(escHtml(op.buy_market))} → ${NUM(escHtml(op.sell_market))}</strong>
+              <p>${NUM(INR2(op.buy_price) + '/kg')} → ${NUM(INR2(op.sell_price) + '/kg')} · ${NUM(op.distance_km + ' km')} · ${text('Gross gap')} ${NUM(`${INR2(op.price_gap_per_kg)} (${FIX(op.gap_pct, 1)}%)`)}</p>
+              <p>${text('Freight')} ${NUM(INR2(op.freight_inr_per_kg))} · ${text('Handling')} ${NUM(INR2(op.handling_inr_per_kg))} · ${text('Mandi charges')} ${NUM(INR2(op.market_charges_inr_per_kg))} → ${text('Net')}
+                <span class="chip ${op.net_margin_inr_per_kg > 0 ? 'chip--green' : 'chip--red'}">${NUM(`${op.net_margin_inr_per_kg > 0 ? '+' : ''}${INR2(op.net_margin_inr_per_kg)}/kg`)}</span></p>
+              ${op.likely_grade_mismatch ? `<p><strong>${text('Likely a different grade or variety, not an opportunity.')}</strong> ${text('Gaps above 30% between mandis in the same month usually mean the two are quoting different qualities.')}</p>` : ''}
+            </div></div>`;
 
-        <div class="alert"><div class="alert__body"><p style="font-size:.82rem;">${r.note || ''}</p></div></div>`;
+      out.innerHTML = `
+        ${staleBanner}
+        <div class="kpi-grid">
+          <div class="kpi ${best ? 'kpi--good' : 'kpi--warn'}"><div class="kpi__lbl">${text('Best net gain nearby')}</div>
+            <div class="kpi__val" style="font-size:1.1rem;">${best ? NUM(`${INR2(best.net_margin_inr_per_kg)}/kg`) : text('None')}</div>
+            <div class="kpi__sub">${best ? `${NUM(escHtml(best.buy_market))} → ${NUM(escHtml(best.sell_market))}` : text('No same-grade gap pays for the trip')}</div></div>
+          <div class="kpi"><div class="kpi__lbl">${text('Highest price, any distance')}</div>
+            <div class="kpi__val" style="font-size:1.1rem;">${NUM(escHtml((r.costliest_market || {}).market || '—'))}</div>
+            <div class="kpi__sub">${NUM(INR2((r.costliest_market || {}).price || 0) + '/kg')}</div></div>
+          <div class="kpi"><div class="kpi__lbl">${text('Lowest price, any distance')}</div>
+            <div class="kpi__val" style="font-size:1.1rem;">${NUM(escHtml((r.cheapest_market || {}).market || '—'))}</div>
+            <div class="kpi__sub">${NUM(INR2((r.cheapest_market || {}).price || 0) + '/kg')}</div></div>
+          <div class="kpi kpi--info"><div class="kpi__lbl">${text('Mandis compared')}</div>
+            <div class="kpi__val">${NUM(r.regions_compared)}</div>
+            <div class="kpi__sub">${text('Prices from')} ${NUM(escHtml(costMonth(r.data_through || r.as_of)))}</div></div>
+        </div>
+
+        ${mine.length ? `<p class="mm-basis">${text('Pairs starting in your district are listed first.')}</p>` : ''}
+        <h4 style="font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:16px 0 12px;">${text('Nearby mandis, after costs')} (${NUM(`≤ ${FIX(r.max_distance_km, 0)} km`)})</h4>
+        ${real.length ? [...mine.filter(o => !o.likely_grade_mismatch), ...real.filter(o => !mine.includes(o))].map(oppRow).join('')
+          : `<p class="mm-basis">${text('No two mandis within this distance quote this crop in the same month.')}</p>`}
+        ${grade.length ? `<h4 style="font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:16px 0 12px;">${text('Gaps too big to be the same grade')}</h4>${grade.map(oppRow).join('')}` : ''}
+
+        <div class="alert"><div class="alert__body" style="font-size:.82rem;">
+          <p>${text('Net gain takes off freight, handling and mandi charges. These are assumptions, not quotes:')}</p>
+          <ul style="margin:6px 0 0 16px;padding:0;">
+            <li>${text('Freight')}: ${NUM(`₹${FIX(A.freight_inr_per_quintal_km, 2)}`)} ${text('per quintal per km of road (₹4 per tonne-km, the upper half of quoted full-truck rates)')}</li>
+            <li>${text('Distance: straight line between district centres × 1.3')}</li>
+            <li>${text('Handling')}: ${NUM(INR2(A.handling_inr_per_kg) + '/kg')}</li>
+            <li>${text('Mandi charges')}: ${NUM(`${FIX(A.market_charges_pct, 0)}%`)} ${text('of the sale price (market fee and commission agent)')}</li>
+          </ul>
+          <p>${text('A part load or a tractor-trolley costs more than a full truck, so the real gain is usually smaller.')}</p>
+          ${r.pairs_beyond_radius ? `<p>${NUM(r.pairs_beyond_radius)} ${text('pairs further apart are not shown.')}</p>` : ''}
+        </div></div>`;
     } catch (err) { showError(out, err); }
   });
 
@@ -3866,8 +3958,10 @@
           yield_kg_per_acre: r.predicted_yield_kg_per_acre,
           revenue: r.expected_profit + (r.planned_cost || 0),
           source: r.prediction_source,
+          adoption_share: r.adoption_share,
         };
       }).sort((a, b) => b.profit - a.profit);
+      const cmpBasis = (Array.isArray(all) && all[0] && all[0].cost_basis) || null;
       const offSeason = selected.filter(id => !byId.has(id));
       const data = { results, total_simulated: results.length,
         errors: offSeason.map(id => ({ crop_id: id, error: `${cropLabel(id)} is not a ${f.season} crop here` })) };
@@ -3881,37 +3975,39 @@
       const best = results[0];
       out.innerHTML = `
         <div class="kpi-grid">
-          <div class="kpi kpi--good"><div class="kpi__lbl">Winner</div>
+          <div class="kpi kpi--good"><div class="kpi__lbl">${text('Highest profit')}</div>
             <div class="kpi__val" style="font-size:1.25rem;">${cropLabel(best.crop_id)}</div>
-            <div class="kpi__sub">Profit ${INR(best.profit)}</div></div>
-          <div class="kpi"><div class="kpi__lbl">Best ROI</div>
+            <div class="kpi__sub">${text('Profit')} ${NUM(INR(best.profit))}</div></div>
+          <div class="kpi"><div class="kpi__lbl">${text('Best ROI')}</div>
             <div class="kpi__val">${PCT(Math.max(...results.map(r => r.roi_percent)))}</div></div>
-          <div class="kpi kpi--info"><div class="kpi__lbl">Crops compared</div>
+          <div class="kpi kpi--info"><div class="kpi__lbl">${text('Crops compared')}</div>
             <div class="kpi__val">${data.total_simulated}</div>
-            <div class="kpi__sub">${data.errors?.length ? escHtml(data.errors.map(x => cropLabel(x.crop_id)).join(', ')) + ': not this season' : 'same numbers as Smart recommend'}</div></div>
-          <div class="kpi kpi--warn"><div class="kpi__lbl">Profit spread</div>
+            <div class="kpi__sub">${data.errors?.length ? `${NUM(escHtml(data.errors.map(x => cropLabel(x.crop_id)).join(', ')))}: ${text('not this season')}` : text('same numbers as Smart recommend')}</div></div>
+          <div class="kpi kpi--warn"><div class="kpi__lbl">${text('Profit spread')}</div>
             <div class="kpi__val">${INR(best.profit - results[results.length - 1].profit)}</div>
-            <div class="kpi__sub">winner − loser</div></div>
+            <div class="kpi__sub">${text('highest − lowest')}</div></div>
         </div>
+        ${costBasisLine(cmpBasis)}
 
         <div class="chart-grid">
           <div class="chart-box">
-            <div class="chart-box__title">Profit ranking</div>
+            <div class="chart-box__title">${text('Profit ranking')}</div>
             <canvas data-chart="cmp-profit"></canvas>
           </div>
           <div class="chart-box">
-            <div class="chart-box__title">Profit vs risk</div>
+            <div class="chart-box__title">${text('Profit vs risk')}</div>
             <canvas data-chart="cmp-scatter"></canvas>
           </div>
         </div>
 
-        <h4 style="font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:16px 0 12px;">Detailed comparison</h4>
+        <h4 style="font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:16px 0 12px;">${text('Detailed comparison')}</h4>
         ${results.map((r, i) => `
           <div class="list-row">
             <div class="list-row__bullet" style="background:${i === 0 ? BRAND : i === results.length - 1 ? CLAY : 'var(--ink-faint)'};">${i + 1}</div>
             <div class="list-row__name">${cropLabel(r.crop_id)}
-              <small>Yield ${Math.round(r.yield_kg_per_acre)} kg/ac · Risk ${Math.round(r.risk_score)}/100 · Revenue ${INR(r.revenue)}</small></div>
-            <div class="list-row__val">${INR(r.profit)}<small>ROI ${PCT(r.roi_percent)}</small></div>
+              <small>${text('Yield')} ${NUM(`${Math.round(r.yield_kg_per_acre)} kg/ac`)} · ${text('Risk')} ${NUM(`${Math.round(r.risk_score)}/100`)} · ${text('Revenue')} ${NUM(INR(r.revenue))}</small>
+              ${r.adoption_share != null ? `<small>${r.adoption_share > 0 ? `${text('Grown on')} ${NUM(r.adoption_share * 100 < 1 ? '<1%' : `${FIX(r.adoption_share * 100, 0)}%`)} ${text("of this season's area here")}` : text('Not grown in this district on record')}</small>` : ''}</div>
+            <div class="list-row__val">${INR(r.profit)}<small>ROI ${NUM(PCT(r.roi_percent))}</small></div>
           </div>`).join('')}`;
 
       makeChart($('[data-chart="cmp-profit"]'), {
@@ -3919,7 +4015,7 @@
         data: {
           labels: results.map(r => CROP_LABELS[r.crop_id]?.split(' ·')[0] || r.crop_id),
           datasets: [{
-            label: 'Profit',
+            label: t('Profit'),
             data: results.map(r => r.profit),
             backgroundColor: results.map((_, i) => i === 0 ? BRAND : i === results.length - 1 ? CLAY : ACCENT),
             borderRadius: 8, borderSkipped: false
@@ -3945,8 +4041,8 @@
         options: {
           responsive: true, maintainAspectRatio: false,
           scales: {
-            x: { title: { display: true, text: 'Risk score (lower is better) →' }, min: 0, max: 100, grid: { color: 'rgba(29,26,21,.06)' } },
-            y: { title: { display: true, text: '↑ Profit' }, beginAtZero: true, grid: { color: 'rgba(29,26,21,.06)' }, ticks: { callback: v => '₹' + (v / 1000).toFixed(0) + 'K' } }
+            x: { title: { display: true, text: t('Risk score (lower is better) →') }, min: 0, max: 100, grid: { color: 'rgba(29,26,21,.06)' } },
+            y: { title: { display: true, text: t('↑ Profit') }, beginAtZero: true, grid: { color: 'rgba(29,26,21,.06)' }, ticks: { callback: v => '₹' + (v / 1000).toFixed(0) + 'K' } }
           },
           plugins: {
             legend: { position: 'bottom', labels: { boxWidth: 10, padding: 8 } },
