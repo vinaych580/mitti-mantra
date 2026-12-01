@@ -839,18 +839,52 @@
     }
   }
 
+  // An AbortSignal that fires after `ms`. AbortSignal.timeout is missing on
+  // older Android WebViews, so fall back to a controller and a timer.
+  function timeoutSignal(ms) {
+    if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") return AbortSignal.timeout(ms);
+    if (typeof AbortController === "undefined") return undefined;
+    const c = new AbortController();
+    setTimeout(() => {
+      try { c.abort(new DOMException("The request timed out.", "TimeoutError")); } catch (_) { c.abort(); }
+    }, ms);
+    return c.signal;
+  }
+
+  // Vercel's bot protection can answer /api/* with 403, an HTML challenge
+  // page and `x-vercel-mitigated: challenge`. fetch() cannot solve it; only
+  // a page load can, so callers show "reload in a minute", not a generic
+  // error. Our own API never answers 403 with HTML.
+  function isBotChallenge(res) {
+    if (!res || res.status !== 403) return false;
+    const h = (name) => (res.headers && res.headers.get(name)) || "";
+    return /challenge/i.test(h("x-vercel-mitigated")) || /text\/html/i.test(h("content-type"));
+  }
+
+  // Great-circle distance in km. One copy for every page: it used to be
+  // pasted into six files (book-a-tractor, map-tractors, gyan-seva,
+  // marketplace, mm-setup, mm-results). farm-boundary.js keeps its own
+  // metre-based one on purpose: it must match turf's earth radius.
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    const rad = Math.PI / 180;
+    const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
+    return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
   // Typical input budget per acre for a region/season (/api/budget-default).
   // The old flat ₹15,000 was below the cost of rice and cotton (defect N-7).
   async function defaultBudget(regionId, season, cropId) {
     const qs = new URLSearchParams({ region_id: regionId, season: season || "kharif" });
     if (cropId) qs.set("crop_id", cropId);
-    const res = await fetch("/api/budget-default?" + qs, { signal: AbortSignal.timeout(8000) });
+    const res = await fetch("/api/budget-default?" + qs, { signal: timeoutSignal(8000) });
     if (!res.ok) throw new Error("budget-default " + res.status);
     return (await res.json()).budget_per_acre;
   }
 
   window.MM = { fmt, profile, units, a11y, share, toast, escapeHtml, memoGet, deviceId,
-    defaultRegion, locateDefaultRegion, defaultBudget, FALLBACK_REGION_ID };
+    defaultRegion, locateDefaultRegion, defaultBudget, FALLBACK_REGION_ID,
+    timeoutSignal, isBotChallenge, haversineKm };
 
   // ------------------------------------------------------------------
   // Boot

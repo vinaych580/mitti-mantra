@@ -14,7 +14,9 @@
 
 (function () {
   const TRACTORS = window.TRACTORS_DATA || [];
-  const esc = (window.MM && window.MM.escapeHtml) ? window.MM.escapeHtml : (s) => String(s == null ? '' : s);
+  // Always escaped, even without mm-core.js (the fallback used to be identity).
+  const esc = (window.MM && window.MM.escapeHtml) ? window.MM.escapeHtml : (s) => String(s == null ? '' : s)
+    .replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   // Fallback map centre (geographic center/Bhopal) if the user denies/doesn't have geolocation.
   const FALLBACK_ORIGIN = { lat: 23.2599, lng: 77.4126, label: "Bhopal (default)" };
@@ -33,18 +35,13 @@
     if (btn && !btn.disabled) window.openBookingModal(Number(btn.dataset.bookTractor));
   });
 
-  /* ---------- Haversine distance in km ---------- */
+  /* ---------- Distance in km (the shared helper in mm-core.js) ---------- */
+  // mm-core.js loads before this file on book-a-tractor.html; without it a
+  // tractor's distance is unknown (sorted last, no "km away" line).
   function distanceKm(lat1, lng1, lat2, lng2) {
-    const R = 6371;
-    const dLat = ((lat2 - lat1) * Math.PI) / 180;
-    const dLng = ((lng2 - lng1) * Math.PI) / 180;
-    const a =
-      Math.sin(dLat / 2) ** 2 +
-      Math.cos((lat1 * Math.PI) / 180) *
-        Math.cos((lat2 * Math.PI) / 180) *
-        Math.sin(dLng / 2) ** 2;
-    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return (window.MM && window.MM.haversineKm) ? window.MM.haversineKm(lat1, lng1, lat2, lng2) : Infinity;
   }
+  const kmText = (d) => (isFinite(d) ? d.toFixed(1) + ' km' : '');
 
   function recomputeDistances() {
     TRACTORS.forEach((t) => {
@@ -79,7 +76,7 @@
     return `
       <div class="map-popup">
         <strong>${esc(t.name)}</strong>
-        <div class="map-popup__row">${t._distanceKm.toFixed(1)} km away</div>
+        ${isFinite(t._distanceKm) ? `<div class="map-popup__row">${kmText(t._distanceKm)} away</div>` : ''}
         <div class="map-popup__row">Operator: ${esc(t.operatorName || 'Partner')}</div>
         <div class="map-popup__row">₹${t.pricePerHour.toLocaleString("en-IN")}/hr · <span class="map-popup__avail">${esc(t.availability)}</span></div>
         <button class="map-popup__btn"${isBooked ? ' disabled style="opacity:.6;cursor:not-allowed;"' : ''} data-book-tractor="${t.id}">${isBooked ? 'Currently Booked' : 'Book Now'}</button>
@@ -156,7 +153,7 @@
         <div class="nearby-item__body">
           <div class="nearby-item__head">
             <h4>${esc(t.name)}</h4>
-            <span class="nearby-item__dist">${t._distanceKm.toFixed(1)} km</span>
+            <span class="nearby-item__dist">${kmText(t._distanceKm)}</span>
           </div>
           <div class="nearby-item__meta">
             <span>${t.hp} HP</span>

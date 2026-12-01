@@ -73,6 +73,15 @@
     msp:       { label: "MSP data",                src: "Government-notified MSPs (CACP / Ministry of Agriculture)" },
     pest:      { label: "Pest & disease alerts",   src: "Weather triggers × crop-specific pest rules" },
     irrigate:  { label: "Irrigation schedule",     src: "Crop water-demand model × seasonal rainfall" },
+    irrigation:{ label: "Irrigation schedule",     src: "Crop water-demand model × seasonal rainfall" },
+    templates: { label: "Farm templates",          src: "Preset farm profiles that ship with Mitti Mantra" },
+    calendar:  { label: "Crop calendar",           src: "Crop stage timings for the season" },
+    fertilizer:{ label: "Fertilizer plan",         src: "Soil test values × crop nutrient needs" },
+    ndvi:      { label: "Field health estimate",   src: "Coordinate-based planning estimate (not satellite imagery)" },
+    iot:       { label: "Smart IoT pump",          src: "Soil moisture readings × pump flow rate" },
+    expense:   { label: "Season ledger",           src: "Expenses and sales you entered on this phone" },
+    carbon:    { label: "Carbon estimate",         src: "Planning estimate from tillage and cover-crop practice" },
+    home:      { label: "My farm",                 src: "Mitti Mantra data" },
     arbitrage: { label: "Cross-mandi arbitrage",   src: "Agmarknet mandi prices; nearby mandis only, after assumed freight and mandi charges" },
     benchmark: { label: "Region benchmark",        src: "This district's yield record vs your inputs" },
     // rf-honesty: these used to print their raw tool id ("compare · updated").
@@ -84,14 +93,27 @@
     ml:        { label: "ML model status",         src: "Local models in ml/models" },
   };
 
-  // Each label and source is its own text node so the page's i18n pass can
-  // translate it; the date is kept out of the lookup. The date is when this
-  // answer was worked out, not when the data was updated, and says so.
+  // Each phrase in its own element so i18n.js can match it whole, the date is
+  // kept out of the lookup, and an unknown tool says "Mitti Mantra" rather
+  // than its raw id. The date is when this answer was worked out, not when the
+  // data was updated, and says so.
+  const LOCALES = { en: "en-IN", hi: "hi-IN", te: "te-IN", kn: "kn-IN", ta: "ta-IN" };
   function asOfLine(kind) {
-    const s = SOURCES[kind] || { label: "Result", src: "Mitti Mantra data" };
-    const now = new Date();
-    const stamp = now.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-    return `<div class="mm-source"><span><b>${s.label}</b> · <span>Worked out</span> <span data-no-translate>${stamp}</span></span><span><b>Source:</b> <span>${s.src}</span></span></div>`;
+    const s = SOURCES[kind] || { label: "Mitti Mantra", src: "Mitti Mantra data" };
+    const lang = (window.AgriSimI18n && window.AgriSimI18n.getLanguage && window.AgriSimI18n.getLanguage()) || "en";
+    let stamp;
+    try { stamp = new Date().toLocaleDateString(LOCALES[lang] || "en-IN", { day: "numeric", month: "short", year: "numeric" }); }
+    catch (_) { stamp = new Date().toLocaleDateString("en-IN"); }
+    return `<div class="mm-source"><span><b>${s.label}</b> · <span>Worked out</span> <span data-no-translate>${stamp}</span></span>` +
+      `<span><b>Source:</b> <span>${s.src}</span></span></div>`;
+  }
+  // Error, offline and empty cards carry no result, so no "worked out" or
+  // source line: it read as if the failure itself were data.
+  function isResultless(out) {
+    const first = out.firstElementChild;
+    return !!(out.querySelector("[data-mm-error], .mm-offline, .telemetry-na") ||
+      (first && first.classList.contains("alert--red")) ||
+      (first && first.classList.contains("tool__empty")));
   }
 
   function riskGauge(score0to100) {
@@ -170,6 +192,7 @@
   function addSourceFooter(out, kind) {
     if (out.dataset.mmSourced) return;
     if (!out.innerHTML.trim()) return;
+    if (isResultless(out)) return;
     out.insertAdjacentHTML("beforeend", asOfLine(kind));
     out.dataset.mmSourced = "1";
   }

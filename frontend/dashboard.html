@@ -379,7 +379,7 @@
               <div class="field"><label>Area (acres)</label><input name="area_acres" type="number" step="any" value="4">
               </div>
               <div class="field"><label>Budget / acre (₹)</label><input name="budget_per_acre" type="number" step="any"
-                  value="15000"></div>
+                  data-typical-budget></div>
             </div>
             <div class="form-row form-row--3">
               <div class="field"><label>Crop (optional)</label><select name="crop_id" data-crops>
@@ -417,7 +417,7 @@
               <div class="field"><label>Area (acres)</label><input name="area_acres" type="number" step="any" value="4">
               </div>
               <div class="field"><label>Budget / acre (₹)</label><input name="budget_per_acre" type="number" step="any"
-                  value="15000"></div>
+                  data-typical-budget></div>
             </div>
             <button class="btn btn-primary" type="submit">Run recommendation</button>
           </form>
@@ -510,7 +510,7 @@
               <div class="field"><label>Area (acres)</label><input name="area_acres" type="number" step="any" value="4">
               </div>
               <div class="field"><label>Budget / acre (₹)</label><input name="budget_per_acre" type="number" step="any"
-                  value="15000"></div>
+                  data-typical-budget></div>
             </div>
             <button class="btn btn-primary" type="submit">Plan rotation</button>
           </form>
@@ -571,7 +571,7 @@
               <div class="field"><label>Area (acres)</label><input name="area_acres" type="number" step="any" value="5">
               </div>
               <div class="field"><label>Budget / acre (₹)</label><input name="budget_per_acre" type="number" step="any"
-                  value="15000"></div>
+                  data-typical-budget></div>
             </div>
             <div class="field">
               <label>Crops to compare — pick 2 to 6 <span class="crop-checks__count" data-crop-count data-no-translate></span></label>
@@ -1115,7 +1115,6 @@
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="btn btn-ghost" data-action="ml-status">Check status</button>
-            <button class="btn btn-primary" data-action="ml-train" disabled title="Run model training through the administrator-controlled job.">Retraining restricted</button>
           </div>
           <div class="output" data-out="ml"></div>
         </section>
@@ -1139,8 +1138,8 @@
        This unblocks rendering while keeping mm-core → dashboard → mm-enhance ordering intact. -->
   <!-- Chart.js (60 KB from jsdelivr) is not linked here: no chart is on the
        first screen, and fetched during load it finished before first paint and
-       counted against FCP/LCP. dashboard.js adds it after first paint, or
-       sooner if a chart is asked for first (makeChart waits for it). -->
+       counted against FCP/LCP. dashboard.js adds it only when a chart is
+       about to draw (makeChart waits for it). -->
 
   <script defer src="mm-setup.js"></script>
   <script defer src="mm-core.js"></script>
