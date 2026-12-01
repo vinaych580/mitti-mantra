@@ -73,6 +73,18 @@
     msp:       { label: "MSP data",                src: "Government-notified MSPs (CACP / Ministry of Agriculture)" },
     pest:      { label: "Pest & disease alerts",   src: "Weather triggers × crop-specific pest rules" },
     irrigate:  { label: "Irrigation schedule",     src: "Crop water-demand model × seasonal rainfall" },
+    irrigation:{ label: "Irrigation schedule",     src: "Crop water-demand model × seasonal rainfall" },
+    compare:   { label: "Crop comparison",         src: "District crop yield records (DES), mandi prices, soil and weather" },
+    mix:       { label: "Optimal crop mix",        src: "Smart-score weighted allocation across ML-ranked crops" },
+    templates: { label: "Farm templates",          src: "Preset farm profiles that ship with Mitti Mantra" },
+    calendar:  { label: "Crop calendar",           src: "Crop stage timings for the season" },
+    fertilizer:{ label: "Fertilizer plan",         src: "Soil test values × crop nutrient needs" },
+    ndvi:      { label: "Field health estimate",   src: "Coordinate-based planning estimate (not satellite imagery)" },
+    iot:       { label: "Smart IoT pump",          src: "Soil moisture readings × pump flow rate" },
+    expense:   { label: "Season ledger",           src: "Expenses and sales you entered on this phone" },
+    carbon:    { label: "Carbon estimate",         src: "Planning estimate from tillage and cover-crop practice" },
+    score:     { label: "Farm score",              src: "Mitti Mantra farm health score" },
+    home:      { label: "My farm",                 src: "Mitti Mantra data" },
     arbitrage: { label: "Cross-mandi arbitrage",   src: "Mandi price gaps across markets" },
     benchmark: { label: "Region benchmark",        src: "Regional yield history vs your inputs" },
     loan:      { label: "Loan calculator",         src: "Standard EMI formula (reducing balance)" },
@@ -80,11 +92,26 @@
     ml:        { label: "ML model status",         src: "Local models in ml/models" },
   };
 
+  // Each phrase in its own element so i18n.js can match it whole (the old
+  // "<label> · updated <date>" text node could never be translated), and an
+  // unknown tool says "Mitti Mantra" rather than its raw id.
+  const LOCALES = { en: "en-IN", hi: "hi-IN", te: "te-IN", kn: "kn-IN", ta: "ta-IN" };
   function asOfLine(kind) {
-    const s = SOURCES[kind] || { label: kind, src: "Mitti Mantra data" };
-    const now = new Date();
-    const stamp = now.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-    return `<div class="mm-source"><span><b>${s.label}</b> · updated ${stamp}</span><span><b>Source:</b> ${s.src}</span></div>`;
+    const s = SOURCES[kind] || { label: "Mitti Mantra", src: "Mitti Mantra data" };
+    const lang = (window.AgriSimI18n && window.AgriSimI18n.getLanguage && window.AgriSimI18n.getLanguage()) || "en";
+    let stamp;
+    try { stamp = new Date().toLocaleDateString(LOCALES[lang] || "en-IN", { day: "numeric", month: "short", year: "numeric" }); }
+    catch (_) { stamp = new Date().toLocaleDateString("en-IN"); }
+    return `<div class="mm-source"><span><b>${s.label}</b> · <span>Updated</span> <span data-no-translate>${stamp}</span></span>` +
+      `<span><b>Source:</b> <span>${s.src}</span></span></div>`;
+  }
+  // Error, offline and empty cards carry no result, so no "updated" or
+  // source line: it read as if the failure itself were data.
+  function isResultless(out) {
+    const first = out.firstElementChild;
+    return !!(out.querySelector("[data-mm-error], .mm-offline, .telemetry-na") ||
+      (first && first.classList.contains("alert--red")) ||
+      (first && first.classList.contains("tool__empty")));
   }
 
   function riskGauge(score0to100) {
@@ -163,6 +190,7 @@
   function addSourceFooter(out, kind) {
     if (out.dataset.mmSourced) return;
     if (!out.innerHTML.trim()) return;
+    if (isResultless(out)) return;
     out.insertAdjacentHTML("beforeend", asOfLine(kind));
     out.dataset.mmSourced = "1";
   }

@@ -337,17 +337,10 @@
       .sort((a, b) => new Date(b.loggedAt) - new Date(a.loggedAt));
   }
 
-  // Haversine Distance Formula
+  // Distance in km: the shared helper in mm-core.js (loaded before this
+  // file). Without it, 9999 -- this file's own "distance unknown" value.
   function getDistanceKm(lat1, lon1, lat2, lon2) {
-    const R = 6371; // Earth radius in km
-    const dLat = (lat2 - lat1) * Math.PI / 180;
-    const dLon = (lon2 - lon1) * Math.PI / 180;
-    const a = 
-      Math.sin(dLat/2) * Math.sin(dLat/2) +
-      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
-      Math.sin(dLon/2) * Math.sin(dLon/2);
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-    return R * c;
+    return (window.MM && window.MM.haversineKm) ? window.MM.haversineKm(lat1, lon1, lat2, lon2) : 9999;
   }
 
   // Get status class for availability
@@ -1139,7 +1132,8 @@
     let estDistance = 18.5;
 
     if (state.districtCoords && expert.latitude && expert.longitude) {
-      estDistance = getDistanceKm(state.districtCoords.lat, state.districtCoords.lng, expert.latitude, expert.longitude);
+      const d = getDistanceKm(state.districtCoords.lat, state.districtCoords.lng, expert.latitude, expert.longitude);
+      if (d < 9000) estDistance = d;
     }
 
     if (expert.availability === "Online") {

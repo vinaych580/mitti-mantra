@@ -688,17 +688,17 @@
       </a>
 
       <ul class="nav__links">
-        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html" data-i18n>Home</a></li>
         <li><a href="season.html" data-i18n>My season</a></li>
-        <li><a href="dashboard.html">Dashboard</a></li>
-        <li><a href="farm-boundary.html">Draw farm</a></li>
-        <li><a href="marketplace.html" aria-current="page">Marketplace</a></li>
-        <li><a href="book-a-tractor.html">Book a Tractor</a></li>
-        <li><a href="gyan-seva.html">Gyan Seva</a></li>
+        <li><a href="dashboard.html" data-i18n>Dashboard</a></li>
+        <li><a href="farm-boundary.html" data-i18n>Draw farm</a></li>
+        <li><a href="marketplace.html" aria-current="page" data-i18n>Marketplace</a></li>
+        <li><a href="book-a-tractor.html" data-i18n>Book a Tractor</a></li>
+        <li><a href="gyan-seva.html" data-i18n>Gyan Seva</a></li>
       </ul>
 
       <div class="nav__cta">
-        <a href="dashboard.html" class="btn btn-primary">
+        <a href="dashboard.html" class="btn btn-primary" data-i18n>
           Open dashboard
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
         </a>
@@ -716,17 +716,17 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
     </button>
     <ul>
-      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html" data-i18n>Home</a></li>
       <li><a href="season.html" data-i18n>My season</a></li>
-      <li><a href="dashboard.html">Dashboard</a></li>
-      <li><a href="decide.html">What should I sow?</a></li>
-      <li><a href="farm-boundary.html">Draw farm</a></li>
-      <li><a href="marketplace.html" aria-current="page">Marketplace</a></li>
-      <li><a href="book-a-tractor.html">Book a Tractor</a></li>
-      <li><a href="gyan-seva.html">Gyan Seva</a></li>
-      <li><a href="your-data.html">Your data</a></li>
+      <li><a href="dashboard.html" data-i18n>Dashboard</a></li>
+      <li><a href="decide.html" data-i18n>What should I sow?</a></li>
+      <li><a href="farm-boundary.html" data-i18n>Draw farm</a></li>
+      <li><a href="marketplace.html" aria-current="page" data-i18n>Marketplace</a></li>
+      <li><a href="book-a-tractor.html" data-i18n>Book a Tractor</a></li>
+      <li><a href="gyan-seva.html" data-i18n>Gyan Seva</a></li>
+      <li><a href="your-data.html" data-i18n>Your data</a></li>
     </ul>
-    <a href="dashboard.html" class="btn btn-primary">Open dashboard</a>
+    <a href="dashboard.html" class="btn btn-primary" data-i18n>Open dashboard</a>
   </aside>
 
   <!-- ============= HERO ============= -->
@@ -734,18 +734,18 @@
     <div class="container">
       <div class="mkt-hero__inner">
         <p class="mm-demo-banner" role="note"><strong class="mm-demo-banner__tag" data-i18n>Demo</strong> <span data-i18n>Sample listings and sellers. Orders stay on this phone; nobody is contacted or charged. Mandi prices are real.</span></p>
-        <h1>Mitti Mantra Marketplace</h1>
-        <p class="mkt-hero__sub">Buy directly from farmers. Sell your produce. Build better agricultural connections.</p>
+        <h1 data-i18n>Mitti Mantra Marketplace</h1>
+        <p class="mkt-hero__sub" data-i18n>Buy directly from farmers. Sell your produce. Build better agricultural connections.</p>
 
         <div class="mkt-hero__search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
           <input type="text" id="mktHeroSearch" placeholder="Search for rice, wheat, cotton, tomatoes…">
-          <button type="button" id="mktHeroSearchBtn">Search</button>
+          <button type="button" id="mktHeroSearchBtn" data-i18n>Search</button>
         </div>
 
         <div class="mkt-hero__ctas">
-          <button type="button" class="mkt-cta-btn mkt-cta-btn--sell" id="mktHeroSell">🌾 Sell Your Produce</button>
-          <button type="button" class="mkt-cta-btn mkt-cta-btn--buy" id="mktHeroBrowse">🛒 Find Agricultural Products</button>
+          <button type="button" class="mkt-cta-btn mkt-cta-btn--sell" id="mktHeroSell" data-i18n>🌾 Sell Your Produce</button>
+          <button type="button" class="mkt-cta-btn mkt-cta-btn--buy" id="mktHeroBrowse" data-i18n>🛒 Find Agricultural Products</button>
         </div>
       </div>
     </div>
@@ -762,14 +762,14 @@
   <div class="mkt-tabs-wrap">
     <div class="container">
       <div class="mkt-tabs" id="mktTabs">
-        <button type="button" class="mkt-tab active" data-view="browse">🛒 Browse Products</button>
-        <button type="button" class="mkt-tab" data-view="cart">🧺 Cart <span class="mkt-cart-badge" id="mktCartBadge" style="display:none;">0</span></button>
-        <button type="button" class="mkt-tab" data-view="sell">🌾 Sell Produce</button>
-        <button type="button" class="mkt-tab" data-view="my-listings">📋 My Listings</button>
-        <button type="button" class="mkt-tab" data-view="my-requests">🧾 My Requests</button>
-        <button type="button" class="mkt-tab" data-view="pools">🧺 Pool Orders</button>
-        <button type="button" class="mkt-tab" data-view="demand">🔥 Nearby Demand</button>
-        <button type="button" class="mkt-tab" data-view="credit-profile">💳 Credit Profile</button>
+        <button type="button" class="mkt-tab active" data-view="browse" data-i18n>🛒 Browse Products</button>
+        <button type="button" class="mkt-tab" data-view="cart" data-i18n>🧺 Cart <span class="mkt-cart-badge" id="mktCartBadge" style="display:none;">0</span></button>
+        <button type="button" class="mkt-tab" data-view="sell" data-i18n>🌾 Sell Produce</button>
+        <button type="button" class="mkt-tab" data-view="my-listings" data-i18n>📋 My Listings</button>
+        <button type="button" class="mkt-tab" data-view="my-requests" data-i18n>🧾 My Requests</button>
+        <button type="button" class="mkt-tab" data-view="pools" data-i18n>🧺 Pool Orders</button>
+        <button type="button" class="mkt-tab" data-view="demand" data-i18n>🔥 Nearby Demand</button>
+        <button type="button" class="mkt-tab" data-view="credit-profile" data-i18n>💳 Credit Profile</button>
       </div>
     </div>
   </div>
@@ -777,50 +777,50 @@
   <!-- ============= BROWSE VIEW ============= -->
   <section class="mkt-view active" data-view="browse">
     <div class="container">
-      <button type="button" id="mktFilterToggle">⚙️ Filters</button>
+      <button type="button" id="mktFilterToggle" data-i18n>⚙️ Filters</button>
       <div class="mkt-browse-layout">
         <aside class="mkt-filters" id="mktFilters">
-          <h2>Price (₹ / quintal)</h2>
+          <h2 data-i18n>Price (₹ / quintal)</h2>
           <div class="mkt-range">
             <input type="number" id="fPriceMin" placeholder="₹ Min" min="0" inputmode="numeric">
             <input type="number" id="fPriceMax" placeholder="₹ Max" min="0" inputmode="numeric">
           </div>
 
-          <label>Min. quantity available (quintal)
+          <label data-i18n>Min. quantity available (quintal)
             <input type="number" id="fQtyMin" placeholder="Any">
           </label>
 
-          <label>State
-            <select id="fState"><option value="">Any state</option></select>
+          <label data-i18n>State
+            <select id="fState"><option value="" data-i18n>Any state</option></select>
           </label>
 
-          <label>Grade
+          <label data-i18n>Grade
             <select id="fGrade">
-              <option value="">Any grade</option>
-              <option>Premium</option><option>Grade A</option><option>Grade B</option><option>Standard</option>
+              <option value="" data-i18n>Any grade</option>
+              <option data-i18n>Premium</option><option data-i18n>Grade A</option><option data-i18n>Grade B</option><option data-i18n>Standard</option>
             </select>
           </label>
 
-          <label>Availability
+          <label data-i18n>Availability
             <select id="fAvailability">
-              <option value="">Any</option>
-              <option value="available">Available now</option>
-              <option value="limited">Limited stock</option>
+              <option value="" data-i18n>Any</option>
+              <option value="available" data-i18n>Available now</option>
+              <option value="limited" data-i18n>Limited stock</option>
             </select>
           </label>
 
           <label class="mkt-check"><input type="checkbox" id="fVerified"> Verified sellers only</label>
 
-          <h2>Sort by</h2>
+          <h2 data-i18n>Sort by</h2>
           <select id="fSort" aria-label="Sort listings">
-            <option value="recent">Recently listed</option>
-            <option value="price_asc">Price: Low → High</option>
-            <option value="price_desc">Price: High → Low</option>
-            <option value="qty_desc">Quantity available</option>
-            <option value="distance">Distance</option>
+            <option value="recent" data-i18n>Recently listed</option>
+            <option value="price_asc" data-i18n>Price: Low → High</option>
+            <option value="price_desc" data-i18n>Price: High → Low</option>
+            <option value="qty_desc" data-i18n>Quantity available</option>
+            <option value="distance" data-i18n>Distance</option>
           </select>
 
-          <button type="button" id="fClear">Clear all filters</button>
+          <button type="button" id="fClear" data-i18n>Clear all filters</button>
         </aside>
 
         <div>
@@ -838,8 +838,8 @@
   <!-- ============= CART VIEW ============= -->
   <section class="mkt-view" data-view="cart">
     <div class="container">
-      <h2 class="mkt-section-title">🧺 Your Cart</h2>
-      <p class="mkt-section-sub">Review quantities across sellers, then send all requests in one go.</p>
+      <h2 class="mkt-section-title" data-i18n>🧺 Your Cart</h2>
+      <p class="mkt-section-sub" data-i18n>Review quantities across sellers, then send all requests in one go.</p>
       <div id="mktCartHost"></div>
     </div>
   </section>
@@ -854,8 +854,8 @@
   <!-- ============= MY LISTINGS VIEW ============= -->
   <section class="mkt-view" data-view="my-listings">
     <div class="container">
-      <h2 class="mkt-section-title">My Listings</h2>
-      <p class="mkt-section-sub">Manage what you're selling — pause, update, or mark items sold. Stored on this device.</p>
+      <h2 class="mkt-section-title" data-i18n>My Listings</h2>
+      <p class="mkt-section-sub" data-i18n>Manage what you're selling — pause, update, or mark items sold. Stored on this device.</p>
       <div id="mktMyListingsHost"></div>
     </div>
   </section>
@@ -863,8 +863,8 @@
   <!-- ============= MY REQUESTS VIEW ============= -->
   <section class="mkt-view" data-view="my-requests">
     <div class="container">
-      <h2 class="mkt-section-title">My Requests</h2>
-      <p class="mkt-section-sub">Produce you've requested from sellers, and their status.</p>
+      <h2 class="mkt-section-title" data-i18n>My Requests</h2>
+      <p class="mkt-section-sub" data-i18n>Produce you've requested from sellers, and their status.</p>
       <div id="mktMyRequestsHost"></div>
     </div>
   </section>
@@ -872,8 +872,8 @@
   <!-- ============= POOL ORDERS VIEW ============= -->
   <section class="mkt-view" data-view="pools">
     <div class="container">
-      <h2 class="mkt-section-title">🧺 Pool Orders</h2>
-      <p class="mkt-section-sub">Nearby farmers selling the same crop, combined into one bulk offer for buyers.</p>
+      <h2 class="mkt-section-title" data-i18n>🧺 Pool Orders</h2>
+      <p class="mkt-section-sub" data-i18n>Nearby farmers selling the same crop, combined into one bulk offer for buyers.</p>
       <div id="mktPoolsHost"></div>
     </div>
   </section>
@@ -881,8 +881,8 @@
   <!-- ============= NEARBY DEMAND VIEW ============= -->
   <section class="mkt-view" data-view="demand">
     <div class="container">
-      <h2 class="mkt-section-title">🔥 High Demand Near You</h2>
-      <p class="mkt-section-sub">What buyers are currently looking for — a signal for what to grow or list next.</p>
+      <h2 class="mkt-section-title" data-i18n>🔥 High Demand Near You</h2>
+      <p class="mkt-section-sub" data-i18n>What buyers are currently looking for — a signal for what to grow or list next.</p>
       <div id="mktDemandMap" class="mkt-demand-map"></div>
       <div id="mktDemandHost"></div>
     </div>
@@ -891,8 +891,8 @@
   <!-- ============= CREDIT PROFILE VIEW ============= -->
   <section class="mkt-view" data-view="credit-profile">
     <div class="container">
-      <h2 class="mkt-section-title">💳 Farmer Credit Profile</h2>
-      <p class="mkt-section-sub">Your farm health and selling history in one shareable profile — an informational aid for a loan conversation, not a credit score.</p>
+      <h2 class="mkt-section-title" data-i18n>💳 Farmer Credit Profile</h2>
+      <p class="mkt-section-sub" data-i18n>Your farm health and selling history in one shareable profile — an informational aid for a loan conversation, not a credit score.</p>
       <div id="mktCreditProfileHost"></div>
     </div>
   </section>
@@ -903,10 +903,10 @@
       <div class="tractor-footer__inner">
         <div style="font-size:.85rem;">© <span data-year>2026</span> Mitti Mantra · Growing the future. Built with ❤ for Bharat.</div>
         <nav class="tractor-footer__links">
-          <a href="index.html">Home</a>
-          <a href="dashboard.html">Dashboard</a>
-          <a href="book-a-tractor.html">Book a Tractor</a>
-          <a href="/docs">API Docs</a>
+          <a href="index.html" data-i18n>Home</a>
+          <a href="dashboard.html" data-i18n>Dashboard</a>
+          <a href="book-a-tractor.html" data-i18n>Book a Tractor</a>
+          <a href="/docs" data-i18n>API Docs</a>
         </nav>
       </div>
     </div>
@@ -927,6 +927,8 @@
   <script defer src="mm-palette.js"></script>
   <script defer src="farm-state.js"></script>
   <script defer src="toolbar.js"></script>
+  <!-- Without i18n.js this page stayed English in every language. -->
+  <script defer src="i18n.js"></script>
   <script defer src="Data/marketplace-listings.js"></script>
   <!-- Chart.js and Leaflet (+ its CSS) are loaded on demand by marketplace.js,
        the first time a price-trend chart or the Nearby Demand map is actually

@@ -39,7 +39,10 @@ if (!window.MM_TRACTOR_FALLBACK_BOUND) {
 
 (function () {
   const TRACTORS = window.TRACTORS_DATA || [];
-  const esc = (window.MM && window.MM.escapeHtml) ? window.MM.escapeHtml : (s) => String(s == null ? '' : s);
+  // Always escaped: the fallback used to pass text through untouched when
+  // mm-core.js was missing, which let listing text reach innerHTML raw.
+  const esc = (window.MM && window.MM.escapeHtml) ? window.MM.escapeHtml : (s) => String(s == null ? '' : s)
+    .replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const retranslate = () => { if (window.AgriSimI18n) window.AgriSimI18n.retranslate(); };
 
   const starSVG =
@@ -1010,16 +1013,10 @@ if (!window.MM_TRACTOR_FALLBACK_BOUND) {
     const savedFarm = window.FarmState && window.FarmState.load ? window.FarmState.load() : null;
     let savedArea = (savedFarm && savedFarm.acres) ? savedFarm.acres : 4.0;
 
-    // Real distance from the farmer's saved plot to this tractor (Haversine, km)
-    function distanceKm(lat1, lng1, lat2, lng2) {
-      const R = 6371;
-      const dLat = ((lat2 - lat1) * Math.PI) / 180;
-      const dLng = ((lng2 - lng1) * Math.PI) / 180;
-      const a = Math.sin(dLat / 2) ** 2 + Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
-      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
-    const farmDistanceKm = (savedFarm && savedFarm.lat != null && savedFarm.lon != null && t.lat != null && t.lng != null)
-      ? distanceKm(savedFarm.lat, savedFarm.lon, t.lat, t.lng)
+    // Real distance from the farmer's saved plot to this tractor (km, mm-core).
+    const farmDistanceKm = (window.MM && window.MM.haversineKm && savedFarm && savedFarm.lat != null &&
+        savedFarm.lon != null && t.lat != null && t.lng != null)
+      ? window.MM.haversineKm(savedFarm.lat, savedFarm.lon, t.lat, t.lng)
       : null;
     const etaMinutes = farmDistanceKm != null ? Math.max(6, Math.round((farmDistanceKm / 25) * 60)) : null; // ~25 km/h rural road speed
 

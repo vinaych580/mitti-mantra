@@ -81,12 +81,11 @@
     }
     return oneCache[id];
   }
+  // mm-core.js loads after this file, but every caller runs after the
+  // districts fetch resolves, by which time MM is there. Without it no
+  // district counts as nearest rather than the wrong one.
   function km(a, b) {
-    var R = 6371, rad = Math.PI / 180;
-    var dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
-    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-      Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
-    return 2 * R * Math.asin(Math.sqrt(h));
+    return (window.MM && window.MM.haversineKm) ? window.MM.haversineKm(a.lat, a.lon, b.lat, b.lon) : Infinity;
   }
   function nearest(list, point, filter) {
     var best = null, bestKm = Infinity;
