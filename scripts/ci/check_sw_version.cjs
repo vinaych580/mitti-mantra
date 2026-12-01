@@ -21,10 +21,13 @@ function versionOf(source) {
 function precached(source) {
   const block = source.match(/const CORE\s*=\s*\[([\s\S]*?)\];/);
   if (!block) throw new Error('sw.js: CORE precache list not found');
-  return [...block[1].matchAll(/['"]\.\/([^'"]*)['"]/g)]
-    .map(m => m[1])
-    .filter(Boolean)
-    .map(p => 'frontend/' + p);
+  const files = [...block[1].matchAll(/['"]\.\/([^'"]*)['"]/g)].map(m => m[1]);
+  // Files the worker caches on demand rather than at install (the language
+  // catalogs) are still served from its cache once fetched, so they need a
+  // VERSION bump just the same.
+  const lazy = source.match(/const LANG_CATALOGS\s*=\s*\{([\s\S]*?)\};/);
+  if (lazy) files.push(...[...lazy[1].matchAll(/['"]\.\/([^'"]*)['"]/g)].map(m => m[1]));
+  return files.filter(Boolean).map(p => 'frontend/' + p);
 }
 
 let changed;

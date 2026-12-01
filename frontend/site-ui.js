@@ -67,7 +67,7 @@
       const s = SCRIPT[lang];
       if (!s || loaded.has(s)) return;
       loaded.add(s);
-      css(`https://fonts.googleapis.com/css2?family=Noto+Sans+${s}:wght@400;600&family=Noto+Serif+${s}:wght@500;600&display=swap`);
+      css(`https://fonts.googleapis.com/css2?family=Noto+Sans+${s}:wght@400;600&family=Noto+Serif+${s}:wght@500;600&display=optional`);
     };
     const start = () => {
       const meta = document.querySelector('meta[name="mm-fonts"]');

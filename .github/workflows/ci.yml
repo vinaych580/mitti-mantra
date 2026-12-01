@@ -50,8 +50,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
       # The test suite needs the production dependencies, the test client, and
-      # pandas (dev-only, but tests/test_ml_pipeline_isolation.py imports
-      # ml/evaluate_models.py, which needs it at import time). torch/torchvision
+      # pandas (dev-only; the dataset-builder tests import it). torch/torchvision
       # in requirements-dev.txt are for offline disease-model training and are
       # never imported by tests.
       - name: Install
@@ -68,7 +67,7 @@ jobs:
         run: pytest -q tests -m "not slow" -p no:cacheprovider
       - name: Full suite
         if: github.event_name == 'pull_request'
-        run: pytest -q tests --durations=15 -p no:cacheprovider
+        run: pytest -q tests -m "not nightly" --durations=15 -p no:cacheprovider
 
   # Phase 3.4: known vulnerabilities in the production dependencies. Report-only
   # for now: findings go to the job summary and a warning annotation, and the job

@@ -53,9 +53,6 @@ scripts/*
 
 # ML bulk — training scripts & large artefacts not needed at runtime
 ml/training/
-ml/evaluate_models.py
-ml/train_models.py
-ml/audit_models.py
 *.pt
 ml/models/*.bin
 

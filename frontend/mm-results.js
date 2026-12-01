@@ -219,24 +219,15 @@
   }
 
   /* ---------- nearest district with prices for a crop ---------- */
-  var districtsP = null;
   var cropsByDistrict = {};   // district_id -> promise of its priced crops, per page
+  // The district list is mm-setup.js's (one request, one cache per page);
+  // an unavailable list means "no nearby district", not an error.
   function districts() {
-    if (!districtsP) {
-      districtsP = fetch('/api/v1/districts').then(function (r) {
-        if (!r.ok) throw new Error('districts ' + r.status);
-        return r.json();
-      }).then(function (d) { return (d && d.districts) || []; });
-      districtsP.catch(function () { districtsP = null; });
-    }
-    return districtsP;
+    if (!(window.MMSetup && window.MMSetup.districts)) return Promise.resolve([]);
+    return window.MMSetup.districts().catch(function () { return []; });
   }
   function km(a, b) {
-    var R = 6371, rad = Math.PI / 180;
-    var dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
-    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-      Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
-    return 2 * R * Math.asin(Math.sqrt(h));
+    return (window.MM && window.MM.haversineKm) ? window.MM.haversineKm(a.lat, a.lon, b.lat, b.lon) : Infinity;
   }
   // Up to `tries` nearest districts that report prices are asked whether
   // they price this crop (the same endpoint the crop chips use).

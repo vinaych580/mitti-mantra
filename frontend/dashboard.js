@@ -49,6 +49,14 @@
   const INR2 = n => '₹' + (Number(n) || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const FIX = (n, d = 1) => (Number(n) || 0).toFixed(d);
   const PCT = n => FIX(n, 1) + '%';
+  // Litres for a farmer: whole litres, Indian digit grouping, and only
+  // three significant figures once it runs into the thousands (the pump
+  // tool printed "485,623.2 L").
+  const litres = n => {
+    const v = Math.abs(Number(n) || 0);
+    const step = v >= 10000 ? 10 ** (Math.floor(Math.log10(v)) - 2) : 1;
+    return (Math.round(v / step) * step).toLocaleString('en-IN');
+  };
   // Wrap a rounded display with a native title tooltip showing the raw value,
   // so "actual vs displayed" never drifts for precision-sensitive figures.
   const TT = (raw, display) => {
@@ -79,6 +87,20 @@
   const CROP_NAMES = {};
   const titleCase = s => String(s || '').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   const cropLabel = id => CROP_LABELS[id] || CROP_NAMES[id] || titleCase(id);
+  // A crop name in its own text node, so i18n.js can swap "Rice · Dhaan"
+  // for the reader's language; inside a longer string it never matched.
+  const cropText = id => text(cropLabel(id));
+  // Month abbreviations in API date strings ("Jun 15 - Jun 21") in the
+  // reader's language. Rendered once per result; a re-run follows a switch.
+  const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const localMonths = (s) => {
+    const lang = (window.AgriSimI18n && window.AgriSimI18n.getLanguage && window.AgriSimI18n.getLanguage()) || 'en';
+    if (lang === 'en') return escHtml(s);
+    let names;
+    try { names = EN_MONTHS.map((_, i) => new Date(2024, i, 15).toLocaleDateString(lang + '-IN', { month: 'short' })); }
+    catch (_) { return escHtml(s); }
+    return escHtml(String(s == null ? '' : s).replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, (m) => names[EN_MONTHS.indexOf(m)]));
+  };
 
   // Shared chart theming
   const BRAND = '#2f6b3a', BRAND_D = '#1f4d28', ACCENT = '#c88a3a', CLAY = '#a5562a', SKY = '#6ea7c7', INK = '#4a4339';
@@ -119,9 +141,9 @@
           reject(new Error('Chart.js failed to load'));
         }, { once: true });
       }).then(CHART_DEFAULTS));
-  // Fetch it once the first screen is up, so the first chart draws at once.
-  (window.mmAfterFirstPaint || ((fn) => window.addEventListener('load', fn, { once: true })))(
-    () => { whenChart().catch(() => {}); });
+  // Fetched only when a chart is about to draw (makeChart waits for it). It
+  // used to be injected after every first paint, so a farmer who only read a
+  // price paid 60 KB for charts they never saw.
   // Charts already on screen re-resolve against the new defaults when the
   // theme is toggled, instead of keeping the old theme's ink until re-run.
   new MutationObserver(() => {
@@ -228,6 +250,24 @@
       this.name = 'NetworkError';
     }
   }
+  // No answer within apiTimeoutMs(). A stalled /api/msp-vs-market used to
+  // leave "Working…" (aria-busy) on screen for over a minute.
+  class TimeoutError extends Error {
+    constructor() {
+      super('Request timed out');
+      this.name = 'TimeoutError';
+    }
+  }
+  // ~20 s: room for a cold serverless start on a slow phone connection,
+  // short enough that nobody is left staring at a skeleton. Tests shorten it
+  // with window.MM_API_TIMEOUT_MS.
+  const apiTimeoutMs = () => Number(window.MM_API_TIMEOUT_MS) || 20000;
+  // Vercel's bot check (403, HTML, x-vercel-mitigated: challenge). mm-core's
+  // check when present; the same test inline when dashboard.js runs alone.
+  const isBotChallenge = (res) => (window.MM && window.MM.isBotChallenge)
+    ? window.MM.isBotChallenge(res)
+    : !!(res && res.status === 403 && (/challenge/i.test(res.headers.get('x-vercel-mitigated') || '') ||
+      /text\/html/i.test(res.headers.get('content-type') || '')));
 
   /* ---------- Reference-data GET cache ----------
      This farm's /api/soil/{region} and /api/weather/{region} pair is fetched
@@ -286,12 +326,22 @@
   }
 
   async function apiRequest(url, opts) {
+    // One controller per request: it times out the response and its body.
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    let timedOut = false;
+    const timer = ctrl ? setTimeout(() => { timedOut = true; ctrl.abort(); }, apiTimeoutMs()) : null;
+    if (ctrl && opts.signal) opts.signal.addEventListener('abort', () => ctrl.abort(), { once: true });
     try {
       let res;
       try {
-        res = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...opts });
+        res = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...opts, ...(ctrl ? { signal: ctrl.signal } : {}) });
       } catch (netErr) {
-        throw new NetworkError(netErr);
+        throw timedOut ? new TimeoutError() : new NetworkError(netErr);
+      }
+      if (isBotChallenge(res)) {
+        const e = new HttpError(403, '403 · bot challenge');
+        e.challenge = true;
+        throw e;
       }
       if (!res.ok) {
         let msg;
@@ -306,7 +356,8 @@
         throw new HttpError(res.status, `${res.status} · ${msg}`);
       }
 
-      return await res.json();
+      try { return await res.json(); }
+      catch (bodyErr) { throw timedOut ? new TimeoutError() : bodyErr; }
     } catch (err) {
       // A real HTTP error response (400/422/500...) is not a "backend
       // unreachable" condition — surface it as-is via the normal error path
@@ -314,7 +365,8 @@
       if (err instanceof HttpError) throw err;
 
       // Genuine network-level failure (fetch rejected, e.g. offline / DNS /
-      // CORS / connection refused): try the offline fallback for key routes.
+      // CORS / connection refused) or no answer in time: try the offline
+      // fallback for key routes.
       const offline = window.AgriSimOffline;
       const body = opts.body ? tryParseJSON(opts.body) : null;
       if (offline) {
@@ -328,6 +380,8 @@
         }
       }
       throw err;
+    } finally {
+      clearTimeout(timer);
     }
   }
 
@@ -369,7 +423,7 @@
      overwrite, the first. They come back as soon as the loading state is
      replaced -- by a result, an error or an empty state -- so no handler
      has to remember to do it. */
-  function showLoading(el, text = 'Working…') {
+  function showLoading(el, label = 'Working…') {
     el.setAttribute('aria-busy', 'true');
     el.innerHTML =
       `<div class="loading loading--skel" role="status">
@@ -379,7 +433,7 @@
            <div class="skel__line"></div>
            <div class="skel__line skel__line--short"></div>
          </div>
-         <span class="loading__text">${text}</span>
+         <span class="loading__text">${text(label)}</span>
        </div>`;
     holdRunButtons(el);
   }
@@ -426,12 +480,12 @@
   /* Telemetry panels sit above the fold, so a backend hiccup was the
      first thing a user read — as raw HTTP text ("404 · File not found").
      Keep the failure honest but calm, and never leak the status line. */
-  function telemetryUnavailable(el, what) {
+  function telemetryUnavailable(el, message) {
     if (!el) return;
     el.innerHTML =
       `<div class="telemetry-na">
          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-         <span>${what} unavailable right now.</span>
+         ${text(message)}
        </div>`;
   }
 
@@ -453,27 +507,78 @@
   // is shown as authored -- only HttpError gets translated here.
   function friendlyHttpMessage(err) {
     const status = err.status;
-    if (status === 429) return 'Too many requests in a short time. Please wait a minute and try again.';
-    if (status === 400 || status === 422) return "Some of the details entered don't look right. Please check the form and try again.";
-    if (status === 401 || status === 403) return 'Please sign in again to continue.';
-    if (status === 404) return "That couldn't be found. Try refreshing the page.";
-    if (status >= 500) return 'Something went wrong on our end. Please try again in a moment.';
-    return 'Something went wrong. Please try again.';
+    if (err.challenge) return text('Our server is checking traffic from your network. Reload the page in a minute and try again.');
+    if (status === 429) return text('Too many requests in a short time. Please wait a minute and try again.');
+    if (status === 400 || status === 422) return text("Some of the details entered don't look right. Please check the form and try again.");
+    if (status === 401 || status === 403) return text('Please sign in again to continue.');
+    if (status === 404) return text("That couldn't be found. Try refreshing the page.");
+    if (status >= 500) return text('Something went wrong on our end. Please try again in a moment.');
+    return text('Something went wrong. Please try again.');
   }
 
+  /* ---------- Retry from an error card ----------
+     The run that led to an output is remembered (its form or its button), so
+     "Try again" on a timeout repeats exactly that run. */
+  const lastRun = new WeakMap(); // output -> form[data-form] | button[data-action]
+  document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (!form.matches || !form.matches('form[data-form]') || form.closest('.output')) return;
+    const out = form.closest('.tool')?.querySelector('.output');
+    if (out) lastRun.set(out, form);
+  }, true);
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('.tool button[data-action]');
+    if (b && !b.closest('.output')) {
+      const out = b.closest('.tool')?.querySelector('.output');
+      if (out) lastRun.set(out, b);
+      return;
+    }
+    const retry = e.target.closest && e.target.closest('[data-mm-retry]');
+    if (retry) {
+      const out = retry.closest('.output');
+      const tool = out && out.closest('.tool');
+      const run = (out && lastRun.get(out)) ||
+        (tool && Array.from(tool.querySelectorAll('form[data-form], button[data-action]')).find(n => !n.closest('.output')));
+      if (!run) { location.reload(); return; }
+      if (run.tagName === 'FORM') {
+        if (run.requestSubmit) run.requestSubmit();
+        else run.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      } else run.click();
+      return;
+    }
+    if (e.target.closest && e.target.closest('[data-mm-reload]')) location.reload();
+  });
+  const ERR_ICON = '<svg class="alert__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>';
+  // data-mm-error: mm-enhance.js leaves error cards without the
+  // "updated … · Source" footer, which only belongs under a real result.
+  const errorCard = (title, body, action = '') =>
+    `<div class="alert alert--red" data-mm-error role="alert">${ERR_ICON}
+      <div class="alert__body"><strong>${text(title)}</strong><p>${body}</p>${action}</div></div>`;
+
   function showError(el, err) {
+    if (err instanceof TimeoutError && navigator.onLine) {
+      el.innerHTML = errorCard('This is taking too long',
+        text('The server did not answer in time. Your connection may be slow, or the server is busy.'),
+        `<p><button type="button" class="btn btn-primary btn-sm" data-mm-retry>${text('Try again')}</button></p>`);
+      return;
+    }
+    if (err instanceof HttpError && err.challenge) {
+      el.innerHTML = errorCard('Please reload the page', friendlyHttpMessage(err),
+        `<p><button type="button" class="btn btn-primary btn-sm" data-mm-reload>${text('Reload page')}</button></p>`);
+      return;
+    }
     if (isLikelyOffline(err)) {
       // Phase 4.7: say what the tool needs and show its last saved result
       // with the date (mm-results.js), instead of only "reconnect".
       if (window.MMResults && el.matches && el.matches('.output[data-out]')) { window.MMResults.showOffline(el); return; }
-      el.innerHTML = `<div class="alert alert--red"><svg class="alert__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l22 22"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-        <div class="alert__body"><strong>You're offline</strong><p>Reconnect to use this tool.</p></div></div>`;
+      el.innerHTML = `<div class="alert alert--red" data-mm-error><svg class="alert__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l22 22"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+        <div class="alert__body"><strong>${text("You're offline")}</strong><p>${text('Reconnect to use this tool.')}</p></div></div>`;
       return;
     }
     if (err instanceof HttpError) {
       console.error('API error:', err.status, err.message);
-      el.innerHTML = `<div class="alert alert--red"><svg class="alert__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-        <div class="alert__body"><strong>Request failed</strong><p>${friendlyHttpMessage(err)}</p></div></div>`;
+      el.innerHTML = errorCard('Request failed', friendlyHttpMessage(err),
+        err.status >= 500 || err.status === 429 ? `<p><button type="button" class="btn btn-ghost btn-sm" data-mm-retry>${text('Try again')}</button></p>` : '');
       return;
     }
     // Our own thrown Errors carry farmer-facing copy; anything else (a
@@ -481,8 +586,8 @@
     // show something generic rather than "Cannot read properties of undefined".
     const authored = err && err.userFacing;
     if (!authored) console.error(err);
-    el.innerHTML = `<div class="alert alert--red"><svg class="alert__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-      <div class="alert__body"><strong>Request failed</strong><p>${authored ? escHtml(err.message) : 'Something went wrong showing this result. Please try again.'}</p></div></div>`;
+    el.innerHTML = errorCard('Request failed',
+      authored ? text(err.message) : text('Something went wrong showing this result. Please try again.'));
   }
   // An Error whose message is written for the farmer and safe to show as-is.
   function userError(message) {
@@ -537,13 +642,35 @@
      mutation, so observing that (not characterData) re-translates the new
      content without the observer re-triggering on retranslate()'s own
      in-place text edits. */
+  // Scoped and coalesced: every render, footer and gauge insert used to
+  // re-walk the whole page, once per mutation batch. Now it is one pass per
+  // frame, handed only the outputs that changed. retranslate(root) is
+  // passed the subtree; an i18n.js that ignores the argument still works
+  // (it walks the page), and one that honours it walks just that panel.
   (function keepToolOutputsTranslated() {
     const outputs = document.querySelectorAll('.output');
     if (!outputs.length) return;
-    const retranslate = () => {
-      if (window.AgriSimI18n && window.AgriSimI18n.getLanguage() !== 'en') window.AgriSimI18n.retranslate();
+    const dirty = new Set();
+    let queued = false;
+    const flush = () => {
+      queued = false;
+      const roots = Array.from(dirty);
+      dirty.clear();
+      const i18n = window.AgriSimI18n;
+      if (!i18n || i18n.getLanguage() === 'en' || !roots.length) return;
+      if (i18n.retranslate.length >= 1) roots.forEach((root) => i18n.retranslate(root));
+      else i18n.retranslate();
     };
-    const observer = new MutationObserver(retranslate);
+    const observer = new MutationObserver((records) => {
+      records.forEach((r) => {
+        const out = r.target.closest ? r.target.closest('.output') : null;
+        if (out) dirty.add(out);
+      });
+      if (!queued && dirty.size) {
+        queued = true;
+        (window.requestAnimationFrame || setTimeout)(flush);
+      }
+    });
     outputs.forEach((el) => observer.observe(el, { childList: true, subtree: true }));
   })();
 
@@ -1169,16 +1296,22 @@
     });
 
     // FIX-2: If a farm is active, pre-select its region_id across every
-    // region dropdown — overriding the API default first-option.
-    if (savedFarm && savedFarm.region_id) {
+    // region dropdown — overriding the API default first-option. With no
+    // farm yet, the one default region every page shares (MM.defaultRegion:
+    // the profile's, else Sehore), so a first visit here and on /decide
+    // start from the same district -- and so the same typical budget.
+    const firstRegion = (savedFarm && savedFarm.region_id) ||
+      (window.MM && window.MM.defaultRegion ? window.MM.defaultRegion() : '');
+    if (firstRegion) {
       $$('select[data-regions]').forEach(sel => {
         if (sel.dataset.mmUserDirty === '1') return;   // a farmer's or a deep link's own pick
-        const opt = sel.querySelector(`option[value="${savedFarm.region_id}"]`);
-        if (opt) sel.value = savedFarm.region_id;
+        const opt = sel.querySelector(`option[value="${firstRegion}"]`);
+        if (opt) sel.value = firstRegion;
       });
     }
 
     applyCommittedCropToForms();
+    fillTypicalBudgets();
 
     // FIX-3: Trigger initial telemetry using the farm's region (not the
     // API's first-returned region). Falls back to first select value if no farm.
@@ -1198,6 +1331,47 @@
       setTimeout(() => updateRegionalTelemetry(initRegion, initName), 500);
     }
   });
+
+  /* ---------- First-run budget: the typical cost, as on /decide (N-7) ----------
+     The four budget fields (recommend, compare, rotation, farm score) used
+     to ship value="15000", while /decide and the farm bar showed the
+     region's typical input cost from /api/budget-default (₹23,500 for Medak
+     kharif). Until the farmer sets a budget (farm bar, typing, a deep link)
+     each field follows that typical cost for its form's region and season. */
+  const BUDGET_FALLBACK = 20000;   // decide.js's figure when the lookup fails
+  function fillTypicalBudget(form) {
+    const input = form.querySelector('input[data-typical-budget]');
+    if (!input || input.dataset.mmUserDirty === '1') return;
+    const chosen = Number(window.MM?.profile?.get?.()?.budget_per_acre) || 0;
+    if (chosen > 0) { input.value = chosen; return; }
+    const region = form.elements.region_id && form.elements.region_id.value;
+    const season = (form.elements.season && form.elements.season.value) || 'kharif';
+    if (!region || !window.MM?.defaultBudget) { if (!input.value) input.value = BUDGET_FALLBACK; return; }
+    const ask = (input._mmBudgetAsk = (input._mmBudgetAsk || 0) + 1);
+    window.MM.defaultBudget(region, season).then((v) => {
+      if (ask !== input._mmBudgetAsk || input.dataset.mmUserDirty === '1') return;
+      if (v > 0) input.value = Math.round(v);
+      else if (!input.value) input.value = BUDGET_FALLBACK;
+      window.MM?.profile?.applyToForms?.();   // refreshes the "Using your farm" line
+    }, () => { if (!input.value) input.value = BUDGET_FALLBACK; });
+  }
+  function fillTypicalBudgets() {
+    $$('input[data-typical-budget]').forEach((input) => { const f = input.closest('form'); if (f) fillTypicalBudget(f); });
+  }
+  // Region selects are kept in step by assignment (no change event), so a
+  // region change refreshes every form's figure; a season change its own.
+  document.addEventListener('change', (e) => {
+    const el = e.target;
+    if (!el || !el.matches) return;
+    if (el.matches('select[data-regions]')) setTimeout(fillTypicalBudgets, 0);
+    else if (el.matches('form[data-form] select[name="season"]')) fillTypicalBudget(el.form);
+  });
+  document.addEventListener('mm:profile-changed', () => setTimeout(fillTypicalBudgets, 0));
+  // A run started before the lookup answered still sends a number.
+  document.addEventListener('submit', (e) => {
+    const input = e.target.querySelector && e.target.querySelector('input[data-typical-budget]');
+    if (input && !input.value) input.value = BUDGET_FALLBACK;
+  }, true);
 
   // --- Dynamic Agri-Telemetry & Map Integrations (Phase 7) ---
   let telemetryMapObj = null;
@@ -1379,7 +1553,7 @@
         drawPestRiskOverlay(coords, w);
       })
       .catch(err => {
-        telemetryUnavailable(wBody, 'Weather');
+        telemetryUnavailable(wBody, 'Weather unavailable right now.');
       });
 
     // Fetch soil info asynchronously
@@ -1403,7 +1577,7 @@
         }
       })
       .catch(err => {
-        telemetryUnavailable(sBody, 'Soil data');
+        telemetryUnavailable(sBody, 'Soil data unavailable right now.');
       });
 
     // Fetch market price data asynchronously
@@ -1417,7 +1591,7 @@
         `;
       })
       .catch(err => {
-        telemetryUnavailable(mBody, 'Mandi prices');
+        telemetryUnavailable(mBody, 'Mandi prices unavailable right now.');
       });
 
     // Fetch satellite vegetation telemetry from the backend API
@@ -1435,7 +1609,7 @@
         }
       })
       .catch(err => {
-        telemetryUnavailable(satBody, 'Satellite telemetry');
+        telemetryUnavailable(satBody, 'Satellite telemetry unavailable right now.');
       });
 
     // FIX-5 & FIX-6: Leaflet GIS mapping
@@ -1925,7 +2099,7 @@
       const pillarBars = Object.entries(r.pillars).map(([key, val]) => `
         <div style="margin-bottom:.6rem;">
           <div style="display:flex;justify-content:space-between;font-size:.82rem;color:var(--ink-soft);margin-bottom:.25rem;">
-            <span>${PILLAR_LABELS[key] || key}</span><span>${FIX(val, 0)}</span>
+            ${text(PILLAR_LABELS[key] || titleCase(key))}<span>${FIX(val, 0)}</span>
           </div>
           <div style="height:8px;border-radius:4px;background:var(--bg-soft,rgba(29,26,21,.08));overflow:hidden;">
             <div style="height:100%;width:${Math.max(0, Math.min(100, val))}%;background:var(--brand-deep);border-radius:4px;"></div>
@@ -1935,19 +2109,19 @@
       out.innerHTML = `
         <div class="kpi-grid">
           <div class="kpi ${gradeClass}"><div class="kpi__lbl">Farm Score</div>
-            <div class="kpi__val" style="font-size:2rem;">${r.grade}</div>
-            <div class="kpi__sub">${FIX(r.farm_score, 0)} / 100</div></div>
+            <div class="kpi__val" style="font-size:2rem;">${NUM(escHtml(r.grade))}</div>
+            <div class="kpi__sub">${NUM(`${FIX(r.farm_score, 0)} / 100`)}</div></div>
           <div class="kpi kpi--info"><div class="kpi__lbl">Best-fit crop</div>
-            <div class="kpi__val" style="font-size:1.1rem;">${cropLabel(r.recommended_crop)}</div></div>
+            <div class="kpi__val" style="font-size:1.1rem;">${cropText(r.recommended_crop)}</div></div>
           <div class="kpi"><div class="kpi__lbl">Source</div>
-            <div class="kpi__val" style="font-size:.95rem;">${({ml_model:'ML model', yield_model:'Yield model', district_record:'District record'})[r.prediction_source] || 'Heuristic'}</div></div>
+            <div class="kpi__val" style="font-size:.95rem;">${text(({ ml_model: 'ML model', yield_model: 'Yield model', district_record: 'District record' })[r.prediction_source] || 'Heuristic')}</div></div>
         </div>
         <div style="margin-top:1rem;">${pillarBars}</div>
         ${r.top_alternatives && r.top_alternatives.length ? `
         <div style="margin-top:.8rem;font-size:.85rem;color:var(--ink-soft);">
-          Also worth comparing: ${r.top_alternatives.map(cropLabel).join(', ')}
+          ${text('Also worth comparing:')} ${r.top_alternatives.map(cropText).join(', ')}
         </div>` : ''}
-        <div class="alert alert--gold" style="margin-top:1rem;"><div class="alert__body">${r.disclaimer}</div></div>`;
+        <div class="alert alert--gold" style="margin-top:1rem;"><div class="alert__body">${text(r.disclaimer || '')}</div></div>`;
     } catch (err) { showError(out, err); }
   });
 
@@ -1985,6 +2159,28 @@
     const warn = r.grown_in_state === false || (r.adoption_share != null && r.adoption_share <= 0);
     return `<div class="mm-rec-basis${wide ? ' mm-rec-basis--wide' : ''}${warn ? ' mm-rec-basis--warn' : ''}">${parts.join(' · ')}</div>`;
   }
+  // rf-honesty: which cost year a profit figure rests on (API `cost_basis`,
+  // utils/cost_index.py). Shown under every profit figure in these tools.
+  const costMonth = p => {
+    const m = /^(\d{4})-(\d{2})/.exec(String(p || ''));
+    return m ? `${MONTH_NAMES[+m[2]] || m[2]} ${m[1]}` : String(p || '');
+  };
+  function costBasisLine(b) {
+    if (!b) return '';
+    if (!b.survey_year) return `<p class="mm-basis mm-cost-basis">${text('Costs: as you entered them')}</p>`;
+    return `<p class="mm-basis mm-cost-basis" title="${escHtml(b.index || '')}">${text('Costs:')} ${NUM(escHtml(b.survey_year))} ${text('cost-of-cultivation survey, indexed to')} ${NUM(escHtml(costMonth(b.indexed_to)))} ${text('prices (WPI)')}</p>`;
+  }
+  const REC_BADGE = {
+    most_grown: () => `<span class="chip chip--green mm-badge">${text('Most grown here')}</span>`,
+    most_profitable: () => `<span class="chip chip--gold mm-badge">${text('Most profitable')}</span>`,
+  };
+  const recBadges = r => (r.badges || []).map(b => (REC_BADGE[b] ? REC_BADGE[b]() : '')).join(' ');
+  // The district record itself (full inputs), the same one the simulator's
+  // benchmark reads; falls back to the budget-scaled range on older responses.
+  const recDistrictRange = r => {
+    const y = r.district_yield_range_kg_per_acre || r.yield_range_kg_per_acre;
+    return Array.isArray(y) && y.length === 2 ? `${Math.round(y[0]).toLocaleString('en-IN')}–${Math.round(y[1]).toLocaleString('en-IN')} kg/ac` : '';
+  };
 
   /* ==========================================================
      TOOL 1: Smart recommend — returns LIST directly
@@ -2059,14 +2255,36 @@
       const alreadyCommitted = (typeof window.FarmState !== 'undefined' && window.FarmState.getActiveCrop)
         ? window.FarmState.getActiveCrop() : null;
 
-      out.innerHTML = `
-        <div class="kpi-grid">
-          <div class="kpi kpi--good"><div class="kpi__lbl">Top pick</div>
+      // rf-honesty: rank 1 is only a "Top pick" when no listed crop is expected
+      // to earn twice as much (ml/predict.py annotate_picks). Otherwise the two
+      // answers a farmer weighs are shown side by side, not one crowned.
+      const isTopPick = top.top_pick !== false;
+      const grownRec = recs.find(r => (r.badges || []).includes('most_grown'));
+      const paysRec = recs.find(r => (r.badges || []).includes('most_profitable'));
+      const pickKpis = isTopPick ? `
+          <div class="kpi kpi--good"><div class="kpi__lbl">${text('Top pick')}</div>
             <div class="kpi__val" style="font-size:1.3rem;">${cropLabel(top.crop_id)}</div>
-            <div class="kpi__sub">Smart score ${FIX(top.smart_score, 1)} / 100</div></div>
-          <div class="kpi"><div class="kpi__lbl">Predicted yield</div>
+            <div class="kpi__sub">${text('Smart score')} ${NUM(FIX(top.smart_score, 1) + ' / 100')}</div></div>` : `
+          ${grownRec ? `<div class="kpi kpi--info"><div class="kpi__lbl">${text('Most grown here')}</div>
+            <div class="kpi__val" style="font-size:1.3rem;">${cropLabel(grownRec.crop_id)}</div>
+            <div class="kpi__sub">${NUM(INR(grownRec.expected_profit))} · ROI ${NUM(PCT(grownRec.roi_percent))}</div></div>` : ''}
+          ${paysRec ? `<div class="kpi kpi--good"><div class="kpi__lbl">${text('Most profitable')}</div>
+            <div class="kpi__val" style="font-size:1.3rem;">${cropLabel(paysRec.crop_id)}</div>
+            <div class="kpi__sub">${NUM(INR(paysRec.expected_profit))} · ROI ${NUM(PCT(paysRec.roi_percent))}</div></div>` : ''}`;
+      const noPickNote = isTopPick ? '' : `
+        <div class="alert alert--gold" style="margin-bottom:12px;">${INFO_ICO}
+          <div class="alert__body"><strong>${text('No single top pick.')}</strong>
+            ${text('A crop on this list is expected to earn at least twice as much as the first one. Weigh the higher profit against how few farms here grow it: fewer neighbours, seed dealers and buyers know it.')}</div>
+        </div>`;
+
+      out.innerHTML = `
+        ${noPickNote}
+        <div class="kpi-grid">
+          ${pickKpis}
+          <div class="kpi"><div class="kpi__lbl">${isTopPick ? text('Predicted yield') : `${text('Predicted yield')} · ${cropLabel(top.crop_id)}`}</div>
             <div class="kpi__val">${Math.round(top.predicted_yield_kg_per_acre)} <span style="font-size:.5em;color:var(--ink-faint)">kg/ac</span></div>
-            ${recYieldRange(top) ? `<div class="kpi__sub">${text('8 seasons in 10:')} ${NUM(recYieldRange(top))}</div>` : ''}</div>
+            <div class="kpi__sub">${text('On your budget')}</div>
+            ${recDistrictRange(top) ? `<div class="kpi__sub">${text('District record, 8 seasons in 10 (full inputs):')} ${NUM(recDistrictRange(top))}</div>` : ''}</div>
           ${top.good_farm ? `
           <div class="kpi kpi--info"><div class="kpi__lbl">${text('Good farm')} (${NUM(area)} ac)</div>
             <div class="kpi__val">${TT(top.good_farm.expected_profit, INR(top.good_farm.expected_profit))}</div>
@@ -2080,6 +2298,7 @@
             <div class="kpi__val">${TT(top.expected_profit, INR(top.expected_profit))}</div>
             ${recProfitRange(top) ? `<div class="kpi__sub">${text('8 seasons in 10:')} ${NUM(recProfitRange(top))}</div>` : ''}</div>`}
         ${recBasisLine(top, true)}
+        ${costBasisLine(top.cost_basis)}
 
         <div id="mm-planting-status">${alreadyCommitted ? plantingStatusHtml(alreadyCommitted.crop_id) : ''}</div>
 
@@ -2134,21 +2353,22 @@
 
         <div class="chart-grid">
           <div class="chart-box">
-            <div class="chart-box__title">Smart score comparison</div>
+            <div class="chart-box__title">${text('Smart score comparison')}</div>
             <canvas data-chart="rec-bar"></canvas>
           </div>
           <div class="chart-box">
-            <div class="chart-box__title">Top 3 crops · multi-factor radar</div>
+            <div class="chart-box__title">${text('Top 3 crops · multi-factor radar')}</div>
             <canvas data-chart="rec-radar"></canvas>
           </div>
         </div>
 
-        <h4 style="font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:16px 0 12px;">Ranked alternatives · pick the one you're planting</h4>
+        <h4 style="font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:16px 0 12px;">${text("Ranked alternatives · pick the one you're planting")}</h4>
         ${recs.slice(0, 5).map((r, i) => `
           <div class="list-row" data-yield="${Math.round(r.predicted_yield_kg_per_acre)}">
             <div class="list-row__bullet">${i + 1}</div>
-            <div class="list-row__name">${cropLabel(r.crop_id)}
-              <small>Yield ${recYieldRange(r) ? NUM(recYieldRange(r)) : `${Math.round(r.predicted_yield_kg_per_acre)} kg/ac`} · Risk ${Math.round(r.risk_score)}/100 · Score ${FIX(r.smart_score, 1)}</small>
+            <div class="list-row__name">${cropLabel(r.crop_id)} ${recBadges(r)}
+              <small>${text('Yield')} ${NUM(`${Math.round(r.predicted_yield_kg_per_acre)} kg/ac`)} ${text('on your budget')} · ${text('Risk')} ${NUM(`${Math.round(r.risk_score)}/100`)} · ${text('Score')} ${NUM(FIX(r.smart_score, 1))}</small>
+              ${recDistrictRange(r) ? `<small>${text('District record, 8 seasons in 10 (full inputs):')} ${NUM(recDistrictRange(r))}</small>` : ''}
               ${recBasisLine(r, false)}
               ${r.reasons ? `<div style="font-size: 0.76rem; color: var(--brand-deep); margin-top: 4px;">• ${r.reasons[0]}</div>` : ''}
               ${r.saturation_label ? `<div style="font-size: 0.76rem; color: var(--ink-soft); margin-top: 2px;">📊 ${r.saturation_label}</div>` : ''}
@@ -2161,8 +2381,9 @@
                 </button>
               </div>
             </div>
-            <div class="list-row__val">${INR(r.expected_profit)}<small>ROI ${PCT(r.roi_percent)}</small>${recProfitRange(r) ? `<small>${NUM(recProfitRange(r))}</small>` : ''}</div>
-          </div>`).join('')}`;
+            <div class="list-row__val">${INR(r.expected_profit)}<small>ROI ${NUM(PCT(r.roi_percent))}</small>${recProfitRange(r) ? `<small>${NUM(recProfitRange(r))}</small>` : ''}</div>
+          </div>`).join('')}
+        ${costBasisLine(top.cost_basis)}`;
 
       // Re-run the static-catalog i18n pass (see i18n.js) whenever this panel's
       // button text changes — it only translates DOM text present at the time
@@ -2380,29 +2601,30 @@
 
       out.innerHTML = `
         <div class="kpi-grid">
-          <div class="kpi kpi--good"><div class="kpi__lbl">Total yield</div>
+          <div class="kpi kpi--good"><div class="kpi__lbl">${text('Total yield')}</div>
             <div class="kpi__val">${Math.round(totalYield)} <span style="font-size:.5em">kg</span></div>
-            <div class="kpi__sub">${Math.round(yieldPerAc)} kg/ac</div></div>
-          <div class="kpi"><div class="kpi__lbl">Revenue</div>
+            <div class="kpi__sub">${NUM(`${Math.round(yieldPerAc)} kg/ac`)}</div></div>
+          <div class="kpi"><div class="kpi__lbl">${text('Revenue')}</div>
             <div class="kpi__val">${TT(r.revenue, INR(r.revenue || 0))}</div></div>
-          <div class="kpi"><div class="kpi__lbl">Total cost</div>
+          <div class="kpi"><div class="kpi__lbl">${text('Total cost')}</div>
             <div class="kpi__val">${TT(r.total_cost, INR(r.total_cost || 0))}</div>
-            <div class="kpi__sub">Breakeven ₹${FIX(r.break_even_price_per_kg, 2)}/kg</div></div>
-          <div class="kpi kpi--good"><div class="kpi__lbl">Profit</div>
+            <div class="kpi__sub">${text('Breakeven')} ${NUM(`₹${FIX(r.break_even_price_per_kg, 2)}/kg`)}</div></div>
+          <div class="kpi kpi--good"><div class="kpi__lbl">${text('Profit')}</div>
             <div class="kpi__val">${TT(r.profit, INR(r.profit || 0))}</div>
-            <div class="kpi__sub">ROI ${PCT(r.roi_percent || 0)}</div></div>
-          <div class="kpi kpi--warn"><div class="kpi__lbl">Risk score</div>
+            <div class="kpi__sub">ROI ${NUM(PCT(r.roi_percent || 0))}</div></div>
+          <div class="kpi kpi--warn"><div class="kpi__lbl">${text('Risk score')}</div>
             <div class="kpi__val">${Math.round(r.risk_score || 0)}<span style="font-size:.5em;color:var(--ink-faint)">/100</span></div></div>
-          <div class="kpi kpi--info"><div class="kpi__lbl">Water / kg</div>
+          <div class="kpi kpi--info"><div class="kpi__lbl">${text('Water / kg')}</div>
             <div class="kpi__val">${Math.round(water.water_per_kg_yield_liters || 0)} <span style="font-size:.5em">L</span></div>
-            <div class="kpi__sub">${Math.round(water.irrigation_coverage_percent || 0)}% covered</div></div>
+            <div class="kpi__sub">${NUM(`${Math.round(water.irrigation_coverage_percent || 0)}%`)} ${text('covered')}</div></div>
         </div>
+        ${costBasisLine(r.cost_basis || { survey_year: null })}
 
-        <p class="tool-note">What-if result for a well-managed field at the costs and price you entered. Smart recommend and Compare crops use this district's recorded yields instead, so their numbers are usually lower.</p>
+        <p class="tool-note">${text("What-if result for a well-managed field at the costs and price you entered. The benchmark below compares it with this district's yield record, the same record Smart recommend and Compare crops use.")}</p>
 
         <div class="chart-box" data-benchmark-card style="margin-top:14px;">
-          <div class="chart-box__title">Regional benchmark</div>
-          <div data-benchmark-body class="benchmark-loading">Comparing against ${f.region_id.replace(/_/g, ' ')} history…</div>
+          <div class="chart-box__title">${text('Regional benchmark')}</div>
+          <div data-benchmark-body class="benchmark-loading">${text("Comparing against this district's yield record…")}</div>
         </div>
 
         ${r.intelligence_report ? `
@@ -2546,6 +2768,7 @@
         body: JSON.stringify({
           region_id: f.region_id,
           crop_id: f.crop_id,
+          season: f.season,
           user_yield_kg_per_acre: yieldPerAc,
           user_profit_per_acre: (r.profit || 0) / (area || 1)
         })
@@ -2553,26 +2776,32 @@
         const body = out.querySelector('[data-benchmark-body]');
         if (!body) return; // tool re-run or navigated away
         const yieldGood = (b.yield_vs_avg_pct || 0) >= 0;
+        const isRecord = b.benchmark_source === 'district_record';
         const profitGood = (b.profit_vs_avg_pct || 0) >= 0;
         body.classList.remove('benchmark-loading');
         body.innerHTML = `
           <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));">
             <div class="kpi ${yieldGood ? 'kpi--good' : 'kpi--warn'}">
-              <div class="kpi__lbl">Yield vs regional avg</div>
-              <div class="kpi__val">${yieldGood ? '+' : ''}${FIX(b.yield_vs_avg_pct, 1)}%</div>
-              <div class="kpi__sub">avg ${Math.round(b.regional_avg_yield || 0)} kg/ac (${b.data_points} yrs of data)</div>
+              <div class="kpi__lbl">${text('Yield vs district record')}</div>
+              <div class="kpi__val">${NUM(`${yieldGood ? '+' : ''}${FIX(b.yield_vs_avg_pct, 1)}%`)}</div>
+              <div class="kpi__sub">${text('Typical:')} ${NUM(`${Math.round(b.regional_avg_yield || 0)} kg/ac`)}</div>
+              ${isRecord ? `<div class="kpi__sub">${text('8 seasons in 10:')} ${NUM(`${Math.round(b.regional_min_yield).toLocaleString('en-IN')}–${Math.round(b.regional_max_yield).toLocaleString('en-IN')} kg/ac`)}</div>` : ''}
             </div>
             <div class="kpi ${profitGood ? 'kpi--good' : 'kpi--warn'}">
-              <div class="kpi__lbl">Profit vs regional avg</div>
-              <div class="kpi__val">${profitGood ? '+' : ''}${FIX(b.profit_vs_avg_pct, 1)}%</div>
-              <div class="kpi__sub">est. avg ${INR(b.estimated_regional_avg_profit_per_acre || 0)}/ac</div>
+              <div class="kpi__lbl">${text('Profit vs district typical')}</div>
+              <div class="kpi__val">${NUM(`${profitGood ? '+' : ''}${FIX(b.profit_vs_avg_pct, 1)}%`)}</div>
+              <div class="kpi__sub">${text('Typical:')} ${NUM(`${INR(b.estimated_regional_avg_profit_per_acre || 0)}/ac`)}</div>
             </div>
             <div class="kpi kpi--info">
-              <div class="kpi__lbl">Yield percentile</div>
-              <div class="kpi__val">${Math.round(b.yield_percentile || 0)}<span style="font-size:.5em;color:var(--ink-faint)">th</span></div>
+              <div class="kpi__lbl">${text('Yield percentile')}</div>
+              <div class="kpi__val">${NUM(Math.round(b.yield_percentile || 0))}<span style="font-size:.5em;color:var(--ink-faint)"> / 100</span></div>
+              <div class="kpi__sub">${NUM(b.data_points)} ${text('seasons on record')}</div>
             </div>
           </div>
-          <p style="margin:10px 2px 0;font-size:.9rem;color:var(--ink-faint)">${escHtml(b.rating || '')}</p>`;
+          <p style="margin:10px 2px 0;font-size:.9rem;color:var(--ink-faint)">${isRecord
+            ? text("Compared with this district's yield record at full inputs, the same record Smart recommend shows.")
+            : text('No yield record for this crop in this district: compared with older yield history.')}</p>
+          ${costBasisLine(b.cost_basis)}`;
       }).catch(() => {
         const body = out.querySelector('[data-benchmark-body]');
         const card = out.querySelector('[data-benchmark-card]');
@@ -2598,13 +2827,14 @@
       const data = await api('/api/rotation-plan', { method: 'POST', body: JSON.stringify(body) });
       const plans = data.top_rotations || [];
       if (!plans.length) { out.innerHTML = '<div class="alert"><div class="alert__body"><strong>No rotation plans.</strong></div></div>'; return; }
+      const rotName = p => `${cropText(p.kharif_crop)} → ${cropText(p.rabi_crop)}`;
 
       const best = data.best_rotation || plans[0];
       out.innerHTML = `
         <div class="kpi-grid">
           <div class="kpi kpi--good"><div class="kpi__lbl">Best rotation</div>
-            <div class="kpi__val" style="font-size:1.15rem;">${cropLabel(best.kharif_crop)} → ${cropLabel(best.rabi_crop)}</div>
-            <div class="kpi__sub">Score ${FIX(best.rotation_score || best.diversity_score || 0, 1)}</div></div>
+            <div class="kpi__val" style="font-size:1.15rem;">${rotName(best)}</div>
+            <div class="kpi__sub">${text('Score')} ${NUM(FIX(best.rotation_score || best.diversity_score || 0, 1))}</div></div>
           <div class="kpi"><div class="kpi__lbl">Annual profit</div>
             <div class="kpi__val">${TT(best.annual_profit, INR(best.annual_profit))}</div></div>
           <div class="kpi kpi--warn"><div class="kpi__lbl">Avg risk</div>
@@ -2620,9 +2850,9 @@
         ${plans.slice(0, 5).map((p, i) => `
           <div class="list-row">
             <div class="list-row__bullet">${i + 1}</div>
-            <div class="list-row__name">${cropLabel(p.kharif_crop)} → ${cropLabel(p.rabi_crop)}
-              <small>Risk ${Math.round(p.avg_risk_score || 0)}/100 · Score ${FIX(p.rotation_score || p.diversity_score || 0, 1)}</small></div>
-            <div class="list-row__val">${INR(p.annual_profit)}<small>per year</small></div>
+            <div class="list-row__name">${rotName(p)}
+              <small>${text('Risk')} ${NUM(Math.round(p.avg_risk_score || 0) + '/100')} · ${text('Score')} ${NUM(FIX(p.rotation_score || p.diversity_score || 0, 1))}</small></div>
+            <div class="list-row__val">${INR(p.annual_profit)}<small>${text('per year')}</small></div>
           </div>`).join('')}`;
 
       // Stacked bar: kharif + rabi profit per rotation
@@ -2630,10 +2860,10 @@
       makeChart($('[data-chart="rot-bar"]'), {
         type: 'bar',
         data: {
-          labels: top5.map(p => `${p.kharif_crop}→${p.rabi_crop}`),
+          labels: top5.map(p => `${t(cropLabel(p.kharif_crop)).split(' ·')[0]}→${t(cropLabel(p.rabi_crop)).split(' ·')[0]}`),
           datasets: [
-            { label: 'Kharif profit', data: top5.map(p => p.kharif_profit), backgroundColor: BRAND, borderRadius: 6 },
-            { label: 'Rabi profit', data: top5.map(p => p.rabi_profit), backgroundColor: ACCENT, borderRadius: 6 }
+            { label: t('Kharif profit'), data: top5.map(p => p.kharif_profit), backgroundColor: BRAND, borderRadius: 6 },
+            { label: t('Rabi profit'), data: top5.map(p => p.rabi_profit), backgroundColor: ACCENT, borderRadius: 6 }
           ]
         },
         options: {
@@ -2893,11 +3123,11 @@
 
       out.innerHTML = `
         <div class="kpi-grid">
-          <div class="kpi"><div class="kpi__lbl">MSP (${r.msp_year})</div>
+          <div class="kpi"><div class="kpi__lbl">MSP ${NUM(`(${escHtml(r.msp_year)})`)}</div>
             <div class="kpi__val">${TT(r.msp_inr_per_kg, INR2(r.msp_inr_per_kg))}<span style="font-size:.5em">/kg</span></div></div>
           <div class="kpi kpi--info"><div class="kpi__lbl">Current mandi</div>
             <div class="kpi__val">${TT(r.current_mandi_price, INR2(r.current_mandi_price))}<span style="font-size:.5em">/kg</span></div>
-            <div class="kpi__sub"><span class="chip ${cls}">${r.mandi_above_msp ? '+' : ''}${FIX(gap, 1)}% vs MSP</span></div></div>
+            <div class="kpi__sub"><span class="chip ${cls}">${NUM(`${r.mandi_above_msp ? '+' : ''}${FIX(gap, 1)}%`)} ${text('vs MSP')}</span></div></div>
           <div class="kpi"><div class="kpi__lbl">6-month avg</div>
             <div class="kpi__val">${TT(r.avg_mandi_6m, INR2(r.avg_mandi_6m))}<span style="font-size:.5em">/kg</span></div></div>
         </div>
@@ -2907,13 +3137,13 @@
         </div>
         <div class="alert alert--${r.mandi_above_msp ? 'green' : 'gold'}">
           <svg class="alert__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-          <div class="alert__body"><strong>Recommendation</strong><p>${r.recommendation}</p></div>
+          <div class="alert__body"><strong>Recommendation</strong><p>${text(r.recommendation || '')}</p></div>
         </div>`;
 
       makeChart($('[data-chart="msp-bar"]'), {
         type: 'bar',
         data: {
-          labels: ['MSP', '6-month avg', 'Current mandi'],
+          labels: ['MSP', t('6-month avg'), t('Current mandi')],
           datasets: [{
             data: [r.msp_inr_per_kg, r.avg_mandi_6m, r.current_mandi_price],
             backgroundColor: [CLAY, SKY, BRAND], borderRadius: 8, borderSkipped: false
@@ -3066,40 +3296,80 @@
     showLoading(out);
     try {
       const f = formToObj(e.target);
-      const r = await api(`/api/arbitrage/${f.crop_id}`);
-      const cheapest = r.cheapest_market || {};
-      const costliest = r.costliest_market || {};
+      // rf-honesty: nearby mandis only, net of freight and mandi charges, gaps
+      // too big to be the same grade flagged, and the age of the prices said
+      // up front (engine/features.py cross_mandi_arbitrage).
+      const prof = (window.MM && window.MM.profile && window.MM.profile.get && window.MM.profile.get()) || {};
+      const arbQs = new URLSearchParams({ max_distance_km: 300 });
+      // The farm's own district first: pairs that start where the farmer sells.
+      const farmRegion = prof.region_id || (savedFarm && savedFarm.region_id);
+      if (farmRegion) arbQs.set('region_id', farmRegion);
+      const r = await api(`/api/arbitrage/${encodeURIComponent(f.crop_id)}?${arbQs}`);
       const opps = r.opportunities || [];
+      const mine = prof.region_id ? opps.filter(o => o.buy_region === prof.region_id) : [];
+      const real = opps.filter(o => !o.likely_grade_mismatch);
+      const grade = opps.filter(o => o.likely_grade_mismatch);
+      const best = real.find(o => o.net_margin_inr_per_kg > 0) || null;
+      const A = r.assumptions || {};
 
       if (r.message && !opps.length) {
         out.innerHTML = `<div class="alert alert--gold"><svg class="alert__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-          <div class="alert__body"><strong>Not enough mandi data for ${cropLabel(f.crop_id)}</strong><p>${r.message}</p></div></div>`;
+          <div class="alert__body"><strong>${text('Not enough mandi data for this crop')}</strong><p>${text('Need at least 2 mandis quoting this crop in the same month for arbitrage analysis.')}</p></div></div>`;
         return;
       }
 
-      out.innerHTML = `
-        <div class="kpi-grid">
-          <div class="kpi kpi--good"><div class="kpi__lbl">Sell high</div>
-            <div class="kpi__val" style="font-size:1.1rem;">${costliest.market || costliest.region_id || '—'}</div>
-            <div class="kpi__sub">${INR2(costliest.price || 0)}/kg</div></div>
-          <div class="kpi kpi--warn"><div class="kpi__lbl">Buy low</div>
-            <div class="kpi__val" style="font-size:1.1rem;">${cheapest.market || cheapest.region_id || '—'}</div>
-            <div class="kpi__sub">${INR2(cheapest.price || 0)}/kg</div></div>
-          <div class="kpi kpi--info"><div class="kpi__lbl">Max spread</div>
-            <div class="kpi__val">${TT(r.max_price_gap_per_kg, INR2(r.max_price_gap_per_kg))}<span style="font-size:.5em">/kg</span></div>
-            <div class="kpi__sub">${FIX(r.max_gap_pct, 1)}% · ${r.regions_compared} mandis</div></div>
-        </div>
+      const staleBanner = r.stale ? `
+        <div class="alert alert--red" role="alert">${INFO_ICO}
+          <div class="alert__body"><strong>${text('These prices are old.')}</strong>
+            <p>${text('Prices are from')} ${NUM(escHtml(costMonth(r.data_through)))}${r.data_age_days != null ? ` (${NUM(r.data_age_days)} ${text('days ago')})` : ''}.</p>
+            <p>${text("Today's gap may be different: check both mandis' current price before moving any produce.")}</p></div>
+        </div>` : '';
 
-        <h4 style="font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:16px 0 12px;">Arbitrage opportunities</h4>
-        ${opps.map(op => `
-          <div class="alert alert--green">
+      const oppRow = op => `
+          <div class="alert ${op.likely_grade_mismatch ? 'alert--gold' : (op.net_margin_inr_per_kg > 0 ? 'alert--green' : '')}">
             <svg class="alert__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l10-10M17 7v10h-10"/></svg>
             <div class="alert__body">
-              <strong>${op.buy_market} → ${op.sell_market}</strong>
-              <p>Buy @ ${INR2(op.buy_price)}/kg, sell @ ${INR2(op.sell_price)}/kg · Gap <span class="chip chip--green">+${INR2(op.price_gap_per_kg)} (${FIX(op.gap_pct, 1)}%)</span></p>
-            </div></div>`).join('')}
+              <strong>${NUM(escHtml(op.buy_market))} → ${NUM(escHtml(op.sell_market))}</strong>
+              <p>${NUM(INR2(op.buy_price) + '/kg')} → ${NUM(INR2(op.sell_price) + '/kg')} · ${NUM(op.distance_km + ' km')} · ${text('Gross gap')} ${NUM(`${INR2(op.price_gap_per_kg)} (${FIX(op.gap_pct, 1)}%)`)}</p>
+              <p>${text('Freight')} ${NUM(INR2(op.freight_inr_per_kg))} · ${text('Handling')} ${NUM(INR2(op.handling_inr_per_kg))} · ${text('Mandi charges')} ${NUM(INR2(op.market_charges_inr_per_kg))} → ${text('Net')}
+                <span class="chip ${op.net_margin_inr_per_kg > 0 ? 'chip--green' : 'chip--red'}">${NUM(`${op.net_margin_inr_per_kg > 0 ? '+' : ''}${INR2(op.net_margin_inr_per_kg)}/kg`)}</span></p>
+              ${op.likely_grade_mismatch ? `<p><strong>${text('Likely a different grade or variety, not an opportunity.')}</strong> ${text('Gaps above 30% between mandis in the same month usually mean the two are quoting different qualities.')}</p>` : ''}
+            </div></div>`;
 
-        <div class="alert"><div class="alert__body"><p style="font-size:.82rem;">${r.note || ''}</p></div></div>`;
+      out.innerHTML = `
+        ${staleBanner}
+        <div class="kpi-grid">
+          <div class="kpi ${best ? 'kpi--good' : 'kpi--warn'}"><div class="kpi__lbl">${text('Best net gain nearby')}</div>
+            <div class="kpi__val" style="font-size:1.1rem;">${best ? NUM(`${INR2(best.net_margin_inr_per_kg)}/kg`) : text('None')}</div>
+            <div class="kpi__sub">${best ? `${NUM(escHtml(best.buy_market))} → ${NUM(escHtml(best.sell_market))}` : text('No same-grade gap pays for the trip')}</div></div>
+          <div class="kpi"><div class="kpi__lbl">${text('Highest price, any distance')}</div>
+            <div class="kpi__val" style="font-size:1.1rem;">${NUM(escHtml((r.costliest_market || {}).market || '—'))}</div>
+            <div class="kpi__sub">${NUM(INR2((r.costliest_market || {}).price || 0) + '/kg')}</div></div>
+          <div class="kpi"><div class="kpi__lbl">${text('Lowest price, any distance')}</div>
+            <div class="kpi__val" style="font-size:1.1rem;">${NUM(escHtml((r.cheapest_market || {}).market || '—'))}</div>
+            <div class="kpi__sub">${NUM(INR2((r.cheapest_market || {}).price || 0) + '/kg')}</div></div>
+          <div class="kpi kpi--info"><div class="kpi__lbl">${text('Mandis compared')}</div>
+            <div class="kpi__val">${NUM(r.regions_compared)}</div>
+            <div class="kpi__sub">${text('Prices from')} ${NUM(escHtml(costMonth(r.data_through || r.as_of)))}</div></div>
+        </div>
+
+        ${mine.length ? `<p class="mm-basis">${text('Pairs starting in your district are listed first.')}</p>` : ''}
+        <h4 style="font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:16px 0 12px;">${text('Nearby mandis, after costs')} (${NUM(`≤ ${FIX(r.max_distance_km, 0)} km`)})</h4>
+        ${real.length ? [...mine.filter(o => !o.likely_grade_mismatch), ...real.filter(o => !mine.includes(o))].map(oppRow).join('')
+          : `<p class="mm-basis">${text('No two mandis within this distance quote this crop in the same month.')}</p>`}
+        ${grade.length ? `<h4 style="font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:16px 0 12px;">${text('Gaps too big to be the same grade')}</h4>${grade.map(oppRow).join('')}` : ''}
+
+        <div class="alert"><div class="alert__body" style="font-size:.82rem;">
+          <p>${text('Net gain takes off freight, handling and mandi charges. These are assumptions, not quotes:')}</p>
+          <ul style="margin:6px 0 0 16px;padding:0;">
+            <li>${text('Freight')}: ${NUM(`₹${FIX(A.freight_inr_per_quintal_km, 2)}`)} ${text('per quintal per km of road (₹4 per tonne-km, the upper half of quoted full-truck rates)')}</li>
+            <li>${text('Distance: straight line between district centres × 1.3')}</li>
+            <li>${text('Handling')}: ${NUM(INR2(A.handling_inr_per_kg) + '/kg')}</li>
+            <li>${text('Mandi charges')}: ${NUM(`${FIX(A.market_charges_pct, 0)}%`)} ${text('of the sale price (market fee and commission agent)')}</li>
+          </ul>
+          <p>${text('A part load or a tractor-trolley costs more than a full truck, so the real gain is usually smaller.')}</p>
+          ${r.pairs_beyond_radius ? `<p>${NUM(r.pairs_beyond_radius)} ${text('pairs further apart are not shown.')}</p>` : ''}
+        </div></div>`;
     } catch (err) { showError(out, err); }
   });
 
@@ -3116,7 +3386,7 @@
       const cal = r.calendar || null;
       if (!cal) {
         out.innerHTML = `<div class="alert alert--gold"><svg class="alert__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-          <div class="alert__body"><strong>No calendar data yet for ${cropLabel(f.crop_id)}</strong><p>This crop was recently added. Calendar data will be populated in a future update. Meanwhile, check the <a href="#" data-goto-tool="irrigation" style="color:var(--brand);font-weight:600;">irrigation schedule</a> for timing.</p></div></div>`;
+          <div class="alert__body"><strong>${text('No calendar data yet for this crop')}</strong><p>${cropText(f.crop_id)} · ${text('Calendar data for this crop is not ready yet. Meanwhile, the irrigation schedule shows the season week by week.')} <a href="#" data-goto-tool="irrigation" style="color:var(--brand);font-weight:600;">${text('Open the irrigation schedule')}</a></p></div></div>`;
         return;
       }
       const LABELS = {
@@ -3133,17 +3403,17 @@
       out.innerHTML = `
         <div class="kpi-grid">
           <div class="kpi kpi--info"><div class="kpi__lbl">Duration</div>
-            <div class="kpi__val">${cal.duration_days || '—'} <span style="font-size:.5em">days</span></div></div>
+            <div class="kpi__val">${NUM(cal.duration_days || '—')} <span style="font-size:.5em">${text('days')}</span></div></div>
           <div class="kpi"><div class="kpi__lbl">Sowing</div>
-            <div class="kpi__val" style="font-size:1.05rem;">${cal.sowing_transplant || cal.sowing_window || cal.sowing || '—'}</div></div>
+            <div class="kpi__val" style="font-size:1.05rem;">${NUM(localMonths(cal.sowing_transplant || cal.sowing_window || cal.sowing || '—'))}</div></div>
           <div class="kpi kpi--good"><div class="kpi__lbl">Harvest</div>
-            <div class="kpi__val" style="font-size:1.05rem;">${cal.harvest_window || cal.harvest || '—'}</div></div>
+            <div class="kpi__val" style="font-size:1.05rem;">${NUM(localMonths(cal.harvest_window || cal.harvest || '—'))}</div></div>
         </div>
         <div class="timeline">
           ${entries.map(([k, v]) => `
             <div class="timeline__item">
-              <div class="timeline__date">${LABELS[k] || k.replace(/_/g, ' ')}</div>
-              <div class="timeline__title">${v}</div>
+              <div class="timeline__date">${text(LABELS[k] || titleCase(k))}</div>
+              <div class="timeline__title">${/^[A-Z][a-z]{2} \d/.test(String(v)) ? NUM(localMonths(v)) : escHtml(v)}</div>
             </div>`).join('')}
         </div>`;
     } catch (err) { showError(out, err); }
@@ -3190,7 +3460,7 @@
       out.innerHTML = `
         <div class="kpi-grid">
           <div class="kpi kpi--info"><div class="kpi__lbl">Total water need</div>
-            <div class="kpi__val">${Math.round(r.total_water_requirement_mm || 0)} <span style="font-size:.5em">mm</span></div></div>
+            <div class="kpi__val">${NUM(Math.round(r.total_water_requirement_mm || 0))} <span style="font-size:.5em">mm</span></div></div>
           <div class="kpi"><div class="kpi__lbl">Rainfall</div>
             <div class="kpi__val">${Math.round(r.total_seasonal_rainfall_mm || 0)} <span style="font-size:.5em">mm</span></div></div>
           <div class="kpi kpi--good"><div class="kpi__lbl">Irrigation needed</div>
@@ -3202,9 +3472,9 @@
         ${r.reasons ? `
         <div class="alert alert--green" style="margin-top: 16px; border:1px solid color-mix(in srgb, var(--brand) 35%, transparent); background: var(--brand-soft);">
           <div class="alert__body" style="color: var(--brand-deep);">
-            <strong>Irrigation Intelligence Reasoning:</strong>
+            <strong>Why this much water:</strong>
             <ul style="margin: 8px 0 0 16px; padding: 0;">
-              ${r.reasons.map(reason => `<li style="margin-bottom: 2px; font-size: 0.85rem; list-style-type: disc;">${reason}</li>`).join('')}
+              ${irrigationReasons(r).map(reason => `<li style="margin-bottom: 2px; font-size: 0.85rem; list-style-type: disc;">${reason}</li>`).join('')}
             </ul>
           </div>
         </div>
@@ -3220,20 +3490,20 @@
         const high = (s.priority || '').toLowerCase() === 'high';
         return `<div class="list-row" style="${high ? 'background:var(--accent-soft);' : ''}">
             <div class="list-row__bullet" style="background:${high ? 'var(--accent)' : 'var(--sky)'};">${s.week}</div>
-            <div class="list-row__name">Week ${s.week} · ${s.growth_stage}
-              <small>${s.date_range} · need ${Math.round(s.water_need_mm)}mm, rain ${Math.round(s.expected_rainfall_mm)}mm</small></div>
-            <div class="list-row__val">${Math.round(s.irrigation_required_mm)} mm<small>${s.priority}</small></div>
+            <div class="list-row__name">${text('Week')} ${NUM(s.week)} · ${text(s.growth_stage || '')}
+              <small>${NUM(localMonths(s.date_range))} · ${text('Need')} ${NUM(Math.round(s.water_need_mm) + ' mm')} · ${text('Rain')} ${NUM(Math.round(s.expected_rainfall_mm) + ' mm')}</small></div>
+            <div class="list-row__val">${NUM(Math.round(s.irrigation_required_mm) + ' mm')}<small>${text(titleCase(s.priority || ''))}</small></div>
           </div>`;
       }).join('')}`;
 
       makeChart($('[data-chart="irr-bar"]'), {
         type: 'bar',
         data: {
-          labels: schedule.map(s => 'W' + s.week),
+          labels: schedule.map(s => String(s.week)),
           datasets: [
-            { label: 'Water need', data: schedule.map(s => s.water_need_mm), backgroundColor: BRAND, borderRadius: 4 },
-            { label: 'Rainfall', data: schedule.map(s => s.expected_rainfall_mm), backgroundColor: SKY, borderRadius: 4 },
-            { label: 'Irrigation required', data: schedule.map(s => s.irrigation_required_mm), backgroundColor: ACCENT, borderRadius: 4 }
+            { label: t('Water need'), data: schedule.map(s => s.water_need_mm), backgroundColor: BRAND, borderRadius: 4 },
+            { label: t('Rainfall'), data: schedule.map(s => s.expected_rainfall_mm), backgroundColor: SKY, borderRadius: 4 },
+            { label: t('Irrigation required'), data: schedule.map(s => s.irrigation_required_mm), backgroundColor: ACCENT, borderRadius: 4 }
           ]
         },
         options: {
@@ -3244,6 +3514,21 @@
       });
     } catch (err) { showError(out, err); }
   });
+
+  // The backend's reasons embed numbers in English sentences ("The crop
+  // requires 1200.0mm of water…"), which no catalog key can match. Build
+  // the numeric lines here from the response's own totals; the advice line
+  // (no numbers) is a fixed sentence the catalog translates.
+  function irrigationReasons(r) {
+    const mm = v => NUM(Math.round(Number(v) || 0) + ' mm');
+    const lines = [
+      `${text('Water the crop needs this season:')} ${mm(r.total_water_requirement_mm)}`,
+      `${text('Rain expected this season:')} ${mm(r.total_seasonal_rainfall_mm)}`,
+      `${text('Water to give by irrigation:')} ${mm(r.total_irrigation_needed_mm)}`,
+    ];
+    (r.reasons || []).filter(s => !/\d/.test(s)).forEach(s => lines.push(text(s)));
+    return lines;
+  }
 
   /* ==========================================================
      TOOL 10: Fertilizer — deficit_npk dict, recommendations[]
@@ -3269,22 +3554,22 @@
         const deficit = gap > 0;
         const mag = Math.round(Math.abs(gap));
         return `<div class="kpi ${deficit ? 'kpi--warn' : 'kpi--good'}">
-              <div class="kpi__lbl">${k} ${deficit ? 'deficit' : 'status'}</div>
+              <div class="kpi__lbl">${text(`${k} ${deficit ? 'deficit' : 'status'}`)}</div>
               <div class="kpi__val">${TT(gap, (deficit ? '−' : '+') + mag)} <span style="font-size:.5em">kg/ac</span></div>
-              <div class="kpi__sub">${deficit ? 'Needs ' + mag + ' kg/ac' : 'Sufficient'}</div>
+              <div class="kpi__sub">${deficit ? `${text('Needs')} ${NUM(mag + ' kg/ac')}` : text('Sufficient')}</div>
             </div>`;
       }).join('')}
           <div class="kpi kpi--info"><div class="kpi__lbl">Total cost</div>
             <div class="kpi__val">${INR(r.total_fertilizer_cost_per_acre)}</div>
-            <div class="kpi__sub">per acre</div></div>
+            <div class="kpi__sub">${text('per acre')}</div></div>
         </div>
 
         ${r.reasons ? `
         <div class="alert alert--green" style="margin-top: 16px; border:1px solid color-mix(in srgb, var(--brand) 35%, transparent); background: var(--brand-soft);">
           <div class="alert__body" style="color: var(--brand-deep);">
-            <strong>Fertilizer Application guidelines & timing:</strong>
+            <strong>How and when to apply:</strong>
             <ul style="margin: 8px 0 0 16px; padding: 0;">
-              ${r.reasons.map(reason => `<li style="margin-bottom: 2px; font-size: 0.85rem; list-style-type: disc;">${reason}</li>`).join('')}
+              ${r.reasons.map(reason => `<li style="margin-bottom: 2px; font-size: 0.85rem; list-style-type: disc;">${text(reason)}</li>`).join('')}
             </ul>
           </div>
         </div>
@@ -3299,18 +3584,18 @@
         ${recs.length ? recs.map(f => `
           <div class="list-row">
             <div class="list-row__bullet">✓</div>
-            <div class="list-row__name">${f.fertilizer} <span class="chip">${f.grade}</span>
-              <small>${f.nutrient_supplied} · ${f.application_timing}</small></div>
-            <div class="list-row__val">${Math.round(f.quantity_kg_per_acre)} kg<small>${INR(f.cost_inr)}/ac</small></div>
+            <div class="list-row__name">${text(f.fertilizer)} <span class="chip">${NUM(escHtml(f.grade))}</span>
+              <small>${NUM(escHtml(f.nutrient_supplied))} · ${/\d/.test(f.application_timing || '') ? NUM(escHtml(f.application_timing)) : text(f.application_timing || '')}</small></div>
+            <div class="list-row__val">${NUM(Math.round(f.quantity_kg_per_acre) + ' kg')}<small>${INR(f.cost_inr)}/ac</small></div>
           </div>`).join('') : '<div class="alert alert--green"><svg class="alert__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg><div class="alert__body"><strong>Soil is balanced</strong><p>No major fertilizer needed.</p></div></div>'}
 
-        <div class="alert"><div class="alert__body"><p style="font-size:.82rem;">${r.note || ''}</p></div></div>`;
+        <div class="alert"><div class="alert__body"><p style="font-size:.82rem;">${text(r.note || '')}</p></div></div>`;
 
       if (recs.length) {
         makeChart($('[data-chart="fert-doughnut"]'), {
           type: 'doughnut',
           data: {
-            labels: recs.map(f => f.fertilizer.split(' ')[0]),
+            labels: recs.map(f => t(f.fertilizer).split(' (')[0]),
             datasets: [{ data: recs.map(f => f.cost_inr), backgroundColor: [BRAND, ACCENT, SKY, CLAY, '#7ca894'], borderWidth: 2, borderColor: '#fff' }]
           },
           options: {
@@ -3338,7 +3623,7 @@
       if (!alerts.length) {
         out.innerHTML = `<div class="alert alert--green">
           <svg class="alert__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
-          <div class="alert__body"><strong>No active pest risk</strong><p>Current weather (${escHtml(f.avg_temp_c)}°C, ${escHtml(f.rainfall_mm)}mm) doesn't trigger any known pest rule for ${cropLabel(f.crop_id)}.</p></div></div>`;
+          <div class="alert__body"><strong>No active pest risk</strong><p>${text("This weather doesn't trigger any known pest rule for this crop.")} ${NUM(`${escHtml(f.avg_temp_c)}°C · ${escHtml(f.rainfall_mm)} mm`)} · ${cropText(f.crop_id)}</p></div></div>`;
         return;
       }
 
@@ -3359,7 +3644,7 @@
         return `<div class="alert ${cls}">
             <svg class="alert__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg>
             <div class="alert__body">
-              <strong>${esc(a.pest_disease)} <span class="chip ${chipCls}">${esc(a.risk_level || a.severity)}</span></strong>
+              <strong>${text(a.pest_disease || '')} <span class="chip ${chipCls}">${text(titleCase(String(a.risk_level || a.severity || '').toLowerCase()))}</span></strong>
               <p>${esc(a.description || '')}</p>
               <p style="font-size:.82rem;margin-top:4px;color:var(--ink-faint);"><strong>Trigger:</strong> ${esc(a.trigger || '')} · <strong>Now:</strong> ${esc(a.current_conditions || '')}</p>
               ${a.management || a.treatment ? `<p style="margin-top:6px;"><strong>Action:</strong> ${esc(a.management || a.treatment)}</p>` : ''}
@@ -3386,6 +3671,10 @@
       const v = (r.verdict || '').toLowerCase();
       const cls = v.includes('safe') ? 'kpi--good' : v.includes('moderate') ? 'kpi--warn' : 'kpi--info';
       const dscr = r.debt_service_coverage_ratio || 0;
+      // "SAFE — Crop revenue comfortably covers…": a one-word verdict for the
+      // tile and the sentence after it, each a catalog key of its own.
+      const [verdictHead, ...verdictRest] = String(r.verdict || '').split('—');
+      const verdictBody = verdictRest.join('—').trim();
 
       // Build repayment schedule (principal + interest over tenure)
       const n = r.tenure_months, P = r.loan_amount, emi = r.emi;
@@ -3402,8 +3691,8 @@
       out.innerHTML = `
         <div class="kpi-grid">
           <div class="kpi ${cls}"><div class="kpi__lbl">Verdict</div>
-            <div class="kpi__val" style="font-size:1.1rem;">${((r.verdict || '').split('—')[0].trim()) || '—'}</div>
-            <div class="kpi__sub">DSCR ${FIX(dscr, 2)}</div></div>
+            <div class="kpi__val" style="font-size:1.1rem;">${verdictHead ? text(titleCase(verdictHead.toLowerCase())) : '—'}</div>
+            <div class="kpi__sub">DSCR ${NUM(FIX(dscr, 2))}</div></div>
           <div class="kpi"><div class="kpi__lbl">Monthly EMI</div>
             <div class="kpi__val">${INR(r.emi)}</div></div>
           <div class="kpi"><div class="kpi__lbl">Total repayment</div>
@@ -3411,7 +3700,7 @@
           <div class="kpi kpi--warn"><div class="kpi__lbl">Total interest</div>
             <div class="kpi__val">${INR(r.total_interest)}</div></div>
           <div class="kpi kpi--good"><div class="kpi__lbl">Breakeven</div>
-            <div class="kpi__val">${r.breakeven_months} <span style="font-size:.5em">mo</span></div></div>
+            <div class="kpi__val">${NUM(escHtml(r.breakeven_months))} <span style="font-size:.5em">${text('months')}</span></div></div>
         </div>
 
         <div class="chart-grid">
@@ -3427,7 +3716,7 @@
 
         <div class="alert alert--${cls === 'kpi--good' ? 'green' : 'gold'}">
           <svg class="alert__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-          <div class="alert__body"><strong>${r.verdict}</strong><p>${r.kcc_note || ''}</p></div>
+          <div class="alert__body"><strong>${verdictHead ? text(titleCase(verdictHead.toLowerCase())) : ''}</strong><p>${text(verdictBody)}</p><p>${text(r.kcc_note || '')}</p></div>
         </div>`;
 
       const labels = Array.from({ length: n }, (_, i) => 'M' + (i + 1));
@@ -3436,8 +3725,8 @@
         data: {
           labels,
           datasets: [
-            { label: 'Principal', data: principalArr, backgroundColor: BRAND, borderRadius: 4 },
-            { label: 'Interest', data: interestArr, backgroundColor: ACCENT, borderRadius: 4 }
+            { label: t('Principal'), data: principalArr, backgroundColor: BRAND, borderRadius: 4 },
+            { label: t('Interest'), data: interestArr, backgroundColor: ACCENT, borderRadius: 4 }
           ]
         },
         options: {
@@ -3451,7 +3740,7 @@
         data: {
           labels,
           datasets: [{
-            label: 'Balance', data: balanceArr, borderColor: CLAY,
+            label: t('Outstanding balance'), data: balanceArr, borderColor: CLAY,
             backgroundColor: CLAY + '20', borderWidth: 2.5, tension: 0.3, fill: true, pointRadius: 0
           }]
         },
@@ -3745,16 +4034,16 @@
         return;
       }
       out.innerHTML = `
-        <div style="margin-bottom:16px;"><span class="chip chip--green">${r.total_matched} eligible schemes</span></div>
+        <div style="margin-bottom:16px;"><span class="chip chip--green">${NUM(escHtml(r.total_matched))} ${text('eligible schemes')}</span></div>
         ${r.as_of ? `<p class="mm-asof"><span>Scheme details as of</span> ${esc(new Date(r.as_of + 'T00:00:00').toLocaleDateString(document.documentElement.lang === 'en' ? 'en-IN' : document.documentElement.lang + '-IN', { day: 'numeric', month: 'short', year: 'numeric' }))}. <span>Check the official site before you apply.</span></p>` : ''}
         ${schemes.map(s => `
           <div class="alert alert--green">
             <svg class="alert__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M9 15l2 2 4-4"/></svg>
             <div class="alert__body">
-              <strong>${esc(s.scheme_name)} ${(s.benefit_type_label || s.benefit_type) ? `<span class="chip chip--gold">${esc(s.benefit_type_label || s.benefit_type)}</span>` : ''}</strong>
-              <p>${esc(s.description || '')}</p>
-              ${(s.benefit_label || s.benefit_value) ? `<p style="margin-top:4px;"><strong>Benefit:</strong> ${esc(s.benefit_label || s.benefit_value)}</p>` : ''}
-              ${(s.url || s.application_url) ? `<p style="margin-top:6px;"><a href="${esc(s.url || s.application_url)}" target="_blank" rel="noopener" style="color:var(--brand);font-weight:600;">Apply →</a></p>` : ''}
+              <strong>${text(s.scheme_name)} ${(s.benefit_type_label || s.benefit_type) ? `<span class="chip chip--gold">${text(s.benefit_type_label || s.benefit_type)}</span>` : ''}</strong>
+              <p>${text(s.description || '')}</p>
+              ${(s.benefit_label || s.benefit_value) ? `<p style="margin-top:4px;"><strong>Benefit:</strong> ${/^₹[\d,]+$/.test(String(s.benefit_label || s.benefit_value)) ? NUM(esc(s.benefit_label || s.benefit_value)) : text(s.benefit_label || s.benefit_value)}</p>` : ''}
+              ${(s.url || s.application_url) ? `<p style="margin-top:6px;"><a href="${esc(s.url || s.application_url)}" target="_blank" rel="noopener" style="color:var(--brand);font-weight:600;">${text('Apply →')}</a></p>` : ''}
             </div></div>`).join('')}`;
     } catch (err) { showError(out, err); }
   });
@@ -3779,26 +4068,25 @@
       out.innerHTML = `
         <div class="kpi-grid">
           <div class="kpi kpi--good"><div class="kpi__lbl">Templates</div>
-            <div class="kpi__val">${list.length}</div>
-            <div class="kpi__sub">${profile ? esc(profile) + ' profile' : 'All profiles'}</div></div>
+            <div class="kpi__val">${NUM(list.length)}</div>
+            <div class="kpi__sub">${text(({ small: 'Small / marginal', medium: 'Medium', large: 'Large' })[profile] || 'All profiles')}</div></div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;">
           ${list.map(t => {
         const c = t.config || {};
         return `<div style="background:var(--bg-soft);padding:18px;border-radius:var(--r-md);display:flex;flex-direction:column;gap:10px;">
               <div>
-                <div style="font-family:var(--font-display, 'Fraunces', Georgia, serif);font-size:1.15rem;font-weight:600;line-height:1.2;">${esc(t.name || t.template_id)}</div>
-                <div style="font-size:.82rem;color:var(--ink-faint);margin-top:3px;">${esc(t.template_id)}</div>
+                <div style="font-family:var(--font-display, 'Fraunces', Georgia, serif);font-size:1.15rem;font-weight:600;line-height:1.2;">${text(t.name || t.template_id)}</div>
               </div>
-              <p style="font-size:.9rem;color:var(--ink-soft);margin:0;flex:1;">${esc(t.description || '')}</p>
+              <p style="font-size:.9rem;color:var(--ink-soft);margin:0;flex:1;">${text(t.description || '')}</p>
               <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                ${c.crop_id ? `<span class="chip chip--green">${cropLabel(c.crop_id)}</span>` : ''}
-                ${c.season ? `<span class="chip">${escHtml(c.season)}</span>` : ''}
-                ${c.area_acres ? `<span class="chip">${c.area_acres} ac</span>` : ''}
-                ${c.irrigation_level !== undefined ? `<span class="chip chip--blue">irrig ${c.irrigation_level}</span>` : ''}
+                ${c.crop_id ? `<span class="chip chip--green">${cropText(c.crop_id)}</span>` : ''}
+                ${c.season ? `<span class="chip">${text(titleCase(c.season))}</span>` : ''}
+                ${c.area_acres ? `<span class="chip">${NUM(escHtml(c.area_acres))} ${text('acres')}</span>` : ''}
+                ${c.irrigation_level !== undefined ? `<span class="chip chip--blue">${text('Irrigation')} ${NUM(Math.round(c.irrigation_level * 100) + '%')}</span>` : ''}
                 ${c.budget_per_acre ? `<span class="chip chip--gold">${INR(c.budget_per_acre)}/ac</span>` : ''}
               </div>
-              <div style="font-size:.78rem;color:var(--ink-faint);border-top:1px dashed rgba(29,26,21,.1);padding-top:8px;">${esc(t.profile || '')}</div>
+              <div style="font-size:.78rem;color:var(--ink-faint);border-top:1px dashed rgba(29,26,21,.1);padding-top:8px;">${text(t.profile || '')}</div>
               <button class="btn btn-ghost" data-apply-template="${list.indexOf(t)}" style="padding:8px 14px;font-size:.85rem;">Use in simulator →</button>
             </div>`;
       }).join('')}
@@ -3866,8 +4154,10 @@
           yield_kg_per_acre: r.predicted_yield_kg_per_acre,
           revenue: r.expected_profit + (r.planned_cost || 0),
           source: r.prediction_source,
+          adoption_share: r.adoption_share,
         };
       }).sort((a, b) => b.profit - a.profit);
+      const cmpBasis = (Array.isArray(all) && all[0] && all[0].cost_basis) || null;
       const offSeason = selected.filter(id => !byId.has(id));
       const data = { results, total_simulated: results.length,
         errors: offSeason.map(id => ({ crop_id: id, error: `${cropLabel(id)} is not a ${f.season} crop here` })) };
@@ -3881,37 +4171,39 @@
       const best = results[0];
       out.innerHTML = `
         <div class="kpi-grid">
-          <div class="kpi kpi--good"><div class="kpi__lbl">Winner</div>
+          <div class="kpi kpi--good"><div class="kpi__lbl">${text('Highest profit')}</div>
             <div class="kpi__val" style="font-size:1.25rem;">${cropLabel(best.crop_id)}</div>
-            <div class="kpi__sub">Profit ${INR(best.profit)}</div></div>
-          <div class="kpi"><div class="kpi__lbl">Best ROI</div>
+            <div class="kpi__sub">${text('Profit')} ${NUM(INR(best.profit))}</div></div>
+          <div class="kpi"><div class="kpi__lbl">${text('Best ROI')}</div>
             <div class="kpi__val">${PCT(Math.max(...results.map(r => r.roi_percent)))}</div></div>
-          <div class="kpi kpi--info"><div class="kpi__lbl">Crops compared</div>
+          <div class="kpi kpi--info"><div class="kpi__lbl">${text('Crops compared')}</div>
             <div class="kpi__val">${data.total_simulated}</div>
-            <div class="kpi__sub">${data.errors?.length ? escHtml(data.errors.map(x => cropLabel(x.crop_id)).join(', ')) + ': not this season' : 'same numbers as Smart recommend'}</div></div>
-          <div class="kpi kpi--warn"><div class="kpi__lbl">Profit spread</div>
+            <div class="kpi__sub">${data.errors?.length ? `${NUM(escHtml(data.errors.map(x => cropLabel(x.crop_id)).join(', ')))}: ${text('not this season')}` : text('same numbers as Smart recommend')}</div></div>
+          <div class="kpi kpi--warn"><div class="kpi__lbl">${text('Profit spread')}</div>
             <div class="kpi__val">${INR(best.profit - results[results.length - 1].profit)}</div>
-            <div class="kpi__sub">winner − loser</div></div>
+            <div class="kpi__sub">${text('highest − lowest')}</div></div>
         </div>
+        ${costBasisLine(cmpBasis)}
 
         <div class="chart-grid">
           <div class="chart-box">
-            <div class="chart-box__title">Profit ranking</div>
+            <div class="chart-box__title">${text('Profit ranking')}</div>
             <canvas data-chart="cmp-profit"></canvas>
           </div>
           <div class="chart-box">
-            <div class="chart-box__title">Profit vs risk</div>
+            <div class="chart-box__title">${text('Profit vs risk')}</div>
             <canvas data-chart="cmp-scatter"></canvas>
           </div>
         </div>
 
-        <h4 style="font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:16px 0 12px;">Detailed comparison</h4>
+        <h4 style="font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:16px 0 12px;">${text('Detailed comparison')}</h4>
         ${results.map((r, i) => `
           <div class="list-row">
             <div class="list-row__bullet" style="background:${i === 0 ? BRAND : i === results.length - 1 ? CLAY : 'var(--ink-faint)'};">${i + 1}</div>
             <div class="list-row__name">${cropLabel(r.crop_id)}
-              <small>Yield ${Math.round(r.yield_kg_per_acre)} kg/ac · Risk ${Math.round(r.risk_score)}/100 · Revenue ${INR(r.revenue)}</small></div>
-            <div class="list-row__val">${INR(r.profit)}<small>ROI ${PCT(r.roi_percent)}</small></div>
+              <small>${text('Yield')} ${NUM(`${Math.round(r.yield_kg_per_acre)} kg/ac`)} · ${text('Risk')} ${NUM(`${Math.round(r.risk_score)}/100`)} · ${text('Revenue')} ${NUM(INR(r.revenue))}</small>
+              ${r.adoption_share != null ? `<small>${r.adoption_share > 0 ? `${text('Grown on')} ${NUM(r.adoption_share * 100 < 1 ? '<1%' : `${FIX(r.adoption_share * 100, 0)}%`)} ${text("of this season's area here")}` : text('Not grown in this district on record')}</small>` : ''}</div>
+            <div class="list-row__val">${INR(r.profit)}<small>ROI ${NUM(PCT(r.roi_percent))}</small></div>
           </div>`).join('')}`;
 
       makeChart($('[data-chart="cmp-profit"]'), {
@@ -3919,7 +4211,7 @@
         data: {
           labels: results.map(r => CROP_LABELS[r.crop_id]?.split(' ·')[0] || r.crop_id),
           datasets: [{
-            label: 'Profit',
+            label: t('Profit'),
             data: results.map(r => r.profit),
             backgroundColor: results.map((_, i) => i === 0 ? BRAND : i === results.length - 1 ? CLAY : ACCENT),
             borderRadius: 8, borderSkipped: false
@@ -3945,8 +4237,8 @@
         options: {
           responsive: true, maintainAspectRatio: false,
           scales: {
-            x: { title: { display: true, text: 'Risk score (lower is better) →' }, min: 0, max: 100, grid: { color: 'rgba(29,26,21,.06)' } },
-            y: { title: { display: true, text: '↑ Profit' }, beginAtZero: true, grid: { color: 'rgba(29,26,21,.06)' }, ticks: { callback: v => '₹' + (v / 1000).toFixed(0) + 'K' } }
+            x: { title: { display: true, text: t('Risk score (lower is better) →') }, min: 0, max: 100, grid: { color: 'rgba(29,26,21,.06)' } },
+            y: { title: { display: true, text: t('↑ Profit') }, beginAtZero: true, grid: { color: 'rgba(29,26,21,.06)' }, ticks: { callback: v => '₹' + (v / 1000).toFixed(0) + 'K' } }
           },
           plugins: {
             legend: { position: 'bottom', labels: { boxWidth: 10, padding: 8 } },
@@ -3993,14 +4285,14 @@
       // crop (profit is linear in area); say what the risk-spreading costs.
       const best = r.single_crop_best;
       const tradeoff = (best && r.diversification_cost > 0 && allocs.length > 1)
-        ? `<div class="alert alert--gold" style="margin-top:12px;"><div class="alert__body"><strong>Why not just one crop?</strong><p>Growing only <span data-no-translate>${cropLabel(best.crop_id)}</span> on all ${r.total_area_acres} ac would earn about ${INR(best.expected_profit)}. This mix gives up ${INR(r.diversification_cost)} to spread weather and price risk across crops.</p></div></div>`
+        ? `<div class="alert alert--gold" style="margin-top:12px;"><div class="alert__body"><strong>Why not just one crop?</strong><p>${text('Only the single best crop on all your land:')} ${cropText(best.crop_id)} · ${NUM(INR(best.expected_profit))}. ${text('This mix earns less by:')} ${NUM(INR(r.diversification_cost))}. ${text('That is the price of spreading weather and price risk across crops.')}</p></div></div>`
         : '';
 
       out.innerHTML = `
         <div class="kpi-grid">
           <div class="kpi kpi--good"><div class="kpi__lbl">Total profit</div>
             <div class="kpi__val">${INR(r.total_expected_profit)}</div>
-            <div class="kpi__sub">across ${r.num_crops} ${r.num_crops === 1 ? 'crop' : 'crops'}</div></div>
+            <div class="kpi__sub">${NUM(escHtml(r.num_crops))} ${text(r.num_crops === 1 ? 'crop' : 'crops')}</div></div>
           <div class="kpi"><div class="kpi__lbl">Land allocated</div>
             <div class="kpi__val">${allocs.reduce((s, a) => s + a.allocated_acres, 0).toFixed(1)}<span style="font-size:.5em"> / ${r.total_area_acres} ac</span></div></div>
           <div class="kpi"><div class="kpi__lbl">Budget used</div>
@@ -4025,8 +4317,8 @@
         ${allocs.map((a, i) => `
           <div class="list-row">
             <div class="list-row__bullet">${i + 1}</div>
-            <div class="list-row__name">${cropLabel(a.crop_id)}
-              <small>${a.allocated_acres} ac · Budget ${INR(a.allocated_budget)} · Risk ${Math.round(a.risk_score)}/100</small></div>
+            <div class="list-row__name">${cropText(a.crop_id)}
+              <small>${NUM(escHtml(a.allocated_acres) + ' ac')} · ${text('Budget')} ${NUM(INR(a.allocated_budget))} · ${text('Risk')} ${NUM(Math.round(a.risk_score) + '/100')}</small></div>
             <div class="list-row__val">${INR(a.expected_profit)}<small>ROI ${PCT(a.roi_percent)}</small></div>
           </div>`).join('')}`;
 
@@ -4034,7 +4326,7 @@
       makeChart($('[data-chart="mix-land"]'), {
         type: 'doughnut',
         data: {
-          labels: allocs.map(a => CROP_LABELS[a.crop_id]?.split(' ·')[0] || a.crop_id),
+          labels: allocs.map(a => t(cropLabel(a.crop_id)).split(' ·')[0]),
           datasets: [{ data: allocs.map(a => a.allocated_acres), backgroundColor: palette, borderWidth: 2, borderColor: '#fff' }]
         },
         options: {
@@ -4045,7 +4337,7 @@
       makeChart($('[data-chart="mix-profit"]'), {
         type: 'bar',
         data: {
-          labels: allocs.map(a => CROP_LABELS[a.crop_id]?.split(' ·')[0] || a.crop_id),
+          labels: allocs.map(a => t(cropLabel(a.crop_id)).split(' ·')[0]),
           datasets: [{ data: allocs.map(a => a.expected_profit), backgroundColor: palette, borderRadius: 8, borderSkipped: false }]
         },
         options: {
@@ -4081,16 +4373,16 @@
         </div>`).join('');
       const heatmap = grid.length ? `
         <div style="margin-top:1rem;">
-          <div style="font-size:.85rem;font-weight:600;color:var(--ink-soft);margin-bottom:.5rem;">Sub-field health zones</div>
+          <div style="font-size:.85rem;font-weight:600;color:var(--ink-soft);margin-bottom:.5rem;">${text('Sub-field health zones')}</div>
           <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:320px;">${cells}</div>
           <div style="display:flex;gap:1rem;margin-top:.6rem;font-size:.72rem;color:var(--ink-faint);">
-            <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#2e7d32;margin-right:4px;"></span>Optimal</span>
-            <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#f57c00;margin-right:4px;"></span>Mild stress</span>
-            <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#d32f2f;margin-right:4px;"></span>High stress</span>
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#2e7d32;margin-right:4px;"></span>${text('Optimal')}</span>
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#f57c00;margin-right:4px;"></span>${text('Mild stress')}</span>
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#d32f2f;margin-right:4px;"></span>${text('High stress')}</span>
           </div>
         </div>` : '';
-      out.innerHTML = `<div class="alert alert--gold"><div class="alert__body"><strong>Planning estimate, not satellite imagery</strong><p>${r.satellite_source}</p></div></div>
-        <div class="kpi-grid"><div class="kpi kpi--info"><div class="kpi__lbl">Estimated vegetation index</div><div class="kpi__val">${r.mean_ndvi}</div></div><div class="kpi"><div class="kpi__lbl">Estimated canopy cover</div><div class="kpi__val">${r.canopy_cover_pct}%</div></div><div class="kpi"><div class="kpi__lbl">Planning status</div><div class="kpi__val" style="font-size:1rem">${r.health_status}</div></div></div>
+      out.innerHTML = `<div class="alert alert--gold"><div class="alert__body"><strong>Planning estimate, not satellite imagery</strong><p>${text(r.satellite_source || '')}</p></div></div>
+        <div class="kpi-grid"><div class="kpi kpi--info"><div class="kpi__lbl">Estimated vegetation index</div><div class="kpi__val">${NUM(escHtml(r.mean_ndvi))}</div></div><div class="kpi"><div class="kpi__lbl">Estimated canopy cover</div><div class="kpi__val">${NUM(escHtml(r.canopy_cover_pct) + '%')}</div></div><div class="kpi"><div class="kpi__lbl">Planning status</div><div class="kpi__val" style="font-size:1rem">${text(r.health_status || '')}</div></div></div>
         ${heatmap}`;
     } catch (err) { showError(out, err); }
   });
@@ -4111,8 +4403,8 @@
           biochar_application: f.biochar_application === 'true'
         })
       });
-      out.innerHTML = `<div class="alert alert--gold"><div class="alert__body"><strong>Not a verified carbon credit</strong><p>${r.disclaimer}</p></div></div>
-        <div class="kpi-grid"><div class="kpi kpi--info"><div class="kpi__lbl">Estimated CO2e / year</div><div class="kpi__val">${r.total_co2e_sequestered_tons} t</div></div><div class="kpi"><div class="kpi__lbl">Illustrative value</div><div class="kpi__val">${INR(r.estimated_annual_earning_inr)}</div></div></div>`;
+      out.innerHTML = `<div class="alert alert--gold"><div class="alert__body"><strong>Not a verified carbon credit</strong><p>${text(r.disclaimer || '')}</p></div></div>
+        <div class="kpi-grid"><div class="kpi kpi--info"><div class="kpi__lbl">Estimated CO2e / year</div><div class="kpi__val">${NUM(escHtml(r.total_co2e_sequestered_tons))} t</div></div><div class="kpi"><div class="kpi__lbl">Illustrative value</div><div class="kpi__val">${INR(r.estimated_annual_earning_inr)}</div></div></div>`;
     } catch (err) { showError(out, err); }
   });
 
@@ -4180,9 +4472,12 @@
         })
       });
       const mins = r.recommended_pump_runtime_minutes;
-      const runtime = mins >= 60 ? `${Math.floor(mins / 60)} h ${Math.round(mins % 60)} min` : `${mins} min`;
-      out.innerHTML = `<div class="alert alert--gold"><div class="alert__body"><strong>Recommendation only</strong><p>No physical pump was controlled.</p></div></div>
-        <div class="kpi-grid"><div class="kpi kpi--info"><div class="kpi__lbl">Recommended runtime</div><div class="kpi__val">${runtime}</div></div><div class="kpi"><div class="kpi__lbl">Estimated water</div><div class="kpi__val">${r.required_water_liters.toLocaleString()} L</div></div><div class="kpi"><div class="kpi__lbl">Action</div><div class="kpi__val" style="font-size:1rem">${r.control_action}</div></div></div>`;
+      const runtime = mins >= 60
+        ? `${NUM(Math.floor(mins / 60))} ${text('h')} ${NUM(Math.round(mins % 60))} ${text('min')}`
+        : `${NUM(Math.round(mins))} ${text('min')}`;
+      const ACTIONS = { RECOMMEND_IRRIGATION: 'Irrigate now', NO_ACTION_RECOMMENDED: 'No irrigation needed' };
+      out.innerHTML = `<div class="alert alert--gold"><div class="alert__body"><strong>${text('Recommendation only')}</strong><p>${text('No physical pump was controlled.')}</p></div></div>
+        <div class="kpi-grid"><div class="kpi kpi--info"><div class="kpi__lbl">${text('Recommended runtime')}</div><div class="kpi__val">${runtime}</div></div><div class="kpi"><div class="kpi__lbl">${text('Estimated water')}</div><div class="kpi__val">${NUM(litres(r.required_water_liters))} <span style="font-size:.5em">L</span></div></div><div class="kpi"><div class="kpi__lbl">${text('Action')}</div><div class="kpi__val" style="font-size:1rem">${text(ACTIONS[r.control_action] || titleCase(String(r.control_action || '').toLowerCase()))}</div></div></div>`;
     } catch (err) { showError(out, err); }
   });
 
@@ -4205,9 +4500,11 @@
   const when = ts => (typeof ts === 'number' && isFinite(ts))
     ? new Date(ts * 1000).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
     : '—';
-  const loadedTag = ok => ok === undefined ? '' : ok
-    ? '<span class="ml-tag ml-tag--ok">✓ Loaded</span>'
-    : '<span class="ml-tag ml-tag--off">— Offline</span>';
+  // The status call is the light one (no model loading), so "loaded" only
+  // says what this server instance happens to hold in memory. A model the
+  // manifest lists is in use either way; show nothing rather than a false
+  // "Offline" for one not loaded yet.
+  const loadedTag = ok => !ok ? '' : `<span class="ml-tag ml-tag--ok">✓ ${text('In use')}</span>`;
 
   // One row per model in manifest.json, the file written by the training run
   // that produced the models actually serving predictions.
@@ -4241,7 +4538,7 @@
     const trained = num(k.train_samples, v => v.toLocaleString('en-IN'));
     return `<tr>
       <td><strong>${escHtml(info.name)}</strong><small>${escHtml(info.job)}</small></td>
-      <td>${escHtml(m.algorithm || '—')}${loadedTag(r[info.loaded])}</td>
+      <td>${escHtml(m.algorithm || '—')}${loadedTag(r[info.loaded] || !!MODEL_INFO[m.model])}</td>
       <td>${trained}</td>
       <td>${tested}</td>
       <td>${result}${baseline ? `<small>${baseline}</small>` : ''}</td>
@@ -4319,13 +4616,18 @@
     const out = $('[data-out="ml"]');
     showLoading(out, 'Checking model status…');
     try {
-      const r = await api('/api/ml/status');
+      // ?light=1: read the reports without loading ~100 MB of models into
+      // the serving instance just to show their figures.
+      const r = await api('/api/ml/status?light=1');
       const aud = r.audit_metrics || {};
       const recAud = aud.crop_recommendation || {};
       const yieldAud = aud.yield_prediction || {};
       const report = r.training_report || {};
       const models = report.models || [];
       const disease = models.find(m => m.model === 'crop_disease');
+      // In memory on this instance, or listed in the manifest the light
+      // status reads (and so loaded on first use).
+      const inUse = (model, flag) => !!r[flag] || models.some(m => m.model === model);
       const validation = r.validation_report;
 
       const recFeats = Object.entries(recAud.permutation_importances || {}).slice(0, 5);
@@ -4349,9 +4651,9 @@
 
       out.innerHTML = `
         <div class="kpi-grid">
-          <div class="kpi ${r.yield_model_loaded ? 'kpi--good' : 'kpi--warn'}">
+          <div class="kpi ${inUse('yield_prediction', 'yield_model_loaded') ? 'kpi--good' : 'kpi--warn'}">
             <div class="kpi__lbl">Yield prediction</div>
-            <div class="kpi__val">${r.yield_model_loaded ? '✓ Loaded' : '— Offline'}</div>
+            <div class="kpi__val">${inUse('yield_prediction', 'yield_model_loaded') ? `✓ ${text('In use')}` : `— ${text('Not available')}`}</div>
             <div class="kpi__sub">${escHtml(yieldAud.algorithm || 'Algorithm not recorded')}</div>
           </div>
           <div class="kpi kpi--info">
@@ -4360,9 +4662,9 @@
             <div class="kpi__sub">MAPE ${num(yieldAud.mape_pct_real_rows, v => FIX(v, 1) + '%')} · MAE ${num(yieldAud.mae, v => Math.round(v) + ' kg')}</div>
             <div class="kpi__sub">Crop base yield alone: MAPE ${num(yieldAud.baseline_crop_base_yield_mape_pct, v => FIX(v, 1) + '%')}</div>
           </div>
-          <div class="kpi ${r.recommend_model_loaded ? 'kpi--good' : 'kpi--warn'}">
+          <div class="kpi ${inUse('crop_recommendation', 'recommend_model_loaded') ? 'kpi--good' : 'kpi--warn'}">
             <div class="kpi__lbl">Crop recommendation</div>
-            <div class="kpi__val">${r.recommend_model_loaded ? '✓ Loaded' : '— Offline'}</div>
+            <div class="kpi__val">${inUse('crop_recommendation', 'recommend_model_loaded') ? `✓ ${text('In use')}` : `— ${text('Not available')}`}</div>
             <div class="kpi__sub">${escHtml(recAud.algorithm || 'Algorithm not recorded')}</div>
           </div>
           <div class="kpi kpi--info">
@@ -4485,25 +4787,8 @@
       wireHeatmapTooltip(out);
     } catch (err) { showError(out, err); }
   });
-  $('[data-action="ml-train"]')?.addEventListener('click', async () => {
-    if (!confirm('Retrain all 3 ML models? This takes 20–40 seconds.')) return;
-    const out = $('[data-out="ml"]');
-    showLoading(out, 'Retraining yield, price & recommend models…');
-    try {
-      await api('/api/ml/train', { method: 'POST', body: JSON.stringify({}) });
-      out.innerHTML = `<div class="alert alert--green">
-        <svg class="alert__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
-        <div class="alert__body"><strong>All models retrained ✓</strong><p>Click "Check status" to see fresh metrics.</p></div></div>`;
-    } catch (err) {
-      // Training is an admin-only job (server flag + admin key), so from this
-      // page it's refused by design -- say that, not "please sign in again".
-      if (err instanceof HttpError && [401, 403, 503].includes(err.status)) {
-        out.innerHTML = `<div class="alert alert--gold"><div class="alert__body"><strong>Retraining is admin-only</strong><p>Models are retrained by the server operator, not from this page. "Check status" shows the metrics of the models currently in use.</p></div></div>`;
-        return;
-      }
-      showError(out, err);
-    }
-  });
+  // Retraining is an administrator's offline job; the page has no button
+  // for it (the old one was disabled and its endpoint answers 410).
 
   /* ==========================================================
      FARM BOUNDARY PICKUP (from farm-boundary.html)

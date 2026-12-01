@@ -46,7 +46,7 @@ same backend engine.
   ┌─────────────────────┐              ┌─────────────────────┐
   │  engine/            │              │  ml/                │
   │  ├─ simulator.py    │              │  ├─ predict.py      │
-  │  └─ features.py     │              │  ├─ train_models.py │
+  │  └─ features.py     │              │  ├─ train.py        │
   └──────────┬──────────┘              │  └─ models/*.joblib │
              │                         └─────────┬───────────┘
              │                                   │

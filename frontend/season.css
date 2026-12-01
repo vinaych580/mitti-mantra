@@ -39,16 +39,36 @@
 .season-inline-field input, .season-inline-field select { flex: 1; min-width: 0; }
 /* The region select is replaced by the district picker (mm-setup.js), which is
    ~4x taller. Production paints a first frame before that script runs, so the
-   swap pushed the rest of the form down (Lighthouse CLS 0.11-0.13). Until the
-   swap, hold the picker's height -- measured with its coverage line filled:
-   two lines wide, three in a narrow two-column row, fields stacked on phones. */
-.season-inline-field:has(> select[data-district-picker]:not([hidden])) { min-height: 183px; }
+   swap pushed the rest of the form down (Lighthouse CLS 0.11-0.13). The field
+   holds the picker's height from the first frame, measured with its coverage
+   line filled: two lines wide, three in a narrow two-column row, fields
+   stacked on phones. The heights were English-only, and Tamil and Telugu wrap
+   to more lines (Tamil ended at 343-362 px on phones against a 299 px
+   reserve), so each language has its own; <html lang> is set before first
+   paint (i18n-boot.js). The reserve stays on as a floor once the picker is in,
+   so a face that wraps a little shorter leaves a few px spare instead of
+   moving the form up. It is dropped when the picker gives up (district store
+   unreachable: .mm-where stays hidden) and the plain select shows -- that
+   select used to sit alone in a 299 px box. tests/e2e/layout.spec.cjs checks
+   reserve against final height for every language and width. */
+.season-inline-field:has(> select[data-district-picker]) { --mm-where-h: 183px; min-height: var(--mm-where-h); }
+.season-inline-field:has(> .mm-where[hidden]) { min-height: 0; }
 .season-inline-field > select[data-district-picker]:not([hidden]) { align-self: flex-start; }
+.season-inline-field:has(> .mm-where[hidden]) > select[data-district-picker] { align-self: center; }
+:root:lang(ta) .season-inline-field:has(> select[data-district-picker]) { --mm-where-h: 203px; }
 @media (max-width: 900px) {
-  .season-inline-field:has(> select[data-district-picker]:not([hidden])) { min-height: 204px; }
+  .season-inline-field:has(> select[data-district-picker]) { --mm-where-h: 204px; }
+  :root:lang(hi) .season-inline-field:has(> select[data-district-picker]) { --mm-where-h: 186px; }
+  :root:lang(ta) .season-inline-field:has(> select[data-district-picker]) { --mm-where-h: 251px; }
 }
 @media (max-width: 640px) {
-  .season-inline-field:has(> select[data-district-picker]:not([hidden])) { min-height: 299px; }
+  .season-inline-field:has(> select[data-district-picker]),
+  :root:lang(hi) .season-inline-field:has(> select[data-district-picker]) { --mm-where-h: 299px; }
+  :root:lang(te) .season-inline-field:has(> select[data-district-picker]),
+  :root:lang(ta) .season-inline-field:has(> select[data-district-picker]) { --mm-where-h: 345px; }
+}
+@media (max-width: 370px) {
+  :root:lang(ta) .season-inline-field:has(> select[data-district-picker]) { --mm-where-h: 364px; }
 }
 .voice-btn {
   flex: 0 0 auto; display: inline-grid; place-items: center;

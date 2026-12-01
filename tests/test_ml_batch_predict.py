@@ -51,6 +51,15 @@ changed: NASA POWER revised 30 provisional 2026 season rows. Two crops a
 district has no record of (Nagaon bajra, Patna groundnut, kharif) moved from
 just under the climate guard's 0.65 threshold to just over it, so their
 10%-of-formula cap lifted; elsewhere the median yield change is about 4%.
+
+Regenerated again on 2026-11-30 (rf-honesty), deliberately, with
+scripts/ml/regen_recommend_golden.py. Input costs are indexed from the 2021-22
+survey basis to the latest verified WPI month (x1.1105, utils/cost_index.py), so
+every cost, profit and ROI moves and budget coverage falls (which scales the
+achievable yield of underfunded crops); measured district yields themselves are
+unchanged. Rows gain badges / top_pick / top_pick_withheld / most_profitable /
+most_grown / cost_basis and district_yield_kg_per_acre /
+district_yield_range_kg_per_acre (the unscaled district record).
 """
 from __future__ import annotations
 

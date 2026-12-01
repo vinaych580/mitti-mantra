@@ -12,7 +12,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta name="mm-fonts" content="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600;700&amp;display=swap"></noscript>
+  <!-- Saved non-English language: hold the page (style.css, html.i18n-pending)
+       until i18n-boot.js has applied its catalog, so it paints translated.
+       Inline so English readers wait for nothing; allowed by its hash in
+       the page CSP (backend/security.py BOOT_SNIPPET). Keep it byte-identical. -->
+  <script>try{var l=localStorage.getItem("agrisim_lang");if(/^(hi|te|kn|ta)$/.test(l)){var d=document.documentElement;d.lang=l;d.classList.add("i18n-pending");setTimeout(function(){d.classList.remove("i18n-pending")},4000)}}catch(e){}</script>
+  <script async src="i18n-boot.js"></script>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
   <link rel="icon" href="assets/logo-192.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/logo-192.png">
 </head>
@@ -379,7 +386,7 @@
               <div class="field"><label>Area (acres)</label><input name="area_acres" type="number" step="any" value="4">
               </div>
               <div class="field"><label>Budget / acre (₹)</label><input name="budget_per_acre" type="number" step="any"
-                  value="15000"></div>
+                  data-typical-budget></div>
             </div>
             <div class="form-row form-row--3">
               <div class="field"><label>Crop (optional)</label><select name="crop_id" data-crops>
@@ -417,7 +424,7 @@
               <div class="field"><label>Area (acres)</label><input name="area_acres" type="number" step="any" value="4">
               </div>
               <div class="field"><label>Budget / acre (₹)</label><input name="budget_per_acre" type="number" step="any"
-                  value="15000"></div>
+                  data-typical-budget></div>
             </div>
             <button class="btn btn-primary" type="submit">Run recommendation</button>
           </form>
@@ -510,7 +517,7 @@
               <div class="field"><label>Area (acres)</label><input name="area_acres" type="number" step="any" value="4">
               </div>
               <div class="field"><label>Budget / acre (₹)</label><input name="budget_per_acre" type="number" step="any"
-                  value="15000"></div>
+                  data-typical-budget></div>
             </div>
             <button class="btn btn-primary" type="submit">Plan rotation</button>
           </form>
@@ -571,7 +578,7 @@
               <div class="field"><label>Area (acres)</label><input name="area_acres" type="number" step="any" value="5">
               </div>
               <div class="field"><label>Budget / acre (₹)</label><input name="budget_per_acre" type="number" step="any"
-                  value="15000"></div>
+                  data-typical-budget></div>
             </div>
             <div class="field">
               <label>Crops to compare — pick 2 to 6 <span class="crop-checks__count" data-crop-count data-no-translate></span></label>
@@ -1115,7 +1122,6 @@
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="btn btn-ghost" data-action="ml-status">Check status</button>
-            <button class="btn btn-primary" data-action="ml-train" disabled title="Run model training through the administrator-controlled job.">Retraining restricted</button>
           </div>
           <div class="output" data-out="ml"></div>
         </section>
@@ -1139,8 +1145,8 @@
        This unblocks rendering while keeping mm-core → dashboard → mm-enhance ordering intact. -->
   <!-- Chart.js (60 KB from jsdelivr) is not linked here: no chart is on the
        first screen, and fetched during load it finished before first paint and
-       counted against FCP/LCP. dashboard.js adds it after first paint, or
-       sooner if a chart is asked for first (makeChart waits for it). -->
+       counted against FCP/LCP. dashboard.js adds it only when a chart is
+       about to draw (makeChart waits for it). -->
 
   <script defer src="mm-setup.js"></script>
   <script defer src="mm-core.js"></script>

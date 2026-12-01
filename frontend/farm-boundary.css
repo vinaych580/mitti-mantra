@@ -1,0 +1,563 @@
+/* farm-boundary.css -- styles only farm-boundary.html uses.
+   Split out of style.css (readiness review, PERF): every page parsed and
+   style-matched all 186 KB of it, on a cheap phone 2-4 s of style and layout
+   work per load. Where CSS goes now:
+     - style.css: tokens, reset, type, buttons, nav, footer, and components
+       more than one page uses (district picker, toolbar, chat, palette...).
+     - <page>.css: rules only that page uses -- add new page-only CSS here.
+   Loaded after style.css, so it wins ties, as it did when it sat later in
+   one file or in the page's own <style>. */
+
+/* ---------- Farm map page ---------- */
+/* Declared on body, not .farmmap: the global tools FAB (toolbar.js) is
+   appended directly to <body>, a sibling of .farmmap rather than a
+   descendant, so it can't see a custom property scoped to .farmmap — the
+   var() would resolve invalid and the FAB's offset below would silently
+   fall back to its initial value instead of erroring. */
+body.page-farm-boundary {
+  /* Visible height of the collapsed mobile result sheet — the map reserves
+     exactly this much room so the readout never covers the plot. */
+  --fb-peek: 76px;
+}
+
+.farmmap__wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+  height: calc(100vh - var(--nav-h));
+}
+
+.farmmap__how {
+  margin: 0 0 18px;
+}
+
+.farmmap__how>summary {
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--brand-deep);
+  padding: 8px 0;
+  list-style: none;
+}
+
+.farmmap__how>summary::-webkit-details-marker {
+  display: none;
+}
+
+.farmmap__how>summary::before {
+  content: "▸ ";
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.farmmap__how[open]>summary::before {
+  content: "▾ ";
+}
+
+.farmmap__steps {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.farmmap__steps li {
+  display: flex;
+  gap: 10px;
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+}
+
+.farmmap__steps b {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.farmmap__searchwrap {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.farmmap__searchwrap input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  padding: 9px 12px;
+  font-size: var(--fs-xs);
+  font-family: inherit;
+}
+
+.farmmap__searchwrap button {
+  flex-shrink: 0;
+}
+
+/* "Use my location" — the fastest path for a farmer standing in the field. */
+.farmmap__locate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 10px;
+  min-height: 44px;
+}
+
+.farmmap__locate[disabled] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.farmmap__status {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  background: var(--bg-soft);
+  border-radius: var(--r-sm);
+  padding: 8px 12px;
+  margin: 0 0 14px;
+}
+
+.farmmap__status--error {
+  color: var(--clay);
+  background: #fbeae2;
+}
+
+/* ---- Result block. Static column on desktop, bottom sheet on phones ---- */
+.fb-sheet__head {
+  display: none;
+}
+
+.farmmap__empty {
+  color: var(--ink-faint);
+  font-style: italic;
+  text-align: center;
+  padding: 30px 0;
+}
+
+.farmmap__stat {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.farmmap__stat:last-of-type {
+  border-bottom: none;
+}
+
+.farmmap__stat>span {
+  display: block;
+  font-size: var(--fs-3xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  margin-bottom: 2px;
+}
+
+.farmmap__stat>b {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+  display: block;
+}
+
+.farmmap__stat>b small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-faint);
+}
+
+.farmmap__stat>em {
+  font-style: normal;
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+}
+
+.farmmap__h {
+  margin: 14px 0 8px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.farmmap__h small {
+  font-weight: 400;
+  color: var(--ink-faint);
+  font-size: 0.72rem;
+}
+
+.farmmap__muted {
+  color: var(--ink-faint);
+  font-size: var(--fs-2xs);
+  padding: 8px 0;
+}
+
+/* ---- Saved plots list (multi-plot support) ---- */
+.farmmap__plots {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(29, 26, 21, .08);
+}
+
+.fb-plotlist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fb-plot {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  border: 1px solid rgba(29, 26, 21, .10);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.fb-plot--active {
+  border-color: var(--brand);
+  box-shadow: inset 3px 0 0 var(--brand);
+}
+
+.fb-plot__pick {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  align-items: flex-start;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+
+.fb-plot__pick:hover {
+  background: var(--brand-soft);
+}
+
+.fb-plot__pick b {
+  font-size: var(--fs-2xs);
+  color: var(--ink);
+}
+
+.fb-plot__pick em {
+  font-style: normal;
+  font-size: .74rem;
+  color: var(--ink-faint);
+}
+
+.fb-plot__x {
+  width: 34px;
+  border: 0;
+  border-left: 1px solid rgba(29, 26, 21, .08);
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: var(--fs-sm);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fb-plot__x:hover {
+  background: #fbeae2;
+  color: var(--clay);
+}
+
+.farmmap__map {
+  /* Leaflet positions its panes with position:absolute and expects the
+     container to establish the positioning context itself; without this,
+     an absolutely-positioned ancestor elsewhere on the page (or none at
+     all) can become the reference instead, and tiles render shifted out
+     of the map entirely, bleeding into the panel next to it. */
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+/* ---- Primary draw control ----
+   leaflet-draw's own toolbar is a stack of unlabeled sprite icons next to
+   the zoom buttons — nothing on the map says which glyph starts a plot.
+   This is a real Leaflet control (so it stacks correctly with zoom and
+   stays put on pan/zoom) carrying one labelled button that starts the
+   same polygon handler, plus a full-size Undo / Finish / Cancel row once
+   drawing is under way, replacing leaflet-draw's own tiny text-link
+   actions. */
+.fb-drawbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.fb-drawbar__start {
+  box-shadow: var(--shadow-md);
+}
+
+.fb-drawbar__start svg {
+  flex-shrink: 0;
+}
+
+.fb-drawbar__finish:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fb-drawbar__cancel {
+  border: 0;
+  background: transparent;
+  color: var(--ink-faint);
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 9px 10px;
+  cursor: pointer;
+  border-radius: var(--r-sm);
+}
+
+.fb-drawbar__cancel:hover {
+  color: var(--ink);
+  background: var(--bg-soft);
+}
+
+/* =========================================================
+   Phone layout — map first, results in a bottom sheet.
+
+   The old stacked layout put 650px of copy above the map and left the
+   summary + save button scrolled off-screen above the viewport once a
+   polygon was drawn, so drawing looked like it did nothing. Here the map
+   leads, and the sheet keeps the live area readout and the save button
+   pinned under the user's thumb.
+   ========================================================= */
+@media (max-width: 860px) {
+  .farmmap__wrap {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    height: auto;
+  }
+}
+
+@media (max-width: 860px) {
+  /* Map leads; the panel's copy follows underneath it. */
+  .farmmap__map {
+    order: -1;
+    position: sticky;
+    top: var(--nav-h);
+    height: calc(100dvh - var(--nav-h) - var(--fb-peek));
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  /* Instructions collapse behind a summary so they never push the map down. */
+  .farmmap__how:not([open]) .farmmap__steps {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .farmmap__result {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Above the map (sticky, so Leaflet's panes stay in its own stacking
+       context) but below the mobile nav backdrop (150) and panel (200), which
+       must cover the page when the burger menu is open. */
+    z-index: 120;
+    max-height: 76dvh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    box-shadow: 0 -8px 30px rgba(29, 26, 21, .18);
+    padding: 0 16px 16px;
+    transform: translateY(calc(100% - var(--fb-peek)));
+    transition: transform .25s ease;
+  }
+}
+
+@media (max-width: 860px) {
+  .farmmap__result.is-open {
+    transform: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .fb-sheet__head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    padding: 8px 0 12px;
+  }
+}
+
+@media (max-width: 860px) {
+  .fb-sheet__grip {
+    flex: 1;
+    /* min-width:0 lets this flex child shrink below its text's natural
+       width, which .fb-sheet__peek's ellipsis below depends on — without
+       it a long "X.XX acres · Village" reading grows the whole header
+       past --fb-peek and the Save button gets clipped by the collapsed
+       sheet's fold. */
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+  }
+}
+
+@media (max-width: 860px) {
+  .fb-sheet__bar {
+    width: 40px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(29, 26, 21, .18);
+    align-self: center;
+  }
+}
+
+@media (max-width: 860px) {
+  .fb-sheet__peek {
+    display: block;
+    width: 100%;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 860px) {
+  .fb-sheet__cta {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 10px 18px;
+  }
+}
+
+@media (max-width: 860px) {
+  .farmmap__plots {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 860px) {
+  /* Leaflet's own controls ship at 26–30px — below the 44px touch minimum.
+     Scoped through #farmMap so it outweighs leaflet-draw.css, which is linked
+     after this stylesheet and would otherwise win the tie. Scoped to the zoom
+     control specifically (not the broader .leaflet-bar, which the edit
+     toolbar below also carries) — its <a> is plain text ("+"/"−"), not a
+     sprite icon, so resizing it directly is safe. */
+  #farmMap .leaflet-control-zoom a {
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+  }
+}
+
+@media (max-width: 860px) {
+  /* leaflet-draw's icons are one shared sprite sheet, positioned per tool
+     via background-position values calibrated for its native 26x26 box.
+     Resizing that box directly (as this rule used to) shifts every icon
+     off its calibrated offset, so every tool ends up showing the same
+     off-centre sliver of the sprite. Growing the box with padding instead
+     — and re-anchoring the sprite to the original content box — enlarges
+     the tap target without moving the icon inside it. */
+  #farmMap .leaflet-draw-toolbar a {
+    box-sizing: content-box;
+    background-origin: content-box;
+    padding: 9px;
+  }
+}
+
+@media (max-width: 860px) {
+  #farmMap .leaflet-draw-actions a {
+    min-height: 44px;
+    line-height: 44px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 860px) {
+  /* The global tools FAB (toolbar.js) sits bottom-right on every page; on
+     this one it collides with the result sheet's peek row and its "Save"
+     button. Lift it clear of the peek strip, and hide it outright while
+     the sheet is expanded so it never sits over the summary content. */
+  body.page-farm-boundary .qw-fab,
+  body.page-farm-boundary .qw-panel {
+    bottom: calc(var(--fb-peek) + 12px);
+  }
+}
+
+@media (max-width: 860px) {
+  body.page-farm-boundary.fb-sheet-open .qw-fab,
+  body.page-farm-boundary.fb-sheet-open .qw-panel {
+    display: none;
+  }
+}
+
+/* Farm-boundary sidebar: location chips and region badge */
+.fb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.fb-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  background: rgba(47, 107, 58, 0.10);
+  border: 1px solid rgba(47, 107, 58, 0.20);
+  border-radius: 99px;
+  font-size: 0.75rem;
+  color: var(--brand-deep);
+  font-weight: 500;
+}
+
+.fb-region {
+  display: block;
+  font-size: 0.75rem;
+  margin-top: 4px;
+  color: var(--ink-faint);
+}
+
+.fb-region strong {
+  color: var(--brand-deep);
+}
+
+/* farmmap summary location row */
+.farmmap__stat--location {
+  padding-top: 6px;
+}
+
+/* Geocoding in-progress animation */
+.farmmap__muted--anim {
+  animation: fb-pulse 1.4s ease-in-out infinite;
+}

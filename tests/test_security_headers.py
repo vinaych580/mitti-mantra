@@ -66,10 +66,24 @@ def test_pages_have_no_inline_scripts():
     for path, text in _frontend_sources():
         if path.suffix != ".html":
             continue
-        for attrs in re.findall(r"<script\b([^>]*)>", text):
+        for m in re.finditer(r"<script\b([^>]*)>(.*?)</script>", text, re.S):
+            attrs, body = m.group(1), m.group(2)
             if "src=" in attrs or re.search(r'type="(application/(ld\+)?json|speculationrules)"', attrs):
                 continue
+            # The language-hold snippet, allowed by its hash (security.BOOT_SNIPPET).
+            if not attrs.strip() and body == security.BOOT_SNIPPET:
+                continue
             pytest.fail(f"{path.name}: inline <script{attrs}> (move it to a file)")
+
+
+def test_every_page_with_the_language_boot_carries_the_hashed_snippet():
+    snippet = f"<script>{security.BOOT_SNIPPET}</script>"
+    for page in (ROOT / "frontend").glob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        if "i18n-boot.js" in text:
+            assert snippet in text, f"{page.name}: inline boot snippet missing or edited (hash mismatch)"
+            assert '<script async src="i18n-boot.js"></script>' in text, page.name
+    assert security.BOOT_SNIPPET_HASH in security.PAGE_CSP
 
 
 def test_frontend_has_no_inline_event_handlers_or_js_urls():
@@ -121,3 +135,14 @@ def test_district_list_is_cached_at_the_edge():
     assert "s-maxage=86400" in r.headers["cache-control"]
     other = TestClient(app).get("/api/regions")
     assert other.headers["cache-control"] == "private, max-age=30"
+
+
+def test_speculation_rule_hashes_match_what_site_ui_injects():
+    # The page CSP allows site-ui.js's inline speculation rules by hash
+    # (security.SPECULATION_HASHES). If the rules there change, so must the hash.
+    js = (ROOT / "frontend" / "site-ui.js").read_text(encoding="utf-8")
+    for piece in ("href_matches: '/*'", "href_matches: '/api/*'", "href_matches: '/docs*'",
+                  """selector_matches: '[target="_blank"], [download], [rel~="nofollow"]'""",
+                  "eagerness: fineHover ? 'moderate' : 'conservative'"):
+        assert piece in js, f"site-ui.js speculation rules changed ({piece}): update security._speculation_rules"
+    assert security.SPECULATION_HASHES in security.PAGE_CSP

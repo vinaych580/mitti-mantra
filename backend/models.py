@@ -200,18 +200,14 @@ class SoilProjectionRequest(BaseModel):
     years: Optional[int] = Field(5, ge=1, le=50)
     apply_fertilizer: Optional[bool] = True
 
-class ExpenseLogRequest(BaseModel):
-    farm_id: str = Field(min_length=1, max_length=100)
-    category: str = Field(min_length=1, max_length=100)
-    amount: float = Field(gt=0, le=10_000_000)
-    date: Optional[str] = Field(None, max_length=10)
-    note: Optional[str] = Field("", max_length=1_000)
-
 class BenchmarkRequest(BaseModel):
     region_id: Id
     crop_id: Id
     user_yield_kg_per_acre: float
     user_profit_per_acre: float
+    # Optional: which season's district record to compare with (default: the
+    # first season the crop grows in that has a record).
+    season: Optional[str] = None
 
 # --- New Flagship Feature Request Models ---
 class NDVIQuery(BaseModel):

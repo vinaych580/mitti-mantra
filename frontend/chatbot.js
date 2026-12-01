@@ -380,7 +380,10 @@
       s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
       s = s.replace(/(^|[\s(])_(.+?)_(?=[\s.,;:)!?]|$)/g, "$1<em>$2</em>");
       s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
-      s = s.replace(/\[([^\]]+)\]\((https?:[^\s)]+|\/[^\s)]+)\)/g,
+      // Only https: links and same-origin paths ("/dashboard"): a
+      // protocol-relative "//host" (or http:) link in a reply would open
+      // another site with this page's trust.
+      s = s.replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+|\/(?![\/\\])[^\s)]*)\)/g,
         '<a href="$2" target="_blank" rel="noopener">$1</a>');
       return s;
     }
@@ -506,6 +509,19 @@
     document.documentElement.getAttribute("lang") || "en";
   // UI strings this file writes itself; translated from the page catalog.
   const tr = (s) => (window.AgriSimI18n && window.AgriSimI18n.t ? window.AgriSimI18n.t(s) : s);
+  // mm-core's shared checks when loaded; the inline fallbacks keep the chat
+  // working on a page that does not load mm-core.
+  const isBotChallenge = (res) => (window.MM && window.MM.isBotChallenge)
+    ? window.MM.isBotChallenge(res)
+    : !!(res && res.status === 403 && /challenge/i.test(res.headers.get("x-vercel-mitigated") || ""));
+  const chatTimeoutSignal = () => {
+    const ms = Number(window.MM_API_TIMEOUT_MS) || 30000;
+    if (typeof AbortSignal !== "undefined" && AbortSignal.timeout) return AbortSignal.timeout(ms);
+    if (typeof AbortController === "undefined") return undefined;
+    const c = new AbortController();
+    setTimeout(() => c.abort(), ms);
+    return c.signal;
+  };
   // Injected chat DOM carries English and is translated in place, so it
   // re-translates on every later switch (C-20). retranslate() fires
   // mm:lang-changed, which re-greets below: the flag stops that recursing.
@@ -530,12 +546,9 @@
     const lang = siteLang();
     const g = GREETINGS[lang] || EN_GREETING;
     body.innerHTML = "";
-    // The assistant doesn't understand Tamil yet: say so in Tamil rather
-    // than greet in Tamil and then answer in English.
-    const text = lang === "ta"
-      ? "உதவியாளர் தற்போது ஆங்கிலத்தில் மட்டுமே பதிலளிக்கிறது.\n\n" + g.text
-      : g.text;
-    addMsg("bot", text);
+    // Tamil replies are supported now (the request carries ui_lang), so the
+    // old "answers in English only" note before the Tamil greeting is gone.
+    addMsg("bot", g.text);
     setSuggestions(g.chips);
     onlyGreeted = true;
   }
@@ -611,28 +624,38 @@
       const res = await fetch(API, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: msg, context: sessionCtx }),
+        // ui_lang: the page's language, so the assistant replies in it.
+        body: JSON.stringify({ message: msg, context: sessionCtx, ui_lang: siteLang() }),
+        // A stalled request used to leave the typing dots up for good.
+        signal: chatTimeoutSignal(),
       });
+      // Vercel's bot check answers 403 with an HTML page that fetch() cannot
+      // solve; only a page reload can. Say so instead of "unavailable".
+      if (isBotChallenge(res)) {
+        typing.remove();
+        addMsg("bot", tr("Our server is checking traffic from your network. Reload the page in a minute and try again."));
+        return;
+      }
       let data;
       try {
         data = await res.json();
       } catch (_) {
         typing.remove();
         console.error("[chat] non-JSON response from", API, res.status);
-        addMsg("bot", "The assistant isn't available right now. Please try again in a little while.");
+        addMsg("bot", tr("The assistant isn't available right now. Please try again in a little while."));
         return;
       }
       typing.remove();
       if (!res.ok) {
         console.error("[chat] API error", res.status, formatApiError(data));
         addMsg("bot", res.status === 422
-          ? "I couldn't read that message. Try asking in a shorter sentence."
-          : "Sorry, something went wrong on my side. Please try asking again.");
+          ? tr("I couldn't read that message. Try asking in a shorter sentence.")
+          : tr("Sorry, something went wrong on my side. Please try asking again."));
         return;
       }
       if (data.reply == null || data.reply === "") {
         console.error("[chat] empty reply", data);
-        addMsg("bot", "I didn't get an answer for that. Please try rephrasing your question.");
+        addMsg("bot", tr("I didn't get an answer for that. Please try rephrasing your question."));
         return;
       }
       addMsg("bot", data.reply);
@@ -642,9 +665,11 @@
     } catch (err) {
       typing.remove();
       console.error("[chat] request failed", err);
-      addMsg("bot", navigator.onLine
-        ? "I couldn't reach the assistant. Please try again in a moment."
-        : "You're offline. Reconnect and ask again.");
+      addMsg("bot", !navigator.onLine
+        ? tr("You're offline. Reconnect and ask again.")
+        : (err && (err.name === "TimeoutError" || err.name === "AbortError"))
+          ? tr("The assistant is taking too long to answer. Please try again.")
+          : tr("I couldn't reach the assistant. Please try again in a moment."));
     } finally {
       // FIX (5.2): Always release the send mutex
       _sending = false;

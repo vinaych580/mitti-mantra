@@ -256,20 +256,9 @@ benefit, application URL.
 
 ## Farm management
 
-### `POST /api/expense/log`, `GET /api/expense/{farm_id}`
-
-**Disabled — always returns `503`.** The original implementation wrote
-every farm's expenses to one shared server-side file keyed by a
-client-supplied `farm_id`, with no auth: any client could read or write
-any other farm's entries by guessing or supplying its ID. Both endpoints
-were switched off until real, tenant-scoped storage exists — see
-`backend/main.py`'s `post_expense`/`get_expenses` and `engine/features.py`'s
-`log_expense`/`get_expense_summary` for the disabled implementation.
-
-Expense tracking now lives entirely client-side instead: the "Expense
-tracker" dashboard tool stores entries in `localStorage` (`mm_expenses`),
-scoped to one browser, the same pattern the Farm Profile and disease-scan
-log already use. See `docs/FRONTEND.md`.
+Expense tracking is client-side only: the "Expense tracker" dashboard tool
+stores entries in `localStorage` (`mm_expenses`). The old `/api/expense/*`
+endpoints (shared, unauthenticated storage) were removed. See `docs/FRONTEND.md`.
 
 ### `GET /api/location-insights/{region_id}?season=kharif`
 
@@ -308,13 +297,8 @@ Slash commands are accepted: `/help /recommend /msp /mandi /pest /sell /irrigate
 
 ## ML management
 
-### `POST /api/ml/train`
-
-Retrains all 3 models from current CSV data. This endpoint is disabled by
-default. It must be enabled with `ENABLE_MODEL_TRAINING=true` and called with
-an `X-Admin-Key` header that matches `ADMIN_API_KEY`; otherwise it returns a
-4xx response. Run it as an administrator-controlled maintenance job, never
-from the public dashboard.
+Models are trained offline (`python -m ml.train`, `python -m ml.release`); the
+former `POST /api/ml/train` endpoint was removed.
 
 ### `GET /api/ml/status`
 

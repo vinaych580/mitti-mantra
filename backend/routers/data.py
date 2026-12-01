@@ -52,10 +52,32 @@ async def get_soil(region_id: str):
 
 @router.get("/mandi-prices/{region_id}")
 async def get_mandi_prices(region_id: str, crop_id: Optional[str] = None):
-    results = _csv_index("mandi_prices.csv", "region_id").get(region_id, [])
+    """Price rows for a district, oldest first, in the CSV row shape
+    (region_id, crop_id, date, price_inr_per_kg, market_name, source, ...).
+
+    Read through engine.price_store: per crop, the weekly measured store when it
+    has rows, else the monthly CSV. Each row says which (`series_source`), so
+    this endpoint, the sell advisor and the chat quote the same prices."""
+    from engine import price_store
+
     if crop_id:
-        results = [row for row in results if row["crop_id"] == crop_id]
-    return results
+        crops = [crop_id]
+    else:
+        crops = sorted({r["crop_id"] for r in price_store.latest_by_crop(region_id)})
+    out = []
+    for cid in crops:
+        for r in price_store.latest_series(region_id, cid)["rows"]:
+            out.append({
+                "region_id": region_id,
+                "crop_id": cid,
+                "date": r["date"],
+                "price_inr_per_kg": r["price_inr_per_kg"],
+                "market_name": r.get("market_name", ""),
+                "source": r.get("source_name", ""),
+                "is_synthetic": r.get("is_synthetic", "false"),
+                "series_source": r["series_source"],
+            })
+    return out
 
 @router.get("/yield-history/{region_id}")
 async def get_yield_history(region_id: str, crop_id: Optional[str] = None):
