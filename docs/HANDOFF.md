@@ -1,6 +1,6 @@
 # HANDOFF — Mitti Mantra (read this first)
 
-Written 2026-11-27 (updated 2026-11-30) by the original owner's Claude session, for the next developer **and their coding agent**.
+Written 2026-11-27 (updated 2026-12-01) by the original owner's Claude session, for the next developer **and their coding agent**.
 If you are an AI agent: read this file, then `README.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT.md`, and the
 Phase 4 plan (`docs/plans/2026-11-28-phase4-implementation-plan.md`) before changing anything.
 
@@ -16,7 +16,7 @@ price forecasts, sell advice, season planner, chatbot, multilingual EN/HI/TE/KN/
   changes frontend files bumps the `sw.js` version; CI checks it with `check_sw_version`).
 - **Deploy:** Vercel. Production URL: **https://mitti-mantra-drab.vercel.app** (NOT mitti-mantra.vercel.app,
   that is someone else's). See `vercel.json` — `installCommand: ""` is deliberate (avoids the 500 MB limit).
-- **Tests:** `pytest -m "not slow"` (~529 pass), Node `season-plan` tests, `node --check` on frontend JS,
+- **Tests:** `pytest -m "not slow"` (~620 pass), Node `season-plan` tests, `node --check` on frontend JS,
   `check_i18n --all --strict` (every page, all four languages; must show 0 missing). CI runs these plus pip-audit.
 
 ## Workflow conventions
@@ -61,7 +61,64 @@ price forecasts, sell advice, season planner, chatbot, multilingual EN/HI/TE/KN/
 
 ## In flight
 
-Nothing: everything above is on `master` (2026-11-30, sw.js v95).
+**Readiness-review fixes, branch `claude/review-fixes-bfa913` (sw.js v96), one PR.** An independent review
+(2026-11-30) said "not ready". What the PR changes:
+
+- **Money advice:**
+  - One price reader, `engine/price_store.py`: weekly measured prices first, the monthly CSV only as a fallback.
+    It is used by sell advice, chat, market, arbitrage, msp-vs-market and forecast. Every answer carries
+    `data_through`, `data_age_days` and `stale` (older than 30 days).
+  - Chat price and sell replies open with the age of the price and never say "sell now" on stale data, in all
+    five languages. Price lists show newest first.
+  - "What is the MSP?" asks which crop. Crop names in Devanagari, Telugu, Kannada and Tamil script are
+    understood. There is a yield intent.
+  - "1 lakh budget" is the farm total.
+  - Tamil chat added.
+  - No "Top pick" when a listed crop is expected to earn 2× the first: rank 1 gets the "Most grown here" badge
+    and the richer crop "Most profitable". Chat says the same.
+  - Arbitrage only pairs mandis within 300 km and is net of freight and handling (assumed rate card, stated in
+    the UI). Gaps over 30% are flagged as likely different grades, and the age of the prices is shown.
+  - Costs are the 2021-22 survey indexed to Oct 2025 by WPI all-commodities (`dataset/cost_index.json`,
+    `utils/cost_index.py`, factor 1.1105). `cost_basis` is on every profit response and shown next to every
+    profit figure.
+  - Simulate and Recommend use one yield benchmark, the district record at full inputs.
+- **Language:**
+  - `i18n-boot.js` in every page's head loads the saved language's catalog and holds the page until it is
+    translated, with a failsafe at end of parsing. No more English-first paint.
+  - Marketplace is translated. Tool KPIs, templates, irrigation and schemes are translated.
+  - `check_i18n` now also scans strings rendered from JS (909 checked).
+  - `retranslate(root)` walks only the changed subtree.
+- **Layout and speed:**
+  - Hero anchored at every width (desktop CLS 0.28 → ~0.01).
+  - `style.css` split into a shared core plus `<page>.css`. Page-only CSS goes in the page's file; inline
+    `<style>` blocks moved to files.
+  - Service worker precaches the shell only. Each language catalog is cached when first used.
+  - District-field height reserved per language, and dropped when the plain select shows.
+  - `tests/e2e/layout.spec.cjs` checks reserved heights and CLS at 360/375/768/1280 × 5 languages.
+- **Robustness:**
+  - API calls time out after 20 s with a Retry button.
+  - A Vercel bot-challenge 403 says so in plain words.
+  - First-run budget comes from `/api/budget-default` everywhere.
+  - Unexpected server errors return 500 with a generic message and are logged; input errors stay 4xx.
+  - One rate-limit helper.
+  - Schemes reject area ≤ 0.
+  - MSP "as of" is the announcement date.
+- **Removed:**
+  - `/api/ml/train` (410) and `/api/expense/*` (503).
+  - `ml/train_models.py`, `evaluate_models.py`, `audit_models.py` and their tests. The legacy model files are
+    kept, as the fallback still loads them.
+  - The dataset-builder tests are marked `nightly` (CI runs `-m "not nightly"`); no job runs them yet.
+
+Measured locally (Lighthouse 12.6.1 mobile, 3 runs, master vs branch on the same quiet machine):
+- desktop home: perf 82–98 → 96–98, CLS 0.003–0.280 → 0.008–0.013;
+- dashboard: perf 76–85 → 89–90, LCP 4.1–4.2 → 3.5–3.6 s;
+- gyan-seva: perf 87–89 → 91–92, TBT 240–291 → 138–185 ms;
+- about: perf 87–98 → 97–98;
+- home, decide, season, marketplace and book-a-tractor: unchanged within noise.
+
+Throttled CLS per language (4× CPU, slow 4G, Playwright) is under 0.05 on every page in all five languages
+(was up to 0.59 on desktop home and 0.25 on /decide in Tamil). Tests: 621 pytest, 24 Node, 89 Playwright,
+`check_i18n` 909 strings, 0 missing. Production numbers will differ: re-measure on production after merge.
 
 GitHub and the local clone have only `master`: merged and scratch branches, and the finished sessions' worktrees
 under `.claude/worktrees/`, were deleted on 2026-11-30. (`fix-chart-width`, PR #30, was dropped: its fix is on
@@ -75,12 +132,26 @@ next free version number. Check `check_sw_version` and `check_i18n` before mergi
 
 ## Still to do (Phase 4 plan pieces not started)
 
-- **4.9 Language (rest):** chatbot greeting, aria-labels, errors and injected DOM re-translate on switch (C-18);
-  Marketplace i18n; keyed strings with parameters. The chat has no Tamil replies (`engine/chatbot_i18n.py` covers
-  hi/te/kn). Kannada/Tamil page gaps (N-12) are closed (#44).
-- **4.10 Performance (rest):** split `style.css` (~180 KB; Lighthouse estimates ~21 KB unused on home); load Leaflet
-  / Three.js on open and self-host the CDN libraries; self-host the hero photo (now hotlinked from Unsplash) as
-  WebP/AVIF and the Inter/Fraunces latin subsets; load `chatbot.js` on first interaction or idle (dashboard TBT
+- **Left after the readiness-review PR:**
+  - Recommend-panel sentences with crop names spliced in are still English in hi/te/kn/ta: budget alert,
+    "diversify", the sell prompt and the agronomy reasons. So are per-crop pest and calendar data rows, and the
+    ML-status prose. These need keyed strings with parameters.
+  - Home in te/kn/ta still shifts CLS 0.03–0.045 when the hero form re-renders.
+  - Book-a-tractor: the weather banner is filled in after a fetch and pushes the crop plan down (CLS 0.047;
+    the page totals 0.03–0.07, the same on master).
+  - Not re-measured on 3G + 6× CPU.
+  - Lenis runs a RAF loop on every page.
+  - marketplace.js forces a layout after it renders the grid.
+  - The cost index is all-commodities WPI, not per crop. Its 2021-22 base (139.4) needs confirming, and newer
+    WPI bases are not chain-linked (expect costs about 12% higher if the late-2026 reports hold).
+  - Freight is a rate-card assumption.
+  - Nothing runs the `nightly` tests on a schedule.
+  - The legacy fallback models can no longer be retrained in-repo.
+- **4.9 Language (rest):** keyed strings with parameters (see above). Chat, marketplace and tool labels are done
+  in the readiness-review PR. Kannada/Tamil page gaps (N-12) are closed (#44).
+- **4.10 Performance (rest):** load Leaflet / Three.js on open and self-host the CDN libraries; self-host the hero
+  photo (now hotlinked from Unsplash, q=50, 1600 px) as WebP/AVIF and the Inter/Fraunces latin subsets. `style.css`
+  is split (readiness-review PR). Load `chatbot.js` on first interaction or idle (dashboard TBT
   120–210 ms; it evaluates for ~53 ms at startup). Done in #37/#40/fef8bfb/#44: active-language fonts only,
   fonts after first paint, Chart.js on demand, season card in the HTML. Lighthouse CI needs owner OK (new dev
   dependency). Several layout reservations are typed-in heights (`.mm-farm-bar-slot` 47/58 px, the decide
@@ -104,8 +175,22 @@ next free version number. Check `check_sw_version` and `check_i18n` before mergi
   `pipelines/reference/msp_announced.csv` (or `sugarcane_frp.csv`) with the source once confirmed.
 - Whether "My season" replaces "My Farm" as the first screen.
 - Providers: Postgres (3.1), SMS (3.5), error tracking (3.6). Turn on GitHub secret scanning.
-- Costs are on a 2021 basis while prices are 2025–26: decide whether to re-base. Review storage weeks in
+- **Vercel bot challenge (owner action):** a burst of about 250 requests a minute from one IP got
+  `X-Vercel-Mitigated: challenge` 403s on `/api/*` for about 10 minutes. `fetch()` cannot solve a challenge, and
+  Indian mobile CGNAT puts many farmers behind one IP.
+  - In Vercel → Firewall, check Attack Challenge Mode and any bot or managed rules.
+  - Exempt same-origin `/api/*`, or raise the threshold for it.
+  - The app now shows a plain "server is checking traffic from your network, reload in a minute" message on
+    such a 403, but it cannot get past the challenge.
+- **Native-speaker review (blocking for a te/kn/ta launch):** these were written without a native speaker:
+  - the `// rf-dash` and `// rf-honesty` blocks in `frontend/i18n/{te,kn,ta}.js` (about 600 strings each);
+  - the whole Tamil table and the new hi/te/kn keys in `engine/chatbot_i18n.py`.
+  - Hindi needs a lighter check.
+- Costs are now indexed to Oct 2025 (WPI). Confirm the index values in `dataset/cost_index.json`, then decide
+  whether to move to per-crop sub-indices or a fresh cost survey. Review storage weeks in
   `engine/storability.py`.
+- Self-hosting the hero photo: download it from Unsplash once and commit WebP/AVIF sizes (needs your OK).
+- Make the Playwright e2e job blocking (now 89 tests, including the layout matrix, which takes about 6 min).
 - Enforce the page CSP (currently report-only) once production reports are clean (see #7).
 - Five short research sessions with farmers/advisors (Telugu or Hindi, on a phone) before 4.4 and 4.5 are settled.
 
