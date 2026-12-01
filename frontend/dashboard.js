@@ -3301,6 +3301,9 @@
       // up front (engine/features.py cross_mandi_arbitrage).
       const prof = (window.MM && window.MM.profile && window.MM.profile.get && window.MM.profile.get()) || {};
       const arbQs = new URLSearchParams({ max_distance_km: 300 });
+      // The farm's own district first: pairs that start where the farmer sells.
+      const farmRegion = prof.region_id || (savedFarm && savedFarm.region_id);
+      if (farmRegion) arbQs.set('region_id', farmRegion);
       const r = await api(`/api/arbitrage/${encodeURIComponent(f.crop_id)}?${arbQs}`);
       const opps = r.opportunities || [];
       const mine = prof.region_id ? opps.filter(o => o.buy_region === prof.region_id) : [];
