@@ -70,6 +70,13 @@ const CORE = [
   './season-home.js',
   './season-voice.js',
   './style.css',
+  './home.css',
+  './dashboard.css',
+  './marketplace.css',
+  './gyan-seva.css',
+  './book-a-tractor.css',
+  './farm-boundary.css',
+  './your-data.css',
   './assets/logo-128.png',
   './assets/logo-192.png',
   './site-ui.js',
@@ -86,10 +93,7 @@ const CORE = [
   './offline-simulator.js',
   './farm-boundary.js',
   './farm-state.js',
-  './i18n/hi.js',
-  './i18n/te.js',
-  './i18n/kn.js',
-  './i18n/ta.js',
+  './i18n-boot.js',
   './i18n.js',
   './toolbar.js',
   './mm-core.js',
@@ -111,6 +115,30 @@ const CORE = [
   './Data/india-states.geo.json',
   './manifest.webmanifest',
 ];
+
+// The language catalogs (~25 KB brotli each) are no longer in CORE: every
+// first visit used to download all four, so an English reader paid ~100 KB
+// and a Tamil reader ~75 KB for languages they never open. A page with a
+// saved language asks for its own catalog with a 'mm:cache-lang' message
+// (i18n.js); any other catalog is cached the first time it is fetched (the
+// stale-while-revalidate branch below). Listed here so CI's VERSION check
+// still treats them as versioned shell files.
+const LANG_CATALOGS = {
+  hi: './i18n/hi.js',
+  te: './i18n/te.js',
+  kn: './i18n/kn.js',
+  ta: './i18n/ta.js',
+};
+
+self.addEventListener('message', (event) => {
+  const msg = event.data || {};
+  if (msg.type !== 'mm:cache-lang' || !Object.prototype.hasOwnProperty.call(LANG_CATALOGS, msg.lang)) return;
+  const url = LANG_CATALOGS[msg.lang];
+  const job = caches.open(VERSION).then((cache) =>
+    cache.match(url).then((hit) => hit || cache.add(url))
+  ).catch(() => null);
+  if (event.waitUntil) event.waitUntil(job);
+});
 
 self.addEventListener('install', (event) => {
   // Deliberately not `addAll`: it is atomic, so a single 404 (a renamed asset,
