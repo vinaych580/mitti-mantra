@@ -157,7 +157,7 @@
   // froze the page for good whenever a non-English language was chosen.
   let announcedLang = null;
 
-  function applyLanguage(lang, quiet) {
+  function applyLanguage(lang, quiet, root) {
     // Not downloaded yet: fetch it, then come back. The page stays in its
     // current language for the moment the file takes to arrive.
     if (lang !== 'en' && !CATALOG[lang]) {
@@ -169,8 +169,9 @@
       });
       return;
     }
-    const textNodes = collectTextNodes(document.body);
-    const attrTargets = collectAttrTargets(document.body);
+    const scope = (root && root.nodeType === 1 && document.body.contains(root)) ? root : document.body;
+    const textNodes = collectTextNodes(scope);
+    const attrTargets = collectAttrTargets(scope);
 
     // Snapshot originals once.
     textNodes.forEach(n => { if (!nodeOriginals.has(n)) nodeOriginals.set(n, n.nodeValue); });
@@ -202,6 +203,10 @@
       });
     }
 
+    // A subtree pass (retranslate(root) after one tool re-rendered) only
+    // translates that subtree: the language, switcher and announcement are
+    // already current.
+    if (scope !== document.body) return;
     currentLang = lang;
     try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
     cacheForOffline(lang);
@@ -374,7 +379,8 @@
   window.AgriSimI18n = {
     setLanguage: applyLanguage,
     getLanguage: () => currentLang,
-    retranslate: () => applyLanguage(currentLang),
+    // retranslate(root) walks only that element; retranslate() the whole page.
+    retranslate: (root) => applyLanguage(currentLang, false, root),
     // For script-built text that never sits in the DOM as English first
     // (chat greetings, map tooltips): the catalog entry, or the source.
     t: (text) => lookup(text, currentLang),
