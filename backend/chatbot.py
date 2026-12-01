@@ -667,6 +667,10 @@ def _context_number(context: Optional[Dict[str, Any]], key: str, sane) -> Option
     return v if v == v and sane(v) else None
 
 
+_TOTAL_BUDGET_FLOOR = 60_000
+_PER_ACRE_RE = re.compile(r"per\s*acre|/\s*acre|an acre|each acre|प्रति एकड़|एकड़ पर|ఎకరాకు|ಎಕರೆಗೆ|ஏக்கருக்கு", re.I)
+
+
 def _recommend_amounts(text: str, region: Optional[str], season: str,
                        context: Optional[Dict[str, Any]] = None) -> Tuple[float, float]:
     """Budget per acre and area for a recommendation: what the message says, then
@@ -679,11 +683,31 @@ def _recommend_amounts(text: str, region: Optional[str], season: str,
         budget = leftover.pop(0)
     if area is None and leftover:
         area = leftover.pop(0)
+    budget_from_text = budget is not None
     if budget is None:
         budget = _context_number(context, "budget_per_acre", _sane_budget) or _default_budget(region, season)
     if area is None:
         area = _context_number(context, "area_acres", _sane_area) or 3.0
+    # "1 lakh budget" is the season's money for the whole farm, not a rate: no
+    # crop here costs ₹60,000+ an acre to grow. A typed amount at or above
+    # _TOTAL_BUDGET_FLOOR that does not say "per acre" is read as the total.
+    if (budget_from_text and budget >= _TOTAL_BUDGET_FLOOR and area and area > 0
+            and not _PER_ACRE_RE.search(text)):
+        budget = round(budget / area)
     return budget, area
+
+
+def _richer_alternative(recs: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """The listed crop expected to earn at least twice the first one, if any:
+    the same "no single top pick" rule as ml.predict.recommend_crops."""
+    if len(recs) < 2:
+        return None
+    first = float(recs[0].get("expected_profit") or 0)
+    best = max(recs[1:], key=lambda r: float(r.get("expected_profit") or 0))
+    bp = float(best.get("expected_profit") or 0)
+    if bp > 0 and (first <= 0 or bp >= 2 * first):
+        return best
+    return None
 
 
 def _intent_recommend(region: Optional[str], season: Optional[str], text: str, lang: str,
@@ -735,6 +759,11 @@ def _intent_recommend(region: Optional[str], season: Optional[str], text: str, l
                 f"profit {_fmt_inr(r.get('expected_profit',0))}, "
                 f"ROI {round(r.get('roi_percent',0))}%, risk {round(r.get('risk_score',0))}/100{grown}"
             )
+        richer = _richer_alternative(recs[:5])
+        if richer:
+            lines.append(f"\n**Most profitable on this list:** {richer.get('crop_name')} "
+                         f"({_fmt_inr(richer.get('expected_profit', 0))}), more than twice the first crop, "
+                         "but fewer farms here grow it. So there is no single top pick.")
         lines.append("\n_Ranked on profit, risk and what already grows well in this district, "
                      "so a widely grown crop can sit above a richer one on paper._")
         return "\n".join(lines), [
@@ -750,6 +779,10 @@ def _intent_recommend(region: Optional[str], season: Optional[str], text: str, l
             profit=_fmt_inr(r.get("expected_profit", 0)),
             roi=round(r.get("roi_percent", 0)), risk=round(r.get("risk_score", 0)),
         ))
+    richer = _richer_alternative(recs[:5])
+    if richer:
+        lines.append(T(lang, "recommend_most_profitable", name=richer.get("crop_name"),
+                       profit=_fmt_inr(richer.get("expected_profit", 0))))
     return "\n".join(lines), [
         T(lang, "sug_open_dashboard"),
         T(lang, "sug_rotation_for", region=region),

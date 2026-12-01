@@ -199,8 +199,34 @@ def test_native_crop_synonyms_map_to_real_crop_ids(q, crop):
     ("budget 15k on 3 acres", 15_000),
 ])
 def test_lakh_words_parse_to_rupees(text, budget):
-    b, _area = _recommend_amounts(text, "telangana_medak", "kharif")
-    assert b == budget
+    tagged, leftover = _extract_amounts(text)
+    assert tagged.get("budget", leftover[0] if leftover else None) == budget
+
+
+@pytest.mark.parametrize("text,per_acre,area", [
+    ("recommend crops 1 lakh budget 3 acres", 33_333, 3),
+    ("budget 2 lakhs for 4 acres", 50_000, 4),
+    ("सिफारिश 1 लाख बजट 4 एकड़", 25_000, 4),
+    ("recommend for 3 acres, 1 lakh per acre", 100_000, 3),
+    ("recommend crops 20000 per acre 3 acres", 20_000, 3),
+    ("recommend crops 15000 budget 3 acres", 15_000, 3),
+])
+def test_a_lakh_scale_budget_is_the_farm_total_unless_it_says_per_acre(text, per_acre, area):
+    b, a = _recommend_amounts(text, "telangana_medak", "kharif")
+    assert (b, a) == (per_acre, area)
+
+
+def test_chat_recommend_names_the_much_richer_crop_and_withholds_top_pick():
+    from backend.chatbot import _richer_alternative
+    recs = [{"crop_name": "Rice", "expected_profit": 5_104},
+            {"crop_name": "Soybean", "expected_profit": 50_749},
+            {"crop_name": "Maize", "expected_profit": 9_000}]
+    assert _richer_alternative(recs)["crop_name"] == "Soybean"
+    assert _richer_alternative(recs[:1]) is None
+    assert _richer_alternative([recs[0], {"crop_name": "X", "expected_profit": 9_000}]) is None
+    for lang in ("hi", "te", "kn", "ta"):
+        line = T(lang, "recommend_most_profitable", name="Soybean", profit="₹50,749")
+        assert "Soybean" in line and "₹50,749" in line
 
 
 def test_lakh_does_not_steal_the_area():
@@ -210,7 +236,7 @@ def test_lakh_does_not_steal_the_area():
 
 def test_one_lakh_recommendation_is_not_one_rupee():
     reply = answer("recommend crops for Telangana Medak kharif 1 lakh budget 3 acres")["reply"]
-    assert "₹1,00,000" in reply and "doesn't look right" not in reply
+    assert "₹33,333/acre" in reply and "doesn't look right" not in reply
 
 
 # --- Tamil ---------------------------------------------------------------------
