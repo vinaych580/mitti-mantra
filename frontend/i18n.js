@@ -323,7 +323,11 @@
 
   // i18n-boot.js holds the page invisible until the saved language is in;
   // this lifts that (it also lifts itself on a timer whatever happens).
-  const reveal = () => { const b = window.MM_I18N_BOOT; if (b && b.reveal) b.reveal(); };
+  const reveal = () => {
+    const b = window.MM_I18N_BOOT;
+    if (b && b.reveal) b.reveal();
+    else document.documentElement.classList.remove('i18n-pending');
+  };
 
   function init() {
     buildSwitcher();

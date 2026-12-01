@@ -4,6 +4,11 @@
    one page uses it, put it in that page's file; only shared components here.
    (Concurrent review packages append "rf-<pkg>" marked blocks at the end; the
    orchestrator may move page-only ones into the page file.) */
+/* Saved non-English reader: the inline <head> snippet sets html.i18n-pending
+   until i18n-boot.js / i18n.js have translated the page, so it never paints in
+   English first. visibility, not display: layout is still computed. */
+html.i18n-pending body { visibility: hidden; }
+html.i18n-pending img, html.i18n-pending .hero__bg { visibility: visible; }
 /* ================================================================
    AgriSim — Mitti Mantra · Global Stylesheet
    Modern agricultural tech landing page

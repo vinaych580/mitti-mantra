@@ -16,16 +16,52 @@ what a page can do.
 """
 from __future__ import annotations
 
+import base64
+import hashlib
+import json
+
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 
 CSP_REPORT_PATH = "/api/v1/csp-report"
 
+# The one inline script the pages carry: in each page's <head>, it hides the page
+# for a saved non-English reader until i18n-boot.js has translated it (see that
+# file). Allowed by hash, so script-src still has no 'unsafe-inline'; any edit
+# to the snippet changes the hash, and tests/test_security_headers.py checks
+# every page carries exactly this text.
+BOOT_SNIPPET = (
+    'try{var l=localStorage.getItem("agrisim_lang");if(/^(hi|te|kn|ta)$/.test(l))'
+    '{var d=document.documentElement;d.lang=l;d.classList.add("i18n-pending");'
+    'setTimeout(function(){d.classList.remove("i18n-pending")},4000)}}catch(e){}'
+)
+BOOT_SNIPPET_HASH = "'sha256-" + base64.b64encode(hashlib.sha256(BOOT_SNIPPET.encode()).digest()).decode() + "'"
+
+
+def _sha256(text: str) -> str:
+    return "'sha256-" + base64.b64encode(hashlib.sha256(text.encode()).digest()).decode() + "'"
+
+
+# Once script-src carries a hash, Chrome no longer honours 'inline-speculation-
+# rules' on its own, so the two rule sets site-ui.js injects (eagerness
+# moderate on a fine pointer, conservative otherwise) are allowed by hash too.
+# Same JSON, byte for byte, as JSON.stringify builds there.
+def _speculation_rules(eagerness: str) -> str:
+    return json.dumps({"prefetch": [{"where": {"and": [
+        {"href_matches": "/*"},
+        {"not": {"href_matches": "/api/*"}},
+        {"not": {"href_matches": "/docs*"}},
+        {"not": {"selector_matches": '[target="_blank"], [download], [rel~="nofollow"]'}},
+    ]}, "eagerness": eagerness}]}, separators=(",", ":"))
+
+
+SPECULATION_HASHES = " ".join(_sha256(_speculation_rules(e)) for e in ("moderate", "conservative"))
+
 # Hosts inventoried from frontend/*.html and *.js (2026-11-27).
 PAGE_CSP = "; ".join([
     "default-src 'self'",
     # site-ui.js adds speculation rules (prefetch on hover) as an inline script.
-    "script-src 'self' 'inline-speculation-rules' https://unpkg.com https://cdn.jsdelivr.net",
+    "script-src 'self' 'inline-speculation-rules' " + BOOT_SNIPPET_HASH + " " + SPECULATION_HASHES + " https://unpkg.com https://cdn.jsdelivr.net",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net",
     "font-src 'self' https://fonts.gstatic.com data:",
     # Map tiles (OpenStreetMap, ArcGIS), Unsplash photos, canvas and camera blobs.

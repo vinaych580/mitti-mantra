@@ -1,5 +1,4 @@
-/* i18n-boot.js -- runs in <head>, before first paint, on every page that
-   loads i18n.js. Keep it tiny: it is render-blocking by design.
+/* i18n-boot.js -- loaded async from <head> on every page that loads i18n.js.
 
    A returning Hindi/Telugu/Kannada/Tamil reader used to see the page paint in
    English and then rewrite itself once i18n.js had fetched the 120-137 KB
@@ -7,71 +6,73 @@
    shorter translated line moved what sat below it: CLS 0.10-0.34 per page in
    the non-English languages, and an LCP that waited for the rewrite.
 
-   Here, for a saved non-English language only:
-     - <html lang> is set at once, so :lang() rules hold from the first frame;
-     - the catalog download starts now, in parallel with the stylesheets,
-       instead of after the deferred scripts;
-     - the page is held invisible (visibility, so layout is still computed)
-       until i18n.js has applied the catalog -- then it appears translated,
-       once, with nothing left to move;
-     - failsafes show the page anyway (1.5 s after parsing ends, 4 s at
-       most), so a slow or failed download costs a late translation, never
-       a blank screen.
-   English readers (and first visits) pay this one small file and nothing else. */
+   Two parts:
+     - A one-line inline snippet in each page's <head> (allowed by its hash in
+       the page CSP, backend/security.py BOOT_SNIPPET) runs before first paint.
+       For a saved non-English language only, it sets <html lang> and the
+       `i18n-pending` class, which style.css turns into visibility:hidden on
+       <body> (layout is still computed), with its own 4 s failsafe.
+     - This file, async, starts the catalog and the engine at high priority
+       and arms the shorter failsafes. It used to be the render-blocking part
+       itself; as a parser-blocking script it cost every English reader
+       ~0.5 s of main-thread time on a throttled phone (Lighthouse, /decide)
+       for nothing. Now English readers pay one async 2 KB file and no wait.
+
+   Failsafes show the page anyway (1.5 s after parsing ends, 4 s at most), so a
+   slow or failed download costs a late translation, never a blank screen. */
 (function () {
-  var lang;
-  try { lang = localStorage.getItem('agrisim_lang'); } catch (_) { return; }
-  if (!/^(hi|te|kn|ta)$/.test(lang || '')) return;
   var root = document.documentElement;
+  if (!root.classList.contains('i18n-pending')) return;
+  var lang = root.getAttribute('lang');
+  if (!/^(hi|te|kn|ta)$/.test(lang || '')) { root.classList.remove('i18n-pending'); return; }
   var me = document.currentScript;
   var base = me && me.src ? me.src.replace(/[^/]*$/, '') : '';
-  root.setAttribute('lang', lang);
-  root.classList.add('i18n-pending');
-  var st = document.createElement('style');
-  st.id = 'i18n-pending-style';
-  // Photos stay visible: they do not change with the language.
-  st.textContent = 'html.i18n-pending body{visibility:hidden}' +
-    'html.i18n-pending img,html.i18n-pending .hero__bg{visibility:visible}';
-  document.head.appendChild(st);
-  var s = document.createElement('script');
-  s.src = base + 'i18n/' + lang + '.js';
-  s.async = true;
-  // Async scripts are fetched at low priority, behind every stylesheet and
-  // deferred script on the page: on the dashboard the 30 KB catalog landed
-  // 1.7 s after the document was parsed. The page is waiting on it.
-  s.fetchPriority = 'high';
-  var catalog = new Promise(function (resolve) {
-    s.onload = function () { resolve(true); };
-    s.onerror = function () { resolve(false); };
-  });
-  document.head.appendChild(s);
-  // And the engine, so it can apply the catalog the moment the document is
-  // parsed instead of waiting behind every deferred page script (on the
-  // dashboard that wait was ~1 s on a slow phone). The page's own deferred
-  // copy then sees it is already running and stops.
-  var e = document.createElement('script');
-  e.src = base + 'i18n.js';
-  e.async = true;
-  e.fetchPriority = 'high';
-  document.head.appendChild(e);
   var reveal = function () { root.classList.remove('i18n-pending'); };
+  var catalog;
+  if (window.MM_I18N_CATALOG && window.MM_I18N_CATALOG[lang]) {
+    // i18n.js got here first and already has it.
+    catalog = Promise.resolve(true);
+  } else {
+    var s = document.createElement('script');
+    s.src = base + 'i18n/' + lang + '.js';
+    s.async = true;
+    // Async scripts are fetched at low priority, behind every stylesheet and
+    // deferred script on the page. The page is waiting on this one.
+    s.fetchPriority = 'high';
+    catalog = new Promise(function (resolve) {
+      s.onload = function () { resolve(true); };
+      s.onerror = function () { resolve(false); };
+    });
+    document.head.appendChild(s);
+  }
   window.MM_I18N_BOOT = { lang: lang, catalog: catalog, reveal: reveal };
-  // Failsafes, so a slow or failed catalog costs a late translation, never a
-  // blank screen: at most 1.5 s past the end of parsing (nothing below the
-  // parser could show before then anyway), and 4 s overall. A flat 2.5 s
-  // fired before the home page had even finished parsing on a throttled
-  // phone (DOM interactive ~2.9 s, its blocking hero script waits on CSS),
-  // showing it half in English and moving it again on translation.
-  setTimeout(reveal, 4000);
-  var onState = function () {
-    if (document.readyState === 'loading') return;
-    document.removeEventListener('readystatechange', onState);
-    setTimeout(reveal, 1500);
-  };
-  document.addEventListener('readystatechange', onState);
-  // A page that does not load i18n.js (deferred scripts run before this
-  // event) must not sit hidden waiting for it.
-  document.addEventListener('DOMContentLoaded', function () {
-    if (!window.AgriSimI18n) reveal();
-  });
+  // And the engine, so it can apply the catalog the moment the document is
+  // parsed instead of waiting behind every deferred page script. The page's
+  // own deferred copy then sees it is already running and stops.
+  if (!window.AgriSimI18n) {
+    var e = document.createElement('script');
+    e.src = base + 'i18n.js';
+    e.async = true;
+    e.fetchPriority = 'high';
+    document.head.appendChild(e);
+  }
+  // At most 1.5 s past the end of parsing (nothing below the parser could
+  // show before then anyway); the inline snippet's 4 s covers the rest.
+  var afterParse = function () { setTimeout(reveal, 1500); };
+  if (document.readyState !== 'loading') afterParse();
+  else {
+    var onState = function () {
+      if (document.readyState === 'loading') return;
+      document.removeEventListener('readystatechange', onState);
+      afterParse();
+    };
+    document.addEventListener('readystatechange', onState);
+  }
+  // A page that does not load i18n.js must not sit hidden waiting for it.
+  var noEngine = function () { if (!window.AgriSimI18n) reveal(); };
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    window.addEventListener('load', noEngine, { once: true });
+  } else {
+    document.addEventListener('DOMContentLoaded', noEngine, { once: true });
+  }
 })();
