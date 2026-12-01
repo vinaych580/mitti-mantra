@@ -14,8 +14,9 @@
      - the page is held invisible (visibility, so layout is still computed)
        until i18n.js has applied the catalog -- then it appears translated,
        once, with nothing left to move;
-     - a failsafe shows the page anyway after 2.5 s, so a slow or failed
-       download costs a late translation, never a blank screen.
+     - failsafes show the page anyway (1.5 s after parsing ends, 4 s at
+       most), so a slow or failed download costs a late translation, never
+       a blank screen.
    English readers (and first visits) pay this one small file and nothing else. */
 (function () {
   var lang;
@@ -55,7 +56,19 @@
   document.head.appendChild(e);
   var reveal = function () { root.classList.remove('i18n-pending'); };
   window.MM_I18N_BOOT = { lang: lang, catalog: catalog, reveal: reveal };
-  setTimeout(reveal, 2500);
+  // Failsafes, so a slow or failed catalog costs a late translation, never a
+  // blank screen: at most 1.5 s past the end of parsing (nothing below the
+  // parser could show before then anyway), and 4 s overall. A flat 2.5 s
+  // fired before the home page had even finished parsing on a throttled
+  // phone (DOM interactive ~2.9 s, its blocking hero script waits on CSS),
+  // showing it half in English and moving it again on translation.
+  setTimeout(reveal, 4000);
+  var onState = function () {
+    if (document.readyState === 'loading') return;
+    document.removeEventListener('readystatechange', onState);
+    setTimeout(reveal, 1500);
+  };
+  document.addEventListener('readystatechange', onState);
   // A page that does not load i18n.js (deferred scripts run before this
   // event) must not sit hidden waiting for it.
   document.addEventListener('DOMContentLoaded', function () {

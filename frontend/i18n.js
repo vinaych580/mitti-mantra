@@ -317,7 +317,7 @@
   if (currentLang !== 'en') loadCatalog(currentLang);
 
   // i18n-boot.js holds the page invisible until the saved language is in;
-  // this lifts that (it also lifts itself after 2.5 s whatever happens).
+  // this lifts that (it also lifts itself on a timer whatever happens).
   const reveal = () => { const b = window.MM_I18N_BOOT; if (b && b.reveal) b.reveal(); };
 
   function init() {
