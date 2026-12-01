@@ -1,3 +1,9 @@
+/* style.css -- shared core. Page-only rules live in <page>.css (home.css,
+   dashboard.css, marketplace.css, gyan-seva.css, book-a-tractor.css,
+   farm-boundary.css, your-data.css, about.css, season.css). New CSS: if only
+   one page uses it, put it in that page's file; only shared components here.
+   (Concurrent review packages append "rf-<pkg>" marked blocks at the end; the
+   orchestrator may move page-only ones into the page file.) */
 /* ================================================================
    AgriSim — Mitti Mantra · Global Stylesheet
    Modern agricultural tech landing page
@@ -481,15 +487,21 @@ section {
     min-height: 42px;
     font-size: var(--fs-sm);
   }
+}
 
+@media (max-width: 500px) {
   .logo__img {
     height: 42px;
   }
+}
 
+@media (max-width: 500px) {
   .footer .logo {
     min-height: 62px;
   }
+}
 
+@media (max-width: 500px) {
   .footer .logo__img {
     height: 48px;
     padding: 6px 10px;
@@ -577,12 +589,13 @@ section {
 }
 
 @media (max-width: 1100px) {
-
   .nav__links,
   .nav__cta .btn-ghost {
     display: none;
   }
+}
 
+@media (max-width: 1100px) {
   .nav__burger {
     display: flex;
     flex-direction: column;
@@ -602,12 +615,16 @@ section {
     gap: 12px;
     padding: 0 16px;
   }
+}
 
+@media (max-width: 500px) {
   .nav__cta {
     min-width: 0;
     gap: 8px;
   }
+}
 
+@media (max-width: 500px) {
   .nav__cta .btn-primary {
     min-width: 0;
     padding: 10px 16px;
@@ -615,7 +632,9 @@ section {
     line-height: 1.2;
     text-align: center;
   }
+}
 
+@media (max-width: 500px) {
   .nav__cta .btn-primary svg {
     flex-shrink: 0;
   }
@@ -651,16 +670,6 @@ section {
   background:
     linear-gradient(105deg, rgba(250, 246, 239, .98) 0%, rgba(250, 246, 239, .95) 48%, rgba(250, 246, 239, .78) 70%, rgba(250, 246, 239, .35) 100%),
     linear-gradient(180deg, rgba(250, 246, 239, 0) 55%, rgba(250, 246, 239, .55) 100%);
-}
-
-.hero__grain {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/></svg>");
-  opacity: .35;
-  mix-blend-mode: overlay;
-  pointer-events: none;
 }
 
 .hero__wrap {
@@ -1202,39 +1211,6 @@ html[data-theme="dark"] .mm-where__locate:hover {
   animation: fadeUp 1s var(--ease) .75s forwards;
 }
 
-.answer__title {
-  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
-  font-weight: 600;
-}
-
-.answer__where {
-  margin-top: 6px;
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
-  font-variant-numeric: tabular-nums;
-  min-height: 1.3em;
-}
-
-.answer__cols {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 20px;
-  padding: 0 0 8px 40px;
-  border-bottom: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent);
-  font-size: .7rem;
-  font-weight: 600;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-
-.answer__rows {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  min-height: 240px;
-}
-
 .answer__row {
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr) auto;
@@ -1303,62 +1279,9 @@ html[data-theme="dark"] .mm-where__locate:hover {
 
 .answer__risk.is-low { color: var(--brand-deep); }
 .answer__risk.is-mid { color: var(--accent-deep); }
-.answer__risk.is-high { color: var(--danger); }
-
-.answer__money {
-  grid-area: money;
-  text-align: right;
-}
-
-.answer__money b {
-  font-size: 1.2rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
-
-.answer__money.is-loss b {
-  color: var(--danger);
-}
-
-.answer__why {
-  grid-area: why;
-  margin-top: 6px;
-  font-size: .8rem;
-  color: var(--ink-soft);
-}
-
-.answer__why b {
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.answer__note {
-  padding: 32px 0;
-  color: var(--ink-soft);
-  font-size: .95rem;
-}
-
-.answer__rows[aria-busy="true"] .answer__note {
-  animation: answerPulse 1.4s ease-in-out infinite;
-}
 
 @keyframes answerPulse {
   50% { opacity: .45; }
-}
-
-.answer__foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px 16px;
-  margin-top: 16px;
-}
-
-.answer__src {
-  font-size: .78rem;
-  color: var(--ink-faint);
 }
 
 .answer__cta {
@@ -1382,7 +1305,9 @@ html[data-theme="dark"] .mm-where__locate:hover {
   .hero--ask .hero__wrap {
     grid-template-columns: 1fr;
   }
+}
 
+@media (max-width: 960px) {
   .answer {
     max-width: 560px;
     width: 100%;
@@ -1393,22 +1318,30 @@ html[data-theme="dark"] .mm-where__locate:hover {
   .ask {
     grid-template-columns: 1fr 1fr;
   }
+}
 
+@media (max-width: 520px) {
   /* Region and season each take a full line; area and budget, the two
      numbers, pair up -- four fields in a 2-up grid left budget stranded. */
   .ask__field--wide,
   .ask__field:has(#askSeason) {
     grid-column: 1 / -1;
   }
+}
 
+@media (max-width: 520px) {
   .ask__go {
     justify-self: stretch;
   }
+}
 
+@media (max-width: 520px) {
   .answer {
     padding: 22px 18px 18px;
   }
+}
 
+@media (max-width: 520px) {
   .answer__crop b {
     font-size: 1.15rem;
   }
@@ -1572,11 +1505,6 @@ html[data-theme="dark"] .mm-where__locate:hover {
   flex-direction: column;
 }
 
-.feature--gold {
-  --f-accent: var(--accent);
-  --f-soft: var(--accent-soft);
-}
-
 .feature--sky {
   --f-accent: var(--sky);
   --f-soft: #dfeef8;
@@ -1684,17 +1612,6 @@ html[data-theme="dark"] .mm-where__locate:hover {
   margin-top: 24px;
 }
 
-/* Small supporting text uses --ink-soft rather than --ink-faint:
-   at these sizes --ink-faint only reaches 3.5:1 on --bg. */
-.preview__label {
-  font-size: .72rem;
-  font-weight: 600;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  margin-bottom: 12px;
-}
-
 /* ---- Ranked confidence bars ---- */
 .rankbars {
   list-style: none;
@@ -1708,11 +1625,6 @@ html[data-theme="dark"] .mm-where__locate:hover {
   align-items: center;
   gap: 12px;
   font-size: var(--fs-2xs);
-}
-
-.rankbars__name {
-  font-weight: 600;
-  color: var(--ink);
 }
 
 .rankbars__track {
@@ -1746,94 +1658,12 @@ html[data-theme="dark"] .mm-where__locate:hover {
   transition-delay: .24s;
 }
 
-.rankbars__val {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  color: var(--ink-soft);
-}
-
-/* ---- Sparkline ---- */
-.spark {
-  width: 100%;
-  height: 84px;
-  display: block;
-}
-
-.spark__band {
-  fill: color-mix(in srgb, var(--accent) 14%, transparent);
-}
-
-.spark__area {
-  fill: color-mix(in srgb, var(--f-accent) 12%, transparent);
-}
-
-.spark__line {
-  fill: none;
-  stroke: var(--f-accent);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.spark__line--fc {
-  stroke-dasharray: 5 5;
-  opacity: .85;
-}
-
-.spark__dot {
-  fill: var(--accent);
-  stroke: var(--surface);
-  stroke-width: 2.5;
-}
-
-.spark__legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  margin-top: 10px;
-  font-size: .74rem;
-  color: var(--ink-soft);
-}
-
-.spark__legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.swatch {
-  width: 14px;
-  height: 3px;
-  border-radius: 2px;
-  flex-shrink: 0;
-}
-
-.swatch--solid {
-  background: var(--f-accent);
-}
-
-.swatch--dash {
-  background: repeating-linear-gradient(90deg, var(--f-accent) 0 4px, transparent 4px 7px);
-}
-
-.swatch--band {
-  height: 10px;
-  width: 10px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--accent) 30%, transparent);
-}
-
 /* ---- Chips ---- */
 .feature__chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 18px;
-}
-
-.feature__chips--tight {
-  margin-top: 12px;
 }
 
 .chip {
@@ -1862,49 +1692,12 @@ html[data-theme="dark"] .mm-where__locate:hover {
   font-size: var(--fs-xs);
 }
 
-.diagnosis__dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--clay);
-  flex-shrink: 0;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--clay) 16%, transparent);
-}
-
-.diagnosis__name {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.diagnosis__conf {
-  margin-left: auto;
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  /* Not --f-accent: --sky on --bg is only 2.4:1. The dot already
-     carries the colour signal, so the number stays high-contrast. */
-  color: var(--ink);
-}
-
 /* ---- Metric readout ---- */
 .metric {
   display: flex;
   align-items: baseline;
   gap: 8px;
   flex-wrap: wrap;
-}
-
-.metric__val {
-  font-family: var(--font-display);
-  font-size: 1.85rem;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.metric__unit {
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
 }
 
 .metric__delta {
@@ -1978,20 +1771,6 @@ html[data-theme="dark"] .mm-where__locate:hover {
   background: rgba(29, 26, 21, .1);
 }
 
-.stages li.is-critical {
-  color: var(--clay);
-}
-
-.stages li.is-critical::before {
-  background: var(--clay);
-}
-
-.stages__note {
-  margin-top: 12px;
-  font-size: .78rem;
-  color: var(--ink-soft);
-}
-
 /* ---- Alert row ---- */
 .alert {
   display: flex;
@@ -2056,15 +1835,6 @@ html[data-theme="dark"] .mm-where__locate:hover {
   box-shadow: var(--shadow-md);
 }
 
-.feature-cta__text h3 {
-  margin-bottom: 6px;
-}
-
-.feature-cta__text p {
-  max-width: 52ch;
-  font-size: var(--fs-xs);
-}
-
 .feature-cta__actions {
   display: flex;
   gap: 12px;
@@ -2072,17 +1842,14 @@ html[data-theme="dark"] .mm-where__locate:hover {
   flex-wrap: wrap;
 }
 
-/* ---- Tablet: 4 columns ---- */
 @media (max-width: 1080px) {
-  .features__bento {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
   .feature--hero,
   .feature--cta {
     grid-column: span 4;
   }
+}
 
+@media (max-width: 1080px) {
   /* Five compact cards would otherwise leave a half-empty row —
      the odd one out (Loans, just before the wide Marketplace card)
      stretches to close it. A class, not :nth-last-of-type: the count
@@ -2092,59 +1859,69 @@ html[data-theme="dark"] .mm-where__locate:hover {
   }
 }
 
-/* ---- Mobile: single column ---- */
 @media (max-width: 720px) {
-  .features__bento {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
   .feature,
   .feature--hero,
   .feature--cta,
   .feature--fill-tablet {
     grid-column: 1 / -1;
   }
+}
 
+@media (max-width: 720px) {
   .feature,
   .feature--hero {
     padding: 24px;
   }
+}
 
+@media (max-width: 720px) {
   .feature--cta {
     flex-direction: column;
     align-items: flex-start;
     padding: 28px 24px;
   }
+}
 
+@media (max-width: 720px) {
   /* Both labels are white-space:nowrap, so side-by-side they overflow
      (and the card's overflow:hidden would silently clip them). Stack. */
   .feature-cta__actions {
     width: 100%;
     flex-direction: column;
   }
+}
 
+@media (max-width: 720px) {
   .feature-cta__actions .btn {
     width: 100%;
     justify-content: center;
   }
+}
 
+@media (max-width: 720px) {
   /* Stack the hero head so the icon doesn't squeeze the copy */
   .feature__head {
     flex-direction: column;
     gap: 14px;
   }
+}
 
+@media (max-width: 720px) {
   .features__badges {
     margin: -24px auto 40px;
     gap: 8px;
   }
+}
 
+@media (max-width: 720px) {
   .features__badges li {
     font-size: .8rem;
     padding: 7px 13px;
   }
+}
 
+@media (max-width: 720px) {
   .rankbars li {
     grid-template-columns: 64px 1fr 36px;
     gap: 8px;
@@ -2157,28 +1934,22 @@ html[data-theme="dark"] .mm-where__locate:hover {
   .feature:hover {
     border-color: rgba(29, 26, 21, .16);
   }
+}
 
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
   .feature::after {
     display: none;
   }
+}
 
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
   .rankbars__track i,
   .minibars span {
     background: var(--f-accent);
   }
+}
 
-  .spark__band {
-    fill: rgba(200, 138, 58, .16);
-  }
-
-  .spark__area {
-    fill: rgba(47, 107, 58, .1);
-  }
-
-  .diagnosis__dot {
-    box-shadow: 0 0 0 4px rgba(165, 86, 42, .16);
-  }
-
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
   .feature--cta {
     background: linear-gradient(135deg, var(--brand-soft), var(--surface) 60%);
   }
@@ -2187,13 +1958,6 @@ html[data-theme="dark"] .mm-where__locate:hover {
 /* ---------- Showcase (split with image) ---------- */
 .showcase {
   background: var(--bg-soft);
-}
-
-.showcase__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
 }
 
 .showcase__media {
@@ -2229,92 +1993,7 @@ html[data-theme="dark"] .mm-where__locate:hover {
   gap: 12px;
 }
 
-.showcase__badge__ico {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--r-icon);
-  background: var(--brand-soft);
-  color: var(--brand);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.showcase__badge__ico svg {
-  width: 18px;
-  height: 18px;
-}
-
-.showcase__badge__text {
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
-}
-
-.showcase__badge__text strong {
-  color: var(--ink);
-  display: block;
-  font-size: 1rem;
-}
-
-.showcase__content {
-  max-width: 480px;
-}
-
-.showcase__list {
-  list-style: none;
-  margin-top: 28px;
-}
-
-.showcase__list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 14px 0;
-  border-bottom: 1px solid rgba(29, 26, 21, .08);
-}
-
-.showcase__list li:last-child {
-  border-bottom: none;
-}
-
-.showcase__list__check {
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--brand);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.showcase__list__check svg {
-  width: 12px;
-  height: 12px;
-}
-
-.showcase__list__text {
-  font-size: .98rem;
-  color: var(--ink-soft);
-}
-
-.showcase__list__text strong {
-  color: var(--ink);
-  display: block;
-  margin-bottom: 2px;
-}
-
-.showcase__cta {
-  margin-top: 32px;
-}
-
 @media (max-width: 860px) {
-  .showcase__grid {
-    grid-template-columns: 1fr;
-    gap: 48px;
-  }
-
   .showcase__media {
     aspect-ratio: 16/11;
   }
@@ -2351,72 +2030,9 @@ html[data-theme="dark"] .mm-where__locate:hover {
   background: var(--accent);
 }
 
-.stats__head h2 {
-  color: #fff;
-  margin-bottom: 14px;
-}
-
-.stats__head p {
-  color: rgba(255, 255, 255, .7);
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.stats__grid {
-  position: relative;
-  z-index: 1;
-  margin-top: 64px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-}
-
-.stat__val {
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
-  font-weight: 600;
-  line-height: 1;
-  color: #fff;
-  letter-spacing: -0.02em;
-}
-
-.stat__val small {
-  font-size: .55em;
-  opacity: .8;
-  margin-left: 4px;
-}
-
-.stat__lbl {
-  margin-top: 8px;
-  font-size: var(--fs-xs);
-  color: rgba(255, 255, 255, .65);
-  font-weight: 500;
-}
-
-.stat__desc {
-  margin-top: 14px;
-  font-size: var(--fs-2xs);
-  color: rgba(255, 255, 255, .5);
-  max-width: 180px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-@media (max-width: 860px) {
-  .stats__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 /* ---------- Testimonials ---------- */
 .testimonials {
   background: var(--bg);
-}
-
-.testimonials__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
 }
 
 .quote {
@@ -2435,69 +2051,6 @@ html[data-theme="dark"] .mm-where__locate:hover {
   box-shadow: var(--shadow-md);
 }
 
-.quote__text {
-  font-family: var(--font-display);
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-  color: var(--ink);
-  font-weight: 400;
-  font-style: italic;
-  flex: 1;
-}
-
-/* Worked-example cards (replaced the old testimonial stars/author block). */
-.quote__tag {
-  align-self: flex-start;
-  font-size: .74rem;
-  font-weight: 600;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--brand);
-  background: var(--brand-soft);
-  border-radius: 999px;
-  padding: 5px 11px;
-}
-
-.quote__src strong {
-  display: block;
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-
-.quote__src span {
-  font-size: var(--fs-2xs);
-  line-height: 1.5;
-  color: var(--ink-soft);
-}
-
-.quote__cta {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--brand);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  align-self: flex-start;
-  transition: border-color .2s var(--ease);
-}
-
-.quote__cta:hover,
-.quote__cta:focus-visible {
-  border-bottom-color: currentColor;
-}
-
-@media (max-width: 860px) {
-  .testimonials__grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (min-width: 861px) and (max-width: 1080px) {
-  .testimonials__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 /* ---------- CTA ---------- */
 .cta {
   background: linear-gradient(135deg, var(--accent) 0%, var(--clay) 100%);
@@ -2514,14 +2067,6 @@ html[data-theme="dark"] .mm-where__locate:hover {
   background-image:
     radial-gradient(circle at 0% 0%, rgba(255, 255, 255, .2) 0%, transparent 50%),
     radial-gradient(circle at 100% 100%, rgba(29, 26, 21, .2) 0%, transparent 50%);
-}
-
-.cta__wrap {
-  position: relative;
-  z-index: 1;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 0 24px;
 }
 
 .cta h2 {
@@ -3060,42 +2605,6 @@ body.mm-menu-open .qw-panel {
   }
 }
 
-.tool__head {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 24px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid rgba(29, 26, 21, .08);
-}
-
-.tool__ico {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--r-icon);
-  background: var(--brand-soft);
-  color: var(--brand);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.tool__ico svg {
-  width: 22px;
-  height: 22px;
-}
-
-.tool__head h2 {
-  font-size: 1.5rem;
-  margin-bottom: 4px;
-}
-
-.tool__head p {
-  font-size: var(--fs-xs);
-  color: var(--ink-soft);
-}
-
 .form-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -3112,13 +2621,14 @@ body.mm-menu-open .qw-panel {
 }
 
 @media (max-width: 640px) {
-
   .form-row,
   .form-row--3,
   .form-row--4 {
     grid-template-columns: 1fr 1fr;
   }
+}
 
+@media (max-width: 640px) {
   /* Half of a 375px screen cut the selected option to "Telangar" and
      "Rice · Dh" -- the farmer couldn't read which region or crop was
      chosen. Numbers fit in half a row; a named choice needs the whole. */
@@ -3174,15 +2684,6 @@ body.mm-menu-open .qw-panel {
   height: 20px;
 }
 
-.tool__empty__label {
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  margin-bottom: 10px;
-}
-
 .tool__empty ul {
   list-style: none;
   display: grid;
@@ -3208,103 +2709,23 @@ body.mm-menu-open .qw-panel {
   flex-shrink: 0;
 }
 
-.tool__empty__hint {
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
-  margin: 0;
-}
-
 @media (max-width: 620px) {
   .tool__empty {
     grid-template-columns: 1fr;
     gap: 14px;
     padding: 18px;
   }
+}
 
+@media (max-width: 620px) {
   .tool__empty ul {
     grid-template-columns: 1fr;
   }
 }
 
-/* ---------- Sidebar tool filter ---------- */
-.sidebar__search {
-  position: relative;
-  margin-bottom: 18px;
-}
-
-.sidebar__search svg {
-  position: absolute;
-  left: 11px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 15px;
-  height: 15px;
-  color: var(--ink-soft);
-  pointer-events: none;
-}
-
-.sidebar__search input {
-  width: 100%;
-  padding: 9px 12px 9px 34px;
-  border-radius: var(--r-sm);
-  border: 1px solid rgba(29, 26, 21, .12);
-  background: var(--bg);
-  font-family: inherit;
-  font-size: var(--fs-xs);
-  color: var(--ink);
-}
-
-.sidebar__search input::placeholder {
-  color: var(--ink-soft);
-}
-
-.sidebar__search input:focus {
-  outline: none;
-  border-color: var(--brand);
-  background: var(--surface);
-}
-
-/* Cancel button on type=search is invisible against the tinted field */
-.sidebar__search input::-webkit-search-cancel-button {
-  -webkit-appearance: none;
-  appearance: none;
-}
-
 .sidebar__group[hidden],
 .sidebar__btn[hidden] {
   display: none;
-}
-
-.sidebar__empty {
-  padding: 10px 12px;
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
-}
-
-/* ---------- Telemetry: unavailable state ---------- */
-.telemetry-na {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: .8rem;
-  color: var(--ink-soft);
-  line-height: 1.4;
-}
-
-.telemetry-na svg {
-  width: 14px;
-  height: 14px;
-  margin-top: 2px;
-  color: var(--ink-faint);
-  flex-shrink: 0;
-}
-
-/* A one-line caveat under a tool's headline figures. */
-.tool-note {
-  margin: 12px 0 0;
-  font-size: .85rem;
-  line-height: 1.5;
-  color: var(--ink-soft);
 }
 
 .kpi-grid {
@@ -3355,19 +2776,6 @@ body.mm-menu-open .qw-panel {
 
 .kpi--good {
   background: var(--brand-soft);
-}
-
-/* Season ledger */
-.ledger__h {
-  font-size: 1rem;
-  font-weight: 600;
-  margin: 24px 0 12px;
-}
-
-.ledger__scope {
-  margin: 0 0 12px;
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
 }
 
 /* My Farm: "This week on your farm" live forecast strip */
@@ -3422,12 +2830,6 @@ body.mm-menu-open .qw-panel {
   letter-spacing: -0.01em;
 }
 
-.kpi-grid--farm .kpi__val--note {
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--ink-soft);
-}
-
 .farm-pests {
   padding: 14px 18px;
   background: var(--surface);
@@ -3457,12 +2859,6 @@ body.mm-menu-open .qw-panel {
   font-size: var(--fs-2xs);
   font-weight: 600;
   color: var(--brand-deep);
-}
-
-.farm-pests__clear {
-  margin: 0;
-  font-size: var(--fs-xs);
-  color: var(--ink-soft);
 }
 
 .farm-next {
@@ -3499,34 +2895,6 @@ body.mm-menu-open .qw-panel {
   }
 }
 
-.forecast__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 12px;
-  margin-bottom: 12px;
-}
-
-.forecast__head h3 {
-  font-size: 1rem;
-  font-weight: 600;
-  margin: 0;
-}
-
-.forecast__src {
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
-}
-
-.forecast__days {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(64px, 1fr));
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-}
-
 .forecast__day {
   display: flex;
   flex-direction: column;
@@ -3539,39 +2907,9 @@ body.mm-menu-open .qw-panel {
   min-width: 0;
 }
 
-.forecast__dow {
-  font-size: .72rem;
-  font-weight: 600;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-
-.forecast__rain {
-  font-size: .85rem;
-  color: var(--ink);
-}
-
-.forecast__temp {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 600;
-}
-
-.forecast__hot {
-  color: var(--danger);
-}
-
 .forecast__day .chip {
   font-size: .68rem;
   white-space: nowrap;
-}
-
-.forecast__note {
-  margin: 12px 0 0;
-  font-size: .85rem;
-  line-height: 1.5;
-  color: var(--ink-soft);
 }
 
 .kpi--good .kpi__val {
@@ -3604,160 +2942,6 @@ body.mm-menu-open .qw-panel {
   color: var(--danger);
 }
 
-/* ---- Crop picker rows (My Farm overview) ---- */
-.crop-options {
-  display: grid;
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.crop-option {
-  display: grid;
-  grid-template-columns: 20px 1fr auto auto;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  text-align: left;
-  font: inherit;
-  color: inherit;
-  padding: 12px 14px;
-  border-radius: var(--r-md);
-  border: 1px solid transparent;
-  background: var(--bg-soft);
-  cursor: pointer;
-  transition: transform .3s var(--ease), background .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);
-}
-
-.crop-option:hover {
-  transform: translateY(-2px);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-}
-
-.crop-option:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(47, 107, 58, .15);
-}
-
-.crop-option[aria-pressed="true"] {
-  background: var(--brand-soft);
-  border-color: color-mix(in srgb, var(--brand) 28%, transparent);
-}
-
-/* Below 640px the two "auto" columns (stats, then a check icon or "Choose"
-   text of differing widths) squeezed the 1fr name column to near-zero --
-   the name was in the DOM but had no box left to render into. Stack the
-   row instead of trying to hold four columns in a phone's width. */
-@media (max-width: 640px) {
-  .crop-option {
-    display: flex;
-    flex-wrap: wrap;
-    row-gap: 8px;
-  }
-
-  .crop-option__rank {
-    flex: 0 0 20px;
-  }
-
-  .crop-option__id {
-    flex: 1 1 calc(100% - 34px);
-  }
-
-  .crop-option__stats {
-    flex: 1 1 auto;
-    margin-left: 34px;
-    text-align: left;
-  }
-
-  .crop-option__check,
-  .crop-option__go {
-    flex: 0 0 auto;
-    margin-left: auto;
-  }
-}
-
-.crop-option__rank {
-  font-weight: 700;
-  color: var(--ink-faint);
-  font-size: var(--fs-2xs);
-  text-align: center;
-}
-
-.crop-option__id {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 0;
-}
-
-.crop-option__name {
-  font-weight: 600;
-  color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.crop-option__bar {
-  height: 5px;
-  border-radius: 999px;
-  background: rgba(29, 26, 21, .07);
-  overflow: hidden;
-  max-width: 160px;
-}
-
-.crop-option__bar i {
-  display: block;
-  height: 100%;
-  width: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--brand), var(--accent));
-  transform: scaleX(var(--v));
-  transform-origin: left;
-}
-
-.crop-option__stats {
-  text-align: right;
-  white-space: nowrap;
-}
-
-.crop-option__stats b {
-  display: block;
-  font-size: var(--fs-xs);
-  color: var(--brand-deep);
-  font-weight: 600;
-}
-
-.crop-option__stats small {
-  color: var(--ink-faint);
-  font-size: var(--fs-3xs);
-}
-
-.crop-option__check {
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
-  color: var(--brand);
-}
-
-.crop-option__check svg {
-  width: 100%;
-  height: 100%;
-}
-
-.crop-option__go {
-  font-size: var(--fs-2xs);
-  font-weight: 600;
-  color: var(--ink-faint);
-}
-
-/* ---- Pest & disease detail rows (inside the pest KPI tile) ---- */
-.pest-row + .pest-row {
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(29, 26, 21, .06);
-}
-
 .pest-row__head {
   display: flex;
   align-items: center;
@@ -3775,12 +2959,6 @@ body.mm-menu-open .qw-panel {
 
 .pest-row__head .chip {
   flex-shrink: 0;
-}
-
-.pest-row__note {
-  margin-top: 2px;
-  font-size: var(--fs-3xs);
-  color: var(--ink-faint);
 }
 
 .chip {
@@ -3826,35 +3004,6 @@ body.mm-menu-open .qw-panel {
   margin-bottom: 8px;
 }
 
-.list-row__bullet {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--brand);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: .76rem;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-.list-row__name {
-  font-weight: 500;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.list-row__name small {
-  display: block;
-  color: var(--ink-faint);
-  font-weight: 400;
-  font-size: var(--fs-2xs);
-  margin-top: 2px;
-  overflow-wrap: anywhere;
-}
-
 .list-row__val {
   font-family: var(--font-display);
   font-size: 1rem;
@@ -3897,15 +3046,6 @@ body.mm-menu-open .qw-panel {
   margin-bottom: 16px;
 }
 
-.chart-box__title {
-  font-size: var(--fs-2xs);
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  margin-bottom: 12px;
-}
-
 .chart-box canvas {
   max-height: 280px;
 }
@@ -3924,6 +3064,9 @@ body.mm-menu-open .qw-panel {
   .chart-grid {
     grid-template-columns: minmax(0, 1fr); /* same reason: a 1fr track grew to the canvas and widened a 375px page */
   }
+}
+
+@media (max-width: 640px) {
   .chart-box canvas {
     max-width: 100%;
   }
@@ -3934,56 +3077,6 @@ body.mm-menu-open .qw-panel {
   padding: clamp(60px, 8vw, 100px) 0;
   background: linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
   overflow: hidden;
-}
-
-.scene3d__wrap {
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: 0 24px;
-  display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 60px;
-  align-items: center;
-}
-
-.scene3d__canvas {
-  position: relative;
-  aspect-ratio: 1/1;
-  border-radius: var(--r-xl);
-  background: radial-gradient(circle at 30% 30%, var(--surface) 0%, var(--bg) 50%, var(--bg-soft) 100%);
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-}
-
-/* Ambient wash behind the (alpha:true) globe canvas, in the same four
-   accent hues the layer legend below already uses — an empty ring around
-   the render otherwise reads as unfinished rather than atmospheric. */
-.scene3d__canvas::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(38% 34% at 14% 12%, rgba(47, 107, 58, .18), transparent 70%),
-    radial-gradient(34% 30% at 88% 20%, rgba(200, 138, 58, .15), transparent 70%),
-    radial-gradient(32% 30% at 84% 88%, rgba(110, 167, 199, .16), transparent 70%),
-    radial-gradient(30% 26% at 14% 90%, rgba(165, 86, 42, .13), transparent 70%);
-}
-
-.scene3d__canvas canvas {
-  position: relative;
-  z-index: 1;
-  width: 100% !important;
-  height: 100% !important;
-  display: block;
-}
-
-/* The WebGL fallback replaces the canvas via innerHTML; without an explicit
-   stacking order it would paint under the z-index:0 ambient wash above. */
-.scene3d__canvas > .globe-fallback {
-  position: relative;
-  z-index: 1;
 }
 
 .scene3d__label {
@@ -4046,12 +3139,6 @@ body.mm-menu-open .qw-panel {
   100% { box-shadow: 0 0 0 0 rgba(47, 107, 58, 0); }
 }
 
-@media (max-width: 860px) {
-  .scene3d__wrap {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* Severity reads from the tinted background, the icon colour, and a hairline
    border in the same hue — not a thick left bar. */
 .alert {
@@ -4086,156 +3173,6 @@ body.mm-menu-open .qw-panel {
   margin: 0;
 }
 
-.alert--red {
-  background: var(--danger-soft);
-  border-color: rgba(139, 47, 47, .32);
-  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
-}
-
-.alert--red .alert__ico {
-  color: var(--danger);
-}
-
-.alert--gold {
-  background: var(--accent-soft);
-  border-color: rgba(200, 138, 58, .35);
-  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
-}
-
-.alert--gold .alert__ico {
-  color: var(--accent);
-}
-
-.alert--green {
-  background: var(--brand-soft);
-  border-color: rgba(47, 107, 58, .32);
-  border-color: color-mix(in srgb, var(--brand) 35%, transparent);
-}
-
-.alert--green .alert__ico {
-  color: var(--brand);
-}
-
-/* ---- "My season" card (Phase 4.1, home part) ----
-   Six steps on one track: done steps filled, the current one ringed and
-   named in bold, the rest hollow. One primary action under it. Leaf is the
-   card's one accent. */
-.mm-season-card {
-  margin: 4px 0 18px;
-}
-
-.mm-season {
-  padding: 20px 22px;
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-}
-
-.mm-season__eyebrow {
-  margin: 0 0 4px;
-  font-size: var(--fs-3xs);
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--brand);
-}
-
-.mm-season__title {
-  margin: 0 0 14px;
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
-  font-weight: 600;
-  line-height: 1.15;
-  color: var(--ink);
-}
-
-.mm-season__lede {
-  margin: 0 0 14px;
-  color: var(--ink-soft);
-}
-
-.mm-season__track {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 4px;
-  margin: 0 0 14px;
-  padding: 0;
-  list-style: none;
-  position: relative;
-}
-
-/* The line the dots sit on. */
-.mm-season__track::before {
-  content: "";
-  position: absolute;
-  top: 7px;
-  left: calc(100% / 12);
-  right: calc(100% / 12);
-  height: 2px;
-  background: color-mix(in srgb, var(--ink) 14%, transparent);
-}
-
-.mm-season__step {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 4px;
-  min-width: 0;
-}
-
-.mm-season__dot {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--surface);
-  border: 2px solid color-mix(in srgb, var(--ink) 28%, transparent);
-  position: relative;
-}
-
-.mm-season__step.is-done .mm-season__dot {
-  background: var(--brand);
-  border-color: var(--brand);
-}
-
-.mm-season__step.is-now .mm-season__dot {
-  background: var(--surface);
-  border-color: var(--brand);
-  box-shadow: 0 0 0 4px var(--brand-soft);
-}
-
-.mm-season__name {
-  font-size: var(--fs-2xs);
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--ink-soft);
-  overflow-wrap: anywhere;
-}
-
-.mm-season__step.is-now .mm-season__name {
-  color: var(--ink);
-}
-
-.mm-season__date {
-  font-size: var(--fs-3xs);
-  line-height: 1.3;
-  color: var(--ink-soft);
-}
-
-.mm-season__where {
-  margin: 0 0 14px;
-  padding: 10px 12px;
-  border-radius: var(--r-md);
-  background: var(--brand-soft);
-  color: var(--ink);
-}
-
-.mm-season__where small {
-  color: var(--ink-soft);
-}
-
 .mm-season__actions {
   display: flex;
   flex-wrap: wrap;
@@ -4243,48 +3180,7 @@ body.mm-menu-open .qw-panel {
   gap: 10px 18px;
 }
 
-.mm-season__more {
-  font-weight: 600;
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--brand);
-  text-underline-offset: 3px;
-}
-
-/* Leaf on the dark surface is about 2.6:1; small text there takes the
-   wheat accent, as the site's other eyebrows do in dark (toolbar.js). */
-html[data-theme="dark"] .mm-season__eyebrow {
-  color: var(--accent);
-}
-
 @media (max-width: 640px) {
-  .mm-season {
-    padding: 16px;
-  }
-
-  /* Six columns of ~45 px cannot hold "Prepare land": on a phone only the
-     current step is named on the track (the line below names it too); the
-     others keep their names for screen readers. */
-  .mm-season__track:has(.is-now) .mm-season__step:not(.is-now) .mm-season__name,
-  .mm-season__date {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-
-  .mm-season__step.is-now .mm-season__name {
-    white-space: nowrap;
-  }
-
-  /* No position (crop without a calendar): every name, smaller. */
-  .mm-season__track:not(:has(.is-now)) .mm-season__name {
-    font-size: var(--fs-3xs);
-    overflow-wrap: normal;
-  }
-
   .mm-season__actions .btn {
     width: 100%;
     justify-content: center;
@@ -4294,57 +3190,13 @@ html[data-theme="dark"] .mm-season__eyebrow {
   }
 }
 
-.timeline {
-  position: relative;
-  padding-left: 24px;
-}
-
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 7px;
-  top: 6px;
-  bottom: 6px;
-  width: 2px;
-  background: rgba(29, 26, 21, .1);
-}
-
-.timeline__item {
-  position: relative;
-  padding: 8px 0 16px;
-}
-
-.timeline__item::before {
-  content: '';
-  position: absolute;
-  left: -24px;
-  top: 12px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--brand);
-  border: 3px solid var(--surface);
-  box-shadow: 0 0 0 2px var(--brand);
-}
-
-.timeline__date {
-  font-size: .78rem;
-  font-weight: 600;
-  color: var(--brand);
-  margin-bottom: 2px;
-}
-
-.timeline__title {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  margin-bottom: 2px;
-}
-
 @media (max-width: 860px) {
   .dashx__wrap {
     grid-template-columns: 1fr;
   }
+}
 
+@media (max-width: 860px) {
   .sidebar {
     position: static;
     max-height: none;
@@ -4359,15 +3211,6 @@ html[data-theme="dark"] .mm-season__eyebrow {
     overflow-y: visible;
     overscroll-behavior: auto;
   }
-}
-
-/* ---------- Utilities ---------- */
-.visually-hidden {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
 }
 
 /* ---------- 3D scene HUD & info panel ---------- */
@@ -4392,76 +3235,6 @@ html[data-theme="dark"] .mm-season__eyebrow {
 
 .scene3d__hud:hover {
   box-shadow: var(--shadow-md);
-}
-
-.scene3d__hud-row {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.scene3d__hud-row>span {
-  color: var(--brand);
-  font-weight: 600;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.scene3d__hud-row select {
-  appearance: none;
-  -webkit-appearance: none;
-  border: 1.5px solid rgba(29, 26, 21, .1);
-  border-radius: var(--r-sm);
-  padding: 8px 30px 8px 11px;
-  font-size: var(--fs-2xs);
-  font-family: inherit;
-  background: var(--bg) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234a4339' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>") no-repeat right 9px center;
-  background-size: 13px;
-  color: var(--ink);
-  cursor: pointer;
-  transition: border-color .25s var(--ease), background-color .25s var(--ease), box-shadow .25s var(--ease);
-}
-
-.scene3d__hud-row select:hover {
-  border-color: rgba(29, 26, 21, .22);
-}
-
-.scene3d__hud-row select:focus {
-  outline: none;
-  border-color: var(--brand);
-  background-color: var(--surface);
-  box-shadow: 0 0 0 3px rgba(47, 107, 58, .15);
-}
-
-.scene3d-legend {
-  margin-top: 4px;
-}
-
-.scene3d-legend__title {
-  font-size: 0.72rem;
-  color: var(--ink-faint);
-  margin-bottom: 4px;
-  font-weight: 500;
-}
-
-.scene3d-legend__bar {
-  height: 10px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--viz-blue) 0%, var(--viz-olive) 33%, var(--accent) 66%, var(--clay) 100%);
-}
-
-.scene3d-legend__scale {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.7rem;
-  color: var(--ink-faint);
-  margin-top: 2px;
-}
-
-.scene3d-legend__txt {
-  font-size: 0.78rem;
-  color: var(--ink-soft);
 }
 
 .scene3d-panel {
@@ -4502,37 +3275,6 @@ html[data-theme="dark"] .mm-season__eyebrow {
 .scene3d-panel__close:hover {
   background: var(--bg-soft);
   color: var(--ink);
-}
-
-.scene3d-panel__title {
-  font-size: 1.25rem;
-  margin-bottom: 14px;
-  padding-right: 30px;
-}
-
-.scene3d-panel__h {
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-faint);
-  margin: 18px 0 8px;
-}
-
-.scene3d-panel__muted {
-  color: var(--ink-faint);
-  font-size: var(--fs-xs);
-}
-
-.scene3d-panel__cta {
-  display: inline-block;
-  margin-top: 14px;
-  color: var(--brand);
-  font-weight: 600;
-  font-size: var(--fs-xs);
-}
-
-.scene3d-panel__cta:hover {
-  color: var(--brand-deep);
 }
 
 .scene3d-stats {
@@ -4576,12 +3318,6 @@ html[data-theme="dark"] .mm-season__eyebrow {
   border-bottom: none;
 }
 
-.scene3d-crop__name {
-  font-weight: 600;
-  font-size: var(--fs-xs);
-  margin-bottom: 4px;
-}
-
 .scene3d-crop__bar {
   height: 6px;
   background: var(--border);
@@ -4596,14 +3332,6 @@ html[data-theme="dark"] .mm-season__eyebrow {
   border-radius: 999px;
 }
 
-.scene3d-crop__meta {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 4px;
-  font-size: 0.78rem;
-  color: var(--ink-soft);
-}
-
 @media (max-width: 860px) {
   .scene3d-panel {
     width: auto;
@@ -4613,39 +3341,19 @@ html[data-theme="dark"] .mm-season__eyebrow {
     bottom: 14px;
     max-height: 55%;
   }
+}
 
+@media (max-width: 860px) {
   .scene3d__hud {
     max-width: 200px;
     padding: 10px;
   }
 }
 
-/* ---------- Farm map page ---------- */
-/* Declared on body, not .farmmap: the global tools FAB (toolbar.js) is
-   appended directly to <body>, a sibling of .farmmap rather than a
-   descendant, so it can't see a custom property scoped to .farmmap — the
-   var() would resolve invalid and the FAB's offset below would silently
-   fall back to its initial value instead of erroring. */
-body.page-farm-boundary {
-  /* Visible height of the collapsed mobile result sheet — the map reserves
-     exactly this much room so the readout never covers the plot. */
-  --fb-peek: 76px;
-}
-
 .farmmap {
   padding-top: var(--nav-h);
   min-height: 100vh;
   background: var(--bg);
-}
-
-.farmmap__wrap {
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: 24px;
-  display: grid;
-  grid-template-columns: 360px 1fr;
-  gap: 24px;
-  height: calc(100vh - var(--nav-h));
 }
 
 .farmmap__panel {
@@ -4667,176 +3375,11 @@ body.page-farm-boundary {
   margin-bottom: 18px;
 }
 
-.farmmap__how {
-  margin: 0 0 18px;
-}
-
-.farmmap__how>summary {
-  cursor: pointer;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--brand-deep);
-  padding: 8px 0;
-  list-style: none;
-}
-
-.farmmap__how>summary::-webkit-details-marker {
-  display: none;
-}
-
-.farmmap__how>summary::before {
-  content: "▸ ";
-  display: inline-block;
-  transition: transform 0.15s ease;
-}
-
-.farmmap__how[open]>summary::before {
-  content: "▾ ";
-}
-
-.farmmap__steps {
-  list-style: none;
-  padding: 0;
-  margin: 8px 0 0;
-  display: grid;
-  gap: 8px;
-}
-
-.farmmap__steps li {
-  display: flex;
-  gap: 10px;
-  font-size: var(--fs-xs);
-  color: var(--ink-soft);
-}
-
-.farmmap__steps b {
-  display: grid;
-  place-items: center;
-  min-width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--brand-soft);
-  color: var(--brand-deep);
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-.farmmap__searchwrap {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 18px;
-}
-
-.farmmap__searchwrap input {
-  flex: 1;
-  min-width: 0;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-sm);
-  padding: 9px 12px;
-  font-size: var(--fs-xs);
-  font-family: inherit;
-}
-
-.farmmap__searchwrap button {
-  flex-shrink: 0;
-}
-
-/* "Use my location" — the fastest path for a farmer standing in the field. */
-.farmmap__locate {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  margin-bottom: 10px;
-  min-height: 44px;
-}
-
-.farmmap__locate[disabled] {
-  opacity: 0.6;
-  pointer-events: none;
-}
-
-.farmmap__status {
-  font-size: 0.78rem;
-  color: var(--ink-soft);
-  background: var(--bg-soft);
-  border-radius: var(--r-sm);
-  padding: 8px 12px;
-  margin: 0 0 14px;
-}
-
-.farmmap__status--error {
-  color: var(--clay);
-  background: #fbeae2;
-}
-
-/* ---- Result block. Static column on desktop, bottom sheet on phones ---- */
-.fb-sheet__head {
-  display: none;
-}
-
 .farmmap__summary {
   background: var(--bg-soft);
   border-radius: var(--r-md);
   padding: 16px;
   min-height: 140px;
-}
-
-.farmmap__empty {
-  color: var(--ink-faint);
-  font-style: italic;
-  text-align: center;
-  padding: 30px 0;
-}
-
-.farmmap__stat {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.farmmap__stat:last-of-type {
-  border-bottom: none;
-}
-
-.farmmap__stat>span {
-  display: block;
-  font-size: var(--fs-3xs);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-faint);
-  margin-bottom: 2px;
-}
-
-.farmmap__stat>b {
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--ink);
-  display: block;
-}
-
-.farmmap__stat>b small {
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--ink-faint);
-}
-
-.farmmap__stat>em {
-  font-style: normal;
-  font-size: 0.78rem;
-  color: var(--ink-faint);
-}
-
-.farmmap__h {
-  margin: 14px 0 8px;
-  font-size: var(--fs-xs);
-  font-weight: 600;
-}
-
-.farmmap__h small {
-  font-weight: 400;
-  color: var(--ink-faint);
-  font-size: 0.72rem;
 }
 
 .farmmap__grid {
@@ -4873,12 +3416,6 @@ body.page-farm-boundary {
   font-size: var(--fs-3xs);
 }
 
-.farmmap__muted {
-  color: var(--ink-faint);
-  font-size: var(--fs-2xs);
-  padding: 8px 0;
-}
-
 .farmmap__actions {
   display: flex;
   gap: 10px;
@@ -4891,118 +3428,6 @@ body.page-farm-boundary {
   min-width: 130px;
   justify-content: center;
   white-space: nowrap;
-}
-
-/* ---- Saved plots list (multi-plot support) ---- */
-.farmmap__plots {
-  margin-top: 22px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(29, 26, 21, .08);
-}
-
-.fb-plotlist {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.fb-plot {
-  display: flex;
-  align-items: stretch;
-  gap: 4px;
-  border: 1px solid rgba(29, 26, 21, .10);
-  border-radius: var(--r-sm);
-  background: var(--surface);
-  overflow: hidden;
-}
-
-.fb-plot--active {
-  border-color: var(--brand);
-  box-shadow: inset 3px 0 0 var(--brand);
-}
-
-.fb-plot__pick {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  align-items: flex-start;
-  padding: 8px 12px;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  text-align: left;
-  font: inherit;
-}
-
-.fb-plot__pick:hover {
-  background: var(--brand-soft);
-}
-
-.fb-plot__pick b {
-  font-size: var(--fs-2xs);
-  color: var(--ink);
-}
-
-.fb-plot__pick em {
-  font-style: normal;
-  font-size: .74rem;
-  color: var(--ink-faint);
-}
-
-.fb-plot__x {
-  width: 34px;
-  border: 0;
-  border-left: 1px solid rgba(29, 26, 21, .08);
-  background: transparent;
-  color: var(--ink-faint);
-  font-size: var(--fs-sm);
-  line-height: 1;
-  cursor: pointer;
-}
-
-.fb-plot__x:hover {
-  background: #fbeae2;
-  color: var(--clay);
-}
-
-.farmmap__map {
-  /* Leaflet positions its panes with position:absolute and expects the
-     container to establish the positioning context itself; without this,
-     an absolutely-positioned ancestor elsewhere on the page (or none at
-     all) can become the reference instead, and tiles render shifted out
-     of the map entirely, bleeding into the panel next to it. */
-  position: relative;
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-}
-
-.leaflet-container {
-  border-radius: var(--r-lg);
-}
-
-/* ---- Primary draw control ----
-   leaflet-draw's own toolbar is a stack of unlabeled sprite icons next to
-   the zoom buttons — nothing on the map says which glyph starts a plot.
-   This is a real Leaflet control (so it stacks correctly with zoom and
-   stays put on pan/zoom) carrying one labelled button that starts the
-   same polygon handler, plus a full-size Undo / Finish / Cancel row once
-   drawing is under way, replacing leaflet-draw's own tiny text-link
-   actions. */
-.fb-drawbar {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0 0 10px;
-}
-
-.fb-drawbar__start {
-  box-shadow: var(--shadow-md);
-}
-
-.fb-drawbar__start svg {
-  flex-shrink: 0;
 }
 
 /* :not([hidden]) rather than a bare selector — .btn/.fb-drawbar__active
@@ -5025,241 +3450,19 @@ body.page-farm-boundary {
   white-space: nowrap;
 }
 
-.fb-drawbar__finish:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.fb-drawbar__cancel {
-  border: 0;
-  background: transparent;
-  color: var(--ink-faint);
-  font: inherit;
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  padding: 9px 10px;
-  cursor: pointer;
-  border-radius: var(--r-sm);
-}
-
-.fb-drawbar__cancel:hover {
-  color: var(--ink);
-  background: var(--bg-soft);
-}
-
-/* =========================================================
-   Phone layout — map first, results in a bottom sheet.
-
-   The old stacked layout put 650px of copy above the map and left the
-   summary + save button scrolled off-screen above the viewport once a
-   polygon was drawn, so drawing looked like it did nothing. Here the map
-   leads, and the sheet keeps the live area readout and the save button
-   pinned under the user's thumb.
-   ========================================================= */
 @media (max-width: 860px) {
-  .farmmap__wrap {
-    display: flex;
-    flex-direction: column;
-    padding: 0;
-    height: auto;
-  }
-
-  /* Map leads; the panel's copy follows underneath it. */
-  .farmmap__map {
-    order: -1;
-    position: sticky;
-    top: var(--nav-h);
-    height: calc(100dvh - var(--nav-h) - var(--fb-peek));
-    border-radius: 0;
-  }
-
-  .leaflet-container {
-    border-radius: 0;
-  }
-
   .farmmap__panel {
     border-radius: 0;
     box-shadow: none;
     overflow: visible;
     padding: 20px 16px calc(var(--fb-peek) + 24px);
   }
+}
 
-  /* Instructions collapse behind a summary so they never push the map down. */
-  .farmmap__how:not([open]) .farmmap__steps {
-    display: none;
-  }
-
-  .farmmap__result {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    /* Above the map (sticky, so Leaflet's panes stay in its own stacking
-       context) but below the mobile nav backdrop (150) and panel (200), which
-       must cover the page when the burger menu is open. */
-    z-index: 120;
-    max-height: 76dvh;
-    overflow-y: auto;
-    background: var(--surface);
-    border-radius: var(--r-lg) var(--r-lg) 0 0;
-    box-shadow: 0 -8px 30px rgba(29, 26, 21, .18);
-    padding: 0 16px 16px;
-    transform: translateY(calc(100% - var(--fb-peek)));
-    transition: transform .25s ease;
-  }
-
-  .farmmap__result.is-open {
-    transform: none;
-  }
-
-  .fb-sheet__head {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--surface);
-    padding: 8px 0 12px;
-  }
-
-  .fb-sheet__grip {
-    flex: 1;
-    /* min-width:0 lets this flex child shrink below its text's natural
-       width, which .fb-sheet__peek's ellipsis below depends on — without
-       it a long "X.XX acres · Village" reading grows the whole header
-       past --fb-peek and the Save button gets clipped by the collapsed
-       sheet's fold. */
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-    min-height: 44px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    font: inherit;
-    cursor: pointer;
-    text-align: left;
-  }
-
-  .fb-sheet__bar {
-    width: 40px;
-    height: 4px;
-    border-radius: 999px;
-    background: rgba(29, 26, 21, .18);
-    align-self: center;
-  }
-
-  .fb-sheet__peek {
-    display: block;
-    width: 100%;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--ink);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .fb-sheet__cta {
-    flex: 0 0 auto;
-    min-height: 44px;
-    padding: 10px 18px;
-  }
-
+@media (max-width: 860px) {
   .farmmap__summary {
     min-height: 0;
   }
-
-  .farmmap__plots {
-    margin-top: 18px;
-  }
-
-  /* Leaflet's own controls ship at 26–30px — below the 44px touch minimum.
-     Scoped through #farmMap so it outweighs leaflet-draw.css, which is linked
-     after this stylesheet and would otherwise win the tie. Scoped to the zoom
-     control specifically (not the broader .leaflet-bar, which the edit
-     toolbar below also carries) — its <a> is plain text ("+"/"−"), not a
-     sprite icon, so resizing it directly is safe. */
-  #farmMap .leaflet-control-zoom a {
-    width: 44px;
-    height: 44px;
-    line-height: 44px;
-  }
-
-  /* leaflet-draw's icons are one shared sprite sheet, positioned per tool
-     via background-position values calibrated for its native 26x26 box.
-     Resizing that box directly (as this rule used to) shifts every icon
-     off its calibrated offset, so every tool ends up showing the same
-     off-centre sliver of the sprite. Growing the box with padding instead
-     — and re-anchoring the sprite to the original content box — enlarges
-     the tap target without moving the icon inside it. */
-  #farmMap .leaflet-draw-toolbar a {
-    box-sizing: content-box;
-    background-origin: content-box;
-    padding: 9px;
-  }
-
-  #farmMap .leaflet-draw-actions a {
-    min-height: 44px;
-    line-height: 44px;
-    font-size: 1rem;
-  }
-
-  /* The global tools FAB (toolbar.js) sits bottom-right on every page; on
-     this one it collides with the result sheet's peek row and its "Save"
-     button. Lift it clear of the peek strip, and hide it outright while
-     the sheet is expanded so it never sits over the summary content. */
-  body.page-farm-boundary .qw-fab,
-  body.page-farm-boundary .qw-panel {
-    bottom: calc(var(--fb-peek) + 12px);
-  }
-
-  body.page-farm-boundary.fb-sheet-open .qw-fab,
-  body.page-farm-boundary.fb-sheet-open .qw-panel {
-    display: none;
-  }
-}
-
-/* ---------- Offline banner (shown when backend unreachable) ---------- */
-.offline-banner {
-  position: fixed;
-  left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--ink);
-  color: #f3ece0;
-  padding: 12px 18px;
-  border-radius: 999px;
-  box-shadow: 0 10px 30px rgba(29, 26, 21, .25);
-  z-index: 1000;
-  max-width: 92vw;
-  animation: offlineIn .4s var(--ease);
-}
-
-.offline-banner svg {
-  width: 18px;
-  height: 18px;
-  color: var(--accent);
-  flex-shrink: 0;
-}
-
-.offline-banner span {
-  font-size: var(--fs-xs);
-}
-
-.offline-banner strong {
-  color: #fff;
-}
-
-.offline-banner--hide {
-  opacity: 0;
-  transition: opacity .6s ease;
 }
 
 @keyframes offlineIn {
@@ -5272,49 +3475,6 @@ body.page-farm-boundary {
     transform: translate(-50%, 0);
     opacity: 1;
   }
-}
-
-/* ---------- SVG fallback for the India globe (no WebGL) ---------- */
-.globe-fallback {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  padding: 20px;
-  text-align: center;
-}
-
-.globe-fallback svg {
-  width: min(80%, 360px);
-  height: auto;
-}
-
-.globe-fallback__note {
-  margin-top: 14px;
-  font-size: var(--fs-xs);
-  color: var(--ink-soft);
-  max-width: 340px;
-}
-
-/* Shown only when every boundary source failed, so the map section still
-   explains itself instead of presenting dead controls. */
-.scene3d__notice {
-  position: absolute;
-  left: 50%;
-  bottom: 18px;
-  transform: translateX(-50%);
-  max-width: min(90%, 460px);
-  padding: 10px 14px;
-  border-radius: var(--r-md);
-  background: var(--surface);
-  border: 1px solid rgba(29, 26, 21, .12);
-  color: var(--ink-soft);
-  font-size: var(--fs-2xs);
-  line-height: 1.45;
-  text-align: center;
-  z-index: 4;
 }
 
 /* ---------- Farm-boundary pickup banner ---------- */
@@ -5332,97 +3492,14 @@ body.page-farm-boundary {
   align-items: center;
 }
 
-/* Arrival from the draw page: a brief ring so the user can see where their
-   farm landed. Respects reduced-motion by simply not animating. */
-.farm-pickup--flash {
-  animation: fp-flash 1.3s ease-out 2;
-}
-
 @keyframes fp-flash {
   0%, 100% { box-shadow: var(--shadow-sm); }
   35% { box-shadow: 0 0 0 4px var(--brand-soft), 0 0 0 5px var(--brand); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .farm-pickup--flash {
-    animation: none;
-    box-shadow: 0 0 0 3px var(--brand-soft), 0 0 0 4px var(--brand);
-  }
-}
-
-.farm-pickup__ico {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-icon);
-  background: var(--brand);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.farm-pickup__ico svg {
-  width: 22px;
-  height: 22px;
-}
-
-.farm-pickup__body {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.farm-pickup__body strong {
-  font-size: var(--fs-xs);
-  color: var(--ink);
-}
-
-.farm-pickup__body span {
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
-}
-
 .farm-pickup__actions {
   display: flex;
   gap: 8px;
-}
-
-/* Enhanced farm pickup sub-elements */
-
-/* Primary stat: the one number a farmer actually decides against (acreage),
-   promoted above the metadata list instead of sitting flush with it at the
-   same weight as coordinates. */
-.farm-pickup__body .fp-stat {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 3px 8px;
-  margin-top: 6px;
-}
-
-.farm-pickup__body .fp-stat__val {
-  font-family: var(--font-body);
-  font-size: var(--fs-2xl);
-  font-weight: 600;
-  color: var(--brand-deep);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.1;
-}
-
-.farm-pickup__body .fp-stat__unit {
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
-}
-
-.farm-pickup__body .fp-stat__sub {
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
-}
-
-.farm-pickup__body .fp-stat__sub::before {
-  content: '\00b7';
-  margin-right: 8px;
 }
 
 .fp-meta {
@@ -5432,33 +3509,9 @@ body.page-farm-boundary {
   margin-top: 8px;
 }
 
-.fp-meta__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.78rem;
-  color: var(--ink-soft);
-}
-
-.fp-meta__item svg {
-  flex-shrink: 0;
-  color: var(--brand);
-}
-
 .fp-meta__item--region {
   color: var(--brand-deep);
   font-weight: 600;
-}
-
-.fp-meta__item--coords {
-  font-size: var(--fs-3xs);
-}
-
-.fp-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 6px;
 }
 
 .fp-chip {
@@ -5494,65 +3547,21 @@ body.page-farm-boundary {
     row-gap: 14px;
     align-items: start;
   }
+}
 
-  .farm-pickup__ico {
-    grid-area: icon;
-  }
-
-  .farm-pickup__body {
-    grid-area: body;
-  }
-
+@media (max-width: 640px) {
   .farm-pickup__actions {
     grid-area: actions;
     padding-top: 14px;
     border-top: 1px solid rgba(29, 26, 21, .08);
   }
+}
 
+@media (max-width: 640px) {
   .farm-pickup__actions .btn {
     flex: 1;
     text-align: center;
   }
-}
-
-/* Farm-boundary sidebar: location chips and region badge */
-.fb-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 4px;
-}
-
-.fb-chip {
-  display: inline-block;
-  padding: 2px 8px;
-  background: rgba(47, 107, 58, 0.10);
-  border: 1px solid rgba(47, 107, 58, 0.20);
-  border-radius: 99px;
-  font-size: 0.75rem;
-  color: var(--brand-deep);
-  font-weight: 500;
-}
-
-.fb-region {
-  display: block;
-  font-size: 0.75rem;
-  margin-top: 4px;
-  color: var(--ink-faint);
-}
-
-.fb-region strong {
-  color: var(--brand-deep);
-}
-
-/* farmmap summary location row */
-.farmmap__stat--location {
-  padding-top: 6px;
-}
-
-/* Geocoding in-progress animation */
-.farmmap__muted--anim {
-  animation: fb-pulse 1.4s ease-in-out infinite;
 }
 
 @keyframes fb-pulse {
@@ -5565,73 +3574,6 @@ body.page-farm-boundary {
   50% {
     opacity: 0.45;
   }
-}
-
-/* ---------- Weather override inside simulate form ---------- */
-.weather-override {
-  margin: 14px 0 18px;
-  padding: 12px 16px;
-  background: var(--bg-soft);
-  border-radius: var(--r-md);
-  border: 1px solid rgba(0, 0, 0, 0.05);
-}
-
-.weather-override>summary {
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 10px;
-  font-size: var(--fs-xs);
-  color: var(--ink-soft);
-  padding: 4px 0;
-  user-select: none;
-}
-
-.weather-override>summary::-webkit-details-marker {
-  display: none;
-}
-
-.weather-override>summary svg {
-  width: 18px;
-  height: 18px;
-  color: var(--sky);
-}
-
-.weather-override>summary b {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.weather-override>summary .muted {
-  color: var(--ink-soft);
-  font-size: var(--fs-2xs);
-}
-
-.weather-override[open]>summary {
-  margin-bottom: 12px;
-}
-
-.weather-override__toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
-  margin-bottom: 10px;
-  cursor: pointer;
-}
-
-.weather-override__toggle input {
-  width: 16px;
-  height: 16px;
-}
-
-.weather-override__body .btn-ghost {
-  padding: 12px 14px;
-  font-size: var(--fs-xs);
-  height: 100%;
 }
 
 /* ---------- Live demo (replaces video) ---------- */
@@ -5873,30 +3815,6 @@ html.mm-rm::view-transition-new(*) {
   box-shadow: var(--shadow-sm);
 }
 
-/* ---- Loading: premium spinner + skeleton bars ---- */
-.skeleton {
-  background: var(--bg-soft);
-  animation: pulse 1.5s infinite ease-in-out;
-}
-
-/* Loading placeholder lines. Previously each one carried an inline
-   background literal (#e0d9cb in markup, #e2e8f0 in dashboard.js) that
-   overrode the token above and left the dark theme untreated. */
-.skeleton--line {
-  height: 14px;
-  width: 80%;
-  border-radius: 4px;
-  margin-bottom: 6px;
-}
-
-.skeleton--line:last-child {
-  margin-bottom: 0;
-}
-
-.skeleton--short {
-  width: 60%;
-}
-
 @keyframes pulse {
   0% {
     opacity: 0.55;
@@ -5928,66 +3846,6 @@ html.mm-rm::view-transition-new(*) {
       rgba(29, 26, 21, .06) 0%, rgba(29, 26, 21, .12) 50%, rgba(29, 26, 21, .06) 100%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite linear;
-}
-
-/* Phase 4.7 skeleton: the outline of a result (heading, three figures, two
-   lines) in the clay radii. The bars use --ink at low alpha so they read in
-   light, dark and high-contrast themes alike. */
-.loading--skel {
-  align-items: stretch;
-  justify-content: flex-start;
-  gap: 14px;
-  padding: 6px 0 18px;
-}
-.loading--skel::after {
-  display: none;
-}
-.skel {
-  display: grid;
-  gap: 12px;
-}
-.skel__head,
-.skel__kpis > div,
-.skel__line {
-  border-radius: var(--r-sm, 8px);
-  background: color-mix(in srgb, var(--ink) 8%, transparent);
-  animation: pulse 1.5s infinite ease-in-out;
-}
-.skel__head {
-  width: 45%;
-  height: 20px;
-}
-.skel__kpis {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-.skel__kpis > div {
-  height: 64px;
-  border-radius: var(--r-md, 14px);
-}
-.skel__line {
-  height: 12px;
-}
-.skel__line--short {
-  width: 62%;
-}
-.loading__text {
-  font-size: var(--fs-2xs, .82rem);
-  color: var(--ink-soft);
-}
-.is-busy,
-.is-busy:hover {
-  cursor: progress;
-  opacity: .6;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .skel__head,
-  .skel__kpis > div,
-  .skel__line {
-    animation: none;
-  }
 }
 
 @keyframes shimmer {
@@ -6076,12 +3934,6 @@ html.mm-rm::view-transition-new(*) {
   .mm-farm-bar-slot {
     min-height: 58px;
   }
-
-  /* Until dashboard.js draws My Farm the tool area is ~370px tall, so the
-     footer painted on screen and was then pushed off it (CLS 0.1). */
-  .toolbox {
-    min-height: 100vh;
-  }
 }
 
 /* ---- Farm-profile bar: focus-within glow ---- */
@@ -6159,7 +4011,6 @@ html {
 
 /* ---- Print: clean ---- */
 @media print {
-
   .mm-farm-bar,
   .sidebar,
   .nav,
@@ -6168,7 +4019,9 @@ html {
   .mm-chat-panel {
     display: none !important;
   }
+}
 
+@media print {
   .tool {
     break-inside: avoid;
     box-shadow: none !important;
@@ -6196,7 +4049,9 @@ html {
   .list-row {
     grid-template-columns: 24px 1fr;
   }
+}
 
+@media (max-width: 520px) {
   .list-row__val {
     grid-column: 1 / -1;
     white-space: normal;
@@ -6300,480 +4155,6 @@ html {
 }
 
 /* ================================================================
-   Login page
-   ================================================================ */
-.login-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  background: linear-gradient(160deg, var(--bg) 0%, var(--bg-soft) 50%, #e8f3ea 100%);
-}
-
-.login {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: calc(var(--nav-h) + 32px) 20px 40px;
-}
-
-.login__card {
-  width: 100%;
-  max-width: 420px;
-  background: var(--surface);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-lg);
-  padding: 40px 36px 32px;
-}
-
-.login__header {
-  text-align: center;
-  margin-bottom: 28px;
-}
-
-.login__logo {
-  width: 56px;
-  height: 56px;
-  margin: 0 auto 16px;
-  border-radius: 14px;
-}
-
-.login__title {
-  font-size: 1.6rem;
-  margin-bottom: 6px;
-}
-
-.login__sub {
-  font-size: var(--fs-xs);
-  color: var(--ink-soft);
-  line-height: 1.5;
-}
-
-/* =========================================================================
-   Book a Tractor page
-   ========================================================================= */
-
-/* --- Tractor page hero --- */
-.tractor-hero {
-  padding: calc(var(--nav-h) + 64px) 0 56px;
-  background: linear-gradient(180deg, var(--brand-soft) 0%, var(--bg) 65%);
-  text-align: center;
-}
-
-.tractor-hero .eyebrow {
-  justify-content: center;
-}
-
-.tractor-hero .eyebrow::before {
-  display: none;
-}
-
-.tractor-hero h1 {
-  margin-bottom: 14px;
-}
-
-.tractor-hero p {
-  max-width: 620px;
-  margin: 0 auto 22px;
-  font-size: var(--fs-sm);
-}
-
-/* --- Section wrapper shared by listing / comparison / performance --- */
-.tractor-section {
-  padding: 64px 0;
-}
-
-.tractor-section--alt {
-  background: var(--bg-soft);
-}
-
-/* --- Tractor cards --- */
-.tractors__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-@media (max-width: 1080px) {
-  .tractors__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 700px) {
-  .tractors__grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.tractor-card {
-  background: var(--surface);
-  border-radius: var(--r-lg);
-  border: 1px solid rgba(29, 26, 21, .06);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
-}
-
-.tractor-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-lg);
-}
-
-.tractor-card__media {
-  position: relative;
-  height: 180px;
-  overflow: hidden;
-  background: var(--bg-soft);
-}
-
-.tractor-card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.tractor-card__body {
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  flex: 1;
-}
-
-.tractor-card__head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.tractor-card__head h3 {
-  font-size: var(--fs-sm);
-  margin: 0;
-}
-
-.tractor-card__rating {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-  font-size: var(--fs-2xs);
-  font-weight: 600;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 3px 8px;
-  border-radius: 999px;
-}
-
-.tractor-card__rating svg {
-  width: 13px;
-  height: 13px;
-}
-
-.tractor-card__desc {
-  font-size: var(--fs-xs);
-  color: var(--ink-soft);
-  line-height: 1.5;
-  margin: 0;
-}
-
-.tractor-card__specs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px 14px;
-  padding: 14px 0;
-  border-top: 1px dashed rgba(29, 26, 21, .1);
-  border-bottom: 1px dashed rgba(29, 26, 21, .1);
-}
-
-.tractor-spec {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.tractor-spec__val {
-  font-size: var(--fs-2xs);
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.tractor-card__price {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.tractor-card__price-item {
-  display: flex;
-  flex-direction: column;
-}
-
-.tractor-card__price-item span:first-child {
-  font-size: .7rem;
-  color: var(--ink-faint);
-}
-
-.tractor-card__price-item strong {
-  font-family: var(--font-display);
-  font-size: var(--fs-sm);
-  color: var(--brand-deep);
-}
-
-.tractor-card__cta {
-  margin-top: auto;
-  width: 100%;
-  justify-content: center;
-  background: var(--bg-soft);
-  color: var(--ink-faint);
-  cursor: not-allowed;
-  border: 1px dashed rgba(29, 26, 21, .15);
-}
-
-.tractor-card__cta:hover {
-  transform: none;
-  background: var(--bg-soft);
-}
-
-/* --- Comparison table --- */
-.compare-table-wrap {
-  overflow-x: auto;
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-sm);
-}
-
-.compare-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--surface);
-  min-width: 760px;
-}
-
-.compare-table th,
-.compare-table td {
-  padding: 14px 16px;
-  text-align: left;
-  font-size: var(--fs-2xs);
-  white-space: nowrap;
-}
-
-.compare-table thead th {
-  background: var(--brand-deep);
-  color: #fff;
-  font-weight: 600;
-  font-size: .74rem;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-}
-
-.compare-table tbody tr:nth-child(even) {
-  background: var(--bg-soft);
-}
-
-.compare-table tbody tr:hover {
-  background: var(--brand-soft);
-}
-
-.compare-table td strong {
-  color: var(--ink);
-}
-
-/* --- Performance section --- */
-
-.perf-bar {
-  margin-bottom: 22px;
-}
-
-.perf-bar:last-child {
-  margin-bottom: 0;
-}
-
-.perf-bar__label {
-  display: flex;
-  justify-content: space-between;
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.perf-bar__label span:last-child {
-  color: var(--brand);
-  font-family: var(--font-display);
-}
-
-.perf-bar__track {
-  height: 10px;
-  border-radius: 999px;
-  background: var(--bg-soft);
-  overflow: hidden;
-}
-
-/* Grows on the compositor instead of animating width, which relaid out the row
-   on every frame. The track clips to the pill shape, so no radius is needed here. */
-.perf-bar__fill {
-  height: 100%;
-  width: 100%;
-  background: linear-gradient(90deg, var(--brand) 0%, var(--accent) 100%);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 1.2s var(--ease);
-}
-
-.perf-maint {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 20px;
-  border-radius: var(--r-md);
-  background: var(--brand-soft);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--brand-deep);
-}
-
-/* =========================================================================
-   Gyan Seva Homepage Promo Section Styles
-   ========================================================================= */
-.gyan-seva-promo {
-  padding: 60px 0;
-  background: var(--bg);
-}
-
-.gyan-seva-promo__card {
-  background: var(--surface);
-  border-radius: var(--r-xl);
-  border: 1px solid rgba(47, 107, 58, 0.12);
-  padding: clamp(32px, 5vw, 60px);
-  box-shadow: var(--shadow-md);
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 40px;
-  align-items: center;
-  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
-}
-
-.gyan-seva-promo__card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg), 0 10px 40px rgba(47, 107, 58, 0.05);
-  border-color: rgba(47, 107, 58, 0.25);
-}
-
-.gyan-seva-promo__content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-}
-
-.gyan-seva-promo__title {
-  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-  color: var(--brand-deep);
-  line-height: 1.15;
-  margin: 0;
-}
-
-.gyan-seva-promo__sub {
-  font-size: var(--fs-sm);
-  line-height: 1.6;
-  color: var(--ink-soft);
-  margin-bottom: 8px;
-}
-
-.gyan-seva-promo__visual {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: var(--brand-soft);
-  border-radius: var(--r-lg);
-  padding: 40px 24px;
-  border: 1px dashed rgba(47, 107, 58, 0.2);
-  position: relative;
-  overflow: hidden;
-}
-
-.promo-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--brand-deep);
-  border: 1px solid rgba(47, 107, 58, 0.15);
-  margin-bottom: 24px;
-  z-index: 2;
-}
-
-.promo-badge__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #22c55e;
-  animation: gs-pulse 2s infinite;
-}
-
-/* Specialism list + honesty note that replaced the invented expert avatars. */
-.promo-specialisms {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 18px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-  z-index: 2;
-}
-
-.promo-specialisms li {
-  font-size: .8rem;
-  font-weight: 600;
-  color: var(--brand-deep);
-  background: var(--surface);
-  border: 1px solid rgba(47, 107, 58, .15);
-  box-shadow: var(--shadow-sm);
-  border-radius: 999px;
-  padding: 7px 13px;
-}
-
-.promo-note {
-  max-width: 420px;
-  margin: 0 auto;
-  font-size: .78rem;
-  line-height: 1.55;
-  color: var(--ink-soft);
-  text-align: center;
-  z-index: 2;
-  position: relative;
-}
-
-@media (max-width: 900px) {
-  .gyan-seva-promo__card {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .gyan-seva-promo__content {
-    align-items: center;
-    text-align: center;
-  }
-
-  .gyan-seva-promo__visual {
-    width: 100%;
-  }
-}
-
-/* ================================================================
    MITTI MANTRA - EARTH & FARMER DASHBOARD POLISH (REVAMP)
    Pure CSS enhancements: zero breaking changes to JS/HTML structure.
    ================================================================ */
@@ -6868,93 +4249,6 @@ body {
   background: var(--brand);
 }
 
-/* --- Telemetry Insights Container ---
-   Tokens, not literals: --surface and --bg both invert under
-   html[data-theme="dark"], so this block themes itself instead of needing a
-   parallel override in toolbar.js. The !important flags that used to pin these
-   to #fff are gone with the inline styles they were fighting. */
-.telemetry-box {
-  background: var(--surface);
-  border-radius: var(--r-lg);
-  /* Definition comes from the border and shadow; the 6px brand bar that used to
-     sit on the left edge read as decoration rather than information. */
-  border: 1px solid rgba(47, 107, 58, 0.22);
-  box-shadow: 0 8px 30px rgba(29, 26, 21, 0.06);
-  padding: 24px;
-  margin-bottom: 30px;
-  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
-}
-
-.telemetry-box__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  color: var(--brand-deep);
-  margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.telemetry-box__title svg {
-  width: 22px;
-  height: 22px;
-  color: var(--brand);
-  flex-shrink: 0;
-}
-
-.telemetry-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-}
-
-/* Recessed against the box above it — the same paper-under-surface step the
-   KPI tiles use, rather than white-on-white. */
-.telemetry-card {
-  background: var(--bg);
-  border-radius: var(--r-md);
-  border: 1px solid rgba(47, 107, 58, 0.1);
-  box-shadow: 0 2px 8px rgba(29, 26, 21, 0.03);
-  padding: 16px;
-  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
-  position: relative;
-  overflow: hidden;
-}
-
-/* The gradient cap that used to run along every card's top edge is gone for the
-   same reason — repeated across a grid it was decoration, not signal. */
-
-.telemetry-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(29, 26, 21, 0.08);
-  border-color: rgba(47, 107, 58, 0.25);
-}
-
-.telemetry-card__title {
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--ink-soft);
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.telemetry-map {
-  height: 180px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--bg-soft);
-  margin-top: 16px;
-  overflow: hidden;
-  z-index: 1;
-}
-
 /* --- Main Tool Panels Revamp --- */
 .tool {
   background: rgba(255, 255, 255, 0.96);
@@ -6963,39 +4257,6 @@ body {
   box-shadow: 0 10px 35px rgba(29, 26, 21, 0.05);
   padding: 36px;
   position: relative;
-}
-
-.tool__head {
-  padding-bottom: 24px;
-  border-bottom: 1.5px dashed rgba(47, 107, 58, 0.15);
-}
-
-.tool__ico {
-  width: 54px;
-  height: 54px;
-  border-radius: var(--r-icon);
-  background: linear-gradient(135deg, var(--brand-soft) 0%, #d2e8d4 100%);
-  box-shadow: inset 0 0 0 1px rgba(47, 107, 58, 0.15), 0 4px 12px rgba(47, 107, 58, 0.1);
-  color: var(--brand-deep);
-}
-
-.tool__ico svg {
-  width: 26px;
-  height: 26px;
-}
-
-.tool__head h2 {
-  font-family: var(--font-display);
-  color: var(--ink);
-  font-size: 1.65rem;
-  letter-spacing: -0.01em;
-}
-
-.tool__head p {
-  color: var(--ink-soft);
-  font-size: var(--fs-xs);
-  margin-top: 4px;
-  line-height: 1.5;
 }
 
 /* --- Form Fields & Inputs Polish --- */
@@ -7478,22 +4739,6 @@ html[data-theme="dark"] .sidebar.is-sheet-open,
 html[data-theme="dark"] .sidebar.is-sheet-open .sidebar__sheethead {
   background: var(--surface, #23201c);
 }
-html[data-theme="dark"] .mm-tabbar__btn.is-current,
-html[data-theme="dark"] .mm-tabbar__btn[aria-expanded="true"] {
-  color: #9ed2a7;
-}
-html[data-theme="dark"] .mm-tabbar__btn.is-current {
-  background: rgba(158, 210, 167, .14);
-}
-html[data-theme="dark"] .mm-tabbar__btn {
-  color: var(--ink-soft, #c9bfb0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sidebar.is-sheet-open {
-    animation: none;
-  }
-}
 
 /* ---- Demo banner (Phase 4.11) ----
    One short note at the top of each demo page (Marketplace, Book a Tractor,
@@ -7530,424 +4775,18 @@ html[data-theme="dark"] .mm-demo-banner {
   color: var(--ink);
 }
 
-/* ---- Compare crops: checkbox chips (replaces <select multiple>) ---- */
-.crop-checks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  max-height: 232px;
-  overflow-y: auto;
-  padding: 2px;
-}
-
-.crop-check {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 6px 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: var(--fs-2xs);
-  cursor: pointer;
-  transition: background .2s var(--ease), border-color .2s var(--ease);
-}
-
-.crop-check input {
-  accent-color: var(--brand);
-  width: 16px;
-  height: 16px;
-  margin: 0;
-}
-
-.crop-check:has(input:checked) {
-  background: var(--brand-soft);
-  border-color: var(--brand);
-  font-weight: 600;
-}
-
-.crop-check:has(input:disabled) {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-.crop-checks__count {
-  font-weight: 500;
-  color: var(--ink-faint);
-  font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 860px) {
-  .crop-check {
-    min-height: 44px;
-  }
-}
-
 /* --- ML status: model table, confusion matrix, per-crop scores ---
    The heatmap is one hue running from the card surface to --ml-heat, so the
    dark theme gets its own lighter end instead of a dark green that would
    vanish into a dark card. */
 :root { --ml-heat: var(--brand-deep); }
 html[data-theme="dark"] { --ml-heat: #7fc68f; }
-
-.ml-dates {
-  margin: 4px 0 16px;
-  font-size: var(--fs-2xs);
-  color: var(--ink-faint);
-}
-
-.ml-note {
-  margin: -4px 0 14px;
-  font-size: var(--fs-2xs);
-  line-height: 1.5;
-  color: var(--ink-soft);
-  max-width: 70ch;
-}
-
-.ml-table-wrap { overflow-x: auto; }
-
-.output .ml-table {
-  /* .ml-table-wrap already scrolls. The generic `.output table
-     { display: block }` rail made the table its own clipped scroller and
-     squeezed the Result column to 83px, which is what made each row ~220px
-     tall. A real table with a floor width scrolls inside the wrap instead. */
-  display: table;
-  width: 100%;
-  min-width: 680px;
-  border-collapse: collapse;
-  font-size: var(--fs-2xs);
-}
-
-.ml-table th,
-.ml-table td {
-  padding: 10px 12px;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid var(--border);
-}
-
-.ml-table thead th {
-  font-size: .72rem;
-  font-weight: 600;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  white-space: nowrap;
-}
-
-.ml-table tbody th { font-weight: 600; color: var(--ink); }
-.ml-table td { color: var(--ink-soft); }
-.ml-table td strong { color: var(--ink); }
-
-.ml-table small {
-  display: block;
-  margin-top: 3px;
-  font-size: .74rem;
-  color: var(--ink-faint);
-}
-
-/* The Result column carries the actual verdict (error %, R²) but was the
-   one left to absorb every other column's width -- 83px, wrapping into a
-   220px-tall row. */
-.output .ml-table:not(.ml-table--num) td:last-child { min-width: 200px; }
-
-/* The per-crop scores table is five short numeric columns: it fits a
-   phone at its natural width and needs no floor. */
-.output .ml-table--num { min-width: 0; }
-
-.ml-table--num td {
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.ml-bar {
-  display: inline-block;
-  width: 56px;
-  height: 6px;
-  margin-right: 8px;
-  vertical-align: middle;
-  background: var(--surface);
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.ml-bar > span {
-  display: block;
-  height: 100%;
-  background: var(--ml-heat);
-  border-radius: 3px;
-}
-
-.ml-tag {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  font-size: .72rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.ml-tag--ok { background: var(--brand-soft); color: var(--brand-deep); }
-.ml-tag--off { background: var(--danger-soft); color: var(--danger); }
-html[data-theme="dark"] .ml-tag--ok { color: #9ed2a7; }
-
-.ml-cm__scroll {
-  position: relative;
-  overflow-x: auto;
-  padding-bottom: 4px;
-}
-
-.ml-cm {
-  border-collapse: separate;
-  border-spacing: 2px;
-  font-size: .72rem;
-}
-
-.ml-cm thead th {
-  height: 96px;
-  vertical-align: bottom;
-  padding: 0;
-  font-weight: 500;
-  color: var(--ink-soft);
-}
-
-.ml-cm thead th span {
-  display: inline-block;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  white-space: nowrap;
-  padding-bottom: 4px;
-}
-
-.ml-cm__corner {
-  text-align: left;
-  font-size: .68rem;
-  color: var(--ink-faint) !important;
-  white-space: nowrap;
-  padding: 0 8px 4px 0 !important;
-}
-
-.ml-cm tbody th {
-  padding-right: 8px;
-  text-align: right;
-  font-weight: 500;
-  color: var(--ink-soft);
-  white-space: nowrap;
-}
-
-.ml-cm td {
-  width: 22px;
-  min-width: 22px;
-  height: 22px;
-  padding: 0;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--ml-heat) var(--p), var(--surface));
-}
-
-.ml-cm td:hover {
-  outline: 2px solid var(--ink);
-  outline-offset: 1px;
-}
-
-.ml-cm td.is-diag { box-shadow: inset 0 0 0 1px var(--border); }
-
-.ml-tip {
-  position: absolute;
-  z-index: 2;
-  transform: translate(-50%, calc(-100% - 8px));
-  max-width: 260px;
-  padding: 6px 10px;
-  border-radius: var(--r-sm);
-  background: var(--ink);
-  color: var(--bg);
-  font-size: .74rem;
-  line-height: 1.35;
-  pointer-events: none;
-  white-space: normal;
-  box-shadow: var(--shadow-sm);
-}
-
-.ml-cm__legend {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  font-size: .72rem;
-  color: var(--ink-faint);
-}
-
-.ml-cm__ramp {
-  width: 120px;
-  height: 8px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, var(--surface), var(--ml-heat));
-  box-shadow: inset 0 0 0 1px var(--border);
-}
-
-.ml-mixups {
-  margin: 0;
-  padding-left: 20px;
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
-}
-
-.ml-mixups li { padding: 6px 0; }
-.ml-mixups li > span { display: block; }
-.ml-mixups li > span + span {
-  font-size: .74rem;
-  color: var(--ink-faint);
-  font-variant-numeric: tabular-nums;
-}
-
-.ml-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.ml-chips span {
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  font-size: .74rem;
-  color: var(--ink-soft);
-}
-
-/* ---- Disease screening history (dashboard) ----
-   The farmer's own record of past screens, under the screening tool. Rows
-   are quiet; only the repeat-finding callout carries colour, because that is
-   the one thing in the list that asks for action. */
-.scan-history {
-  margin-top: 28px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border-strong);
-}
-.scan-history__head {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-}
-.scan-history__head h3 {
-  font-family: var(--font-display);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  margin: 0;
-}
-.scan-history__meta { font-size: var(--fs-2xs); color: var(--ink-soft); }
-.scan-history__clear { margin-left: auto; font-size: var(--fs-2xs); padding: 6px 12px; }
-.scan-history__callout {
-  margin-bottom: 12px;
-  padding: 12px 14px;
-  border-radius: var(--r-sm);
-  background: var(--accent-soft);
-  color: var(--accent-deep);
-  font-size: var(--fs-2xs);
-  line-height: 1.5;
-}
-.scan-history__callout a { color: var(--brand-deep); font-weight: 600; white-space: nowrap; }
-.scan-history__list { list-style: none; margin: 0; padding: 0; }
-.scan-history__row {
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) auto 32px;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-}
-.scan-history__row:last-child { border-bottom: 0; }
-.scan-history__row.is-new { animation: scanRowIn .6s var(--ease) both; }
 @keyframes scanRowIn {
   from { opacity: 0; transform: translateY(-6px); background: var(--brand-soft); }
   to { opacity: 1; transform: none; background: transparent; }
 }
-.scan-history__date {
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
-  font-variant-numeric: tabular-nums;
-}
-.scan-history__what { display: flex; flex-direction: column; min-width: 0; }
-.scan-history__what b { font-size: var(--fs-xs); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.scan-history__what small { font-size: var(--fs-3xs); color: var(--ink-soft); }
-.scan-history__row .chip { text-transform: capitalize; }
-.scan-history__del {
-  width: 32px;
-  height: 32px;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--ink-faint);
-  font-size: 1.2rem;
-  cursor: pointer;
-  transition: background .2s, color .2s;
-}
-.scan-history__del:hover,
-.scan-history__del:focus-visible { background: var(--danger-soft); color: var(--danger); }
-.scan-history__more { margin: 8px 0 0; font-size: var(--fs-2xs); color: var(--ink-soft); }
-@media (max-width: 640px) {
-  .scan-history__row { grid-template-columns: 48px minmax(0, 1fr) 32px; }
-  .scan-history__row .chip { grid-column: 2; justify-self: start; }
-  .scan-history__del { grid-row: 1; grid-column: 3; }
-}
-html[data-theme="dark"] .scan-history__callout { background: rgba(200, 138, 58, .14); color: #e9c48f; }
-
-/* ---- Your data (your-data.html) ----
-   Shares the sign-in page's shell (.login, .login__card). Sections are
-   separated by hairlines rather than boxed, so the page reads as one short
-   list of things you can do, top to bottom. */
-.data-card { max-width: 560px; }
 .data-section { padding: 20px 0; border-top: 1px solid var(--border-strong); }
 .data-section:last-child { padding-bottom: 0; }
-.data-section__title {
-  font-family: var(--font-body);
-  font-size: var(--fs-2xs);
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  margin: 0 0 10px;
-}
-.data-section__meta { font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink-faint); }
-.data-section__note { font-size: var(--fs-xs); color: var(--ink-soft); line-height: 1.5; margin: 0 0 14px; }
-.data-summary { list-style: none; margin: 0; padding: 0; }
-.data-summary__row {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 9px 0;
-  font-size: var(--fs-xs);
-  border-bottom: 1px solid var(--border);
-}
-.data-summary__row:last-child { border-bottom: 0; }
-.data-summary__row b { font-variant-numeric: tabular-nums; font-weight: 600; }
-.data-empty { font-size: var(--fs-xs); color: var(--ink-soft); margin: 0; }
-.data-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-/* Long labels (Tamil "choose backup file" is ~360px) wrap instead of
-   widening the page past a 375px screen. */
-.data-file { position: relative; overflow: hidden; cursor: pointer; max-width: 100%; white-space: normal; text-align: center; line-height: 1.25; }
-.data-file > span { white-space: normal; }
-.data-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.data-file:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
-.data-preview {
-  margin-top: 16px;
-  padding: 16px;
-  border-radius: var(--r-md);
-  background: var(--bg-soft);
-}
-.data-preview__head { font-weight: 600; font-size: var(--fs-xs); margin: 0 0 6px; }
-.data-preview__head span { font-weight: 500; color: var(--ink-soft); }
-.data-preview__warn { font-size: var(--fs-2xs); color: var(--accent-deep); margin: 10px 0 12px; }
-.data-section--danger .data-section__title { color: var(--danger); }
-.data-delete { color: var(--danger); border-color: rgba(139, 47, 47, .3); }
-.data-delete:hover { background: var(--danger-soft); }
-@media (max-width: 640px) {
-  .data-card { padding: 28px 20px 24px; }
-  .data-actions .btn { flex: 1 1 auto; justify-content: center; }
-}
 
 /* ---- Quick jump (mm-palette.js) ----
    An overlay, so it takes the Lifted shadow tier. It enters with
@@ -8073,10 +4912,16 @@ html[data-theme="dark"] .scan-history__callout { background: rgba(200, 138, 58, 
 .mm-palette-trigger:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 @media (hover: none), (max-width: 640px) {
   .mm-palette-trigger { width: 40px; padding: 0; justify-content: center; }
+}
+
+@media (hover: none), (max-width: 640px) {
   .mm-palette-trigger kbd { display: none; }
 }
 @media (max-width: 640px) {
   .mm-palette { padding-top: 10px; }
+}
+
+@media (max-width: 640px) {
   .mm-palette__panel { max-height: calc(100vh - 20px); }
 }
 html.mm-palette-open { overflow: hidden; }
@@ -8102,69 +4947,11 @@ html[data-theme="dark"] .mm-palette__backdrop { background: rgba(0, 0, 0, .5); }
 }
 .ask__alt a:hover,
 .sidebar__guide:hover { text-decoration-color: currentColor; }
-.sidebar__guide {
-  display: block;
-  margin: 0 4px 14px;
-  font-size: var(--fs-2xs);
-}
 
 /* Phase 4.1: season sections. Each label carries the question it answers on
    a second line, in sentence case, so the regrouping explains itself. */
 .sidebar__label {
   flex-wrap: wrap;
-}
-.sidebar__q {
-  order: 3;
-  flex-basis: 100%;
-  margin-top: 2px;
-  font-size: var(--fs-3xs, .68rem);
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
-  /* --ink-soft, not --ink-faint: faint is 3.9:1 on the rail, under AA. */
-  color: var(--ink-soft);
-}
-.sidebar__group--home {
-  margin-bottom: 14px;
-}
-.sidebar__moved {
-  margin: 0 4px 14px;
-  padding: 10px 12px;
-  border-radius: var(--r-md, 14px);
-  background: var(--accent-soft, #f7ecd7);
-  color: var(--ink);
-  font-size: var(--fs-2xs, .82rem);
-  line-height: 1.45;
-}
-.sidebar__moved p {
-  margin: 0 0 8px;
-}
-.sidebar__moved-ok {
-  min-height: 36px;
-  padding: 6px 14px;
-  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
-  border-radius: 999px;
-  background: var(--surface, #fff);
-  color: var(--ink);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-.sidebar__moved-ok:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
-}
-html[data-theme="dark"] .sidebar__moved {
-  background: rgba(200, 138, 58, .16);
-}
-@media (max-width: 860px) {
-  .sidebar__q {
-    order: 0;
-    flex-basis: auto;
-    flex: 1;
-    margin: 0 0 0 4px;
-    text-align: left;
-  }
 }
 
 /* The farm-pickup banner sits outside .dashx__wrap, which is what gives the
@@ -8185,56 +4972,6 @@ html[data-theme="dark"] .mm-palette__item.is-active {
 }
 html[data-theme="dark"] .mm-palette__item.is-active .mm-palette__ico { color: #9fd0ae; }
 
-/* A ranked crop with no harvest record in the district (demo-recommender.js). */
-.answer__new { color: var(--accent-deep); font-weight: 600; }
-
-/* ---------- Phase 2 price and recommendation evidence ---------- */
-.mm-subhead {
-  font-size: .85rem;
-  font-weight: 600;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  margin: 16px 0 12px;
-}
-
-.mm-chart-note,
-.mm-basis {
-  font-size: var(--fs-2xs);
-  color: var(--ink-faint);
-  line-height: 1.5;
-  margin: 10px 0 0;
-}
-
-.mm-basis {
-  margin-top: 14px;
-}
-
-.list-row--pick {
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--brand) 55%, transparent);
-  background: var(--brand-soft);
-}
-
-.mm-rec-basis {
-  font-size: .76rem;
-  color: var(--ink-soft);
-  margin-top: 3px;
-  overflow-wrap: anywhere;
-}
-
-.mm-rec-basis--wide {
-  margin: 4px 0 12px;
-  font-size: var(--fs-2xs);
-}
-
-.mm-rec-basis--warn {
-  color: var(--accent-deep);
-}
-
-.mm-stale {
-  margin-bottom: 14px;
-}
-
 /* A range ("578–1,264 kg/ac") reads as one value; don't break it at the dash. */
 .kpi__sub [data-no-translate],
 .list-row__val [data-no-translate] {
@@ -8247,119 +4984,6 @@ html[data-theme="dark"] .mm-palette__item.is-active .mm-palette__ico { color: #9
    Over Palette). One accent per estimate, by its word. */
 mm-estimate {
   display: block;
-}
-
-.mm-est {
-  --f-accent: var(--brand);
-  margin: 16px 0 4px;
-  padding: 18px 20px;
-  border-radius: var(--r-md);
-  background: var(--bg-soft);
-  border-left: 3px solid var(--f-accent);
-}
-
-.mm-est--fair {
-  --f-accent: var(--accent);
-}
-
-.mm-est--weak {
-  --f-accent: var(--clay);
-}
-
-.mm-est__top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 6px 14px;
-}
-
-.mm-est__label {
-  font-size: var(--fs-3xs);
-  font-weight: 600;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-
-.mm-est__word {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--fs-2xs);
-  color: var(--ink);
-}
-
-.mm-est__dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--f-accent);
-}
-
-.mm-est__range {
-  margin: 6px 0 0;
-  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.mm-est__mid {
-  margin: 2px 0 0;
-  font-size: var(--fs-xs);
-  color: var(--ink-soft);
-  font-variant-numeric: tabular-nums;
-}
-
-.mm-est__note,
-.mm-est__stale,
-.mm-est__src {
-  margin: 8px 0 0;
-  font-size: var(--fs-2xs);
-  line-height: 1.5;
-  color: var(--ink-soft);
-}
-
-.mm-est__stale {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.mm-est__why {
-  margin-top: 10px;
-}
-
-.mm-est__why summary {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  font-weight: 600;
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.mm-est__why ul {
-  margin: 4px 0 0;
-  padding-left: 18px;
-  font-size: var(--fs-2xs);
-  line-height: 1.55;
-  color: var(--ink-soft);
-}
-
-.mm-est__src a {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--brand);
-  text-underline-offset: 3px;
-}
-
-.mm-crop-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
 }
 
 .chip--btn {
@@ -8377,58 +5001,3 @@ mm-estimate {
   color: var(--brand-deep);
 }
 
-/* Phase 4.7: a tool's last result, kept on the phone and shown offline. The
-   copy sits in a recessed panel under a dated line, so it never passes for
-   a fresh answer. */
-.mm-saved {
-  margin-top: 14px;
-  padding: 14px 16px 4px;
-  border-radius: var(--r-md);
-  background: var(--bg-soft);
-  border: 1px dashed color-mix(in srgb, var(--ink) 18%, transparent);
-}
-
-.mm-saved__head {
-  margin: 0 0 10px;
-  font-size: var(--fs-2xs);
-  font-weight: 600;
-  color: var(--ink-soft);
-}
-
-.mm-saved__chart,
-.mm-saved__none {
-  margin: 8px 0;
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
-}
-
-.mm-saved__copy button[disabled] {
-  opacity: .55;
-  cursor: default;
-}
-
-/* Nearest covered district, offered under "no prices here". */
-.mm-ref {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-}
-
-.mm-ref p {
-  margin: 0 0 8px;
-}
-
-/* Method labels ("Typical for this time of year ...") are sentences; wrap them
-   inside a row instead of running past its edge on a phone. */
-.list-row__name .chip {
-  white-space: normal;
-  max-width: 100%;
-  line-height: 1.35;
-}
-
-/* "Data as of" line under a tool result (schemes). */
-.mm-asof {
-  font-size: var(--fs-2xs);
-  color: var(--ink-soft);
-  margin: -8px 0 14px;
-}
