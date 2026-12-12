@@ -248,10 +248,10 @@ FAQ accordion.
 
 Beyond the directory it also carries:
 
-- **Verified outcomes** — bookings logged on this device are followed up and
-  turned into outcome stats and testimonials per consultant
-  (`computeOutcomeStats`, `renderVerifiedTestimonials`), rather than
-  presenting unbacked ratings.
+- **Self-reported outcomes** — consultations logged on this device can be
+  followed up and turned into outcome stats per consultant
+  (`computeOutcomeStats`, `renderReportedOutcomes`). There are no seeded
+  examples: an invented testimonial reads as a real one.
 - **AI pre-screening** — the scan card posts a leaf photo to the real
   `POST /api/disease/predict` so the farmer arrives at the consultation with
   a first-pass reading and a generated prep sheet.

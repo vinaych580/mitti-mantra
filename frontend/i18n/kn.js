@@ -983,3 +983,14 @@ Object.assign(window.MM_I18N_CATALOG.kn, {
   "The models have not been tested on real fields yet. Use them to compare options, not to replace your own judgement.": "ಈ ಮಾದರಿಗಳನ್ನು ಇನ್ನೂ ನಿಜವಾದ ಹೊಲಗಳಲ್ಲಿ ಪರೀಕ್ಷಿಸಿಲ್ಲ. ಆಯ್ಕೆಗಳನ್ನು ಹೋಲಿಸಲು ಇವನ್ನು ಬಳಸಿ, ಆದರೆ ನಿರ್ಧಾರವನ್ನು ನಿಮ್ಮ ಅನುಭವದಿಂದ ತೆಗೆದುಕೊಳ್ಳಿ.",
   "See how each model was tested.": "ಪ್ರತಿ ಮಾದರಿಯನ್ನು ಹೇಗೆ ಪರೀಕ್ಷಿಸಲಾಯಿತು ಎಂದು ನೋಡಿ.",
 });
+// Self-reported outcomes; no invented testimonials (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.kn, {
+  "Self-reported outcomes": "ಸ್ವತಃ ತಿಳಿಸಿದ ಫಲಿತಾಂಶಗಳು",
+  "🔁 Self-reported outcomes": "🔁 ಸ್ವತಃ ತಿಳಿಸಿದ ಫಲಿತಾಂಶಗಳು",
+  "Self-reported": "ಸ್ವತಃ ತಿಳಿಸಿದ್ದು",
+  "What you logged": "ನೀವು ದಾಖಲಿಸಿದ್ದು",
+  "You wrote these after your own consultations. They stay on this phone and nobody has checked them.": "ಇವನ್ನು ನಿಮ್ಮ ಸಲಹೆಯ ನಂತರ ನೀವೇ ಬರೆದಿದ್ದೀರಿ. ಇವು ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ, ಯಾರೂ ಇವನ್ನು ಪರಿಶೀಲಿಸಿಲ್ಲ.",
+  "Browse sample agricultural specialists by location and problem, and see how booking a consultation would work.": "ಸ್ಥಳ ಮತ್ತು ಸಮಸ್ಯೆಯ ಪ್ರಕಾರ ಮಾದರಿ ಕೃಷಿ ತಜ್ಞರನ್ನು ನೋಡಿ, ಸಲಹೆ ಬುಕಿಂಗ್ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಎಂದು ತಿಳಿಯಿರಿ.",
+  "How this demo works.": "ಈ ಡೆಮೊ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ.",
+  "No. The experts on this page are samples, not real people, and nobody has checked their qualifications.": "ಇಲ್ಲ. ಈ ಪುಟದ ತಜ್ಞರು ಮಾದರಿಗಳು, ನಿಜವಾದ ವ್ಯಕ್ತಿಗಳಲ್ಲ, ಮತ್ತು ಅವರ ಅರ್ಹತೆಗಳನ್ನು ಯಾರೂ ಪರಿಶೀಲಿಸಿಲ್ಲ.",
+});

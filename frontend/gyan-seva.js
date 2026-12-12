@@ -222,11 +222,9 @@
      There is no real backend for bookings/outcomes here (same architecture
      as the rest of MittiMantra — see Marketplace's self-reported sales):
      everything a farmer books or logs is scoped to this browser via a
-     per-device id and stored in localStorage. A small set of DEMO_* records
-     ships as seed data (clearly labeled "Demo" wherever shown) so the
-     Verified Outcomes / testimonials features aren't empty on first visit —
-     mirroring the DEMO_LISTINGS / DEMO_POOLS pattern already used in the
-     Marketplace feature.
+     per-device id and stored in localStorage. Outcomes and quotes come
+     only from what the farmer logs: no seed examples, because an invented
+     testimonial reads as a real one.
      ========================================================================= */
   const LS = {
     bookings: 'mittimantra_gyanseva_bookings',
@@ -266,60 +264,8 @@
     'Irrigation planning', 'Soil does not retain water',
   ]);
 
-  // ---- Demo seed data for Verified Outcomes / Farmer-Voice Proof --------
-  // Picked from the real (synthetic) CONSULTANTS_DATA pool by specialization
-  // so the seed testimonials reference an expert that actually exists in
-  // the directory, rather than an invented name.
-  let DEMO_OUTCOMES = [];
-  let DEMO_TESTIMONIALS = [];
-
-  function buildDemoSeed() {
-    const wanted = [
-      { spec: 'Pest attack', crop: 'Cotton', problem: 'Whitefly infestation', worked: 'yes',
-        quote: 'Followed the neem-oil spray schedule exactly as advised. The whitefly count dropped within a week and the crop recovered.' },
-      { spec: 'Leaf diseases', crop: 'Tomato', problem: 'Leaf curl', worked: 'yes',
-        quote: 'The advice matched what I was seeing. Two rounds of treatment and the new leaves came back healthy.' },
-      { spec: 'Soil testing', crop: 'Soybean', problem: 'Low yield, suspected nutrient gap', worked: 'partial',
-        quote: 'Soil test recommendations helped, yield improved some — but not as much as I hoped this season.' },
-      { spec: 'Water & Irrigation', crop: 'Sugarcane', problem: 'High water usage', worked: 'yes',
-        quote: 'Switched to the drip schedule that was suggested. Water bill and usage both went down noticeably.' },
-      { spec: 'Fertilizer recommendation', crop: 'Wheat', problem: 'Fertilizer timing', worked: 'yes',
-        quote: 'Split-dose timing advice was easy to follow and the crop looked visibly greener within 2 weeks.' },
-      { spec: 'Organic farming', crop: 'Pulses', problem: 'Transition to organic', worked: 'partial',
-        quote: 'Still learning the organic routine. It is working, just slower than the expert first estimated.' },
-      { spec: 'Machinery guidance', crop: 'Rice', problem: 'Choosing a transplanter', worked: 'yes',
-        quote: 'Helped me pick the right machine size for my plot instead of overspending on a bigger one.' },
-      { spec: 'Government schemes', crop: 'Maize', problem: 'Subsidy eligibility', worked: 'yes',
-        quote: 'Pointed me to a scheme I did not know I qualified for. Application went through.' },
-    ];
-
-    const outcomes = [];
-    const testimonials = [];
-    wanted.forEach((w, i) => {
-      const expert = CONSULTANTS.find((c) => c.specialization === w.spec);
-      if (!expert) return;
-      const loggedAt = new Date(Date.now() - (i + 3) * 86400000).toISOString();
-      const outcomeId = 'demo_out_' + expert.id + '_' + i;
-      outcomes.push({
-        id: outcomeId, bookingId: null, expertId: expert.id,
-        worked: w.worked, note: '', cropName: w.crop, loggedAt, source: 'demo',
-      });
-      testimonials.push({
-        id: 'demo_test_' + expert.id + '_' + i, outcomeId, expertId: expert.id,
-        farmerLabel: `A farmer in ${expert.district}, ${expert.state}`,
-        quote: w.quote, crop: w.crop, problem: w.problem,
-        outcome: w.worked === 'yes' ? 'Advice worked' : w.worked === 'partial' ? 'Partially helped' : "Didn't help",
-        loggedAt, source: 'demo',
-      });
-    });
-    DEMO_OUTCOMES = outcomes;
-    DEMO_TESTIMONIALS = testimonials;
-  }
-  buildDemoSeed();
-
   function getOutcomesFor(expertId) {
-    return DEMO_OUTCOMES.filter((o) => o.expertId == expertId)
-      .concat(getMyOutcomes().filter((o) => o.expertId == expertId));
+    return getMyOutcomes().filter((o) => o.expertId == expertId);
   }
 
   function computeOutcomeStats(expertId) {
@@ -332,8 +278,7 @@
   }
 
   function getTestimonialsFor(expertId) {
-    return DEMO_TESTIMONIALS.filter((t) => t.expertId == expertId)
-      .concat(getMyTestimonials().filter((t) => t.expertId == expertId))
+    return getMyTestimonials().filter((t) => t.expertId == expertId)
       .sort((a, b) => new Date(b.loggedAt) - new Date(a.loggedAt));
   }
 
@@ -397,8 +342,8 @@
   // Wow-factor feature DOM elements
   const gsMyBookingsPanel = document.getElementById("gsMyBookingsPanel");
   const gsHighStakesBanner = document.getElementById("gsHighStakesBanner");
-  const gsVerifiedSection = document.getElementById("gsVerifiedSection");
-  const gsVerifiedTestimonials = document.getElementById("gsVerifiedTestimonials");
+  const gsReportedSection = document.getElementById("gsReportedSection");
+  const gsReportedOutcomes = document.getElementById("gsReportedOutcomes");
   const gsCompareBar = document.getElementById("gsCompareBar");
   const compareModal = document.getElementById("compareModal");
   const compareModalBody = document.getElementById("compareModalBody");
@@ -797,7 +742,7 @@
 
       const oStats = computeOutcomeStats(expert.id);
       const outcomeChip = oStats
-        ? `<span class="gs-outcome-chip ${oStats.pct < 60 ? 'gs-outcome-chip--low' : ''}">🔁 ${oStats.pct}% of ${oStats.total} verified outcome${oStats.total === 1 ? '' : 's'} said it worked</span>`
+        ? `<span class="gs-outcome-chip ${oStats.pct < 60 ? 'gs-outcome-chip--low' : ''}">🔁 ${oStats.pct}% of ${oStats.total} self-reported outcome${oStats.total === 1 ? '' : 's'} said it worked</span>`
         : '';
       const isComparing = state.compareIds.includes(String(expert.id));
 
@@ -950,7 +895,7 @@
       ['Specialization', (e) => esc(e.specialization)],
       ['Experience', (e) => `${e.experience} years`],
       ['Rating', (e) => `${e.rating.toFixed(1)} ★ (${e.reviews} reviews)`],
-      ['Verified outcomes', (e) => { const s = computeOutcomeStats(e.id); return s ? `${s.pct}% of ${s.total} said it worked` : 'No outcomes logged yet'; }],
+      ['Self-reported outcomes', (e) => { const s = computeOutcomeStats(e.id); return s ? `${s.pct}% of ${s.total} said it worked` : 'No outcomes logged yet'; }],
       ['Consultation fee', (e) => `₹${e.consultationFee}`],
       ['Availability', (e) => esc(e.availability)],
       ['Response time', (e) => esc(e.responseTime)],
@@ -1024,7 +969,7 @@
       ? testimonials.map((t) => `
         <div style="background: ${toneFor(t.outcome).bg}; border: 1px solid ${toneFor(t.outcome).line}; border-color: color-mix(in srgb, ${toneFor(t.outcome).line} 35%, transparent); padding: 12px 16px; border-radius: var(--r-sm); margin-bottom:10px;">
           <div style="display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--ink-soft);margin-bottom:4px;">
-            <span>${esc(t.farmerLabel)}${t.source === 'demo' ? ' · <em>demo example</em>' : ' · self-reported on this device'}</span>
+            <span>${esc(t.farmerLabel)} · self-reported on this device</span>
             <strong style="color:var(--brand-deep);">${esc(t.outcome)}</strong>
           </div>
           <p style="font-size:0.9rem;color:var(--ink-soft);font-style:italic;">"${esc(t.quote)}"</p>
@@ -1066,8 +1011,8 @@
         ${expert.languages.map(l => `<span class="gs-tag" style="background:var(--accent-soft); color:var(--accent);">${esc(l)}</span>`).join("")}
       </div>
 
-      <div class="gs-modal-section-title">🔁 Verified Outcomes</div>
-      ${oStats ? `<p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:10px;"><strong style="color:var(--brand-deep);">${oStats.pct}%</strong> of ${oStats.total} logged outcome${oStats.total === 1 ? '' : 's'} said this expert's advice worked. These are self-reported by farmers after their consultation — not a rating given at booking time.</p>` : ''}
+      <div class="gs-modal-section-title">🔁 Self-reported outcomes</div>
+      ${oStats ? `<p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:10px;"><strong style="color:var(--brand-deep);">${oStats.pct}%</strong> of ${oStats.total} logged outcome${oStats.total === 1 ? '' : 's'} said this expert's advice worked. You logged these on this phone; nobody has checked them.</p>` : ''}
       ${outcomesHtml}
 
       <div class="gs-modal-section-title">Rating Distribution</div>
@@ -1326,7 +1271,7 @@
   }
 
   /* =========================================================================
-     FEATURE 1 — Verified Outcomes ("My Consultations" panel)
+     FEATURE 1 — Self-reported outcomes ("My Consultations" panel)
      -------------------------------------------------------------------------
      Every booking made on this device is listed here with a self-report
      "how did it go?" action. There is no real backend to notify a farmer
@@ -1571,7 +1516,7 @@
           saveMyBookings(bookings);
 
           renderMyBookingsPanel();
-          renderVerifiedTestimonials();
+          renderReportedOutcomes();
           updateResults();
         });
       }
@@ -1580,18 +1525,18 @@
     retranslate();
   }
 
-  function renderVerifiedTestimonials() {
-    if (!gsVerifiedTestimonials || !gsVerifiedSection) return;
-    const all = DEMO_TESTIMONIALS.concat(getMyTestimonials())
+  function renderReportedOutcomes() {
+    if (!gsReportedOutcomes || !gsReportedSection) return;
+    const all = getMyTestimonials()
       .sort((a, b) => new Date(b.loggedAt) - new Date(a.loggedAt))
       .slice(0, 6);
-    if (!all.length) { gsVerifiedSection.style.display = 'none'; return; }
-    gsVerifiedSection.style.display = '';
-    gsVerifiedTestimonials.innerHTML = all.map((t) => {
+    if (!all.length) { gsReportedSection.style.display = 'none'; return; }
+    gsReportedSection.style.display = '';
+    gsReportedOutcomes.innerHTML = all.map((t) => {
       const expert = CONSULTANTS.find((c) => c.id == t.expertId);
       return `
-      <article class="gs-testimonial-card gs-testimonial-card--verified">
-        <span class="gs-testimonial-ribbon ${t.source === 'demo' ? 'gs-testimonial-ribbon--demo' : ''}">${t.source === 'demo' ? 'Demo example' : 'Verified · self-reported'}</span>
+      <article class="gs-testimonial-card gs-testimonial-card--reported">
+        <span class="gs-testimonial-ribbon">Self-reported</span>
         <div class="gs-testimonial-card__header">
           <img src="${avatarFor(expert ? expert.name : '')}" alt="" class="gs-testimonial-card__img">
           <div class="gs-testimonial-card__meta">
@@ -1768,7 +1713,7 @@
 
     // Wow-factor features
     renderMyBookingsPanel();
-    renderVerifiedTestimonials();
+    renderReportedOutcomes();
     renderCompareBar();
     initScanCard();
   }

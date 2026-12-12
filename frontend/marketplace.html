@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Mitti Mantra Marketplace — buy agricultural produce directly from verified farmers, or sell your harvest to retailers, restaurants, wholesalers and traders.">
+  <meta name="description" content="Mitti Mantra Marketplace — a demo marketplace for buying produce directly from farmers, or selling your harvest to retailers, restaurants, wholesalers and traders.">
   <title>Marketplace — Mitti Mantra</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -262,7 +262,6 @@
     .mkt-card__meta { display: flex; justify-content: space-between; font-size: .74rem; color: var(--ink-soft); gap: 8px; flex-wrap: wrap; }
     .mkt-card__seller { display: flex; flex-direction: column; gap: 2px; padding-top: 8px; border-top: 1px dashed rgba(29,26,21,.1); font-size: .78rem; }
     .mkt-card__seller-name { font-weight: 700; color: var(--ink); }
-    .mkt-verified { color: var(--brand); }
     .mkt-card__loc { color: var(--ink-soft); }
     .mkt-card__actions { display: flex; gap: 8px; margin-top: 4px; }
     .mkt-btn-sm { padding: 9px 12px !important; font-size: .8rem !important; flex: 1; justify-content: center; }
@@ -352,8 +351,6 @@
     .mkt-detail__meta { display: flex; flex-direction: column; gap: 4px; font-size: .84rem; color: var(--ink-soft); background: var(--bg-soft); border-radius: var(--r-md); padding: 12px 14px; }
     .mkt-detail__seller { background: var(--bg-soft); border-radius: var(--r-md); padding: 14px; }
     .mkt-detail__seller-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-    .mkt-verified-badge { background: var(--brand-soft); color: var(--brand-deep); font-size: .68rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
-    .mkt-pending-badge { background: var(--accent-soft); color: var(--accent); font-size: .68rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
     .mkt-detail__seller-stats { display: flex; gap: 14px; flex-wrap: wrap; font-size: .78rem; color: var(--ink-soft); }
     .mkt-reviews { display: flex; flex-direction: column; gap: 8px; }
     .mkt-review { background: var(--bg-soft); border-radius: var(--r-md); padding: 10px 14px; font-size: .82rem; }
@@ -796,8 +793,6 @@
               <option value="limited">Limited stock</option>
             </select>
           </label>
-
-          <label class="mkt-check"><input type="checkbox" id="fVerified"> Verified sellers only</label>
 
           <h2>Sort by</h2>
           <select id="fSort" aria-label="Sort listings">

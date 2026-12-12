@@ -263,7 +263,7 @@
       <p class="mkt-note">These farmers ${isDemo ? '(illustrative demo sellers) ' : ''}combined their ${esc(listing.name)} into one pooled offer — ${combined.toLocaleString('en-IN')} quintal combined — so a buyer can meet a bulk minimum order in one go.</p>
       <div class="mkt-pool-members">${members.map((m) => `
         <div class="mkt-pool-member ${m.id === listing.id ? 'mkt-pool-member--this' : ''}">
-          <span>${esc(m.sellerName)}${m.verified ? ' ✓' : ''}</span>
+          <span>${esc(m.sellerName)}</span>
           <span>${Number(m.quantityAvailable).toLocaleString('en-IN')} ${esc(m.unit)}</span>
           <span>${inr(m.pricePerUnit)}/${esc(m.unit)}</span>
         </div>`).join('')}</div>
@@ -452,7 +452,7 @@
     pageSize: 9,
     filters: {
       q: '', category: '', priceMin: '', priceMax: '', qtyMin: '',
-      state: '', grade: '', verifiedOnly: false, availability: '',
+      state: '', grade: '', availability: '',
       sort: 'recent',
     },
   };
@@ -470,7 +470,6 @@
       if (f.qtyMin && quintalEquivalentQty(l) < Number(f.qtyMin)) return false;
       if (f.state && l.state !== f.state) return false;
       if (f.grade && l.grade !== f.grade) return false;
-      if (f.verifiedOnly && !l.verified) return false;
       if (f.availability === 'available' && availabilityLabel(l).cls !== 'avail') return false;
       if (f.availability === 'limited' && availabilityLabel(l).cls !== 'limited') return false;
       return true;
@@ -559,8 +558,6 @@
       if (!el) return;
       el.addEventListener('change', () => { state.filters[key] = el.value; state.page = 1; renderGrid(); });
     });
-    const verified = document.getElementById('fVerified');
-    if (verified) verified.addEventListener('change', () => { state.filters.verifiedOnly = verified.checked; state.page = 1; renderGrid(); });
 
     const search = document.getElementById('mktSearch');
     if (search) {
@@ -577,9 +574,8 @@
 
     const clearBtn = document.getElementById('fClear');
     if (clearBtn) clearBtn.addEventListener('click', () => {
-      state.filters = { q: search ? search.value : '', category: state.filters.category, priceMin: '', priceMax: '', qtyMin: '', state: '', grade: '', verifiedOnly: false, availability: '', sort: 'recent' };
+      state.filters = { q: search ? search.value : '', category: state.filters.category, priceMin: '', priceMax: '', qtyMin: '', state: '', grade: '', availability: '', sort: 'recent' };
       $$('#mktFilters select').forEach((s) => { if (s.id !== 'fSort') s.value = ''; });
-      const v = document.getElementById('fVerified'); if (v) v.checked = false;
       state.page = 1;
       renderGrid();
     });
@@ -626,7 +622,7 @@
           <span>${isForwardListing(l) ? `🌱 Expected harvest ${esc(l.harvestDate)}` : `📅 Harvested ${esc(l.harvestDate)}`}</span>
         </div>
         <div class="mkt-card__seller">
-          <span class="mkt-card__seller-name">${esc(l.sellerName)}${l.verified ? ' <b class="mkt-verified" title="Verified seller">✓</b>' : ''}</span>
+          <span class="mkt-card__seller-name">${esc(l.sellerName)}</span>
           <span class="mkt-card__loc">📍 ${esc(l.district)}, ${esc(l.state)}${dist != null ? ` · ${dist} km away` : ''}</span>
         </div>
         ${pool ? `<div class="mkt-card__pool-tag">🧺 Pooled — ${poolMembers(pool).length} farmers, ${Math.round(poolCombinedQty(pool)).toLocaleString('en-IN')} quintal combined</div>` : ''}
@@ -960,7 +956,6 @@
       <div class="mkt-seller-profile">
         <h2>${esc(sellerName)}</h2>
         <div class="mkt-detail__chips">
-          ${sample?.verified ? '<span class="mkt-verified-badge">✓ Verified Farmer</span>' : '<span class="mkt-pending-badge">Verification pending</span>'}
           ${sample && isDemoListing(sample) ? '<span class="chip">Demo seller</span>' : ''}
         </div>
         <div class="mkt-detail__seller-stats" style="margin:10px 0 6px;">
@@ -1206,7 +1201,6 @@
           <div class="mkt-detail__seller">
             <div class="mkt-detail__seller-head">
               <strong>${esc(l.sellerName)}</strong>
-              ${l.verified ? '<span class="mkt-verified-badge">✓ Verified Farmer</span>' : '<span class="mkt-pending-badge">Verification pending</span>'}
             </div>
             <div class="mkt-detail__seller-stats">
               <span>⭐ ${rating || l.sellerRating || '—'} (${rs.length} demo review${rs.length === 1 ? '' : 's'})</span>
@@ -1299,7 +1293,7 @@
       stripHost.innerHTML = `<h4>Other ${esc(l.name)} listings</h4><div class="mkt-similar__row">${alternates.map((o) => `
         <button type="button" class="mkt-similar__card" data-similar="${esc(o.id)}">
           <strong>${inr(o.pricePerUnit)}/${esc(o.unit)}</strong>
-          <span>${esc(o.sellerName)}${o.verified ? ' ✓' : ''}</span>
+          <span>${esc(o.sellerName)}</span>
           <span>${esc(o.district)}, ${esc(o.state)}</span>
         </button>`).join('')}</div>`;
       card().querySelector('.mkt-detail__body')?.appendChild(stripHost);
@@ -1630,7 +1624,7 @@
       const payload = {
         id: editing ? editing.id : 'my_' + Date.now().toString(36),
         sellerId: deviceId(), sellerName, sellerPhone, sellerType: 'farmer',
-        verified: false, sellerRating: null, sellerOrders: editing?.sellerOrders || 0,
+        sellerRating: null, sellerOrders: editing?.sellerOrders || 0,
         sellerSince: editing?.sellerSince || String(new Date().getFullYear()), sellerResponseRate: null,
         category: document.getElementById('selCategory').value,
         cropId: guessCropId, name, variety: document.getElementById('selVariety').value.trim(),
@@ -2293,7 +2287,7 @@
             <div><b>${combined.toLocaleString('en-IN')}</b><span>quintal combined</span></div>
             <div><b>${inr(lo)}–${inr(hi)}</b><span>per quintal</span></div>
           </div>
-          <div class="mkt-pool-card__members">${members.map((m) => `<span>${esc(m.sellerName)}${m.verified ? ' ✓' : ''}</span>`).join('')}</div>
+          <div class="mkt-pool-card__members">${members.map((m) => `<span>${esc(m.sellerName)}</span>`).join('')}</div>
           <button type="button" class="btn btn-primary mkt-btn-sm" data-view-pool="${esc(sample.id)}">View Pool</button>
         </div>`;
       }).join('') + `</div>`;
@@ -2339,7 +2333,6 @@
     const myReviews = getReviews().filter((r) => r.sellerId === deviceId());
     const avgRating = myReviews.length ? (myReviews.reduce((a, b) => a + b.rating, 0) / myReviews.length).toFixed(1) : null;
     const memberSince = mine.reduce((min, l) => (l.createdAt < min ? l.createdAt : min), mine[0].createdAt).slice(0, 4);
-    const sample = activeListings[0] || mine[0];
 
     host.innerHTML = `
       <div class="mkt-credit-profile" id="mktCreditProfileCard">
@@ -2347,7 +2340,7 @@
           <div class="mkt-credit-profile__avatar">👨‍🌾</div>
           <div>
             <strong>${esc(seller.name || 'Farmer')}</strong>
-            <span>${sample?.verified ? '✓ Verified Farmer' : 'Verification pending'} · Member since ${esc(memberSince)}</span>
+            <span>Member since ${esc(memberSince)}</span>
           </div>
         </div>
         <div class="mkt-credit-profile__stats">

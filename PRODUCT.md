@@ -42,14 +42,14 @@ Three things a neighboring product could not truthfully copy:
 
 ## Capabilities and Constraints
 
-**Confirmed capabilities.** 35+ API endpoints across core data, simulation, market intelligence, farm advisory, and ML management. Three trained scikit-learn models (yield RandomForest, price GradientBoosting, recommendation RandomForestClassifier) plus a trained disease classifier and NDVI field-health endpoint. Site-aware chatbot with slash commands, voice input, session memory, and deep-link actions back into the dashboard. Three.js India globe with suitability overlays. Leaflet polygon draw with SoilGrids centroid fetch. Marketplace with buy/sell flows, cart, pooled collective selling, and a simulated order lifecycle.
+**Confirmed capabilities.** 35+ API endpoints across core data, simulation, market intelligence, farm advisory, and ML management. Three trained scikit-learn models (yield RandomForest, price GradientBoosting, recommendation RandomForestClassifier) plus a trained disease classifier. The field-health tool is a labelled demo: its numbers come from coordinates, not satellite images. Site-aware chatbot with slash commands, voice input, session memory, and deep-link actions back into the dashboard. Three.js India globe with suitability overlays. Leaflet polygon draw with SoilGrids centroid fetch. Marketplace with buy/sell flows, cart, pooled collective selling, and a simulated order lifecycle.
 
 **Data scale.** 765 districts in the serving store (DES yields, NASA POWER weather, Agmarknet prices); 35 crops; the planner CSVs cover 30 pilot districts. `docs/history/PROJECT_OVERVIEW.txt` is the original brief (8 crops, 3 regions) and is kept for history only.
 
 **Binding constraints — future work must not break these:**
 
 1. **Zero-build vanilla JS frontend.** No bundler, no TypeScript, no framework. Every script is a plain `<script defer>`. This is stated in the README contributing rules and is the hardest of the four.
-2. **Every computed figure traces to a real dataset, a real endpoint, or a named institution.** Agronomic, market, risk, and finance numbers are never invented. Simulated actions are labelled as simulated (the marketplace's explicit "Simulate (Demo)" lifecycle transitions are the reference pattern). See the scope note under Evidence on Hand — this rule governs computed data, not the deliberately staged landing-page social proof.
+2. **Every computed figure traces to a real dataset, a real endpoint, or a named institution.** Agronomic, market, risk, and finance numbers are never invented. Simulated actions are labelled as simulated (the marketplace's explicit "Simulate (Demo)" lifecycle transitions are the reference pattern). The same rule covers people: no invented testimonials, users or "verified" badges (decided 2026-12-13; see Evidence on Hand).
 3. **EN / HI / TE stay first-class.** New surfaces ship with `data-i18n` coverage, not English-only.
 4. **Offline / PWA capability is preserved.** Service worker, precached shell, and the offline simulator keep working; bump `VERSION` in `sw.js` when shipping new assets.
 
@@ -78,10 +78,10 @@ Three things a neighboring product could not truthfully copy:
 - Real, currently-active institutional schemes underpinning the finance features — notably CGS-NPF (Government of India, launched 16 Dec 2024, NABARD/SFAC, ₹1,000 crore through FY 2030-31, pledge financing up to 75% of stored produce value at 7% p.a. subvented interest via WDRA-registered warehouses).
 
 **Not real — and future work must not upgrade these into claims of traction:**
-- **There are no real users, no pilot, and no adoption numbers.** The landing page's "Trusted by 12,000+ kisans across Madhya Pradesh, UP, Maharashtra," its three Hindi testimonials from named farmers, and its stock Unsplash avatars are **deliberate demo dressing** and are staying by explicit decision. They are known fiction, not evidence. Do not "fix" them, do not cite them as proof of traction, and do not extend the pattern into new fabricated metrics, case studies, press, or customer logos.
+- **There are no real users, no pilot, and no adoption numbers.** Do not write any. Invented testimonials, farmer quotes, "Verified Farmer" badges, user counts, case studies, press and customer logos are not allowed anywhere, even when labelled as examples (decided 2026-12-13; this replaces the earlier decision to keep them as demo dressing). Show a quote only when a real farmer gave it and agreed to it being used.
 - Marketplace listings, pools, orders, and seller profiles are demo catalog data plus `localStorage` state — not a real two-sided market.
 
-The line between these two lists is the point: *staged presentation furniture is allowed and already decided; fabricated agronomic, market, risk, or finance figures are not.*
+The line between these two lists is the point: *sample listings and simulated actions are allowed when they are labelled as demo; invented people, praise, badges, and agronomic, market, risk, or finance figures are not.*
 
 ## Product Principles
 
