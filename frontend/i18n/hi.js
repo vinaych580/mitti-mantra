@@ -15,7 +15,6 @@
     'Demo': 'डेमो',
     'Sample listings and sellers. Orders stay on this phone; nobody is contacted or charged. Mandi prices are real.': 'नमूना लिस्टिंग और विक्रेता। ऑर्डर इसी फ़ोन पर रहते हैं; किसी से संपर्क नहीं होता, कोई पैसा नहीं लगता। मंडी भाव असली हैं।',
     'Sample tractors and operators. Bookings stay on this phone; nobody is contacted or charged.': 'नमूना ट्रैक्टर और ऑपरेटर। बुकिंग इसी फ़ोन पर रहती है; किसी से संपर्क नहीं होता, कोई पैसा नहीं लगता।',
-    'Sample experts. Consultation requests stay on this phone; nobody is contacted or charged. Photo and field checks use the real analysis tools.': 'नमूना विशेषज्ञ। सलाह के अनुरोध इसी फ़ोन पर रहते हैं; किसी से संपर्क नहीं होता, कोई पैसा नहीं लगता। फ़ोटो और खेत की जांच असली विश्लेषण से होती है।',
     'Sample booking saved on this phone': 'नमूना बुकिंग इस फ़ोन पर सहेजी गई',
     'Sample listing: no operator to call': 'नमूना लिस्टिंग: कॉल करने के लिए कोई ऑपरेटर नहीं',
     'Sample listings marked Limited or Booked': 'सीमित या बुक चिह्नित नमूना लिस्टिंग',
@@ -75,7 +74,6 @@
     'Disease scan': 'रोग जांच',
     'Loan feasibility': 'ऋण व्यवहार्यता',
     'Govt. schemes': 'सरकारी योजनाएं',
-    'Satellite NDVI': 'सैटेलाइट NDVI',
     'Carbon credits': 'कार्बन क्रेडिट',
     'Smart IoT Pump': 'स्मार्ट IoT पंप',
     'ML status': 'ML स्थिति',
@@ -130,9 +128,6 @@
     'Government schemes': 'सरकारी योजनाएं',
     'Match your profile against 12 central/state schemes. Get eligibility, benefits, links.':
       'अपनी प्रोफ़ाइल को 12 केंद्रीय/राज्य योजनाओं से मिलाएं। पात्रता, लाभ, लिंक पाएं।',
-    'Satellite NDVI & Sub-Field Health': 'सैटेलाइट NDVI और उप-क्षेत्र स्वास्थ्य',
-    'Coordinate-based planning estimate. Connect a validated imagery provider before using this for field decisions.':
-      'निर्देशांक-आधारित योजना अनुमान। खेत संबंधी निर्णयों के लिए उपयोग से पहले सत्यापित इमेजरी प्रदाता जोड़ें।',
     'Soil Carbon Credits Estimator': 'मृदा कार्बन क्रेडिट अनुमानक',
     'Planning estimate only. Verification and registry approval are required before carbon credits can be sold.':
       'केवल योजना अनुमान। कार्बन क्रेडिट बेचने से पहले सत्यापन और रजिस्ट्री अनुमोदन आवश्यक है।',
@@ -276,7 +271,6 @@
     'Scan risk': 'जोखिम जांचें',
     'Check feasibility': 'व्यवहार्यता जांचें',
     'Find schemes': 'योजनाएं खोजें',
-    'Scan Satellite NDVI': 'सैटेलाइट NDVI जांचें',
     'Calculate Carbon Credits': 'कार्बन क्रेडिट गणना करें',
     'Analyse': 'विश्लेषण करें',
     'Save': 'सहेजें',
@@ -1066,4 +1060,17 @@ Object.assign(window.MM_I18N_CATALOG.hi, {
 Object.assign(window.MM_I18N_CATALOG.hi, {
   "Scheme details as of": "योजना की जानकारी इस तारीख तक की है:",
   "Check the official site before you apply.": "आवेदन से पहले आधिकारिक साइट देख लें।",
+});
+// Field health is a labelled demo (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.hi, {
+  "Field health (demo)": "खेत की सेहत (डेमो)",
+  "Demo estimate, not satellite data": "डेमो अनुमान, सैटेलाइट डेटा नहीं",
+  "Shows what a field health report would look like once real satellite images are connected.": "असली सैटेलाइट तस्वीरें जुड़ने पर खेत की सेहत की रिपोर्ट कैसी दिखेगी, यह उसका नमूना है।",
+  "These numbers are worked out from the map location alone. Nothing was measured in your field, so do not use them for farm decisions.": "ये आंकड़े केवल नक्शे की जगह से निकाले गए हैं। आपके खेत में कुछ नापा नहीं गया है, इसलिए खेती के फ़ैसलों में इनका उपयोग न करें।",
+  "Show demo estimate": "डेमो अनुमान देखें",
+  "Sample experts. Consultation requests stay on this phone; nobody is contacted or charged. The photo check uses the real screening tool.": "नमूना विशेषज्ञ। सलाह के अनुरोध इसी फ़ोन पर रहते हैं; किसी से संपर्क नहीं होता, कोई पैसा नहीं लगता। फ़ोटो जांच असली जांच टूल से होती है।",
+  "One blended grade from this plot's profit, risk, market fit and pest pressure — pulled from the platform's own tools, not a new prediction.": "इस खेत के मुनाफ़े, जोखिम, बाज़ार और कीट के दबाव को मिलाकर एक ग्रेड। यह इसी ऐप के टूल से बनता है, कोई नया अनुमान नहीं है।",
+  "Pest pressure": "कीट का दबाव",
+  "Example vegetation index": "वनस्पति सूचकांक का नमूना",
+  "Example field zones": "खेत के हिस्सों का नमूना",
 });

@@ -950,7 +950,7 @@
       color: var(--brand);
     }
 
-    .gs-card, .gs-testimonial-card, .gs-alert-banner, .gs-scan-card, .gs-booking-row {
+    .gs-card, .gs-testimonial-card, .gs-scan-card, .gs-booking-row {
       animation: gsFadeInUp 0.5s var(--ease) both;
     }
 
@@ -960,32 +960,6 @@
       animation: gsShimmerMove 1.3s infinite linear;
       border-radius: var(--r-md);
       min-height: 60px;
-    }
-
-    /* ---- Proactive Field Health Alert banner ---- */
-    .gs-alert-banner {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      padding: 18px 22px;
-      border-radius: var(--r-lg);
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-sm);
-      border: 1.5px solid;
-    }
-    .gs-alert-banner--good { background: #eafcf1; border-color: #86efac; }
-    .gs-alert-banner--moderate { background: #fff8e8; border-color: #fbbf24; }
-    .gs-alert-banner--poor { background: #fef2f2; border-color: #fca5a5; }
-    .gs-alert-banner--info { background: var(--gs-green-light); border-color: rgba(47,107,58,0.18); }
-    .gs-alert-banner__icon { font-size: 2rem; flex-shrink: 0; }
-    .gs-alert-banner__body { flex: 1; }
-    .gs-alert-banner__title { font-weight: 700; color: var(--brand-deep); font-size: 1rem; margin-bottom: 3px; }
-    .gs-alert-banner__text { font-size: 0.86rem; color: var(--ink-soft); line-height: 1.5; }
-    .gs-alert-banner__actions { display: flex; gap: 10px; flex-shrink: 0; flex-wrap: wrap; }
-    @media (max-width: 640px) {
-      .gs-alert-banner { flex-direction: column; align-items: flex-start; }
-      .gs-alert-banner__actions { width: 100%; }
-      .gs-alert-banner__actions .btn-gs-primary, .gs-alert-banner__actions .btn-gs-outline { flex: 1; text-align: center; }
     }
 
     /* ---- AI Photo Pre-Screen card ---- */
@@ -1149,7 +1123,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .gs-hero h1 em { animation: none; }
-      .gs-card, .gs-testimonial-card, .gs-alert-banner, .gs-scan-card, .gs-booking-row, .gs-outcome-chip.bump, .gs-scan-result {
+      .gs-card, .gs-testimonial-card, .gs-scan-card, .gs-booking-row, .gs-outcome-chip.bump, .gs-scan-result {
         animation: none !important;
       }
       .gs-shimmer { animation: none; }
@@ -1212,7 +1186,7 @@
   <header class="gs-hero">
     <div class="container gs-hero__container">
       <div>
-        <p class="mm-demo-banner" role="note"><strong class="mm-demo-banner__tag" data-i18n>Demo</strong> <span data-i18n>Sample experts. Consultation requests stay on this phone; nobody is contacted or charged. Photo and field checks use the real analysis tools.</span></p>
+        <p class="mm-demo-banner" role="note"><strong class="mm-demo-banner__tag" data-i18n>Demo</strong> <span data-i18n>Sample experts. Consultation requests stay on this phone; nobody is contacted or charged. The photo check uses the real screening tool.</span></p>
         <div class="gs-hero__badge">
           <span class="gs-hero__badge-dot"></span>
           Farmer-Verified Outcomes
@@ -1245,9 +1219,6 @@
       
       <!-- Booking Summary (inserted dynamically when consultation is booked) -->
       <div id="bookingSummaryPlaceholder"></div>
-
-      <!-- Proactive Field Health Alert (real /api/field/ndvi on your saved farm) -->
-      <div id="gsFieldHealthBanner"></div>
 
       <!-- My Consultations — bookings on this device + outcome logging -->
       <div id="gsMyBookingsPanel"></div>

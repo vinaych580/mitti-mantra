@@ -512,7 +512,7 @@
     .mm-success-row span:first-child { color: var(--ink-soft); }
     .mm-success-row strong { color: var(--ink); }
 
-    /* ===== Wow-factor features: Sell/Hold, Field Health, Demand Match, Voice, Pools ===== */
+    /* ===== Wow-factor features: Sell/Hold, Demand Match, Voice, Pools ===== */
 
     /* ---- Sell Now vs. Hold ---- */
     .mkt-sellhold {
@@ -526,18 +526,6 @@
     .mkt-sellhold--hold .mkt-sellhold__badge { color: var(--accent); }
     .mkt-sellhold p { margin: 0 0 4px; color: var(--ink-soft); line-height: 1.5; }
     .mkt-sellhold__demand { font-weight: 700; color: var(--brand-deep) !important; }
-
-    /* ---- Verified Field Health ---- */
-    .mkt-fieldhealth {
-      border-radius: var(--r-md); padding: 14px 16px; margin: 6px 0; border: 1px solid rgba(29,26,21,.06);
-      animation: mktFadeUp .35s var(--ease) both;
-    }
-    .mkt-fieldhealth--good { background: linear-gradient(135deg, var(--brand-soft), transparent); border-color: rgba(47,107,58,.2); }
-    .mkt-fieldhealth--moderate { background: linear-gradient(135deg, var(--accent-soft), transparent); border-color: rgba(200,138,58,.2); }
-    .mkt-fieldhealth--poor { background: linear-gradient(135deg, rgba(185,28,28,.08), transparent); border-color: rgba(185,28,28,.18); }
-    .mkt-fieldhealth__badge { font-weight: 800; font-size: .92rem; color: var(--ink); margin-bottom: 8px; }
-    .mkt-fieldhealth__stats { display: flex; gap: 18px; margin-bottom: 8px; font-size: .82rem; color: var(--ink-soft); }
-    .mkt-fieldhealth__stats b { color: var(--ink); }
 
     /* ---- Demand Match ---- */
     .mkt-demand-flare {
@@ -673,7 +661,7 @@
     @keyframes mktPulseRing { 0% { box-shadow: 0 0 0 0 rgba(185,28,28,.5); } 70% { box-shadow: 0 0 0 10px rgba(185,28,28,0); } 100% { box-shadow: 0 0 0 0 rgba(185,28,28,0); } }
 
     @media (prefers-reduced-motion: reduce) {
-      .mkt-sellhold, .mkt-fieldhealth, .mkt-demand-banner, .mkt-pool-section, .mkt-demand-flare,
+      .mkt-sellhold, .mkt-demand-banner, .mkt-pool-section, .mkt-demand-flare,
       .mkt-demand-banner__ico, .mkt-voice-btn.listening { animation: none !important; }
     }
   </style>

@@ -62,7 +62,6 @@
     'Disease scan': 'ರೋಗ ಪರೀಕ್ಷೆ',
     'Loan feasibility': 'ಸಾಲ ಸಾಧ್ಯತೆ',
     'Govt. schemes': 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು',
-    'Satellite NDVI': 'ಉಪಗ್ರಹ NDVI',
     'Carbon credits': 'ಕಾರ್ಬನ್ ಕ್ರೆಡಿಟ್‌ಗಳು',
     'Smart IoT Pump': 'ಸ್ಮಾರ್ಟ್ IoT ಪಂಪ್',
     'ML status': 'ML ಸ್ಥಿತಿ',
@@ -116,9 +115,6 @@
     'Government schemes': 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು',
     'Match your profile against 12 central/state schemes. Get eligibility, benefits, links.':
       'ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಅನ್ನು 12 ಕೇಂದ್ರ/ರಾಜ್ಯ ಯೋಜನೆಗಳೊಂದಿಗೆ ಹೊಂದಿಸಿ. ಅರ್ಹತೆ, ಪ್ರಯೋಜನಗಳು, ಲಿಂಕ್‌ಗಳನ್ನು ಪಡೆಯಿರಿ.',
-    'Satellite NDVI & Sub-Field Health': 'ಉಪಗ್ರಹ NDVI & ಉಪ-ಹೊಲ ಆರೋಗ್ಯ',
-    'Coordinate-based planning estimate. Connect a validated imagery provider before using this for field decisions.':
-      'ನಿರ್ದೇಶಾಂಕ-ಆಧಾರಿತ ಯೋಜನಾ ಅಂದಾಜು. ಹೊಲ ನಿರ್ಧಾರಗಳಿಗೆ ಬಳಸುವ ಮೊದಲು ಮಾನ್ಯೀಕೃತ ಇಮೇಜರಿ ಪೂರೈಕೆದಾರರನ್ನು ಸಂಪರ್ಕಿಸಿ.',
     'Soil Carbon Credits Estimator': 'ಮಣ್ಣಿನ ಕಾರ್ಬನ್ ಕ್ರೆಡಿಟ್ ಅಂದಾಜುಗಾರ',
     'Planning estimate only. Verification and registry approval are required before carbon credits can be sold.':
       'ಯೋಜನಾ ಅಂದಾಜು ಮಾತ್ರ. ಕಾರ್ಬನ್ ಕ್ರೆಡಿಟ್‌ಗಳನ್ನು ಮಾರಾಟ ಮಾಡುವ ಮೊದಲು ಪರಿಶೀಲನೆ, ನೋಂದಣಿ ಅನುಮೋದನೆ ಅಗತ್ಯವಿದೆ.',
@@ -259,7 +255,6 @@
     'Scan risk': 'ಅಪಾಯ ಪರೀಕ್ಷಿಸಿ',
     'Check feasibility': 'ಸಾಧ್ಯತೆ ಪರಿಶೀಲಿಸಿ',
     'Find schemes': 'ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ',
-    'Scan Satellite NDVI': 'ಉಪಗ್ರಹ NDVI ಪರೀಕ್ಷಿಸಿ',
     'Calculate Carbon Credits': 'ಕಾರ್ಬನ್ ಕ್ರೆಡಿಟ್‌ಗಳನ್ನು ಲೆಕ್ಕಹಾಕಿ',
     'Analyse': 'ವಿಶ್ಲೇಷಿಸಿ',
     'Save': 'ಉಳಿಸಿ',
@@ -433,7 +428,6 @@
     "Your own mandi may pay differently.": "ನಿಮ್ಮ ಮಂಡಿಯಲ್ಲಿ ಬೆಲೆ ಬೇರೆಯಾಗಿರಬಹುದು.",
     "Nearest district with prices for this crop:": "ಈ ಬೆಳೆಗೆ ಬೆಲೆ ಇರುವ ಹತ್ತಿರದ ಜಿಲ್ಲೆ:",
     "Show it as a reference": "ಉಲ್ಲೇಖವಾಗಿ ತೋರಿಸಿ",
-    "Sample experts. Consultation requests stay on this phone; nobody is contacted or charged. Photo and field checks use the real analysis tools.": "ಮಾದರಿ ತಜ್ಞರು. ಸಮಾಲೋಚನೆ ವಿನಂತಿಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತವೆ; ಯಾರನ್ನೂ ಸಂಪರ್ಕಿಸುವುದಿಲ್ಲ, ಶುಲ್ಕ ವಿಧಿಸುವುದಿಲ್ಲ. ಫೋಟೋ ಮತ್ತು ಹೊಲದ ಪರಿಶೀಲನೆಗಳು ನಿಜವಾದ ವಿಶ್ಲೇಷಣಾ ಸಾಧನಗಳನ್ನು ಬಳಸುತ್ತವೆ.",
     "Sample listings and sellers. Orders stay on this phone; nobody is contacted or charged. Mandi prices are real.": "ಮಾದರಿ ಪಟ್ಟಿಗಳು ಮತ್ತು ಮಾರಾಟಗಾರರು. ಆರ್ಡರ್‌ಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತವೆ; ಯಾರನ್ನೂ ಸಂಪರ್ಕಿಸುವುದಿಲ್ಲ, ಶುಲ್ಕ ವಿಧಿಸುವುದಿಲ್ಲ. ಮಂಡಿ ಬೆಲೆಗಳು ನಿಜವಾದವು.",
     "Farm Dashboard": "ಹೊಲದ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
     "Your plot is set up": "ನಿಮ್ಮ ಪ್ಲಾಟ್ ಸಿದ್ಧವಾಗಿದೆ",
@@ -970,4 +964,17 @@ Object.assign(window.MM_I18N_CATALOG.kn, {
   "Found on this phone. Your location was not sent anywhere.": "ಈ ಫೋನ್‌ನಲ್ಲೇ ಕಂಡುಹಿಡಿಯಲಾಗಿದೆ. ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಎಲ್ಲಿಗೂ ಕಳುಹಿಸಿಲ್ಲ.",
   "Location is turned off for this site. Pick your district above.": "ಈ ಸೈಟ್‌ಗೆ ಸ್ಥಳ ಆಫ್ ಆಗಿದೆ. ಮೇಲೆ ನಿಮ್ಮ ಜಿಲ್ಲೆಯನ್ನು ಆರಿಸಿ.",
   "Could not find your location. Pick your district above.": "ನಿಮ್ಮ ಸ್ಥಳ ಸಿಗಲಿಲ್ಲ. ಮೇಲೆ ನಿಮ್ಮ ಜಿಲ್ಲೆಯನ್ನು ಆರಿಸಿ.",
+});
+// Field health is a labelled demo (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.kn, {
+  "Field health (demo)": "ಹೊಲದ ಆರೋಗ್ಯ (ಡೆಮೊ)",
+  "Demo estimate, not satellite data": "ಡೆಮೊ ಅಂದಾಜು, ಉಪಗ್ರಹ ದತ್ತಾಂಶ ಅಲ್ಲ",
+  "Shows what a field health report would look like once real satellite images are connected.": "ನಿಜವಾದ ಉಪಗ್ರಹ ಚಿತ್ರಗಳು ಜೋಡಣೆಯಾದ ನಂತರ ಹೊಲದ ಆರೋಗ್ಯ ವರದಿ ಹೇಗಿರುತ್ತದೆ ಎಂಬುದನ್ನು ಇದು ತೋರಿಸುತ್ತದೆ.",
+  "These numbers are worked out from the map location alone. Nothing was measured in your field, so do not use them for farm decisions.": "ಈ ಅಂಕಿಗಳನ್ನು ಕೇವಲ ನಕ್ಷೆಯ ಸ್ಥಳದಿಂದ ಲೆಕ್ಕ ಹಾಕಲಾಗಿದೆ. ನಿಮ್ಮ ಹೊಲದಲ್ಲಿ ಏನನ್ನೂ ಅಳೆದಿಲ್ಲ, ಆದ್ದರಿಂದ ಕೃಷಿ ನಿರ್ಧಾರಗಳಿಗೆ ಇವನ್ನು ಬಳಸಬೇಡಿ.",
+  "Show demo estimate": "ಡೆಮೊ ಅಂದಾಜು ತೋರಿಸಿ",
+  "Sample experts. Consultation requests stay on this phone; nobody is contacted or charged. The photo check uses the real screening tool.": "ಮಾದರಿ ತಜ್ಞರು. ಸಲಹೆ ವಿನಂತಿಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ; ಯಾರನ್ನೂ ಸಂಪರ್ಕಿಸುವುದಿಲ್ಲ, ಹಣ ಪಡೆಯುವುದಿಲ್ಲ. ಫೋಟೋ ಪರಿಶೀಲನೆ ನಿಜವಾದ ಸ್ಕ್ರೀನಿಂಗ್ ಸಾಧನವನ್ನು ಬಳಸುತ್ತದೆ.",
+  "One blended grade from this plot's profit, risk, market fit and pest pressure — pulled from the platform's own tools, not a new prediction.": "ಈ ಹೊಲದ ಲಾಭ, ಅಪಾಯ, ಮಾರುಕಟ್ಟೆ ಹೊಂದಾಣಿಕೆ ಮತ್ತು ಕೀಟಗಳ ಒತ್ತಡ ಸೇರಿಸಿ ಒಂದೇ ಶ್ರೇಣಿ. ಇದು ಈ ಆ್ಯಪ್‌ನ ಸಾಧನಗಳಿಂದಲೇ ಬರುತ್ತದೆ, ಹೊಸ ಮುನ್ಸೂಚನೆ ಅಲ್ಲ.",
+  "Pest pressure": "ಕೀಟಗಳ ಒತ್ತಡ",
+  "Example vegetation index": "ಮಾದರಿ ಸಸ್ಯ ಸೂಚ್ಯಂಕ",
+  "Example field zones": "ಮಾದರಿ ಹೊಲದ ಭಾಗಗಳು",
 });

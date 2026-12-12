@@ -176,7 +176,7 @@
               <circle cx="12" cy="12" r="9" />
               <path d="M12 3a9 9 0 0 0 0 18" />
             </svg>
-            Satellite NDVI
+            Field health (demo)
           </button>
           <button class="sidebar__btn" data-tool="iot">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -364,8 +364,7 @@
               </svg></div>
             <div>
               <h2>Farm Score</h2>
-              <p>One blended grade from this plot's profit, risk, market fit, and (when you give a location) field
-                health and pest pressure — pulled from the platform's own tools, not a new prediction.</p>
+              <p>One blended grade from this plot's profit, risk, market fit and pest pressure — pulled from the platform's own tools, not a new prediction.</p>
             </div>
           </div>
           <form data-form="score">
@@ -385,10 +384,6 @@
               <div class="field"><label>Crop (optional)</label><select name="crop_id" data-crops>
                   <option value="">Best match</option>
                 </select></div>
-              <div class="field"><label>Latitude (optional)</label><input name="lat" type="number" step="any"
-                  placeholder="23.2032"></div>
-              <div class="field"><label>Longitude (optional)</label><input name="lon" type="number" step="any"
-                  placeholder="77.0844"></div>
             </div>
             <button class="btn btn-primary" type="submit">Compute Farm Score</button>
           </form>
@@ -1006,7 +1001,7 @@
           <div class="output" data-out="schemes"></div>
         </section>
 
-        <!-- 14. SATELLITE NDVI -->
+        <!-- 14. FIELD HEALTH (demo estimate, not satellite data) -->
         <section class="tool" data-tool="ndvi">
           <div class="tool__head">
             <div class="tool__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1014,17 +1009,18 @@
                 <path d="M12 3a9 9 0 0 0 0 18" />
               </svg></div>
             <div>
-              <h2>Satellite NDVI & Sub-Field Health</h2>
-              <p>Coordinate-based planning estimate. Connect a validated imagery provider before using this for field decisions.</p>
+              <h2>Field health (demo)</h2>
+              <p>Shows what a field health report would look like once real satellite images are connected.</p>
             </div>
           </div>
+          <p class="mm-demo-banner" role="note"><strong class="mm-demo-banner__tag" data-i18n>Demo</strong> <span data-i18n>Demo estimate, not satellite data</span></p>
           <form data-form="ndvi">
             <div class="form-row form-row--3">
               <div class="field"><label>Latitude (°N)</label><input name="lat" type="number" step="any" value="23.2032"></div>
               <div class="field"><label>Longitude (°E)</label><input name="lon" type="number" step="any" value="77.0844"></div>
               <div class="field"><label>Crop</label><select name="crop_id" data-crops></select></div>
             </div>
-            <button class="btn btn-primary" type="submit">Scan Satellite NDVI</button>
+            <button class="btn btn-primary" type="submit">Show demo estimate</button>
           </form>
           <div class="output" data-out="ndvi"></div>
         </section>

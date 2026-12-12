@@ -936,39 +936,6 @@
      modal; closes the detail modal first since both share the same overlay
      layer conceptually (only one product-related modal open at a time).
   ---------------------------------------------------------------------- */
-  /* ----------------------------------------------------------------------
-     Estimated field health — a real call to the existing /api/field/ndvi
-     endpoint (satellite-style NDVI estimate), keyed off the seller's own
-     listing location. Works identically for demo and real sellers since
-     every listing already carries real lat/lon — no fabricated numbers,
-     same disclaimer language the endpoint itself returns.
-  ---------------------------------------------------------------------- */
-  async function fetchFieldHealth(lat, lon, cropId, areaAcres) {
-    if (typeof lat !== 'number' || typeof lon !== 'number') return null;
-    try {
-      const res = await fetch('/api/field/ndvi', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ lat, lon, crop_id: cropId || 'wheat', area_acres: areaAcres || 4 }),
-      });
-      return res.ok ? await res.json() : null;
-    } catch (_) { return null; }
-  }
-
-  function fieldHealthHtml(fh) {
-    if (!fh) return '<p class="mkt-note">Field health data isn\'t available for this location right now.</p>';
-    const s = String(fh.health_status || '');
-    const statusCls = /high stress/i.test(s) ? 'poor' : /moderate/i.test(s) ? 'moderate' : /vibrant|healthy/i.test(s) ? 'good' : 'moderate';
-    return `<div class="mkt-fieldhealth mkt-fieldhealth--${esc(statusCls)}">
-      <div class="mkt-fieldhealth__badge">🌱 Estimated field health · <b>${esc(fh.health_status || '—')}</b></div>
-      <div class="mkt-fieldhealth__stats">
-        <span>Vegetation index (est.) <b>${Number(fh.mean_ndvi).toFixed(2)}</b></span>
-        <span>Canopy cover <b>${Math.round(fh.canopy_cover_pct)}%</b></span>
-      </div>
-      <p class="mkt-note">A planning estimate from this farm's location, computed by the same field-health engine used elsewhere in Mitti Mantra — not satellite imagery, a field inspection, or a seller's own claim.</p>
-    </div>`;
-  }
-
   function closeSellerProfile({ restore = true } = {}) {
     const o = document.getElementById('mktSellerOverlay');
     if (o) o.classList.remove('open');
@@ -1002,7 +969,6 @@
           <span>🗓 Member since ${esc(sample?.sellerSince || '—')}</span>
         </div>
         ${sample && isDemoListing(sample) ? '<p class="mkt-note">Demo seller — profile stats are illustrative sample data.</p>' : ''}
-        <div id="mktSellerFieldHealth" class="mkt-insight mkt-insight--loading">🌱 Checking field health…</div>
         <h4 class="mkt-seller-profile__h4">Listings</h4>
         <div class="mkt-grid mkt-seller-profile__grid">${listings.map(cardHtml).join('') || '<p class="mkt-note">No other active listings right now.</p>'}</div>
         ${allReviews.length ? `<h4 class="mkt-seller-profile__h4">Reviews</h4><div class="mkt-reviews">${allReviews.map((r) => `
@@ -1016,16 +982,6 @@
     overlay2.classList.add('open');
     if (releaseSeller) releaseSeller({ restore: false });
     releaseSeller = trapIn(card2, back);
-
-    if (sample && typeof sample.lat === 'number' && typeof sample.lon === 'number') {
-      fetchFieldHealth(sample.lat, sample.lon, sample.cropId, 4).then((fh) => {
-        const host = document.getElementById('mktSellerFieldHealth');
-        if (host) host.outerHTML = fieldHealthHtml(fh);
-      });
-    } else {
-      const host = document.getElementById('mktSellerFieldHealth');
-      if (host) host.outerHTML = '';
-    }
   }
 
   function renderDetail(l, screen, extra) {
@@ -1259,7 +1215,6 @@
               <span>🗓 Member since ${esc(l.sellerSince || '—')}</span>
             </div>
             ${isDemoListing(l) ? '<p class="mkt-note" style="margin-top:6px;">Demo seller — profile stats are illustrative sample data, not a live seller record.</p>' : ''}
-            <div id="mktDetailFieldHealth" class="mkt-insight mkt-insight--loading" style="margin-top:8px;">🌱 Checking field health…</div>
             ${!mine ? `<button type="button" class="btn btn-ghost mkt-btn-sm" id="mktViewSeller" style="margin-top:8px;">View all listings from ${esc(l.sellerName)}</button>` : ''}
           </div>
 
@@ -1367,16 +1322,6 @@
         if (sim && afterEl) afterEl.insertAdjacentHTML('afterend', creditSimulatorHtml(sim));
       }
     });
-
-    if (typeof l.lat === 'number' && typeof l.lon === 'number') {
-      fetchFieldHealth(l.lat, l.lon, l.cropId, 4).then((fh) => {
-        const fhHost = document.getElementById('mktDetailFieldHealth');
-        if (fhHost) fhHost.outerHTML = fieldHealthHtml(fh);
-      });
-    } else {
-      const fhHost = document.getElementById('mktDetailFieldHealth');
-      if (fhHost) fhHost.remove();
-    }
   }
 
   /* ----------------------------------------------------------------------
@@ -2359,15 +2304,11 @@
   }
 
   /* ----------------------------------------------------------------------
-     Digital Farmer Credit Profile — synthesizes real Field Health (NDVI)
-     with this device's own listing/sales/review history into one
-     shareable profile, the way agri-fintechs like Samunnati and Jai Kisan
-     (and NABARD's own satellite-data underwriting pilots) already combine
-     alternative farm data for farmers with no formal credit file. Framed
-     explicitly as an informational aid, never a score or decision — the
-     research behind this is clear there's no proven causal link between
-     yield/field-health signals and loan repayment, so claiming otherwise
-     here would be dishonest in exactly the way this app avoids elsewhere.
+     Digital Farmer Credit Profile — puts this device's own listing, sales
+     and review history into one shareable profile. The estimated field
+     health is left out on purpose: it comes from coordinates, not from the
+     farm. Framed explicitly as an informational aid, never a score or
+     decision.
      Sales/review counts are also explicitly caveated: with no shared
      backend, this device can only ever see transactions it was party to
      itself, the same limitation My Listings already discloses.
@@ -2409,7 +2350,6 @@
             <span>${sample?.verified ? '✓ Verified Farmer' : 'Verification pending'} · Member since ${esc(memberSince)}</span>
           </div>
         </div>
-        <div id="mktProfileFieldHealth" class="mkt-insight mkt-insight--loading">🌱 Checking field health…</div>
         <div class="mkt-credit-profile__stats">
           <div><b>${activeListings.length}</b><span>active listings</span></div>
           <div><b>${totalQuintal.toLocaleString('en-IN')}</b><span>quintal currently offered</span></div>
@@ -2420,19 +2360,9 @@
         </div>
         ${!mySales.length ? `<div class="mkt-alert">No sales logged yet — open <b>My Listings</b> and use <b>📝 Record a Sale</b> on any published listing after you sell, in person or otherwise, so it counts toward this profile.</div>` : ''}
         <div class="mkt-alert mkt-alert--info">Sales are self-reported by you, and review counts only reflect activity visible to this device — this prototype has no shared backend, so a real deployment would verify sales with the buyer and aggregate reviews across everyone you've transacted with, not just this browser.</div>
-        <p class="mkt-note">An informational profile you could show a lender to support a loan conversation — not a credit score, decision, or guarantee, and it isn't used by any bank in this prototype. Real alternative-credit programs (Samunnati, Jai Kisan, NABARD's satellite-data underwriting pilots) combine data like this with a lender's own assessment.</p>
+        <p class="mkt-note">An informational profile you could show a lender to support a loan conversation — not a credit score, decision, or guarantee, and it isn't used by any bank in this prototype. A lender would still do its own assessment.</p>
         <button type="button" class="btn btn-ghost mkt-btn-sm" id="mktCopyProfile">📋 Copy Profile Summary</button>
       </div>`;
-
-    if (sample && typeof sample.lat === 'number' && typeof sample.lon === 'number') {
-      fetchFieldHealth(sample.lat, sample.lon, sample.cropId, 4).then((fh) => {
-        const fhHost = document.getElementById('mktProfileFieldHealth');
-        if (fhHost) fhHost.outerHTML = fieldHealthHtml(fh);
-      });
-    } else {
-      const fhHost = document.getElementById('mktProfileFieldHealth');
-      if (fhHost) fhHost.remove();
-    }
 
     document.getElementById('mktCopyProfile').addEventListener('click', () => {
       const summary = `MittiMantra Farmer Credit Profile\n${seller.name || 'Farmer'}\nMember since ${memberSince}\nActive listings: ${activeListings.length}\nQuantity currently offered: ${totalQuintal} quintal\nTotal listed value: ${inr(totalValue)}\nSales logged: ${mySales.length} (${inr(totalSoldValue)} self-reported)\nAverage rating: ${avgRating || '—'} (${myReviews.length} reviews)\n\nInformational only — not an official credit score.`;

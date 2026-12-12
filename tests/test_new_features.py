@@ -69,23 +69,23 @@ def test_farm_score_basic():
     assert "profitability" in data["pillars"]
     assert "risk_resilience" in data["pillars"]
     assert "market_fit" in data["pillars"]
-    # No lat/lon given, so the optional field-health pillar must be absent.
     assert "field_health" not in data["pillars"]
 
 
-def test_farm_score_with_location_adds_field_health():
-    payload = {
+def test_farm_score_ignores_location():
+    """The coordinate-based field-health estimate must never move the score."""
+    base = {
         "region_id": "mp_sehore",
         "season": "kharif",
         "budget_per_acre": 15000,
         "area_acres": 4.0,
-        "lat": 23.20,
-        "lon": 77.08,
     }
-    response = client.post("/api/farm-score", json=payload)
-    assert response.status_code == 200
+    without = client.post("/api/farm-score", json=base)
+    response = client.post("/api/farm-score", json={**base, "lat": 23.20, "lon": 77.08})
+    assert without.status_code == response.status_code == 200
     data = response.json()
-    assert "field_health" in data["pillars"]
+    assert "field_health" not in data["pillars"]
+    assert data["farm_score"] == without.json()["farm_score"]
     # Weights are individually rounded to 2dp for display, so their sum can be
     # off from 1.0 by a couple cents -- the underlying score blend itself
     # uses the unrounded weights.

@@ -42,7 +42,7 @@
     tool('fertilizer', 'Fertilizer mix', 'urea dap npk khad'),
     tool('pest', 'Pest alerts', 'insect bug keet keeda'),
     tool('disease', 'Disease scan', 'leaf photo camera rog bimari'),
-    tool('ndvi', 'Satellite NDVI', 'satellite greenness field health'),
+    tool('ndvi', 'Field health (demo)', 'satellite ndvi greenness field health'),
     tool('loan', 'Loan feasibility', 'kcc credit loan karz emi'),
     tool('expense', 'Season ledger', 'expenses spending kharcha hisab ledger'),
     tool('schemes', 'Govt. schemes', 'pm-kisan pmfby subsidy yojana sarkari'),

@@ -14,7 +14,6 @@
     'Demo': 'డెమో',
     'Sample listings and sellers. Orders stay on this phone; nobody is contacted or charged. Mandi prices are real.': 'నమూనా జాబితాలు, విక్రేతలు. ఆర్డర్లు ఈ ఫోన్‌లోనే ఉంటాయి; ఎవరినీ సంప్రదించరు, డబ్బు వసూలు చేయరు. మండి ధరలు నిజమైనవి.',
     'Sample tractors and operators. Bookings stay on this phone; nobody is contacted or charged.': 'నమూనా ట్రాక్టర్లు, ఆపరేటర్లు. బుకింగ్‌లు ఈ ఫోన్‌లోనే ఉంటాయి; ఎవరినీ సంప్రదించరు, డబ్బు వసూలు చేయరు.',
-    'Sample experts. Consultation requests stay on this phone; nobody is contacted or charged. Photo and field checks use the real analysis tools.': 'నమూనా నిపుణులు. సలహా అభ్యర్థనలు ఈ ఫోన్‌లోనే ఉంటాయి; ఎవరినీ సంప్రదించరు, డబ్బు వసూలు చేయరు. ఫోటో, పొలం పరిశీలనలు నిజమైన విశ్లేషణ సాధనాలతో జరుగుతాయి.',
     'Sample booking saved on this phone': 'నమూనా బుకింగ్ ఈ ఫోన్‌లో సేవ్ అయింది',
     'Sample listing: no operator to call': 'నమూనా జాబితా: కాల్ చేయడానికి ఆపరేటర్ లేరు',
     'Sample listings marked Limited or Booked': 'పరిమితం లేదా బుక్ అయినట్లు గుర్తించిన నమూనా జాబితాలు',
@@ -70,7 +69,6 @@
     'Disease scan': 'వ్యాధి పరీక్ష',
     'Loan feasibility': 'రుణ సాధ్యత',
     'Govt. schemes': 'ప్రభుత్వ పథకాలు',
-    'Satellite NDVI': 'ఉపగ్రహ NDVI',
     'Carbon credits': 'కార్బన్ క్రెడిట్లు',
     'Smart IoT Pump': 'స్మార్ట్ IoT పంపు',
     'ML status': 'ML స్థితి',
@@ -124,9 +122,6 @@
     'Government schemes': 'ప్రభుత్వ పథకాలు',
     'Match your profile against 12 central/state schemes. Get eligibility, benefits, links.':
       'మీ ప్రొఫైల్‌ను 12 కేంద్ర/రాష్ట్ర పథకాలతో సరిపోల్చండి. అర్హత, ప్రయోజనాలు, లింక్‌లు పొందండి.',
-    'Satellite NDVI & Sub-Field Health': 'ఉపగ్రహ NDVI & ఉప-పొలం ఆరోగ్యం',
-    'Coordinate-based planning estimate. Connect a validated imagery provider before using this for field decisions.':
-      'కోఆర్డినేట్-ఆధారిత ప్రణాళిక అంచనా. పొలం నిర్ణయాలకు ఉపయోగించే ముందు ధృవీకరించిన ఇమేజరీ ప్రొవైడర్‌ను జోడించండి.',
     'Soil Carbon Credits Estimator': 'నేల కార్బన్ క్రెడిట్ అంచనా',
     'Planning estimate only. Verification and registry approval are required before carbon credits can be sold.':
       'ప్రణాళిక అంచనా మాత్రమే. కార్బన్ క్రెడిట్లు అమ్మడానికి ముందు ధృవీకరణ, రిజిస్ట్రీ ఆమోదం అవసరం.',
@@ -267,7 +262,6 @@
     'Scan risk': 'రిస్క్ పరీక్షించండి',
     'Check feasibility': 'సాధ్యతను తనిఖీ చేయండి',
     'Find schemes': 'పథకాలు కనుగొనండి',
-    'Scan Satellite NDVI': 'ఉపగ్రహ NDVI పరీక్షించండి',
     'Calculate Carbon Credits': 'కార్బన్ క్రెడిట్లు లెక్కించండి',
     'Analyse': 'విశ్లేషించండి',
     'Save': 'సేవ్ చేయండి',
@@ -1041,4 +1035,17 @@ Object.assign(window.MM_I18N_CATALOG.te, {
 Object.assign(window.MM_I18N_CATALOG.te, {
   "Scheme details as of": "పథకం వివరాలు ఈ తేదీ నాటికి:",
   "Check the official site before you apply.": "దరఖాస్తు చేసే ముందు అధికారిక సైట్ చూడండి.",
+});
+// Field health is a labelled demo (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.te, {
+  "Field health (demo)": "పొలం ఆరోగ్యం (డెమో)",
+  "Demo estimate, not satellite data": "డెమో అంచనా, ఉపగ్రహ డేటా కాదు",
+  "Shows what a field health report would look like once real satellite images are connected.": "నిజమైన ఉపగ్రహ చిత్రాలు అనుసంధానించాక పొలం ఆరోగ్య నివేదిక ఎలా ఉంటుందో ఇది చూపిస్తుంది.",
+  "These numbers are worked out from the map location alone. Nothing was measured in your field, so do not use them for farm decisions.": "ఈ అంకెలు కేవలం మ్యాప్ స్థానం నుండి లెక్కించినవి. మీ పొలంలో ఏదీ కొలవలేదు, కాబట్టి వ్యవసాయ నిర్ణయాలకు వీటిని ఉపయోగించకండి.",
+  "Show demo estimate": "డెమో అంచనా చూపించు",
+  "Sample experts. Consultation requests stay on this phone; nobody is contacted or charged. The photo check uses the real screening tool.": "నమూనా నిపుణులు. సలహా అభ్యర్థనలు ఈ ఫోన్‌లోనే ఉంటాయి; ఎవరినీ సంప్రదించరు, డబ్బు వసూలు చేయరు. ఫోటో పరిశీలన నిజమైన స్క్రీనింగ్ సాధనంతో జరుగుతుంది.",
+  "One blended grade from this plot's profit, risk, market fit and pest pressure — pulled from the platform's own tools, not a new prediction.": "ఈ పొలం లాభం, ప్రమాదం, మార్కెట్ అనుకూలత, పురుగుల ఒత్తిడి కలిపి ఒకే గ్రేడ్. ఇది ఈ యాప్ సాధనాల నుండే వస్తుంది, కొత్త అంచనా కాదు.",
+  "Pest pressure": "పురుగుల ఒత్తిడి",
+  "Example vegetation index": "నమూనా వృక్ష సూచిక",
+  "Example field zones": "నమూనా పొలం భాగాలు",
 });

@@ -62,7 +62,6 @@
     'Disease scan': 'நோய் பரிசோதனை',
     'Loan feasibility': 'கடன் சாத்தியக்கூறு',
     'Govt. schemes': 'அரசு திட்டங்கள்',
-    'Satellite NDVI': 'செயற்கைக்கோள் NDVI',
     'Carbon credits': 'கார்பன் கிரெடிட்கள்',
     'Smart IoT Pump': 'ஸ்மார்ட் IoT பம்ப்',
     'ML status': 'ML நிலை',
@@ -116,9 +115,6 @@
     'Government schemes': 'அரசு திட்டங்கள்',
     'Match your profile against 12 central/state schemes. Get eligibility, benefits, links.':
       'உங்கள் சுயவிவரத்தை 12 மத்திய/மாநிலத் திட்டங்களுடன் பொருத்துங்கள். தகுதி, நன்மைகள், இணைப்புகளைப் பெறுங்கள்.',
-    'Satellite NDVI & Sub-Field Health': 'செயற்கைக்கோள் NDVI & துணை-வயல் ஆரோக்கியம்',
-    'Coordinate-based planning estimate. Connect a validated imagery provider before using this for field decisions.':
-      'ஆயத்தொலைவு அடிப்படையிலான திட்டமிடல் மதிப்பீடு. வயல் முடிவுகளுக்குப் பயன்படுத்தும் முன் சரிபார்க்கப்பட்ட படவழங்குநரை இணைக்கவும்.',
     'Soil Carbon Credits Estimator': 'மண் கார்பன் கிரெடிட் மதிப்பீட்டாளர்',
     'Planning estimate only. Verification and registry approval are required before carbon credits can be sold.':
       'திட்டமிடல் மதிப்பீடு மட்டுமே. கார்பன் கிரெடிட்களை விற்பதற்கு முன் சரிபார்ப்பு மற்றும் பதிவக ஒப்புதல் தேவை.',
@@ -259,7 +255,6 @@
     'Scan risk': 'ஆபத்தைப் பரிசோதி',
     'Check feasibility': 'சாத்தியக்கூற்றைச் சரிபார்',
     'Find schemes': 'திட்டங்களைக் கண்டறி',
-    'Scan Satellite NDVI': 'செயற்கைக்கோள் NDVI பரிசோதி',
     'Calculate Carbon Credits': 'கார்பன் கிரெடிட்களைக் கணக்கிடு',
     'Analyse': 'பகுப்பாய்வு செய்',
     'Save': 'சேமி',
@@ -433,7 +428,6 @@
     "Your own mandi may pay differently.": "உங்கள் மண்டியில் விலை வேறுபடலாம்.",
     "Nearest district with prices for this crop:": "இந்தப் பயிருக்கு விலை உள்ள அருகிலுள்ள மாவட்டம்:",
     "Show it as a reference": "குறிப்பாகக் காட்டு",
-    "Sample experts. Consultation requests stay on this phone; nobody is contacted or charged. Photo and field checks use the real analysis tools.": "மாதிரி நிபுணர்கள். ஆலோசனைக் கோரிக்கைகள் இந்த போனிலேயே இருக்கும்; யாரையும் தொடர்பு கொள்வதில்லை, கட்டணம் இல்லை. புகைப்பட, வயல் சோதனைகள் உண்மையான பகுப்பாய்வுக் கருவிகளைப் பயன்படுத்துகின்றன.",
     "Sample listings and sellers. Orders stay on this phone; nobody is contacted or charged. Mandi prices are real.": "மாதிரிப் பட்டியல்களும் விற்பனையாளர்களும். ஆர்டர்கள் இந்த போனிலேயே இருக்கும்; யாரையும் தொடர்பு கொள்வதில்லை, கட்டணம் இல்லை. மண்டி விலைகள் உண்மையானவை.",
     "Farm Dashboard": "பண்ணை டாஷ்போர்டு",
     "Your plot is set up": "உங்கள் நிலம் தயார்",
@@ -970,4 +964,17 @@ Object.assign(window.MM_I18N_CATALOG.ta, {
   "Found on this phone. Your location was not sent anywhere.": "இந்த ஃபோனிலேயே கண்டறியப்பட்டது. உங்கள் இருப்பிடம் எங்கும் அனுப்பப்படவில்லை.",
   "Location is turned off for this site. Pick your district above.": "இந்தத் தளத்துக்கு இருப்பிடம் அணைக்கப்பட்டுள்ளது. மேலே உங்கள் மாவட்டத்தைத் தேர்ந்தெடுங்கள்.",
   "Could not find your location. Pick your district above.": "உங்கள் இருப்பிடத்தைக் கண்டறிய முடியவில்லை. மேலே உங்கள் மாவட்டத்தைத் தேர்ந்தெடுங்கள்.",
+});
+// Field health is a labelled demo (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.ta, {
+  "Field health (demo)": "வயல் ஆரோக்கியம் (டெமோ)",
+  "Demo estimate, not satellite data": "டெமோ மதிப்பீடு, செயற்கைக்கோள் தரவு அல்ல",
+  "Shows what a field health report would look like once real satellite images are connected.": "உண்மையான செயற்கைக்கோள் படங்கள் இணைக்கப்பட்ட பிறகு வயல் ஆரோக்கிய அறிக்கை எப்படி இருக்கும் என்பதை இது காட்டுகிறது.",
+  "These numbers are worked out from the map location alone. Nothing was measured in your field, so do not use them for farm decisions.": "இந்த எண்கள் வரைபட இடத்திலிருந்து மட்டுமே கணக்கிடப்பட்டவை. உங்கள் வயலில் எதுவும் அளவிடப்படவில்லை, எனவே விவசாய முடிவுகளுக்கு இவற்றைப் பயன்படுத்த வேண்டாம்.",
+  "Show demo estimate": "டெமோ மதிப்பீட்டைக் காட்டு",
+  "Sample experts. Consultation requests stay on this phone; nobody is contacted or charged. The photo check uses the real screening tool.": "மாதிரி நிபுணர்கள். ஆலோசனைக் கோரிக்கைகள் இந்த போனிலேயே இருக்கும்; யாரும் தொடர்பு கொள்ளப்பட மாட்டார்கள், கட்டணம் இல்லை. புகைப்படச் சோதனை உண்மையான பரிசோதனைக் கருவியைப் பயன்படுத்துகிறது.",
+  "One blended grade from this plot's profit, risk, market fit and pest pressure — pulled from the platform's own tools, not a new prediction.": "இந்த வயலின் லாபம், ஆபத்து, சந்தைப் பொருத்தம், பூச்சி அழுத்தம் ஆகியவற்றைச் சேர்த்த ஒரே தரம். இது இந்த ஆப்பின் கருவிகளிலிருந்தே வருகிறது, புதிய கணிப்பு அல்ல.",
+  "Pest pressure": "பூச்சி அழுத்தம்",
+  "Example vegetation index": "மாதிரித் தாவரக் குறியீடு",
+  "Example field zones": "மாதிரி வயல் பகுதிகள்",
 });

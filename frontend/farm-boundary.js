@@ -346,14 +346,6 @@
       ? '<div class="farmmap__muted farmmap__muted--anim">🌐 Detecting location…</div>'
       : buildLocationHtml(d);
 
-    /* Vegetation index planning estimate — deterministic from coordinates,
-       NOT a satellite reading. Mirrors utils/calculations.py's
-       calculate_ndvi_and_field_health(), which documents the same caveat. */
-    const seed = Math.abs(Math.round((d.lat * 1000 + d.lon * 100))) % 1000;
-    const estNdvi = (0.52 + (seed % 35) / 100.0).toFixed(2);
-    const ndviStatus = estNdvi >= 0.70 ? "Vibrant Healthy Canopy" : (estNdvi >= 0.50 ? "Normal Growth" : "Moisture Deficit");
-    const ndviBadgeColor = estNdvi >= 0.70 ? "#2e7d32" : (estNdvi >= 0.50 ? "#f57c00" : "#d32f2f");
-
     summaryEl.innerHTML = `
       <div class="farmmap__stat">
         <span>Area</span>
@@ -367,11 +359,6 @@
       <div class="farmmap__stat">
         <span>Centroid</span>
         <b>${d.lat.toFixed(5)}°N, ${d.lon.toFixed(5)}°E</b>
-      </div>
-      <div class="farmmap__stat">
-        <span>Vegetation index (estimate)</span>
-        <b>${estNdvi} <small>index</small></b>
-        <em style="color:${ndviBadgeColor};font-weight:600;">${ndviStatus} · not satellite imagery</em>
       </div>
       ${geoHtml}
       <h4 class="farmmap__h">Soil at centroid <small>${d.soil && d.soil.estimated ? '(placeholder estimate — not measured)' : '(SoilGrids v2, 0–5 cm)'}</small></h4>

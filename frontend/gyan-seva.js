@@ -370,11 +370,8 @@
     compareIds: []        // Second-Opinion Safety Net — up to 2 expert ids
   };
 
-  // Consultation Prep Sheet — the most recent real Field Health / AI Scan
-  // results seen this session, so a prep sheet can be assembled from data
-  // that's already been fetched rather than re-querying on demand.
-  let lastFieldHealth = null;
-  let lastFarm = null;
+  // Consultation Prep Sheet — the most recent AI Scan result seen this
+  // session, so a prep sheet can be assembled without re-running the scan.
   let lastScanResult = null;
 
   // DOM Elements
@@ -398,7 +395,6 @@
   const bookingSummaryPlaceholder = document.getElementById("bookingSummaryPlaceholder");
 
   // Wow-factor feature DOM elements
-  const gsFieldHealthBanner = document.getElementById("gsFieldHealthBanner");
   const gsMyBookingsPanel = document.getElementById("gsMyBookingsPanel");
   const gsHighStakesBanner = document.getElementById("gsHighStakesBanner");
   const gsVerifiedSection = document.getElementById("gsVerifiedSection");
@@ -1346,9 +1342,7 @@
   /* =========================================================================
      FEATURE — Consultation Prep Sheet
      -------------------------------------------------------------------------
-     Bundles whatever real data this session already has — saved farm
-     boundary, the last real /api/field/ndvi read, the last real AI leaf
-     scan — with the booking's own problem description into one summary the
+     Bundles the last AI leaf scan from this session with the booking's own problem description into one summary the
      farmer can send an expert before the call, instead of re-explaining
      symptoms verbally. Missing pieces are stated as missing, never guessed.
      ========================================================================= */
@@ -1362,14 +1356,6 @@
     const loc = [booking.village, booking.district, booking.state].filter(Boolean).join(', ');
     if (loc) lines.push(`Location: ${loc}`);
     lines.push(`Farm size: ${booking.farmSize} acres`);
-    lines.push('');
-
-    if (lastFieldHealth && lastFarm) {
-      lines.push(`Field Health (satellite estimate, "${lastFarm.name || 'saved farm'}"): ${lastFieldHealth.health_status}`);
-      lines.push(`  NDVI ${Number(lastFieldHealth.mean_ndvi).toFixed(2)} · canopy cover ${Math.round(lastFieldHealth.canopy_cover_pct)}%`);
-    } else {
-      lines.push('Field Health: not available (no farm boundary saved yet, or not checked this session)');
-    }
     lines.push('');
 
     if (lastScanResult) {
@@ -1625,132 +1611,12 @@
   }
 
   /* =========================================================================
-     FEATURE 3 — Proactive Field-Health Alert
-     -------------------------------------------------------------------------
-     Reuses the same real /api/field/ndvi satellite-vegetation endpoint the
-     Marketplace's Verified Field Health feature already calls, keyed off
-     the farmer's own saved farm boundary (window.FarmState). This flips
-     Gyan Seva from purely reactive (farmer has to think to ask) to
-     proactive — the research gap this feature set was built to close.
-     ========================================================================= */
-  async function fetchFieldHealth(lat, lon, cropId, areaAcres) {
-    if (typeof lat !== 'number' || typeof lon !== 'number') return null;
-    try {
-      const res = await fetch('/api/field/ndvi', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ lat, lon, crop_id: cropId || 'wheat', area_acres: areaAcres || 4 }),
-      });
-      return res.ok ? await res.json() : null;
-    } catch (_) { return null; }
-  }
-
-  function renderFieldHealthBanner(fh, farm) {
-    if (!gsFieldHealthBanner) return;
-
-    if (!farm) {
-      gsFieldHealthBanner.innerHTML = `
-        <div class="gs-alert-banner gs-alert-banner--info">
-          <div class="gs-alert-banner__icon">🛰️</div>
-          <div class="gs-alert-banner__body">
-            <div class="gs-alert-banner__title">Unlock Proactive Field Health Alerts</div>
-            <div class="gs-alert-banner__text">Draw your farm boundary once and this page will watch your field's satellite health automatically — instead of waiting for you to notice something's wrong.</div>
-          </div>
-          <div class="gs-alert-banner__actions">
-            <a href="farm-boundary.html" class="btn-gs-primary">Draw My Farm</a>
-          </div>
-        </div>`;
-      retranslate();
-      return;
-    }
-
-    if (!fh) {
-      gsFieldHealthBanner.innerHTML = `
-        <div class="gs-alert-banner gs-alert-banner--info">
-          <div class="gs-alert-banner__icon">🛰️</div>
-          <div class="gs-alert-banner__body">
-            <div class="gs-alert-banner__title">Field Health check unavailable right now</div>
-            <div class="gs-alert-banner__text">Couldn't reach the field-health service for "${esc(farm.name || 'your farm')}" — this is usually temporary. Try refreshing the page in a moment.</div>
-          </div>
-        </div>`;
-      retranslate();
-      return;
-    }
-
-    lastFieldHealth = fh;
-    lastFarm = farm;
-
-    const s = String(fh.health_status || '');
-    const tier = /high stress/i.test(s) ? 'poor' : /moderate/i.test(s) ? 'moderate' : /vibrant|healthy/i.test(s) ? 'good' : 'moderate';
-    const catFor = { poor: 'Pest attack', moderate: 'Soil testing' };
-    const farmName = farm.name || 'Your farm';
-
-    if (tier === 'good') {
-      gsFieldHealthBanner.innerHTML = `
-        <div class="gs-alert-banner gs-alert-banner--good">
-          <div class="gs-alert-banner__icon">🌱</div>
-          <div class="gs-alert-banner__body">
-            <div class="gs-alert-banner__title">Field Health Alert · "${esc(farmName)}" looks healthy</div>
-            <div class="gs-alert-banner__text">Satellite vegetation read: <strong>${esc(fh.health_status)}</strong> · NDVI ${Number(fh.mean_ndvi).toFixed(2)} · canopy cover ${Math.round(fh.canopy_cover_pct)}%. No action needed right now — we'll keep watching.</div>
-          </div>
-        </div>`;
-      retranslate();
-      return;
-    }
-
-    gsFieldHealthBanner.innerHTML = `
-      <div class="gs-alert-banner gs-alert-banner--${tier}">
-        <div class="gs-alert-banner__icon">${tier === 'poor' ? '🚨' : '⚠️'}</div>
-        <div class="gs-alert-banner__body">
-          <div class="gs-alert-banner__title">Field Health Alert · "${esc(farmName)}" shows ${esc(fh.health_status)}</div>
-          <div class="gs-alert-banner__text">Satellite vegetation read: NDVI ${Number(fh.mean_ndvi).toFixed(2)} · canopy cover ${Math.round(fh.canopy_cover_pct)}%. This may indicate ${tier === 'poor' ? 'a pest, disease, or acute stress event' : 'a soil, nutrient, or water issue'} — worth a second look before it spreads.</div>
-        </div>
-        <div class="gs-alert-banner__actions">
-          <button type="button" class="btn-gs-primary" id="gsFieldHealthCta">🔍 Find a Specialist</button>
-        </div>
-      </div>`;
-
-    document.getElementById('gsFieldHealthCta')?.addEventListener('click', () => {
-      const match = findNearestDistrict(farm.lat, farm.lon);
-      if (match.state && match.district) {
-        stateSelect.value = match.state;
-        state.selectedState = match.state;
-        populateDistricts(match.state);
-        districtSelect.value = match.district;
-        state.selectedDistrict = match.district;
-        state.currentCoords = { lat: farm.lat, lng: farm.lon };
-        state.districtCoords = state.currentCoords;
-        resetGeoButton();
-        btnGeolocation.innerHTML = '✓ Location Active';
-      }
-      if (categorySelect) { categorySelect.value = catFor[tier]; state.problemCategory = catFor[tier]; }
-      if (topicSelect) { topicSelect.value = ''; state.consultationTopic = ''; }
-      state.visibleCount = 15;
-      updateResults();
-      window.mmScroll.intoView(document.querySelector('.gs-layout'));
-    });
-
-    retranslate();
-  }
-
-  async function checkFieldHealthAlert() {
-    if (!window.FarmState || typeof window.FarmState.load !== 'function') return;
-    const farm = window.FarmState.load();
-    if (!farm || typeof farm.lat !== 'number' || typeof farm.lon !== 'number') {
-      renderFieldHealthBanner(null, null);
-      return;
-    }
-    const fh = await fetchFieldHealth(farm.lat, farm.lon, farm.crop_id, farm.acres);
-    renderFieldHealthBanner(fh, farm);
-  }
-
-  /* =========================================================================
      FEATURE 4 — AI Photo Pre-Screening
      -------------------------------------------------------------------------
      Reuses the real /api/disease/predict heuristic screening endpoint (the
      same one dashboard.js's Crop Symptom Screening tool calls) — never a
      separate/fabricated model. Result routes the farmer to the matching
-     specialist category, same auto-fill pattern as the Field Health CTA.
+     specialist category, by filling in the problem category.
      ========================================================================= */
   function initScanCard() {
     const card = document.getElementById('gsScanCard');
@@ -1905,7 +1771,6 @@
     renderVerifiedTestimonials();
     renderCompareBar();
     initScanCard();
-    checkFieldHealthAlert();
   }
 
   if (document.readyState === 'loading') {

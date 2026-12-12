@@ -226,8 +226,6 @@ class FarmScoreQuery(BaseModel):
     budget_per_acre: float = Field(gt=0, le=MAX_BUDGET_PER_ACRE)
     area_acres: float = Field(gt=0, le=MAX_AREA_ACRES)
     crop_id: Optional[Id] = None
-    lat: Optional[float] = Field(None, ge=-90, le=90)
-    lon: Optional[float] = Field(None, ge=-180, le=180)
 
 
 class ClimateAlertQuery(BaseModel):
