@@ -1009,7 +1009,9 @@ Object.assign(window.MM_I18N_CATALOG.kn, {
   "Sample": "ಮಾದರಿ",
   "This expert is made up. So are the qualifications, certificates, visits and response time shown here.": "ಈ ತಜ್ಞರು ಕಾಲ್ಪನಿಕ. ಇಲ್ಲಿ ತೋರಿಸಿರುವ ಅರ್ಹತೆಗಳು, ಪ್ರಮಾಣಪತ್ರಗಳು, ಭೇಟಿಗಳು ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆ ಸಮಯವೂ ಕಾಲ್ಪನಿಕ.",
   "Sample experts. Their details are made up to show how comparing would work.": "ಮಾದರಿ ತಜ್ಞರು. ಹೋಲಿಕೆ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಎಂದು ತೋರಿಸಲು ಅವರ ವಿವರಗಳನ್ನು ಕಲ್ಪಿಸಲಾಗಿದೆ.",
-  "Sample tractors with the ten lowest hourly prices.": "ಗಂಟೆಗೆ ಅತಿ ಕಡಿಮೆ ದರದ ಹತ್ತು ಮಾದರಿ ಟ್ರ್ಯಾಕ್ಟರ್‌ಗಳು.",
   "Sample seller. Not a real person.": "ಮಾದರಿ ಮಾರಾಟಗಾರ. ನಿಜವಾದ ವ್ಯಕ್ತಿ ಅಲ್ಲ.",
   "Compare sample tractors by power, price and land size.": "ಶಕ್ತಿ, ಬೆಲೆ ಮತ್ತು ಜಮೀನಿನ ಗಾತ್ರದ ಪ್ರಕಾರ ಮಾದರಿ ಟ್ರ್ಯಾಕ್ಟರ್‌ಗಳನ್ನು ಹೋಲಿಸಿ.",
+  "These prices are made up, not real rental rates. The table shows the ten models with the lowest sample price per hour.": "ಈ ದರಗಳು ಕಾಲ್ಪನಿಕ, ನಿಜವಾದ ಬಾಡಿಗೆ ದರಗಳಲ್ಲ. ಪಟ್ಟಿಯಲ್ಲಿ ಗಂಟೆಗೆ ಅತಿ ಕಡಿಮೆ ಮಾದರಿ ದರವಿರುವ ಹತ್ತು ಟ್ರ್ಯಾಕ್ಟರ್ ಮಾಡೆಲ್‌ಗಳಿವೆ.",
+  "Per hour (sample)": "ಪ್ರತಿ ಗಂಟೆಗೆ (ಮಾದರಿ)",
+  "Per day (sample)": "ಪ್ರತಿ ದಿನಕ್ಕೆ (ಮಾದರಿ)",
 });

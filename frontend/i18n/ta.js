@@ -1009,7 +1009,9 @@ Object.assign(window.MM_I18N_CATALOG.ta, {
   "Sample": "மாதிரி",
   "This expert is made up. So are the qualifications, certificates, visits and response time shown here.": "இந்த நிபுணர் கற்பனையானவர். இங்கே காட்டப்படும் தகுதிகள், சான்றிதழ்கள், வருகைகள், பதிலளிக்கும் நேரம் ஆகியவையும் கற்பனையே.",
   "Sample experts. Their details are made up to show how comparing would work.": "மாதிரி நிபுணர்கள். ஒப்பீடு எப்படி வேலை செய்யும் என்று காட்ட அவர்களின் விவரங்கள் கற்பனையாக உருவாக்கப்பட்டவை.",
-  "Sample tractors with the ten lowest hourly prices.": "மணிக்கு மிகக் குறைந்த விலையுள்ள பத்து மாதிரி டிராக்டர்கள்.",
   "Sample seller. Not a real person.": "மாதிரி விற்பனையாளர். உண்மையான நபர் அல்ல.",
   "Compare sample tractors by power, price and land size.": "சக்தி, விலை, நில அளவு ஆகியவற்றின்படி மாதிரி டிராக்டர்களை ஒப்பிடுங்கள்.",
+  "These prices are made up, not real rental rates. The table shows the ten models with the lowest sample price per hour.": "இந்த விலைகள் கற்பனையானவை, உண்மையான வாடகை அல்ல. மணிக்கு மிகக் குறைந்த மாதிரி விலையுள்ள பத்து டிராக்டர் மாடல்கள் அட்டவணையில் உள்ளன.",
+  "Per hour (sample)": "ஒரு மணிக்கு (மாதிரி)",
+  "Per day (sample)": "ஒரு நாளுக்கு (மாதிரி)",
 });

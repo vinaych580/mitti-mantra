@@ -1105,7 +1105,9 @@ Object.assign(window.MM_I18N_CATALOG.hi, {
   "Sample": "नमूना",
   "This expert is made up. So are the qualifications, certificates, visits and response time shown here.": "यह विशेषज्ञ काल्पनिक है। यहां दिखाई गई योग्यता, प्रमाणपत्र, दौरे और जवाब का समय भी काल्पनिक हैं।",
   "Sample experts. Their details are made up to show how comparing would work.": "नमूना विशेषज्ञ। तुलना कैसे होगी, यह दिखाने के लिए इनकी जानकारी काल्पनिक है।",
-  "Sample tractors with the ten lowest hourly prices.": "सबसे कम प्रति घंटा कीमत वाले दस नमूना ट्रैक्टर।",
   "Sample seller. Not a real person.": "नमूना विक्रेता। असली व्यक्ति नहीं।",
   "Compare sample tractors by power, price and land size.": "ताकत, कीमत और ज़मीन के हिसाब से नमूना ट्रैक्टरों की तुलना करें।",
+  "These prices are made up, not real rental rates. The table shows the ten models with the lowest sample price per hour.": "ये कीमतें काल्पनिक हैं, असली किराया नहीं। तालिका में प्रति घंटा सबसे कम नमूना कीमत वाले दस मॉडल हैं।",
+  "Per hour (sample)": "प्रति घंटा (नमूना)",
+  "Per day (sample)": "प्रति दिन (नमूना)",
 });
