@@ -1004,3 +1004,12 @@ Object.assign(window.MM_I18N_CATALOG.ta, {
   "How long to run the pump": "பம்பை எவ்வளவு நேரம் இயக்க வேண்டும்",
   "How much water that needs": "அதற்கு எவ்வளவு தண்ணீர் தேவை",
 });
+// No invented ratings; sample profiles say so (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.ta, {
+  "Sample": "மாதிரி",
+  "This expert is made up. So are the qualifications, certificates, visits and response time shown here.": "இந்த நிபுணர் கற்பனையானவர். இங்கே காட்டப்படும் தகுதிகள், சான்றிதழ்கள், வருகைகள், பதிலளிக்கும் நேரம் ஆகியவையும் கற்பனையே.",
+  "Sample experts. Their details are made up to show how comparing would work.": "மாதிரி நிபுணர்கள். ஒப்பீடு எப்படி வேலை செய்யும் என்று காட்ட அவர்களின் விவரங்கள் கற்பனையாக உருவாக்கப்பட்டவை.",
+  "Sample tractors with the ten lowest hourly prices.": "மணிக்கு மிகக் குறைந்த விலையுள்ள பத்து மாதிரி டிராக்டர்கள்.",
+  "Sample seller. Not a real person.": "மாதிரி விற்பனையாளர். உண்மையான நபர் அல்ல.",
+  "Compare sample tractors by power, price and land size.": "சக்தி, விலை, நில அளவு ஆகியவற்றின்படி மாதிரி டிராக்டர்களை ஒப்பிடுங்கள்.",
+});

@@ -23,7 +23,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-08-01", expectedAvailability: "2026-08-05",
       regionId: "telangana_medak", state: "Telangana", district: "Medak", village: "Ramayampet", lat: 18.04, lon: 78.26,
       sellerId: "s_venkat", sellerName: "Venkat Reddy", sellerType: "farmer",
-      sellerRating: 4.7, sellerOrders: 23, sellerSince: "2023", sellerResponseRate: 92,
+      sellerSince: "2023",
       status: "active", createdAt: "2026-08-06" },
 
     { id: "mkt_002", cropId: "paddy_basmati", image: "assets/marketplace/paddy_basmati.webp", category: "grains", name: "Basmati Rice", variety: "Pusa 1121", grade: "Premium", organic: false,
@@ -32,7 +32,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-05-20", expectedAvailability: "2026-06-01",
       regionId: "haryana_karnal", state: "Haryana", district: "Karnal", village: "Nissing", lat: 29.69, lon: 76.99,
       sellerId: "s_jagdish", sellerName: "Jagdish Singh", sellerType: "farmer",
-      sellerRating: 4.9, sellerOrders: 41, sellerSince: "2021", sellerResponseRate: 96,
+      sellerSince: "2021",
       status: "active", createdAt: "2026-06-10" },
 
     { id: "mkt_003", cropId: "wheat", image: "assets/marketplace/wheat.webp", category: "grains", name: "Wheat", variety: "HD-2967", grade: "Grade A", organic: false,
@@ -41,7 +41,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-04-10", expectedAvailability: "2026-04-15",
       regionId: "punjab_ludhiana", state: "Punjab", district: "Ludhiana", village: "Sahnewal", lat: 30.90, lon: 75.85,
       sellerId: "s_harpreet", sellerName: "Harpreet Kaur", sellerType: "farmer",
-      sellerRating: 4.8, sellerOrders: 55, sellerSince: "2020", sellerResponseRate: 98,
+      sellerSince: "2020",
       status: "active", createdAt: "2026-04-18" },
 
     { id: "mkt_004", cropId: "wheat", image: "assets/marketplace/wheat.webp", category: "grains", name: "Wheat", variety: "Local Sharbati", grade: "Grade B", organic: false,
@@ -50,7 +50,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-04-05", expectedAvailability: "2026-04-10",
       regionId: "mp_sehore", state: "Madhya Pradesh", district: "Sehore", village: "Ichhawar", lat: 23.20, lon: 77.08,
       sellerId: "s_ramesh", sellerName: "Ramesh Kumar", sellerType: "farmer",
-      sellerRating: 4.2, sellerOrders: 6, sellerSince: "2025", sellerResponseRate: 70,
+      sellerSince: "2025",
       status: "active", createdAt: "2026-04-20" },
 
     { id: "mkt_005", cropId: "cotton", image: "assets/marketplace/cotton.webp", category: "cotton", name: "Cotton", variety: "Bt Cotton (Shankar-6)", grade: "Grade A", organic: false,
@@ -59,7 +59,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-07-25", expectedAvailability: "2026-08-01",
       regionId: "guj_rajkot", state: "Gujarat", district: "Rajkot", village: "Gondal", lat: 22.30, lon: 70.80,
       sellerId: "s_bharat", sellerName: "Bharat Patel", sellerType: "farmer",
-      sellerRating: 4.6, sellerOrders: 30, sellerSince: "2022", sellerResponseRate: 88,
+      sellerSince: "2022",
       status: "active", createdAt: "2026-08-03" },
 
     { id: "mkt_006", cropId: "cotton", image: "assets/marketplace/cotton.webp", category: "cotton", name: "Cotton", variety: "Desi Cotton", grade: "Standard", organic: false,
@@ -68,7 +68,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-07-15", expectedAvailability: "2026-07-20",
       regionId: "mh_yavatmal", state: "Maharashtra", district: "Yavatmal", village: "Pusad", lat: 20.38, lon: 78.12,
       sellerId: "s_sunita2", sellerName: "Sunita Jadhav", sellerType: "farmer",
-      sellerRating: 4.4, sellerOrders: 14, sellerSince: "2023", sellerResponseRate: 80,
+      sellerSince: "2023",
       status: "limited", createdAt: "2026-07-22" },
 
     { id: "mkt_007", cropId: "maize", image: "assets/marketplace/maize.webp", category: "grains", name: "Maize", variety: "Hybrid Yellow Maize", grade: "Grade A", organic: false,
@@ -77,7 +77,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-07-10", expectedAvailability: "2026-07-15",
       regionId: "kar_belagavi", state: "Karnataka", district: "Belagavi", village: "Gokak", lat: 15.85, lon: 74.50,
       sellerId: "s_basavaraj", sellerName: "Basavaraj Hiremath", sellerType: "farmer",
-      sellerRating: 4.5, sellerOrders: 19, sellerSince: "2022", sellerResponseRate: 85,
+      sellerSince: "2022",
       status: "active", createdAt: "2026-07-18" },
 
     { id: "mkt_008", cropId: "soybean", image: "assets/marketplace/soybean.webp", category: "oilseeds", name: "Soybean", variety: "JS-335", grade: "Grade A", organic: false,
@@ -86,7 +86,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-10-05", expectedAvailability: "2026-10-10",
       regionId: "mp_indore", state: "Madhya Pradesh", district: "Indore", village: "Depalpur", lat: 22.72, lon: 75.86,
       sellerId: "s_omprakash", sellerName: "Omprakash Verma", sellerType: "farmer",
-      sellerRating: 4.6, sellerOrders: 27, sellerSince: "2021", sellerResponseRate: 90,
+      sellerSince: "2021",
       status: "active", createdAt: "2026-08-01" },
 
     { id: "mkt_009", cropId: "groundnut", image: "assets/marketplace/groundnut.webp", category: "oilseeds", name: "Groundnut", variety: "TAG-24 Bold", grade: "Premium", organic: false,
@@ -95,7 +95,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-10-20", expectedAvailability: "2026-10-25",
       regionId: "guj_anand", state: "Gujarat", district: "Anand", village: "Petlad", lat: 22.56, lon: 72.95,
       sellerId: "s_dinesh", sellerName: "Dinesh Chaudhary", sellerType: "farmer",
-      sellerRating: 4.7, sellerOrders: 22, sellerSince: "2022", sellerResponseRate: 91,
+      sellerSince: "2022",
       status: "active", createdAt: "2026-10-28" },
 
     { id: "mkt_010", cropId: "mustard", image: "assets/marketplace/mustard.webp", category: "oilseeds", name: "Mustard", variety: "Pusa Bold", grade: "Grade A", organic: false,
@@ -104,7 +104,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-03-15", expectedAvailability: "2026-03-20",
       regionId: "rajasthan_jaipur", state: "Rajasthan", district: "Jaipur", village: "Chomu", lat: 26.91, lon: 75.79,
       sellerId: "s_mahendra", sellerName: "Mahendra Yadav", sellerType: "farmer",
-      sellerRating: 4.1, sellerOrders: 8, sellerSince: "2024", sellerResponseRate: 68,
+      sellerSince: "2024",
       status: "active", createdAt: "2026-03-25" },
 
     { id: "mkt_011", cropId: "tomato", image: "assets/marketplace/tomato.webp", category: "vegetables", name: "Tomato", variety: "Hybrid Red Round", grade: "Grade A", organic: false,
@@ -113,7 +113,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-08-12", expectedAvailability: "2026-08-13",
       regionId: "mh_nashik", state: "Maharashtra", district: "Nashik", village: "Niphad", lat: 19.99, lon: 73.79,
       sellerId: "s_anita", sellerName: "Anita More", sellerType: "farmer",
-      sellerRating: 4.5, sellerOrders: 34, sellerSince: "2022", sellerResponseRate: 89,
+      sellerSince: "2022",
       status: "active", createdAt: "2026-08-12" },
 
     { id: "mkt_012", cropId: "onion", image: "assets/marketplace/onion.webp", category: "vegetables", name: "Onion", variety: "Nashik Red", grade: "Grade A", organic: false,
@@ -122,7 +122,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-04-01", expectedAvailability: "2026-04-05",
       regionId: "mh_nashik", state: "Maharashtra", district: "Nashik", village: "Lasalgaon", lat: 19.99, lon: 73.79,
       sellerId: "s_ganesh", sellerName: "Ganesh Pawar", sellerType: "farmer",
-      sellerRating: 4.8, sellerOrders: 61, sellerSince: "2020", sellerResponseRate: 95,
+      sellerSince: "2020",
       status: "active", createdAt: "2026-04-08" },
 
     { id: "mkt_013", cropId: "potato", image: "assets/marketplace/potato.webp", category: "vegetables", name: "Potato", variety: "Kufri Jyoti", grade: "Grade B", organic: false,
@@ -131,7 +131,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-02-20", expectedAvailability: "2026-02-25",
       regionId: "up_lucknow", state: "Uttar Pradesh", district: "Lucknow", village: "Malihabad", lat: 26.85, lon: 80.94,
       sellerId: "s_sunita", sellerName: "Sunita Devi", sellerType: "farmer",
-      sellerRating: 4.3, sellerOrders: 17, sellerSince: "2023", sellerResponseRate: 82,
+      sellerSince: "2023",
       status: "limited", createdAt: "2026-08-02" },
 
     { id: "mkt_014", cropId: "chilli", image: "assets/marketplace/chilli.webp", category: "spices", name: "Chilli", variety: "Guntur Sannam", grade: "Premium", organic: false,
@@ -140,7 +140,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-02-10", expectedAvailability: "2026-02-15",
       regionId: "ap_guntur", state: "Andhra Pradesh", district: "Guntur", village: "Vinukonda", lat: 16.30, lon: 80.44,
       sellerId: "s_prasad", sellerName: "Prasad Rao", sellerType: "farmer",
-      sellerRating: 4.9, sellerOrders: 48, sellerSince: "2021", sellerResponseRate: 97,
+      sellerSince: "2021",
       status: "active", createdAt: "2026-02-18" },
 
     { id: "mkt_015", cropId: "turmeric", image: "assets/marketplace/turmeric.webp", category: "spices", name: "Turmeric", variety: "Salem Finger", grade: "Grade A", organic: true,
@@ -149,7 +149,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-03-01", expectedAvailability: "2026-03-10",
       regionId: "tn_coimbatore", state: "Tamil Nadu", district: "Coimbatore", village: "Erode Rd", lat: 11.01, lon: 76.97,
       sellerId: "s_murugan", sellerName: "Murugan S.", sellerType: "farmer",
-      sellerRating: 4.7, sellerOrders: 25, sellerSince: "2022", sellerResponseRate: 90,
+      sellerSince: "2022",
       status: "active", createdAt: "2026-03-15" },
 
     { id: "mkt_016", cropId: "sugarcane", image: "assets/marketplace/sugarcane.webp", category: "other", name: "Sugarcane", variety: "Co-0238", grade: "Standard", organic: false,
@@ -158,7 +158,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-08-10", expectedAvailability: "2026-08-11",
       regionId: "up_varanasi", state: "Uttar Pradesh", district: "Varanasi", village: "Ramnagar", lat: 25.32, lon: 83.01,
       sellerId: "s_shivkumar", sellerName: "Shiv Kumar Yadav", sellerType: "farmer",
-      sellerRating: 4.4, sellerOrders: 12, sellerSince: "2023", sellerResponseRate: 78,
+      sellerSince: "2023",
       status: "active", createdAt: "2026-08-11" },
 
     { id: "mkt_017", cropId: "arhar", image: "assets/marketplace/arhar.webp", category: "pulses", name: "Arhar (Tur) Dal", variety: "ICPL-87", grade: "Grade A", organic: false,
@@ -167,7 +167,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-01-15", expectedAvailability: "2026-01-20",
       regionId: "mh_pune", state: "Maharashtra", district: "Pune", village: "Baramati", lat: 18.52, lon: 73.86,
       sellerId: "s_vishal", sellerName: "Vishal Deshmukh", sellerType: "farmer",
-      sellerRating: 4.0, sellerOrders: 5, sellerSince: "2025", sellerResponseRate: 60,
+      sellerSince: "2025",
       status: "active", createdAt: "2026-08-05" },
 
     { id: "mkt_018", cropId: "pulses", image: "assets/marketplace/pulses.webp", category: "pulses", name: "Chickpea (Chana)", variety: "Kabuli", grade: "Premium", organic: false,
@@ -176,7 +176,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-03-05", expectedAvailability: "2026-03-10",
       regionId: "mp_indore", state: "Madhya Pradesh", district: "Indore", village: "Mhow", lat: 22.72, lon: 75.86,
       sellerId: "s_omprakash", sellerName: "Omprakash Verma", sellerType: "farmer",
-      sellerRating: 4.6, sellerOrders: 27, sellerSince: "2021", sellerResponseRate: 90,
+      sellerSince: "2021",
       status: "active", createdAt: "2026-03-14" },
 
     { id: "mkt_019", cropId: "moong", image: "assets/marketplace/moong.webp", category: "pulses", name: "Green Gram (Moong)", variety: "IPM-2-3", grade: "Grade A", organic: false,
@@ -185,7 +185,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-07-01", expectedAvailability: "2026-07-05",
       regionId: "haryana_karnal", state: "Haryana", district: "Karnal", village: "Indri", lat: 29.69, lon: 76.99,
       sellerId: "s_jagdish", sellerName: "Jagdish Singh", sellerType: "farmer",
-      sellerRating: 4.9, sellerOrders: 41, sellerSince: "2021", sellerResponseRate: 96,
+      sellerSince: "2021",
       status: "limited", createdAt: "2026-07-08" },
 
     { id: "mkt_020", cropId: "banana", image: "assets/marketplace/banana.webp", category: "fruits", name: "Banana", variety: "Grand Naine", grade: "Grade A", organic: false,
@@ -194,7 +194,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-08-08", expectedAvailability: "2026-08-09",
       regionId: "tn_thanjavur", state: "Tamil Nadu", district: "Thanjavur", village: "Pattukkottai", lat: 10.79, lon: 79.14,
       sellerId: "s_kannan", sellerName: "Kannan R.", sellerType: "farmer",
-      sellerRating: 4.5, sellerOrders: 20, sellerSince: "2022", sellerResponseRate: 84,
+      sellerSince: "2022",
       status: "active", createdAt: "2026-08-09" },
 
     { id: "mkt_021", cropId: "mango", image: "assets/marketplace/mango.webp", category: "fruits", name: "Mango", variety: "Alphonso", grade: "Premium", organic: false,
@@ -203,7 +203,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-05-01", expectedAvailability: "2026-05-05",
       regionId: "mh_pune", state: "Maharashtra", district: "Pune", village: "Junnar", lat: 18.52, lon: 73.86,
       sellerId: "s_deepak", sellerName: "Deepak Kale", sellerType: "farmer",
-      sellerRating: 4.8, sellerOrders: 16, sellerSince: "2023", sellerResponseRate: 86,
+      sellerSince: "2023",
       status: "sold_out", createdAt: "2026-05-10" },
 
     { id: "mkt_022", cropId: "jute", image: "assets/marketplace/jute.webp", category: "other", name: "Jute", variety: "TD-5", grade: "Grade B", organic: false,
@@ -212,7 +212,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-09-20", expectedAvailability: "2026-09-25",
       regionId: "wb_bardhaman", state: "West Bengal", district: "Bardhaman", village: "Kalna", lat: 23.23, lon: 87.86,
       sellerId: "s_ashok", sellerName: "Ashok Mondal", sellerType: "farmer",
-      sellerRating: 4.0, sellerOrders: 4, sellerSince: "2025", sellerResponseRate: 55,
+      sellerSince: "2025",
       status: "active", createdAt: "2026-09-28" },
 
     { id: "mkt_023", cropId: "bajra", image: "assets/marketplace/bajra.webp", category: "grains", name: "Pearl Millet (Bajra)", variety: "HHB-67", grade: "Grade A", organic: false,
@@ -221,7 +221,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-10-01", expectedAvailability: "2026-10-05",
       regionId: "rajasthan_jaipur", state: "Rajasthan", district: "Jaipur", village: "Phulera", lat: 26.91, lon: 75.79,
       sellerId: "s_mahendra", sellerName: "Mahendra Yadav", sellerType: "farmer",
-      sellerRating: 4.1, sellerOrders: 8, sellerSince: "2024", sellerResponseRate: 68,
+      sellerSince: "2024",
       status: "active", createdAt: "2026-10-08" },
 
     { id: "mkt_024", cropId: "jowar", image: "assets/marketplace/jowar.webp", category: "grains", name: "Sorghum (Jowar)", variety: "M-35-1", grade: "Standard", organic: false,
@@ -230,7 +230,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-10-15", expectedAvailability: "2026-10-20",
       regionId: "mh_yavatmal", state: "Maharashtra", district: "Yavatmal", village: "Darwha", lat: 20.38, lon: 78.12,
       sellerId: "s_sunita2", sellerName: "Sunita Jadhav", sellerType: "farmer",
-      sellerRating: 4.4, sellerOrders: 14, sellerSince: "2023", sellerResponseRate: 80,
+      sellerSince: "2023",
       status: "active", createdAt: "2026-10-22" },
 
     { id: "mkt_025", cropId: "coconut", image: "assets/marketplace/coconut.webp", category: "other", name: "Coconut", variety: "West Coast Tall", grade: "Grade A", organic: false,
@@ -239,7 +239,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-08-11", expectedAvailability: "2026-08-12",
       regionId: "kerala_palakkad", state: "Kerala", district: "Palakkad", village: "Ottapalam", lat: 10.77, lon: 76.65,
       sellerId: "s_thomas", sellerName: "Thomas Varghese", sellerType: "farmer",
-      sellerRating: 4.6, sellerOrders: 29, sellerSince: "2021", sellerResponseRate: 88,
+      sellerSince: "2021",
       status: "active", createdAt: "2026-08-12" },
 
     { id: "mkt_026", cropId: "sunflower", image: "assets/marketplace/sunflower.webp", category: "oilseeds", name: "Sunflower", variety: "KBSH-1", grade: "Grade A", organic: false,
@@ -248,7 +248,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-03-20", expectedAvailability: "2026-03-25",
       regionId: "kar_mysuru", state: "Karnataka", district: "Mysuru", village: "Nanjangud", lat: 12.30, lon: 76.64,
       sellerId: "s_puttaraju", sellerName: "Puttaraju K.", sellerType: "farmer",
-      sellerRating: 4.5, sellerOrders: 18, sellerSince: "2022", sellerResponseRate: 83,
+      sellerSince: "2022",
       status: "active", createdAt: "2026-03-28" },
 
     { id: "mkt_027", cropId: "ragi", image: "assets/marketplace/ragi.webp", category: "grains", name: "Finger Millet (Ragi)", variety: "Indaf-9", grade: "Grade A", organic: true,
@@ -257,7 +257,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-11-05", expectedAvailability: "2026-11-10",
       regionId: "kar_mysuru", state: "Karnataka", district: "Mysuru", village: "T. Narsipur", lat: 12.30, lon: 76.64,
       sellerId: "s_puttaraju", sellerName: "Puttaraju K.", sellerType: "farmer",
-      sellerRating: 4.5, sellerOrders: 18, sellerSince: "2022", sellerResponseRate: 83,
+      sellerSince: "2022",
       status: "active", createdAt: "2026-11-12" },
 
     { id: "mkt_028", cropId: "rice", image: "assets/marketplace/rice.webp", category: "grains", name: "Rice", variety: "Swarna", grade: "Standard", organic: false,
@@ -266,7 +266,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-11-20", expectedAvailability: "2026-11-25",
       regionId: "odisha_cuttack", state: "Odisha", district: "Cuttack", village: "Athagarh", lat: 20.46, lon: 85.88,
       sellerId: "s_bijay", sellerName: "Bijay Mohapatra", sellerType: "farmer",
-      sellerRating: 4.3, sellerOrders: 21, sellerSince: "2022", sellerResponseRate: 79,
+      sellerSince: "2022",
       status: "active", createdAt: "2026-11-27" },
 
     { id: "mkt_029", cropId: "wheat", image: "assets/marketplace/wheat.webp", category: "grains", name: "Wheat", variety: "Lok-1", grade: "Grade A", organic: true,
@@ -275,7 +275,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-04-12", expectedAvailability: "2026-04-18",
       regionId: "chhattisgarh_raipur", state: "Chhattisgarh", district: "Raipur", village: "Abhanpur", lat: 21.25, lon: 81.63,
       sellerId: "s_rajkumar", sellerName: "Rajkumar Sahu", sellerType: "farmer",
-      sellerRating: 4.7, sellerOrders: 15, sellerSince: "2023", sellerResponseRate: 87,
+      sellerSince: "2023",
       status: "active", createdAt: "2026-04-22" },
 
     { id: "mkt_030", cropId: "groundnut", image: "assets/marketplace/groundnut.webp", category: "oilseeds", name: "Groundnut", variety: "GG-20", grade: "Grade B", organic: false,
@@ -284,7 +284,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-10-25", expectedAvailability: "2026-10-30",
       regionId: "guj_rajkot", state: "Gujarat", district: "Rajkot", village: "Jasdan", lat: 22.30, lon: 70.80,
       sellerId: "s_bharat", sellerName: "Bharat Patel", sellerType: "farmer",
-      sellerRating: 4.6, sellerOrders: 30, sellerSince: "2022", sellerResponseRate: 88,
+      sellerSince: "2022",
       status: "limited", createdAt: "2026-11-02" },
 
     { id: "mkt_031", cropId: "tomato", image: "assets/marketplace/tomato.webp", category: "vegetables", name: "Tomato", variety: "Desi Local", grade: "Standard", organic: true,
@@ -293,7 +293,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-08-13", expectedAvailability: "2026-08-14",
       regionId: "jharkhand_ranchi", state: "Jharkhand", district: "Ranchi", village: "Ormanjhi", lat: 23.36, lon: 85.33,
       sellerId: "s_birsa", sellerName: "Birsa Munda (FPO)", sellerType: "fpo",
-      sellerRating: 4.6, sellerOrders: 11, sellerSince: "2024", sellerResponseRate: 81,
+      sellerSince: "2024",
       status: "limited", createdAt: "2026-08-13" },
 
     { id: "mkt_032", cropId: "maize", image: "assets/marketplace/maize.webp", category: "grains", name: "Maize", variety: "Desi White Maize", grade: "Grade B", organic: false,
@@ -302,7 +302,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-06-15", expectedAvailability: "2026-06-20",
       regionId: "assam_nagaon", state: "Assam", district: "Nagaon", village: "Kaliabor", lat: 26.35, lon: 92.68,
       sellerId: "s_probin", sellerName: "Probin Boro", sellerType: "farmer",
-      sellerRating: 3.9, sellerOrders: 3, sellerSince: "2025", sellerResponseRate: 50,
+      sellerSince: "2025",
       status: "sold_out", createdAt: "2026-06-25" },
 
     /* mkt_033/034 and mkt_035/036 are deliberately clustered near mkt_001 (rice,
@@ -318,7 +318,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-08-02", expectedAvailability: "2026-08-06",
       regionId: "telangana_medak", state: "Telangana", district: "Medak", village: "Toopran", lat: 18.10, lon: 78.15,
       sellerId: "s_lakshmi", sellerName: "Lakshmi Narayana", sellerType: "farmer",
-      sellerRating: 4.5, sellerOrders: 12, sellerSince: "2023", sellerResponseRate: 84,
+      sellerSince: "2023",
       status: "active", createdAt: "2026-08-06" },
 
     { id: "mkt_034", cropId: "rice", image: "assets/marketplace/rice.webp", category: "grains", name: "Rice", variety: "Sona Masuri", grade: "Grade B", organic: false,
@@ -327,7 +327,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-07-30", expectedAvailability: "2026-08-04",
       regionId: "telangana_medak", state: "Telangana", district: "Medak", village: "Narsapur", lat: 17.95, lon: 78.35,
       sellerId: "s_ravikumar", sellerName: "Ravi Kumar Goud", sellerType: "farmer",
-      sellerRating: 4.2, sellerOrders: 7, sellerSince: "2024", sellerResponseRate: 74,
+      sellerSince: "2024",
       status: "active", createdAt: "2026-08-05" },
 
     { id: "mkt_035", cropId: "tomato", image: "assets/marketplace/tomato.webp", category: "vegetables", name: "Tomato", variety: "Hybrid Red Round", grade: "Grade A", organic: false,
@@ -336,7 +336,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-08-11", expectedAvailability: "2026-08-13",
       regionId: "mh_nashik", state: "Maharashtra", district: "Nashik", village: "Dindori", lat: 20.05, lon: 73.70,
       sellerId: "s_suresh", sellerName: "Suresh Gaikwad", sellerType: "farmer",
-      sellerRating: 4.4, sellerOrders: 16, sellerSince: "2022", sellerResponseRate: 85,
+      sellerSince: "2022",
       status: "active", createdAt: "2026-08-13" },
 
     { id: "mkt_036", cropId: "tomato", image: "assets/marketplace/tomato.webp", category: "vegetables", name: "Tomato", variety: "Hybrid Red Round", grade: "Grade A", organic: false,
@@ -345,7 +345,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-08-12", expectedAvailability: "2026-08-14",
       regionId: "mh_nashik", state: "Maharashtra", district: "Nashik", village: "Igatpuri", lat: 19.90, lon: 73.90,
       sellerId: "s_meera", sellerName: "Meera Shinde", sellerType: "farmer",
-      sellerRating: 4.3, sellerOrders: 9, sellerSince: "2024", sellerResponseRate: 79,
+      sellerSince: "2024",
       status: "active", createdAt: "2026-08-14" },
 
     /* mkt_037 has a harvestDate still in the future — this is what
@@ -359,7 +359,7 @@ window.MARKETPLACE_DATA = {
       harvestDate: "2026-11-20", expectedAvailability: "2026-11-25",
       regionId: "punjab_ludhiana", state: "Punjab", district: "Ludhiana", village: "Machhiwara", lat: 30.80, lon: 76.20,
       sellerId: "s_gurpreet", sellerName: "Gurpreet Singh", sellerType: "farmer",
-      sellerRating: 4.6, sellerOrders: 24, sellerSince: "2021", sellerResponseRate: 91,
+      sellerSince: "2021",
       status: "active", createdAt: "2026-08-14" }
   ],
 

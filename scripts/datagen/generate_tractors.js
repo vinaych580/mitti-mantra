@@ -444,7 +444,7 @@ for (const [state, districts] of Object.entries(DISTRICT_DATA)) {
       const hourlyPrice = Math.round(model.baseHourly * priceMultiplier / 10) * 10;
       const dailyPrice  = Math.round(model.baseDaily  * priceMultiplier / 50) * 50;
 
-      const rating = +(4.0 + rng() * 0.99).toFixed(1);
+      rng(); // was an invented rating; the draw stays so other fields don't change
 
       tractors.push({
         id,
@@ -464,7 +464,6 @@ for (const [state, districts] of Object.entries(DISTRICT_DATA)) {
         transmission: model.transmission,
         pricePerHour: hourlyPrice,
         pricePerDay: dailyPrice,
-        rating,
         availability,
         description: model.description,
         performance: model.performance,
@@ -513,7 +512,6 @@ const records = tractors.map(t => ({
   transmission: t.transmission,
   pricePerHour: t.pricePerHour,
   pricePerDay: t.pricePerDay,
-  rating: t.rating,
   availability: t.availability,
   description: t.description,
   performance: { power: t.performance.power, fuelEfficiency: t.performance.fuelEfficiency, loadCapacity: t.performance.loadCapacity, comfort: t.performance.comfort },

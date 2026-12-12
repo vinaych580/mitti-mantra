@@ -49,7 +49,7 @@ Three things a neighboring product could not truthfully copy:
 **Binding constraints — future work must not break these:**
 
 1. **Zero-build vanilla JS frontend.** No bundler, no TypeScript, no framework. Every script is a plain `<script defer>`. This is stated in the README contributing rules and is the hardest of the four.
-2. **Every computed figure traces to a real dataset, a real endpoint, or a named institution.** Agronomic, market, risk, and finance numbers are never invented. Simulated actions are labelled as simulated (the marketplace's explicit "Simulate (Demo)" lifecycle transitions are the reference pattern). The same rule covers people: no invented testimonials, users or "verified" badges (decided 2026-12-13; see Evidence on Hand).
+2. **Every computed figure traces to a real dataset, a real endpoint, or a named institution.** Agronomic, market, risk, and finance numbers are never invented. Simulated actions are labelled as simulated (the marketplace's explicit "Simulate (Demo)" lifecycle transitions are the reference pattern). The same rule covers people: no invented testimonials, ratings, review counts, users or "verified" badges (decided 2026-12-13; see Evidence on Hand).
 3. **EN / HI / TE stay first-class.** New surfaces ship with `data-i18n` coverage, not English-only.
 4. **Offline / PWA capability is preserved.** Service worker, precached shell, and the offline simulator keep working; bump `VERSION` in `sw.js` when shipping new assets.
 
@@ -78,7 +78,7 @@ Three things a neighboring product could not truthfully copy:
 - Real, currently-active institutional schemes underpinning the finance features — notably CGS-NPF (Government of India, launched 16 Dec 2024, NABARD/SFAC, ₹1,000 crore through FY 2030-31, pledge financing up to 75% of stored produce value at 7% p.a. subvented interest via WDRA-registered warehouses).
 
 **Not real — and future work must not upgrade these into claims of traction:**
-- **There are no real users, no pilot, and no adoption numbers.** Do not write any. Invented testimonials, farmer quotes, "Verified Farmer" badges, user counts, case studies, press and customer logos are not allowed anywhere, even when labelled as examples (decided 2026-12-13; this replaces the earlier decision to keep them as demo dressing). Show a quote only when a real farmer gave it and agreed to it being used.
+- **There are no real users, no pilot, and no adoption numbers.** Do not write any. Invented testimonials, farmer quotes, "Verified Farmer" badges, star ratings, review counts, response rates, user counts, case studies, press and customer logos are not allowed anywhere, even when labelled as examples (decided 2026-12-13; this replaces the earlier decision to keep them as demo dressing). Sample experts, sellers and tractors must say they are samples. Ratings may come only from what people enter in the app. Show a quote only when a real farmer gave it and agreed to it being used.
 - Marketplace listings, pools, orders, and seller profiles are demo catalog data plus `localStorage` state — not a real two-sided market.
 
 The line between these two lists is the point: *sample listings and simulated actions are allowed when they are labelled as demo; invented people, praise, badges, and agronomic, market, risk, or finance figures are not.*

@@ -1075,3 +1075,12 @@ Object.assign(window.MM_I18N_CATALOG.te, {
   "How long to run the pump": "పంపు ఎంతసేపు నడపాలి",
   "How much water that needs": "దానికి ఎంత నీరు కావాలి",
 });
+// No invented ratings; sample profiles say so (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.te, {
+  "Sample": "నమూనా",
+  "This expert is made up. So are the qualifications, certificates, visits and response time shown here.": "ఈ నిపుణుడు కల్పితం. ఇక్కడ చూపిన అర్హతలు, ధృవపత్రాలు, సందర్శనలు, స్పందన సమయం కూడా కల్పితమే.",
+  "Sample experts. Their details are made up to show how comparing would work.": "నమూనా నిపుణులు. పోలిక ఎలా పనిచేస్తుందో చూపడానికి వారి వివరాలు కల్పించబడ్డాయి.",
+  "Sample tractors with the ten lowest hourly prices.": "గంటకు అతి తక్కువ ధర ఉన్న పది నమూనా ట్రాక్టర్లు.",
+  "Sample seller. Not a real person.": "నమూనా విక్రేత. నిజమైన వ్యక్తి కాదు.",
+  "Compare sample tractors by power, price and land size.": "శక్తి, ధర, భూమి పరిమాణం ఆధారంగా నమూనా ట్రాక్టర్లను పోల్చండి.",
+});

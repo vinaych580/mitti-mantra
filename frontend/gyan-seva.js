@@ -193,7 +193,6 @@
   };
 
   // SVGs
-  const starSVG = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7-5.4-4.7 7.1-.6L12 2z"/></svg>`;
   const checkSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
   
   const distanceIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg>`;
@@ -598,7 +597,7 @@
   //  - GPS active  → Filter to vicinity (distance <= 150 km). Sort by distance ASC.
   //  - Dropdown State + District selected → Filter strictly to that state and district.
   //  - Dropdown State selected → Filter strictly to that state.
-  //  - Landing state (no location selected) → Show all, sort by rating and experience.
+  //  - Landing state (no location selected) → Show all, sort by relevance and experience.
   function rankConsultants() {
     const gpsActive = !!(state.districtCoords && state.currentCoords);
     const districtSelected = !!(state.selectedState && state.selectedDistrict && !gpsActive);
@@ -649,7 +648,6 @@
       }
 
       relevanceScore += Math.min(20, expert.experience);
-      relevanceScore += expert.rating * 6.0;
 
       return { ...expert, distance, relevanceScore: Math.round(relevanceScore) };
     });
@@ -756,10 +754,7 @@
           </div>
 
           <div class="gs-card__info">
-            <div class="gs-card__rating">
-              ${starSVG} ${expert.rating.toFixed(1)}
-              <span class="gs-card__rating-text">(${expert.reviews} Reviews)</span>
-            </div>
+            <span class="gs-card__sample">Sample</span>
             <h3 class="gs-card__name">${esc(expert.name)}</h3>
             <span class="gs-card__qual">${esc(expert.qualification)}</span>
             ${outcomeChip}
@@ -894,7 +889,6 @@
       ['Qualification', (e) => esc(e.qualification)],
       ['Specialization', (e) => esc(e.specialization)],
       ['Experience', (e) => `${e.experience} years`],
-      ['Rating', (e) => `${e.rating.toFixed(1)} ★ (${e.reviews} reviews)`],
       ['Self-reported outcomes', (e) => { const s = computeOutcomeStats(e.id); return s ? `${s.pct}% of ${s.total} said it worked` : 'No outcomes logged yet'; }],
       ['Consultation fee', (e) => `₹${e.consultationFee}`],
       ['Availability', (e) => esc(e.availability)],
@@ -904,7 +898,7 @@
     ];
 
     compareModalBody.innerHTML = `
-      <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:12px;">Comparing credentials and track record side by side — useful before committing to advice on a costly or irreversible decision.</p>
+      <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:12px;">Sample experts. Their details are made up to show how comparing would work.</p>
       <div style="overflow-x:auto;">
         <table class="gs-compare-table">
           ${rows.map(([label, fn]) => `<tr><th>${esc(label)}</th>${experts.map((e) => `<td>${fn(e)}</td>`).join('')}</tr>`).join('')}
@@ -942,14 +936,6 @@
     const titleEl = modal.querySelector('.gs-modal__header h2');
     if (titleEl) titleEl.textContent = 'Expert Profile';
 
-    const star5 = Math.round(expert.reviews * 0.75);
-    const star4 = Math.round(expert.reviews * 0.18);
-    const star3 = Math.round(expert.reviews * 0.05);
-    const star2 = Math.round(expert.reviews * 0.01);
-    const star1 = expert.reviews - (star5 + star4 + star3 + star2);
-
-    const getPercent = (val) => Math.round((val / expert.reviews) * 100);
-
     const oStats = computeOutcomeStats(expert.id);
     const testimonials = getTestimonialsFor(expert.id).slice(0, 4);
     // Outcome tone comes from a tinted ground plus a hairline in the same hue,
@@ -984,12 +970,10 @@
           <h3>${esc(expert.name)}</h3>
           <p><strong>${esc(expert.qualification)}</strong></p>
           <p>${expert.experience} Years of Field Experience · ${expert.visits.toLocaleString()} Visits</p>
-          <div class="gs-card__rating" style="margin-top:8px;">
-            ${starSVG} ${expert.rating.toFixed(1)}
-            <span class="gs-card__rating-text">(${expert.reviews} Reviews)</span>
-          </div>
         </div>
       </div>
+
+      <p class="mm-demo-banner" role="note"><strong class="mm-demo-banner__tag">Sample</strong> <span>This expert is made up. So are the qualifications, certificates, visits and response time shown here.</span></p>
 
       <div class="gs-modal-section-title">Biography</div>
       <p style="font-size:0.92rem; color:var(--ink-soft); line-height:1.6;">${esc(expert.bio)}</p>
@@ -999,7 +983,7 @@
 
       <div class="gs-modal-section-title">Certifications</div>
       <div class="gs-tag-container">
-        ${expert.certifications.map(c => `<span class="gs-tag">✓ ${esc(c)}</span>`).join("")}
+        ${expert.certifications.map(c => `<span class="gs-tag">${esc(c)}</span>`).join("")}
       </div>
 
       <div class="gs-modal-section-title">Specialization & Coverage</div>
@@ -1014,35 +998,6 @@
       <div class="gs-modal-section-title">🔁 Self-reported outcomes</div>
       ${oStats ? `<p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:10px;"><strong style="color:var(--brand-deep);">${oStats.pct}%</strong> of ${oStats.total} logged outcome${oStats.total === 1 ? '' : 's'} said this expert's advice worked. You logged these on this phone; nobody has checked them.</p>` : ''}
       ${outcomesHtml}
-
-      <div class="gs-modal-section-title">Rating Distribution</div>
-      <div class="gs-rating-dist">
-        <div class="gs-dist-bar">
-          <span class="gs-dist-bar__lbl">5 stars</span>
-          <div class="gs-dist-bar__track"><div class="gs-dist-bar__fill" style="width: ${getPercent(star5)}%"></div></div>
-          <span class="gs-dist-bar__val">${getPercent(star5)}%</span>
-        </div>
-        <div class="gs-dist-bar">
-          <span class="gs-dist-bar__lbl">4 stars</span>
-          <div class="gs-dist-bar__track"><div class="gs-dist-bar__fill" style="width: ${getPercent(star4)}%"></div></div>
-          <span class="gs-dist-bar__val">${getPercent(star4)}%</span>
-        </div>
-        <div class="gs-dist-bar">
-          <span class="gs-dist-bar__lbl">3 stars</span>
-          <div class="gs-dist-bar__track"><div class="gs-dist-bar__fill" style="width: ${getPercent(star3)}%"></div></div>
-          <span class="gs-dist-bar__val">${getPercent(star3)}%</span>
-        </div>
-        <div class="gs-dist-bar">
-          <span class="gs-dist-bar__lbl">2 stars</span>
-          <div class="gs-dist-bar__track"><div class="gs-dist-bar__fill" style="width: ${getPercent(star2)}%"></div></div>
-          <span class="gs-dist-bar__val">${getPercent(star2)}%</span>
-        </div>
-        <div class="gs-dist-bar">
-          <span class="gs-dist-bar__lbl">1 star</span>
-          <div class="gs-dist-bar__track"><div class="gs-dist-bar__fill" style="width: ${getPercent(star1)}%"></div></div>
-          <span class="gs-dist-bar__val">${getPercent(star1)}%</span>
-        </div>
-      </div>
     `;
 
     modal.classList.add("open");

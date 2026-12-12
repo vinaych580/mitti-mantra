@@ -959,11 +959,11 @@
           ${sample && isDemoListing(sample) ? '<span class="chip">Demo seller</span>' : ''}
         </div>
         <div class="mkt-detail__seller-stats" style="margin:10px 0 6px;">
-          <span>⭐ ${avg || sample?.sellerRating || '—'} (${allReviews.length} review${allReviews.length === 1 ? '' : 's'})</span>
+          ${allReviews.length ? `<span>⭐ ${avg} (${allReviews.length} review${allReviews.length === 1 ? '' : 's'} left on this phone)</span>` : ''}
           <span>📦 ${listings.length} active listing${listings.length === 1 ? '' : 's'}</span>
           <span>🗓 Member since ${esc(sample?.sellerSince || '—')}</span>
         </div>
-        ${sample && isDemoListing(sample) ? '<p class="mkt-note">Demo seller — profile stats are illustrative sample data.</p>' : ''}
+        ${sample && isDemoListing(sample) ? '<p class="mkt-note">Sample seller. Not a real person.</p>' : ''}
         <h4 class="mkt-seller-profile__h4">Listings</h4>
         <div class="mkt-grid mkt-seller-profile__grid">${listings.map(cardHtml).join('') || '<p class="mkt-note">No other active listings right now.</p>'}</div>
         ${allReviews.length ? `<h4 class="mkt-seller-profile__h4">Reviews</h4><div class="mkt-reviews">${allReviews.map((r) => `
@@ -1203,12 +1203,10 @@
               <strong>${esc(l.sellerName)}</strong>
             </div>
             <div class="mkt-detail__seller-stats">
-              <span>⭐ ${rating || l.sellerRating || '—'} (${rs.length} demo review${rs.length === 1 ? '' : 's'})</span>
-              <span>📦 ${l.sellerOrders ?? 0} past orders</span>
-              <span>💬 ${l.sellerResponseRate ?? '—'}% response rate</span>
+              ${rs.length ? `<span>⭐ ${rating} (${rs.length} review${rs.length === 1 ? '' : 's'} left on this phone)</span>` : ''}
               <span>🗓 Member since ${esc(l.sellerSince || '—')}</span>
             </div>
-            ${isDemoListing(l) ? '<p class="mkt-note" style="margin-top:6px;">Demo seller — profile stats are illustrative sample data, not a live seller record.</p>' : ''}
+            ${isDemoListing(l) ? '<p class="mkt-note" style="margin-top:6px;">Sample seller. Not a real person.</p>' : ''}
             ${!mine ? `<button type="button" class="btn btn-ghost mkt-btn-sm" id="mktViewSeller" style="margin-top:8px;">View all listings from ${esc(l.sellerName)}</button>` : ''}
           </div>
 
@@ -1624,8 +1622,7 @@
       const payload = {
         id: editing ? editing.id : 'my_' + Date.now().toString(36),
         sellerId: deviceId(), sellerName, sellerPhone, sellerType: 'farmer',
-        sellerRating: null, sellerOrders: editing?.sellerOrders || 0,
-        sellerSince: editing?.sellerSince || String(new Date().getFullYear()), sellerResponseRate: null,
+        sellerSince: editing?.sellerSince || String(new Date().getFullYear()),
         category: document.getElementById('selCategory').value,
         cropId: guessCropId, name, variety: document.getElementById('selVariety').value.trim(),
         grade: document.getElementById('selGrade').value,

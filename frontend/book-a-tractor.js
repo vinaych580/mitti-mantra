@@ -42,9 +42,6 @@ if (!window.MM_TRACTOR_FALLBACK_BOUND) {
   const esc = (window.MM && window.MM.escapeHtml) ? window.MM.escapeHtml : (s) => String(s == null ? '' : s);
   const retranslate = () => { if (window.AgriSimI18n) window.AgriSimI18n.retranslate(); };
 
-  const starSVG =
-    '<svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7-5.4-4.7 7.1-.6L12 2z"/></svg>';
-
   /* Phase 4.11: the 528 listings in Data/tractors.js are generated sample
      data, and their operator numbers are generated too -- realistic 10-digit
      mobiles that may well belong to real people. They are shown (the owner
@@ -341,7 +338,6 @@ if (!window.MM_TRACTOR_FALLBACK_BOUND) {
         suitableLand: '—', bestFor: '—', bestCrop: '—', fuelType: 'Diesel', fuelEfficiency: '—', transmission: '—',
         pricePerHour: Math.max(100, Number(document.getElementById('ownerPriceHour').value) || 450),
         pricePerDay: Math.max(500, Number(document.getElementById('ownerPriceDay').value) || 2800),
-        rating: 0,
         availability: 'Available',
         description: 'Listed directly by the owner.',
         performance: { power: 0, fuelEfficiency: 0, loadCapacity: 0, comfort: 0 },
@@ -475,7 +471,7 @@ if (!window.MM_TRACTOR_FALLBACK_BOUND) {
         <div class="tractor-card__body">
           <div class="tractor-card__head">
             <h3>${esc(t.name)}</h3>
-            <span class="tractor-card__rating">${starSVG} ${t.rating.toFixed(1)}</span>
+            <span class="tractor-card__sample">Sample</span>
           </div>
           <p class="tractor-card__desc">${esc(t.description)}</p>
           ${reliabilityChipHtml(t.id)}
@@ -563,8 +559,8 @@ if (!window.MM_TRACTOR_FALLBACK_BOUND) {
     const body = document.getElementById('compareTableBody');
     if (!body || !TRACTORS.length) return;
 
-    // Sort by rating desc, slice top 10
-    const topTractors = [...TRACTORS].sort((a, b) => b.rating - a.rating).slice(0, 10);
+    // Ten lowest hourly prices. (Used to sort by an invented rating.)
+    const topTractors = [...TRACTORS].sort((a, b) => a.pricePerHour - b.pricePerHour).slice(0, 10);
 
     body.innerHTML = topTractors.map((t) => `
       <tr>
@@ -575,7 +571,6 @@ if (!window.MM_TRACTOR_FALLBACK_BOUND) {
         <td>₹${t.pricePerHour.toLocaleString('en-IN')}</td>
         <td>₹${t.pricePerDay.toLocaleString('en-IN')}</td>
         <td>${esc(t.suitableLand)}</td>
-        <td><strong>${t.rating.toFixed(1)} / 5</strong></td>
       </tr>
     `).join('');
 

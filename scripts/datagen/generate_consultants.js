@@ -736,8 +736,7 @@ for (const [state, districts] of Object.entries(DISTRICT_DATA)) {
       const availability = AVAILABILITY[i % AVAILABILITY.length];
       const responseTime = pick(RESP_TIMES, rng);
       const experience = 4 + Math.floor(rng() * 18);
-      const rating = +(4.2 + rng() * 0.79).toFixed(1);
-      const reviews = 40 + Math.floor(rng() * 400);
+      rng(); rng(); // were an invented rating and review count; the draws stay so other fields don't change
       const visits = 100 + Math.floor(rng() * 1600);
       const fee = [200, 250, 280, 300, 320, 350, 370, 380, 400, 420, 450, 500][Math.floor(rng() * 12)];
 
@@ -763,7 +762,7 @@ for (const [state, districts] of Object.entries(DISTRICT_DATA)) {
         specialization: spec,
         languages: selectedLangs,
         district, state,
-        rating, reviews, visits,
+        visits,
         consultationFee: fee,
         availability,
         responseTime,
@@ -793,7 +792,7 @@ const records = experts.map(e => ({
   languages: e.languages,
   district: e.district,
   state: e.state,
-  rating: e.rating, reviews: e.reviews, visits: e.visits, consultationFee: e.consultationFee,
+  visits: e.visits, consultationFee: e.consultationFee,
   availability: e.availability, responseTime: e.responseTime,
   bio: e.bio,
   education: e.education,
