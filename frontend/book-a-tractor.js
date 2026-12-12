@@ -559,8 +559,13 @@ if (!window.MM_TRACTOR_FALLBACK_BOUND) {
     const body = document.getElementById('compareTableBody');
     if (!body || !TRACTORS.length) return;
 
-    // Ten lowest hourly prices. (Used to sort by an invented rating.)
-    const topTractors = [...TRACTORS].sort((a, b) => a.pricePerHour - b.pricePerHour).slice(0, 10);
+    // Cheapest listing of each model, then the ten lowest. Without the
+    // one-per-model step the table is ten rows of the same cheap tractor.
+    const seen = new Set();
+    const topTractors = [...TRACTORS]
+      .sort((a, b) => a.pricePerHour - b.pricePerHour)
+      .filter((t) => !seen.has(t.name) && seen.add(t.name))
+      .slice(0, 10);
 
     body.innerHTML = topTractors.map((t) => `
       <tr>
