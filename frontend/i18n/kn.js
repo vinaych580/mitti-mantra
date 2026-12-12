@@ -978,3 +978,8 @@ Object.assign(window.MM_I18N_CATALOG.kn, {
   "Example vegetation index": "ಮಾದರಿ ಸಸ್ಯ ಸೂಚ್ಯಂಕ",
   "Example field zones": "ಮಾದರಿ ಹೊಲದ ಭಾಗಗಳು",
 });
+// Home page: no accuracy figures (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.kn, {
+  "The models have not been tested on real fields yet. Use them to compare options, not to replace your own judgement.": "ಈ ಮಾದರಿಗಳನ್ನು ಇನ್ನೂ ನಿಜವಾದ ಹೊಲಗಳಲ್ಲಿ ಪರೀಕ್ಷಿಸಿಲ್ಲ. ಆಯ್ಕೆಗಳನ್ನು ಹೋಲಿಸಲು ಇವನ್ನು ಬಳಸಿ, ಆದರೆ ನಿರ್ಧಾರವನ್ನು ನಿಮ್ಮ ಅನುಭವದಿಂದ ತೆಗೆದುಕೊಳ್ಳಿ.",
+  "See how each model was tested.": "ಪ್ರತಿ ಮಾದರಿಯನ್ನು ಹೇಗೆ ಪರೀಕ್ಷಿಸಲಾಯಿತು ಎಂದು ನೋಡಿ.",
+});

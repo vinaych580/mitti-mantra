@@ -978,3 +978,8 @@ Object.assign(window.MM_I18N_CATALOG.ta, {
   "Example vegetation index": "மாதிரித் தாவரக் குறியீடு",
   "Example field zones": "மாதிரி வயல் பகுதிகள்",
 });
+// Home page: no accuracy figures (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.ta, {
+  "The models have not been tested on real fields yet. Use them to compare options, not to replace your own judgement.": "இந்த மாதிரிகள் இன்னும் உண்மையான வயல்களில் சோதிக்கப்படவில்லை. தேர்வுகளை ஒப்பிட இவற்றைப் பயன்படுத்துங்கள், ஆனால் முடிவை உங்கள் அனுபவத்தால் எடுங்கள்.",
+  "See how each model was tested.": "ஒவ்வொரு மாதிரியும் எப்படிச் சோதிக்கப்பட்டது என்று பாருங்கள்.",
+});

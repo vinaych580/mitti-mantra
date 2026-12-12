@@ -1074,3 +1074,8 @@ Object.assign(window.MM_I18N_CATALOG.hi, {
   "Example vegetation index": "वनस्पति सूचकांक का नमूना",
   "Example field zones": "खेत के हिस्सों का नमूना",
 });
+// Home page: no accuracy figures (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.hi, {
+  "The models have not been tested on real fields yet. Use them to compare options, not to replace your own judgement.": "इन मॉडलों की जांच अभी असली खेतों में नहीं हुई है। इनसे विकल्पों की तुलना करें, लेकिन फ़ैसला अपनी समझ से लें।",
+  "See how each model was tested.": "हर मॉडल की जांच कैसे हुई, देखें।",
+});

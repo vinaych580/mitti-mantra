@@ -1049,3 +1049,8 @@ Object.assign(window.MM_I18N_CATALOG.te, {
   "Example vegetation index": "నమూనా వృక్ష సూచిక",
   "Example field zones": "నమూనా పొలం భాగాలు",
 });
+// Home page: no accuracy figures (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.te, {
+  "The models have not been tested on real fields yet. Use them to compare options, not to replace your own judgement.": "ఈ మోడళ్లను ఇంకా నిజమైన పొలాల్లో పరీక్షించలేదు. ఎంపికలను పోల్చడానికి వీటిని వాడండి, కానీ నిర్ణయం మీ అనుభవంతో తీసుకోండి.",
+  "See how each model was tested.": "ప్రతి మోడల్‌ను ఎలా పరీక్షించారో చూడండి.",
+});
