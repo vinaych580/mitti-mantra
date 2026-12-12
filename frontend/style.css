@@ -6446,22 +6446,17 @@ html {
   margin: 0;
 }
 
-.tractor-card__rating {
+.tractor-card__sample {
   display: flex;
   align-items: center;
   gap: 4px;
   flex-shrink: 0;
   font-size: var(--fs-2xs);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--ink);
   background: var(--accent-soft);
   padding: 3px 8px;
   border-radius: 999px;
-}
-
-.tractor-card__rating svg {
-  width: 13px;
-  height: 13px;
 }
 
 .tractor-card__desc {

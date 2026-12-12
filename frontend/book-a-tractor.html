@@ -171,13 +171,12 @@
       display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
     }
     .tractor-card__head h3 { font-size: 1.05rem; color: var(--ink); margin: 0; line-height: 1.25; }
-    .tractor-card__rating {
+    .tractor-card__sample {
       display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
       padding: 3px 9px; border-radius: 999px;
-      background: var(--accent-soft); color: var(--accent);
+      background: var(--accent-soft); color: var(--ink);
       font-size: .8rem; font-weight: 700;
     }
-    .tractor-card__rating svg { width: 12px; height: 12px; fill: currentColor; }
 
     .tractor-card__desc {
       font-size: .875rem; color: var(--ink-soft); line-height: 1.55; margin: 0;
@@ -1023,7 +1022,7 @@
       <div class="tractor-section-head reveal">
         <span class="tag">Our Fleet</span>
         <h2>Find your machine</h2>
-        <p>Every tractor is rated, spec-listed, and matched to your land size. No guesswork, no overpriced days.</p>
+        <p data-i18n>Compare sample tractors by power, price and land size.</p>
       </div>
       <div id="tractorGrid" class="tractors__grid reveal-stagger">
         <!-- Rendered via JS -->
@@ -1060,7 +1059,7 @@
       <div class="tractor-section-head reveal">
         <span class="tag">Side-by-Side</span>
         <h2>Compare the fleet</h2>
-        <p>All specs in one place — so you pick the right tractor the first time.</p>
+        <p class="mm-demo-banner" role="note"><strong class="mm-demo-banner__tag" data-i18n>Sample</strong> <span data-i18n>These prices are made up, not real rental rates. The table shows the ten models with the lowest sample price per hour.</span></p>
       </div>
       <div class="compare-table-wrap reveal">
         <table class="compare-table">
@@ -1070,10 +1069,9 @@
               <th>Power</th>
               <th>Fuel Eff.</th>
               <th>Best Crop</th>
-              <th>Per Hour</th>
-              <th>Per Day</th>
+              <th data-i18n>Per hour (sample)</th>
+              <th data-i18n>Per day (sample)</th>
               <th>Land Size</th>
-              <th>Rating</th>
             </tr>
           </thead>
           <tbody id="compareTableBody">

@@ -193,7 +193,6 @@
   };
 
   // SVGs
-  const starSVG = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7-5.4-4.7 7.1-.6L12 2z"/></svg>`;
   const checkSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
   
   const distanceIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg>`;
@@ -222,11 +221,9 @@
      There is no real backend for bookings/outcomes here (same architecture
      as the rest of MittiMantra — see Marketplace's self-reported sales):
      everything a farmer books or logs is scoped to this browser via a
-     per-device id and stored in localStorage. A small set of DEMO_* records
-     ships as seed data (clearly labeled "Demo" wherever shown) so the
-     Verified Outcomes / testimonials features aren't empty on first visit —
-     mirroring the DEMO_LISTINGS / DEMO_POOLS pattern already used in the
-     Marketplace feature.
+     per-device id and stored in localStorage. Outcomes and quotes come
+     only from what the farmer logs: no seed examples, because an invented
+     testimonial reads as a real one.
      ========================================================================= */
   const LS = {
     bookings: 'mittimantra_gyanseva_bookings',
@@ -266,60 +263,8 @@
     'Irrigation planning', 'Soil does not retain water',
   ]);
 
-  // ---- Demo seed data for Verified Outcomes / Farmer-Voice Proof --------
-  // Picked from the real (synthetic) CONSULTANTS_DATA pool by specialization
-  // so the seed testimonials reference an expert that actually exists in
-  // the directory, rather than an invented name.
-  let DEMO_OUTCOMES = [];
-  let DEMO_TESTIMONIALS = [];
-
-  function buildDemoSeed() {
-    const wanted = [
-      { spec: 'Pest attack', crop: 'Cotton', problem: 'Whitefly infestation', worked: 'yes',
-        quote: 'Followed the neem-oil spray schedule exactly as advised. The whitefly count dropped within a week and the crop recovered.' },
-      { spec: 'Leaf diseases', crop: 'Tomato', problem: 'Leaf curl', worked: 'yes',
-        quote: 'The advice matched what I was seeing. Two rounds of treatment and the new leaves came back healthy.' },
-      { spec: 'Soil testing', crop: 'Soybean', problem: 'Low yield, suspected nutrient gap', worked: 'partial',
-        quote: 'Soil test recommendations helped, yield improved some — but not as much as I hoped this season.' },
-      { spec: 'Water & Irrigation', crop: 'Sugarcane', problem: 'High water usage', worked: 'yes',
-        quote: 'Switched to the drip schedule that was suggested. Water bill and usage both went down noticeably.' },
-      { spec: 'Fertilizer recommendation', crop: 'Wheat', problem: 'Fertilizer timing', worked: 'yes',
-        quote: 'Split-dose timing advice was easy to follow and the crop looked visibly greener within 2 weeks.' },
-      { spec: 'Organic farming', crop: 'Pulses', problem: 'Transition to organic', worked: 'partial',
-        quote: 'Still learning the organic routine. It is working, just slower than the expert first estimated.' },
-      { spec: 'Machinery guidance', crop: 'Rice', problem: 'Choosing a transplanter', worked: 'yes',
-        quote: 'Helped me pick the right machine size for my plot instead of overspending on a bigger one.' },
-      { spec: 'Government schemes', crop: 'Maize', problem: 'Subsidy eligibility', worked: 'yes',
-        quote: 'Pointed me to a scheme I did not know I qualified for. Application went through.' },
-    ];
-
-    const outcomes = [];
-    const testimonials = [];
-    wanted.forEach((w, i) => {
-      const expert = CONSULTANTS.find((c) => c.specialization === w.spec);
-      if (!expert) return;
-      const loggedAt = new Date(Date.now() - (i + 3) * 86400000).toISOString();
-      const outcomeId = 'demo_out_' + expert.id + '_' + i;
-      outcomes.push({
-        id: outcomeId, bookingId: null, expertId: expert.id,
-        worked: w.worked, note: '', cropName: w.crop, loggedAt, source: 'demo',
-      });
-      testimonials.push({
-        id: 'demo_test_' + expert.id + '_' + i, outcomeId, expertId: expert.id,
-        farmerLabel: `A farmer in ${expert.district}, ${expert.state}`,
-        quote: w.quote, crop: w.crop, problem: w.problem,
-        outcome: w.worked === 'yes' ? 'Advice worked' : w.worked === 'partial' ? 'Partially helped' : "Didn't help",
-        loggedAt, source: 'demo',
-      });
-    });
-    DEMO_OUTCOMES = outcomes;
-    DEMO_TESTIMONIALS = testimonials;
-  }
-  buildDemoSeed();
-
   function getOutcomesFor(expertId) {
-    return DEMO_OUTCOMES.filter((o) => o.expertId == expertId)
-      .concat(getMyOutcomes().filter((o) => o.expertId == expertId));
+    return getMyOutcomes().filter((o) => o.expertId == expertId);
   }
 
   function computeOutcomeStats(expertId) {
@@ -332,8 +277,7 @@
   }
 
   function getTestimonialsFor(expertId) {
-    return DEMO_TESTIMONIALS.filter((t) => t.expertId == expertId)
-      .concat(getMyTestimonials().filter((t) => t.expertId == expertId))
+    return getMyTestimonials().filter((t) => t.expertId == expertId)
       .sort((a, b) => new Date(b.loggedAt) - new Date(a.loggedAt));
   }
 
@@ -370,11 +314,8 @@
     compareIds: []        // Second-Opinion Safety Net — up to 2 expert ids
   };
 
-  // Consultation Prep Sheet — the most recent real Field Health / AI Scan
-  // results seen this session, so a prep sheet can be assembled from data
-  // that's already been fetched rather than re-querying on demand.
-  let lastFieldHealth = null;
-  let lastFarm = null;
+  // Consultation Prep Sheet — the most recent AI Scan result seen this
+  // session, so a prep sheet can be assembled without re-running the scan.
   let lastScanResult = null;
 
   // DOM Elements
@@ -398,11 +339,10 @@
   const bookingSummaryPlaceholder = document.getElementById("bookingSummaryPlaceholder");
 
   // Wow-factor feature DOM elements
-  const gsFieldHealthBanner = document.getElementById("gsFieldHealthBanner");
   const gsMyBookingsPanel = document.getElementById("gsMyBookingsPanel");
   const gsHighStakesBanner = document.getElementById("gsHighStakesBanner");
-  const gsVerifiedSection = document.getElementById("gsVerifiedSection");
-  const gsVerifiedTestimonials = document.getElementById("gsVerifiedTestimonials");
+  const gsReportedSection = document.getElementById("gsReportedSection");
+  const gsReportedOutcomes = document.getElementById("gsReportedOutcomes");
   const gsCompareBar = document.getElementById("gsCompareBar");
   const compareModal = document.getElementById("compareModal");
   const compareModalBody = document.getElementById("compareModalBody");
@@ -657,7 +597,7 @@
   //  - GPS active  → Filter to vicinity (distance <= 150 km). Sort by distance ASC.
   //  - Dropdown State + District selected → Filter strictly to that state and district.
   //  - Dropdown State selected → Filter strictly to that state.
-  //  - Landing state (no location selected) → Show all, sort by rating and experience.
+  //  - Landing state (no location selected) → Show all, sort by relevance and experience.
   function rankConsultants() {
     const gpsActive = !!(state.districtCoords && state.currentCoords);
     const districtSelected = !!(state.selectedState && state.selectedDistrict && !gpsActive);
@@ -708,7 +648,6 @@
       }
 
       relevanceScore += Math.min(20, expert.experience);
-      relevanceScore += expert.rating * 6.0;
 
       return { ...expert, distance, relevanceScore: Math.round(relevanceScore) };
     });
@@ -801,7 +740,7 @@
 
       const oStats = computeOutcomeStats(expert.id);
       const outcomeChip = oStats
-        ? `<span class="gs-outcome-chip ${oStats.pct < 60 ? 'gs-outcome-chip--low' : ''}">🔁 ${oStats.pct}% of ${oStats.total} verified outcome${oStats.total === 1 ? '' : 's'} said it worked</span>`
+        ? `<span class="gs-outcome-chip ${oStats.pct < 60 ? 'gs-outcome-chip--low' : ''}">🔁 ${oStats.pct}% of ${oStats.total} self-reported outcome${oStats.total === 1 ? '' : 's'} said it worked</span>`
         : '';
       const isComparing = state.compareIds.includes(String(expert.id));
 
@@ -815,10 +754,7 @@
           </div>
 
           <div class="gs-card__info">
-            <div class="gs-card__rating">
-              ${starSVG} ${expert.rating.toFixed(1)}
-              <span class="gs-card__rating-text">(${expert.reviews} Reviews)</span>
-            </div>
+            <span class="gs-card__sample">Sample</span>
             <h3 class="gs-card__name">${esc(expert.name)}</h3>
             <span class="gs-card__qual">${esc(expert.qualification)}</span>
             ${outcomeChip}
@@ -953,8 +889,7 @@
       ['Qualification', (e) => esc(e.qualification)],
       ['Specialization', (e) => esc(e.specialization)],
       ['Experience', (e) => `${e.experience} years`],
-      ['Rating', (e) => `${e.rating.toFixed(1)} ★ (${e.reviews} reviews)`],
-      ['Verified outcomes', (e) => { const s = computeOutcomeStats(e.id); return s ? `${s.pct}% of ${s.total} said it worked` : 'No outcomes logged yet'; }],
+      ['Self-reported outcomes', (e) => { const s = computeOutcomeStats(e.id); return s ? `${s.pct}% of ${s.total} said it worked` : 'No outcomes logged yet'; }],
       ['Consultation fee', (e) => `₹${e.consultationFee}`],
       ['Availability', (e) => esc(e.availability)],
       ['Response time', (e) => esc(e.responseTime)],
@@ -963,7 +898,7 @@
     ];
 
     compareModalBody.innerHTML = `
-      <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:12px;">Comparing credentials and track record side by side — useful before committing to advice on a costly or irreversible decision.</p>
+      <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:12px;">Sample experts. Their details are made up to show how comparing would work.</p>
       <div style="overflow-x:auto;">
         <table class="gs-compare-table">
           ${rows.map(([label, fn]) => `<tr><th>${esc(label)}</th>${experts.map((e) => `<td>${fn(e)}</td>`).join('')}</tr>`).join('')}
@@ -1001,14 +936,6 @@
     const titleEl = modal.querySelector('.gs-modal__header h2');
     if (titleEl) titleEl.textContent = 'Expert Profile';
 
-    const star5 = Math.round(expert.reviews * 0.75);
-    const star4 = Math.round(expert.reviews * 0.18);
-    const star3 = Math.round(expert.reviews * 0.05);
-    const star2 = Math.round(expert.reviews * 0.01);
-    const star1 = expert.reviews - (star5 + star4 + star3 + star2);
-
-    const getPercent = (val) => Math.round((val / expert.reviews) * 100);
-
     const oStats = computeOutcomeStats(expert.id);
     const testimonials = getTestimonialsFor(expert.id).slice(0, 4);
     // Outcome tone comes from a tinted ground plus a hairline in the same hue,
@@ -1028,7 +955,7 @@
       ? testimonials.map((t) => `
         <div style="background: ${toneFor(t.outcome).bg}; border: 1px solid ${toneFor(t.outcome).line}; border-color: color-mix(in srgb, ${toneFor(t.outcome).line} 35%, transparent); padding: 12px 16px; border-radius: var(--r-sm); margin-bottom:10px;">
           <div style="display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--ink-soft);margin-bottom:4px;">
-            <span>${esc(t.farmerLabel)}${t.source === 'demo' ? ' · <em>demo example</em>' : ' · self-reported on this device'}</span>
+            <span>${esc(t.farmerLabel)} · self-reported on this device</span>
             <strong style="color:var(--brand-deep);">${esc(t.outcome)}</strong>
           </div>
           <p style="font-size:0.9rem;color:var(--ink-soft);font-style:italic;">"${esc(t.quote)}"</p>
@@ -1043,12 +970,10 @@
           <h3>${esc(expert.name)}</h3>
           <p><strong>${esc(expert.qualification)}</strong></p>
           <p>${expert.experience} Years of Field Experience · ${expert.visits.toLocaleString()} Visits</p>
-          <div class="gs-card__rating" style="margin-top:8px;">
-            ${starSVG} ${expert.rating.toFixed(1)}
-            <span class="gs-card__rating-text">(${expert.reviews} Reviews)</span>
-          </div>
         </div>
       </div>
+
+      <p class="mm-demo-banner" role="note"><strong class="mm-demo-banner__tag">Sample</strong> <span>This expert is made up. So are the qualifications, certificates, visits and response time shown here.</span></p>
 
       <div class="gs-modal-section-title">Biography</div>
       <p style="font-size:0.92rem; color:var(--ink-soft); line-height:1.6;">${esc(expert.bio)}</p>
@@ -1058,7 +983,7 @@
 
       <div class="gs-modal-section-title">Certifications</div>
       <div class="gs-tag-container">
-        ${expert.certifications.map(c => `<span class="gs-tag">✓ ${esc(c)}</span>`).join("")}
+        ${expert.certifications.map(c => `<span class="gs-tag">${esc(c)}</span>`).join("")}
       </div>
 
       <div class="gs-modal-section-title">Specialization & Coverage</div>
@@ -1070,38 +995,9 @@
         ${expert.languages.map(l => `<span class="gs-tag" style="background:var(--accent-soft); color:var(--accent);">${esc(l)}</span>`).join("")}
       </div>
 
-      <div class="gs-modal-section-title">🔁 Verified Outcomes</div>
-      ${oStats ? `<p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:10px;"><strong style="color:var(--brand-deep);">${oStats.pct}%</strong> of ${oStats.total} logged outcome${oStats.total === 1 ? '' : 's'} said this expert's advice worked. These are self-reported by farmers after their consultation — not a rating given at booking time.</p>` : ''}
+      <div class="gs-modal-section-title">🔁 Self-reported outcomes</div>
+      ${oStats ? `<p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:10px;"><strong style="color:var(--brand-deep);">${oStats.pct}%</strong> of ${oStats.total} logged outcome${oStats.total === 1 ? '' : 's'} said this expert's advice worked. You logged these on this phone; nobody has checked them.</p>` : ''}
       ${outcomesHtml}
-
-      <div class="gs-modal-section-title">Rating Distribution</div>
-      <div class="gs-rating-dist">
-        <div class="gs-dist-bar">
-          <span class="gs-dist-bar__lbl">5 stars</span>
-          <div class="gs-dist-bar__track"><div class="gs-dist-bar__fill" style="width: ${getPercent(star5)}%"></div></div>
-          <span class="gs-dist-bar__val">${getPercent(star5)}%</span>
-        </div>
-        <div class="gs-dist-bar">
-          <span class="gs-dist-bar__lbl">4 stars</span>
-          <div class="gs-dist-bar__track"><div class="gs-dist-bar__fill" style="width: ${getPercent(star4)}%"></div></div>
-          <span class="gs-dist-bar__val">${getPercent(star4)}%</span>
-        </div>
-        <div class="gs-dist-bar">
-          <span class="gs-dist-bar__lbl">3 stars</span>
-          <div class="gs-dist-bar__track"><div class="gs-dist-bar__fill" style="width: ${getPercent(star3)}%"></div></div>
-          <span class="gs-dist-bar__val">${getPercent(star3)}%</span>
-        </div>
-        <div class="gs-dist-bar">
-          <span class="gs-dist-bar__lbl">2 stars</span>
-          <div class="gs-dist-bar__track"><div class="gs-dist-bar__fill" style="width: ${getPercent(star2)}%"></div></div>
-          <span class="gs-dist-bar__val">${getPercent(star2)}%</span>
-        </div>
-        <div class="gs-dist-bar">
-          <span class="gs-dist-bar__lbl">1 star</span>
-          <div class="gs-dist-bar__track"><div class="gs-dist-bar__fill" style="width: ${getPercent(star1)}%"></div></div>
-          <span class="gs-dist-bar__val">${getPercent(star1)}%</span>
-        </div>
-      </div>
     `;
 
     modal.classList.add("open");
@@ -1330,7 +1226,7 @@
   }
 
   /* =========================================================================
-     FEATURE 1 — Verified Outcomes ("My Consultations" panel)
+     FEATURE 1 — Self-reported outcomes ("My Consultations" panel)
      -------------------------------------------------------------------------
      Every booking made on this device is listed here with a self-report
      "how did it go?" action. There is no real backend to notify a farmer
@@ -1346,9 +1242,7 @@
   /* =========================================================================
      FEATURE — Consultation Prep Sheet
      -------------------------------------------------------------------------
-     Bundles whatever real data this session already has — saved farm
-     boundary, the last real /api/field/ndvi read, the last real AI leaf
-     scan — with the booking's own problem description into one summary the
+     Bundles the last AI leaf scan from this session with the booking's own problem description into one summary the
      farmer can send an expert before the call, instead of re-explaining
      symptoms verbally. Missing pieces are stated as missing, never guessed.
      ========================================================================= */
@@ -1362,14 +1256,6 @@
     const loc = [booking.village, booking.district, booking.state].filter(Boolean).join(', ');
     if (loc) lines.push(`Location: ${loc}`);
     lines.push(`Farm size: ${booking.farmSize} acres`);
-    lines.push('');
-
-    if (lastFieldHealth && lastFarm) {
-      lines.push(`Field Health (satellite estimate, "${lastFarm.name || 'saved farm'}"): ${lastFieldHealth.health_status}`);
-      lines.push(`  NDVI ${Number(lastFieldHealth.mean_ndvi).toFixed(2)} · canopy cover ${Math.round(lastFieldHealth.canopy_cover_pct)}%`);
-    } else {
-      lines.push('Field Health: not available (no farm boundary saved yet, or not checked this session)');
-    }
     lines.push('');
 
     if (lastScanResult) {
@@ -1585,7 +1471,7 @@
           saveMyBookings(bookings);
 
           renderMyBookingsPanel();
-          renderVerifiedTestimonials();
+          renderReportedOutcomes();
           updateResults();
         });
       }
@@ -1594,18 +1480,18 @@
     retranslate();
   }
 
-  function renderVerifiedTestimonials() {
-    if (!gsVerifiedTestimonials || !gsVerifiedSection) return;
-    const all = DEMO_TESTIMONIALS.concat(getMyTestimonials())
+  function renderReportedOutcomes() {
+    if (!gsReportedOutcomes || !gsReportedSection) return;
+    const all = getMyTestimonials()
       .sort((a, b) => new Date(b.loggedAt) - new Date(a.loggedAt))
       .slice(0, 6);
-    if (!all.length) { gsVerifiedSection.style.display = 'none'; return; }
-    gsVerifiedSection.style.display = '';
-    gsVerifiedTestimonials.innerHTML = all.map((t) => {
+    if (!all.length) { gsReportedSection.style.display = 'none'; return; }
+    gsReportedSection.style.display = '';
+    gsReportedOutcomes.innerHTML = all.map((t) => {
       const expert = CONSULTANTS.find((c) => c.id == t.expertId);
       return `
-      <article class="gs-testimonial-card gs-testimonial-card--verified">
-        <span class="gs-testimonial-ribbon ${t.source === 'demo' ? 'gs-testimonial-ribbon--demo' : ''}">${t.source === 'demo' ? 'Demo example' : 'Verified · self-reported'}</span>
+      <article class="gs-testimonial-card gs-testimonial-card--reported">
+        <span class="gs-testimonial-ribbon">Self-reported</span>
         <div class="gs-testimonial-card__header">
           <img src="${avatarFor(expert ? expert.name : '')}" alt="" class="gs-testimonial-card__img">
           <div class="gs-testimonial-card__meta">
@@ -1625,132 +1511,12 @@
   }
 
   /* =========================================================================
-     FEATURE 3 — Proactive Field-Health Alert
-     -------------------------------------------------------------------------
-     Reuses the same real /api/field/ndvi satellite-vegetation endpoint the
-     Marketplace's Verified Field Health feature already calls, keyed off
-     the farmer's own saved farm boundary (window.FarmState). This flips
-     Gyan Seva from purely reactive (farmer has to think to ask) to
-     proactive — the research gap this feature set was built to close.
-     ========================================================================= */
-  async function fetchFieldHealth(lat, lon, cropId, areaAcres) {
-    if (typeof lat !== 'number' || typeof lon !== 'number') return null;
-    try {
-      const res = await fetch('/api/field/ndvi', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ lat, lon, crop_id: cropId || 'wheat', area_acres: areaAcres || 4 }),
-      });
-      return res.ok ? await res.json() : null;
-    } catch (_) { return null; }
-  }
-
-  function renderFieldHealthBanner(fh, farm) {
-    if (!gsFieldHealthBanner) return;
-
-    if (!farm) {
-      gsFieldHealthBanner.innerHTML = `
-        <div class="gs-alert-banner gs-alert-banner--info">
-          <div class="gs-alert-banner__icon">🛰️</div>
-          <div class="gs-alert-banner__body">
-            <div class="gs-alert-banner__title">Unlock Proactive Field Health Alerts</div>
-            <div class="gs-alert-banner__text">Draw your farm boundary once and this page will watch your field's satellite health automatically — instead of waiting for you to notice something's wrong.</div>
-          </div>
-          <div class="gs-alert-banner__actions">
-            <a href="farm-boundary.html" class="btn-gs-primary">Draw My Farm</a>
-          </div>
-        </div>`;
-      retranslate();
-      return;
-    }
-
-    if (!fh) {
-      gsFieldHealthBanner.innerHTML = `
-        <div class="gs-alert-banner gs-alert-banner--info">
-          <div class="gs-alert-banner__icon">🛰️</div>
-          <div class="gs-alert-banner__body">
-            <div class="gs-alert-banner__title">Field Health check unavailable right now</div>
-            <div class="gs-alert-banner__text">Couldn't reach the field-health service for "${esc(farm.name || 'your farm')}" — this is usually temporary. Try refreshing the page in a moment.</div>
-          </div>
-        </div>`;
-      retranslate();
-      return;
-    }
-
-    lastFieldHealth = fh;
-    lastFarm = farm;
-
-    const s = String(fh.health_status || '');
-    const tier = /high stress/i.test(s) ? 'poor' : /moderate/i.test(s) ? 'moderate' : /vibrant|healthy/i.test(s) ? 'good' : 'moderate';
-    const catFor = { poor: 'Pest attack', moderate: 'Soil testing' };
-    const farmName = farm.name || 'Your farm';
-
-    if (tier === 'good') {
-      gsFieldHealthBanner.innerHTML = `
-        <div class="gs-alert-banner gs-alert-banner--good">
-          <div class="gs-alert-banner__icon">🌱</div>
-          <div class="gs-alert-banner__body">
-            <div class="gs-alert-banner__title">Field Health Alert · "${esc(farmName)}" looks healthy</div>
-            <div class="gs-alert-banner__text">Satellite vegetation read: <strong>${esc(fh.health_status)}</strong> · NDVI ${Number(fh.mean_ndvi).toFixed(2)} · canopy cover ${Math.round(fh.canopy_cover_pct)}%. No action needed right now — we'll keep watching.</div>
-          </div>
-        </div>`;
-      retranslate();
-      return;
-    }
-
-    gsFieldHealthBanner.innerHTML = `
-      <div class="gs-alert-banner gs-alert-banner--${tier}">
-        <div class="gs-alert-banner__icon">${tier === 'poor' ? '🚨' : '⚠️'}</div>
-        <div class="gs-alert-banner__body">
-          <div class="gs-alert-banner__title">Field Health Alert · "${esc(farmName)}" shows ${esc(fh.health_status)}</div>
-          <div class="gs-alert-banner__text">Satellite vegetation read: NDVI ${Number(fh.mean_ndvi).toFixed(2)} · canopy cover ${Math.round(fh.canopy_cover_pct)}%. This may indicate ${tier === 'poor' ? 'a pest, disease, or acute stress event' : 'a soil, nutrient, or water issue'} — worth a second look before it spreads.</div>
-        </div>
-        <div class="gs-alert-banner__actions">
-          <button type="button" class="btn-gs-primary" id="gsFieldHealthCta">🔍 Find a Specialist</button>
-        </div>
-      </div>`;
-
-    document.getElementById('gsFieldHealthCta')?.addEventListener('click', () => {
-      const match = findNearestDistrict(farm.lat, farm.lon);
-      if (match.state && match.district) {
-        stateSelect.value = match.state;
-        state.selectedState = match.state;
-        populateDistricts(match.state);
-        districtSelect.value = match.district;
-        state.selectedDistrict = match.district;
-        state.currentCoords = { lat: farm.lat, lng: farm.lon };
-        state.districtCoords = state.currentCoords;
-        resetGeoButton();
-        btnGeolocation.innerHTML = '✓ Location Active';
-      }
-      if (categorySelect) { categorySelect.value = catFor[tier]; state.problemCategory = catFor[tier]; }
-      if (topicSelect) { topicSelect.value = ''; state.consultationTopic = ''; }
-      state.visibleCount = 15;
-      updateResults();
-      window.mmScroll.intoView(document.querySelector('.gs-layout'));
-    });
-
-    retranslate();
-  }
-
-  async function checkFieldHealthAlert() {
-    if (!window.FarmState || typeof window.FarmState.load !== 'function') return;
-    const farm = window.FarmState.load();
-    if (!farm || typeof farm.lat !== 'number' || typeof farm.lon !== 'number') {
-      renderFieldHealthBanner(null, null);
-      return;
-    }
-    const fh = await fetchFieldHealth(farm.lat, farm.lon, farm.crop_id, farm.acres);
-    renderFieldHealthBanner(fh, farm);
-  }
-
-  /* =========================================================================
      FEATURE 4 — AI Photo Pre-Screening
      -------------------------------------------------------------------------
      Reuses the real /api/disease/predict heuristic screening endpoint (the
      same one dashboard.js's Crop Symptom Screening tool calls) — never a
      separate/fabricated model. Result routes the farmer to the matching
-     specialist category, same auto-fill pattern as the Field Health CTA.
+     specialist category, by filling in the problem category.
      ========================================================================= */
   function initScanCard() {
     const card = document.getElementById('gsScanCard');
@@ -1902,10 +1668,9 @@
 
     // Wow-factor features
     renderMyBookingsPanel();
-    renderVerifiedTestimonials();
+    renderReportedOutcomes();
     renderCompareBar();
     initScanCard();
-    checkFieldHealthAlert();
   }
 
   if (document.readyState === 'loading') {

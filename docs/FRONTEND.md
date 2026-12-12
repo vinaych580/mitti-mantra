@@ -108,9 +108,9 @@ Tool groups (the left sidebar in `dashboard.html`):
 | Overview | My farm · Farm score |
 | Plan | Smart recommend · Compare crops · Yield & profit simulate · Optimal mix · Rotation planner · Strategy templates |
 | Market | Price forecast · Sell advisor · MSP comparison · Cross-mandi arbitrage |
-| Field | Crop calendar · Irrigation · Smart IoT pump · Fertilizer |
-| Crop health | Pest alerts · Disease screening · Satellite NDVI |
-| Finance | Loan feasibility · Season ledger · Govt. schemes · Carbon credits |
+| Field | Crop calendar · Irrigation · Sensors and pump (demo) · Fertilizer |
+| Crop health | Pest alerts · Disease screening · Field health (demo) |
+| Finance | Loan feasibility · Season ledger · Govt. schemes · Carbon credits (demo) |
 | System | ML status |
 
 ML status reads `/api/ml/status`, which returns `manifest.json` (models in
@@ -228,7 +228,6 @@ Architecture constraints, stated up front in the file header:
   access-control shape but is **not** a security boundary.
 - **Market Insight pricing reuses the real backend** — `/api/mandi-prices`
   and `/api/msp-vs-market`. No invented market data.
-- **Verified Field Health** calls the real `/api/field/ndvi`.
 - With no live counterparty, the buyer → seller order lifecycle
   (REQUESTED → ACCEPTED → … → COMPLETED) advances via explicit
   "Simulate (demo)" actions rather than pretending a seller responded.
@@ -249,16 +248,13 @@ FAQ accordion.
 
 Beyond the directory it also carries:
 
-- **Verified outcomes** — bookings logged on this device are followed up and
-  turned into outcome stats and testimonials per consultant
-  (`computeOutcomeStats`, `renderVerifiedTestimonials`), rather than
-  presenting unbacked ratings.
+- **Self-reported outcomes** — consultations logged on this device can be
+  followed up and turned into outcome stats per consultant
+  (`computeOutcomeStats`, `renderReportedOutcomes`). There are no seeded
+  examples: an invented testimonial reads as a real one.
 - **AI pre-screening** — the scan card posts a leaf photo to the real
   `POST /api/disease/predict` so the farmer arrives at the consultation with
   a first-pass reading and a generated prep sheet.
-- **Proactive field-health alerts** — `fetchFieldHealth` calls the real
-  `POST /api/field/ndvi` and raises a banner when the drawn farm looks
-  stressed, turning the page from pull to push.
 - **Second opinions** — `bookBothForSecondOpinion` plus a compare modal for
   booking two experts on one high-stakes problem, with a high-stakes banner
   that prompts it.

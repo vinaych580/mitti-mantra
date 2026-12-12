@@ -1,17 +1,20 @@
 """
 Farm Score: a single blended letter-grade that fuses the platform's existing
-signals (crop recommendation ranking, ROI, risk, optional satellite/NDVI
-field health, and pest pressure) into one headline number.
+signals (crop recommendation ranking, ROI, risk, and pest pressure) into one
+headline number.
 
 Every input here is computed by the same engine functions the dashboard's
 individual tools already call — this module only re-weights and combines
 their outputs. Nothing new is predicted or measured.
+
+The field-health estimate (utils/calculations.py) is deliberately left out: it
+is derived from the coordinates alone, so it says nothing about the farm.
 """
 from __future__ import annotations
 
 from typing import Any, Optional
 
-from utils.calculations import calculate_ndvi_and_field_health, clamp, compute_roi_normalized
+from utils.calculations import clamp, compute_roi_normalized
 from utils.csv_cache import index_by as _csv_index
 from ml.predict import recommend_crops
 from engine.features import pest_disease_alerts
@@ -54,10 +57,8 @@ def compute_farm_score(
     budget_per_acre: float,
     area_acres: float,
     crop_id: Optional[str] = None,
-    lat: Optional[float] = None,
-    lon: Optional[float] = None,
 ) -> dict[str, Any]:
-    """Blend recommendation, risk, optional field-health and pest signals into one score."""
+    """Blend recommendation, risk and pest signals into one score."""
     recs = recommend_crops(region_id, season, budget_per_acre, area_acres, top_k=8, include_losses=True)
     if not recs:
         raise ValueError(
@@ -80,14 +81,6 @@ def compute_farm_score(
         "risk_resilience": 0.30,
         "market_fit": 0.20,
     }
-
-    if lat is not None and lon is not None:
-        try:
-            ndvi = calculate_ndvi_and_field_health(lat, lon, chosen["crop_id"], area_acres)
-            pillars["field_health"] = round(clamp(ndvi["mean_ndvi"] * 115.0, 0.0, 100.0), 1)
-            weights["field_health"] = 0.15
-        except Exception:
-            pass
 
     try:
         weather = _region_weather(region_id, season)
@@ -114,7 +107,7 @@ def compute_farm_score(
         "prediction_source": chosen.get("prediction_source", "heuristic"),
         "disclaimer": (
             "A planning aid blending yield/profit, risk, market fit, and (when available) "
-            "field-health and pest-pressure signals from the platform's own tools. Not a "
+            "pest-pressure signals from the platform's own tools. Not a "
             "certified rating, credit score, or guarantee of outcome."
         ),
     }

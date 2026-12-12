@@ -11,8 +11,6 @@
    out at 1,140% ROI -- the most visible number on the page, and wrong. There
    is no heuristic any more: the answer is the live model's, or a copy of it
    saved on this phone, or an honest "connect once" message.
-
-   Also fills the stats paragraph's model figures from /api/ml/status.
    ========================================================= */
 
 (() => {
@@ -225,28 +223,6 @@
   // A new region or season re-reads its typical budget before ranking.
   [regionSel, seasonSel].forEach((el) => el.addEventListener('change', () => { applyTypicalBudget().then(run); }));
 
-  /* ---------- Model figures in the stats section ---------- */
-  async function fillModelStats() {
-    const yieldEl = document.querySelector('[data-ml="yield"]');
-    const recEl = document.querySelector('[data-ml="recommend"]');
-    if (!yieldEl && !recEl) return;
-    try {
-      const r = await fetch('/api/ml/status?light=1');
-      if (!r.ok) return;
-      const models = ((await r.json()).training_report || {}).models || [];
-      const find = (name) => models.find((m) => m.model === name);
-      const y = find('yield_prediction');
-      const c = find('crop_recommendation');
-      if (yieldEl && y && y.metrics && isFinite(y.metrics.r2)) {
-        yieldEl.textContent = `R² ${Number(y.metrics.r2).toFixed(2)}`;
-      }
-      if (recEl && c && c.metrics && isFinite(c.metrics.accuracy)) {
-        const n = c.metrics.num_classes;
-        recEl.textContent = `${Math.round(c.metrics.accuracy * 100)}% top-1 accuracy${n ? ` across ${n} crops` : ''}`;
-      }
-    } catch (_) { /* keep the printed fallback */ }
-  }
-
   // Budget follows the typical input cost for the chosen region and season
   // until the visitor types their own (defect N-7: a flat ₹15,000 sat below
   // the cost of rice and cotton, so the default ranking underfunded both).
@@ -272,6 +248,5 @@
     if (p && Number(p.budget_per_acre) > 0) budgetTyped = true;
     await applyTypicalBudget();
     run();
-    fillModelStats();
   })();
 })();

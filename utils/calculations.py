@@ -324,7 +324,7 @@ def calculate_ndvi_and_field_health(
         "mean_ndvi": round(base_ndvi, 2),
         "health_status": health_status,
         "canopy_cover_pct": round(canopy_cover_pct, 1),
-        "satellite_source": "Coordinate-based planning estimate (not satellite imagery)",
+        "satellite_source": "Demo estimate, not satellite data",
         "is_estimate": True,
         "last_updated": None,
         "sub_field_grid": grid,

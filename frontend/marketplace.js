@@ -263,7 +263,7 @@
       <p class="mkt-note">These farmers ${isDemo ? '(illustrative demo sellers) ' : ''}combined their ${esc(listing.name)} into one pooled offer — ${combined.toLocaleString('en-IN')} quintal combined — so a buyer can meet a bulk minimum order in one go.</p>
       <div class="mkt-pool-members">${members.map((m) => `
         <div class="mkt-pool-member ${m.id === listing.id ? 'mkt-pool-member--this' : ''}">
-          <span>${esc(m.sellerName)}${m.verified ? ' ✓' : ''}</span>
+          <span>${esc(m.sellerName)}</span>
           <span>${Number(m.quantityAvailable).toLocaleString('en-IN')} ${esc(m.unit)}</span>
           <span>${inr(m.pricePerUnit)}/${esc(m.unit)}</span>
         </div>`).join('')}</div>
@@ -452,7 +452,7 @@
     pageSize: 9,
     filters: {
       q: '', category: '', priceMin: '', priceMax: '', qtyMin: '',
-      state: '', grade: '', verifiedOnly: false, availability: '',
+      state: '', grade: '', availability: '',
       sort: 'recent',
     },
   };
@@ -470,7 +470,6 @@
       if (f.qtyMin && quintalEquivalentQty(l) < Number(f.qtyMin)) return false;
       if (f.state && l.state !== f.state) return false;
       if (f.grade && l.grade !== f.grade) return false;
-      if (f.verifiedOnly && !l.verified) return false;
       if (f.availability === 'available' && availabilityLabel(l).cls !== 'avail') return false;
       if (f.availability === 'limited' && availabilityLabel(l).cls !== 'limited') return false;
       return true;
@@ -559,8 +558,6 @@
       if (!el) return;
       el.addEventListener('change', () => { state.filters[key] = el.value; state.page = 1; renderGrid(); });
     });
-    const verified = document.getElementById('fVerified');
-    if (verified) verified.addEventListener('change', () => { state.filters.verifiedOnly = verified.checked; state.page = 1; renderGrid(); });
 
     const search = document.getElementById('mktSearch');
     if (search) {
@@ -577,9 +574,8 @@
 
     const clearBtn = document.getElementById('fClear');
     if (clearBtn) clearBtn.addEventListener('click', () => {
-      state.filters = { q: search ? search.value : '', category: state.filters.category, priceMin: '', priceMax: '', qtyMin: '', state: '', grade: '', verifiedOnly: false, availability: '', sort: 'recent' };
+      state.filters = { q: search ? search.value : '', category: state.filters.category, priceMin: '', priceMax: '', qtyMin: '', state: '', grade: '', availability: '', sort: 'recent' };
       $$('#mktFilters select').forEach((s) => { if (s.id !== 'fSort') s.value = ''; });
-      const v = document.getElementById('fVerified'); if (v) v.checked = false;
       state.page = 1;
       renderGrid();
     });
@@ -626,7 +622,7 @@
           <span>${isForwardListing(l) ? `🌱 Expected harvest ${esc(l.harvestDate)}` : `📅 Harvested ${esc(l.harvestDate)}`}</span>
         </div>
         <div class="mkt-card__seller">
-          <span class="mkt-card__seller-name">${esc(l.sellerName)}${l.verified ? ' <b class="mkt-verified" title="Verified seller">✓</b>' : ''}</span>
+          <span class="mkt-card__seller-name">${esc(l.sellerName)}</span>
           <span class="mkt-card__loc">📍 ${esc(l.district)}, ${esc(l.state)}${dist != null ? ` · ${dist} km away` : ''}</span>
         </div>
         ${pool ? `<div class="mkt-card__pool-tag">🧺 Pooled — ${poolMembers(pool).length} farmers, ${Math.round(poolCombinedQty(pool)).toLocaleString('en-IN')} quintal combined</div>` : ''}
@@ -936,39 +932,6 @@
      modal; closes the detail modal first since both share the same overlay
      layer conceptually (only one product-related modal open at a time).
   ---------------------------------------------------------------------- */
-  /* ----------------------------------------------------------------------
-     Estimated field health — a real call to the existing /api/field/ndvi
-     endpoint (satellite-style NDVI estimate), keyed off the seller's own
-     listing location. Works identically for demo and real sellers since
-     every listing already carries real lat/lon — no fabricated numbers,
-     same disclaimer language the endpoint itself returns.
-  ---------------------------------------------------------------------- */
-  async function fetchFieldHealth(lat, lon, cropId, areaAcres) {
-    if (typeof lat !== 'number' || typeof lon !== 'number') return null;
-    try {
-      const res = await fetch('/api/field/ndvi', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ lat, lon, crop_id: cropId || 'wheat', area_acres: areaAcres || 4 }),
-      });
-      return res.ok ? await res.json() : null;
-    } catch (_) { return null; }
-  }
-
-  function fieldHealthHtml(fh) {
-    if (!fh) return '<p class="mkt-note">Field health data isn\'t available for this location right now.</p>';
-    const s = String(fh.health_status || '');
-    const statusCls = /high stress/i.test(s) ? 'poor' : /moderate/i.test(s) ? 'moderate' : /vibrant|healthy/i.test(s) ? 'good' : 'moderate';
-    return `<div class="mkt-fieldhealth mkt-fieldhealth--${esc(statusCls)}">
-      <div class="mkt-fieldhealth__badge">🌱 Estimated field health · <b>${esc(fh.health_status || '—')}</b></div>
-      <div class="mkt-fieldhealth__stats">
-        <span>Vegetation index (est.) <b>${Number(fh.mean_ndvi).toFixed(2)}</b></span>
-        <span>Canopy cover <b>${Math.round(fh.canopy_cover_pct)}%</b></span>
-      </div>
-      <p class="mkt-note">A planning estimate from this farm's location, computed by the same field-health engine used elsewhere in Mitti Mantra — not satellite imagery, a field inspection, or a seller's own claim.</p>
-    </div>`;
-  }
-
   function closeSellerProfile({ restore = true } = {}) {
     const o = document.getElementById('mktSellerOverlay');
     if (o) o.classList.remove('open');
@@ -993,16 +956,14 @@
       <div class="mkt-seller-profile">
         <h2>${esc(sellerName)}</h2>
         <div class="mkt-detail__chips">
-          ${sample?.verified ? '<span class="mkt-verified-badge">✓ Verified Farmer</span>' : '<span class="mkt-pending-badge">Verification pending</span>'}
           ${sample && isDemoListing(sample) ? '<span class="chip">Demo seller</span>' : ''}
         </div>
         <div class="mkt-detail__seller-stats" style="margin:10px 0 6px;">
-          <span>⭐ ${avg || sample?.sellerRating || '—'} (${allReviews.length} review${allReviews.length === 1 ? '' : 's'})</span>
+          ${allReviews.length ? `<span>⭐ ${avg} (${allReviews.length} review${allReviews.length === 1 ? '' : 's'} left on this phone)</span>` : ''}
           <span>📦 ${listings.length} active listing${listings.length === 1 ? '' : 's'}</span>
           <span>🗓 Member since ${esc(sample?.sellerSince || '—')}</span>
         </div>
-        ${sample && isDemoListing(sample) ? '<p class="mkt-note">Demo seller — profile stats are illustrative sample data.</p>' : ''}
-        <div id="mktSellerFieldHealth" class="mkt-insight mkt-insight--loading">🌱 Checking field health…</div>
+        ${sample && isDemoListing(sample) ? '<p class="mkt-note">Sample seller. Not a real person.</p>' : ''}
         <h4 class="mkt-seller-profile__h4">Listings</h4>
         <div class="mkt-grid mkt-seller-profile__grid">${listings.map(cardHtml).join('') || '<p class="mkt-note">No other active listings right now.</p>'}</div>
         ${allReviews.length ? `<h4 class="mkt-seller-profile__h4">Reviews</h4><div class="mkt-reviews">${allReviews.map((r) => `
@@ -1016,16 +977,6 @@
     overlay2.classList.add('open');
     if (releaseSeller) releaseSeller({ restore: false });
     releaseSeller = trapIn(card2, back);
-
-    if (sample && typeof sample.lat === 'number' && typeof sample.lon === 'number') {
-      fetchFieldHealth(sample.lat, sample.lon, sample.cropId, 4).then((fh) => {
-        const host = document.getElementById('mktSellerFieldHealth');
-        if (host) host.outerHTML = fieldHealthHtml(fh);
-      });
-    } else {
-      const host = document.getElementById('mktSellerFieldHealth');
-      if (host) host.outerHTML = '';
-    }
   }
 
   function renderDetail(l, screen, extra) {
@@ -1250,16 +1201,12 @@
           <div class="mkt-detail__seller">
             <div class="mkt-detail__seller-head">
               <strong>${esc(l.sellerName)}</strong>
-              ${l.verified ? '<span class="mkt-verified-badge">✓ Verified Farmer</span>' : '<span class="mkt-pending-badge">Verification pending</span>'}
             </div>
             <div class="mkt-detail__seller-stats">
-              <span>⭐ ${rating || l.sellerRating || '—'} (${rs.length} demo review${rs.length === 1 ? '' : 's'})</span>
-              <span>📦 ${l.sellerOrders ?? 0} past orders</span>
-              <span>💬 ${l.sellerResponseRate ?? '—'}% response rate</span>
+              ${rs.length ? `<span>⭐ ${rating} (${rs.length} review${rs.length === 1 ? '' : 's'} left on this phone)</span>` : ''}
               <span>🗓 Member since ${esc(l.sellerSince || '—')}</span>
             </div>
-            ${isDemoListing(l) ? '<p class="mkt-note" style="margin-top:6px;">Demo seller — profile stats are illustrative sample data, not a live seller record.</p>' : ''}
-            <div id="mktDetailFieldHealth" class="mkt-insight mkt-insight--loading" style="margin-top:8px;">🌱 Checking field health…</div>
+            ${isDemoListing(l) ? '<p class="mkt-note" style="margin-top:6px;">Sample seller. Not a real person.</p>' : ''}
             ${!mine ? `<button type="button" class="btn btn-ghost mkt-btn-sm" id="mktViewSeller" style="margin-top:8px;">View all listings from ${esc(l.sellerName)}</button>` : ''}
           </div>
 
@@ -1344,7 +1291,7 @@
       stripHost.innerHTML = `<h4>Other ${esc(l.name)} listings</h4><div class="mkt-similar__row">${alternates.map((o) => `
         <button type="button" class="mkt-similar__card" data-similar="${esc(o.id)}">
           <strong>${inr(o.pricePerUnit)}/${esc(o.unit)}</strong>
-          <span>${esc(o.sellerName)}${o.verified ? ' ✓' : ''}</span>
+          <span>${esc(o.sellerName)}</span>
           <span>${esc(o.district)}, ${esc(o.state)}</span>
         </button>`).join('')}</div>`;
       card().querySelector('.mkt-detail__body')?.appendChild(stripHost);
@@ -1367,16 +1314,6 @@
         if (sim && afterEl) afterEl.insertAdjacentHTML('afterend', creditSimulatorHtml(sim));
       }
     });
-
-    if (typeof l.lat === 'number' && typeof l.lon === 'number') {
-      fetchFieldHealth(l.lat, l.lon, l.cropId, 4).then((fh) => {
-        const fhHost = document.getElementById('mktDetailFieldHealth');
-        if (fhHost) fhHost.outerHTML = fieldHealthHtml(fh);
-      });
-    } else {
-      const fhHost = document.getElementById('mktDetailFieldHealth');
-      if (fhHost) fhHost.remove();
-    }
   }
 
   /* ----------------------------------------------------------------------
@@ -1685,8 +1622,7 @@
       const payload = {
         id: editing ? editing.id : 'my_' + Date.now().toString(36),
         sellerId: deviceId(), sellerName, sellerPhone, sellerType: 'farmer',
-        verified: false, sellerRating: null, sellerOrders: editing?.sellerOrders || 0,
-        sellerSince: editing?.sellerSince || String(new Date().getFullYear()), sellerResponseRate: null,
+        sellerSince: editing?.sellerSince || String(new Date().getFullYear()),
         category: document.getElementById('selCategory').value,
         cropId: guessCropId, name, variety: document.getElementById('selVariety').value.trim(),
         grade: document.getElementById('selGrade').value,
@@ -2348,7 +2284,7 @@
             <div><b>${combined.toLocaleString('en-IN')}</b><span>quintal combined</span></div>
             <div><b>${inr(lo)}–${inr(hi)}</b><span>per quintal</span></div>
           </div>
-          <div class="mkt-pool-card__members">${members.map((m) => `<span>${esc(m.sellerName)}${m.verified ? ' ✓' : ''}</span>`).join('')}</div>
+          <div class="mkt-pool-card__members">${members.map((m) => `<span>${esc(m.sellerName)}</span>`).join('')}</div>
           <button type="button" class="btn btn-primary mkt-btn-sm" data-view-pool="${esc(sample.id)}">View Pool</button>
         </div>`;
       }).join('') + `</div>`;
@@ -2359,15 +2295,11 @@
   }
 
   /* ----------------------------------------------------------------------
-     Digital Farmer Credit Profile — synthesizes real Field Health (NDVI)
-     with this device's own listing/sales/review history into one
-     shareable profile, the way agri-fintechs like Samunnati and Jai Kisan
-     (and NABARD's own satellite-data underwriting pilots) already combine
-     alternative farm data for farmers with no formal credit file. Framed
-     explicitly as an informational aid, never a score or decision — the
-     research behind this is clear there's no proven causal link between
-     yield/field-health signals and loan repayment, so claiming otherwise
-     here would be dishonest in exactly the way this app avoids elsewhere.
+     Digital Farmer Credit Profile — puts this device's own listing, sales
+     and review history into one shareable profile. The estimated field
+     health is left out on purpose: it comes from coordinates, not from the
+     farm. Framed explicitly as an informational aid, never a score or
+     decision.
      Sales/review counts are also explicitly caveated: with no shared
      backend, this device can only ever see transactions it was party to
      itself, the same limitation My Listings already discloses.
@@ -2398,7 +2330,6 @@
     const myReviews = getReviews().filter((r) => r.sellerId === deviceId());
     const avgRating = myReviews.length ? (myReviews.reduce((a, b) => a + b.rating, 0) / myReviews.length).toFixed(1) : null;
     const memberSince = mine.reduce((min, l) => (l.createdAt < min ? l.createdAt : min), mine[0].createdAt).slice(0, 4);
-    const sample = activeListings[0] || mine[0];
 
     host.innerHTML = `
       <div class="mkt-credit-profile" id="mktCreditProfileCard">
@@ -2406,10 +2337,9 @@
           <div class="mkt-credit-profile__avatar">👨‍🌾</div>
           <div>
             <strong>${esc(seller.name || 'Farmer')}</strong>
-            <span>${sample?.verified ? '✓ Verified Farmer' : 'Verification pending'} · Member since ${esc(memberSince)}</span>
+            <span>Member since ${esc(memberSince)}</span>
           </div>
         </div>
-        <div id="mktProfileFieldHealth" class="mkt-insight mkt-insight--loading">🌱 Checking field health…</div>
         <div class="mkt-credit-profile__stats">
           <div><b>${activeListings.length}</b><span>active listings</span></div>
           <div><b>${totalQuintal.toLocaleString('en-IN')}</b><span>quintal currently offered</span></div>
@@ -2420,19 +2350,9 @@
         </div>
         ${!mySales.length ? `<div class="mkt-alert">No sales logged yet — open <b>My Listings</b> and use <b>📝 Record a Sale</b> on any published listing after you sell, in person or otherwise, so it counts toward this profile.</div>` : ''}
         <div class="mkt-alert mkt-alert--info">Sales are self-reported by you, and review counts only reflect activity visible to this device — this prototype has no shared backend, so a real deployment would verify sales with the buyer and aggregate reviews across everyone you've transacted with, not just this browser.</div>
-        <p class="mkt-note">An informational profile you could show a lender to support a loan conversation — not a credit score, decision, or guarantee, and it isn't used by any bank in this prototype. Real alternative-credit programs (Samunnati, Jai Kisan, NABARD's satellite-data underwriting pilots) combine data like this with a lender's own assessment.</p>
+        <p class="mkt-note">An informational profile you could show a lender to support a loan conversation — not a credit score, decision, or guarantee, and it isn't used by any bank in this prototype. A lender would still do its own assessment.</p>
         <button type="button" class="btn btn-ghost mkt-btn-sm" id="mktCopyProfile">📋 Copy Profile Summary</button>
       </div>`;
-
-    if (sample && typeof sample.lat === 'number' && typeof sample.lon === 'number') {
-      fetchFieldHealth(sample.lat, sample.lon, sample.cropId, 4).then((fh) => {
-        const fhHost = document.getElementById('mktProfileFieldHealth');
-        if (fhHost) fhHost.outerHTML = fieldHealthHtml(fh);
-      });
-    } else {
-      const fhHost = document.getElementById('mktProfileFieldHealth');
-      if (fhHost) fhHost.remove();
-    }
 
     document.getElementById('mktCopyProfile').addEventListener('click', () => {
       const summary = `MittiMantra Farmer Credit Profile\n${seller.name || 'Farmer'}\nMember since ${memberSince}\nActive listings: ${activeListings.length}\nQuantity currently offered: ${totalQuintal} quintal\nTotal listed value: ${inr(totalValue)}\nSales logged: ${mySales.length} (${inr(totalSoldValue)} self-reported)\nAverage rating: ${avgRating || '—'} (${myReviews.length} reviews)\n\nInformational only — not an official credit score.`;

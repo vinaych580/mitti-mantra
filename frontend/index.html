@@ -205,9 +205,8 @@
             </ul>
           </div>
 
-          <!-- The middle chip claimed "98% accuracy". Accuracy is published live
-               at /api/ml/status and quoted from there in the stats section; the
-               ranking is what is useful here, not a single-label hit rate. -->
+          <!-- No accuracy figure here. Test results live in the dashboard's
+               "ML status" tool, next to how each model was tested. -->
           <div class="feature__chips">
             <span class="chip">RandomForest</span>
             <span class="chip">60K training rows</span>
@@ -444,26 +443,17 @@
 
   <!-- ============= STATS ============= -->
   <!-- Every figure here is checkable: the crop and region counts come from the
-       shipped CSVs, the endpoint count from backend/main.py, and the model
-       scores from ml/models/manifest.json (also served live at /api/ml/status).
-       The tiles previously claimed "12,000+ farmers served" and "98% model
-       accuracy"; neither was true. -->
+       shipped CSVs, and the endpoint count from backend/main.py.
+       Model accuracy is not quoted on this page: printed figures went out of
+       date after a retrain. -->
   <section class="stats" id="stats">
     <div class="container">
       <div class="stats__head reveal">
         <span class="eyebrow">What&rsquo;s actually under the hood</span>
         <h2>Built on data, not guesswork</h2>
-        <!-- The two figures are filled from /api/ml/status on load (see
-             demo-recommender.js), so a retrain can't leave this paragraph
-             quoting an older model. The text below is only the no-network
-             fallback and should match ml/models/manifest.json. -->
         <p>
-          The yield model scores <strong data-ml="yield">R&sup2; 0.83</strong> on held-out data and the crop
-          recommender <strong data-ml="recommend">84% top-1 accuracy across 23 crops</strong>.
-          Both are trained on this project&rsquo;s own crop, soil and weather tables and have not
-          been tested on real fields yet &mdash; useful for ranking options, not a substitute
-          for your own judgement. The live figures are at <a href="/api/ml/status">/api/ml/status</a>,
-          and every recommendation shows the maths behind it.
+          <span data-i18n>The models have not been tested on real fields yet. Use them to compare options, not to replace your own judgement.</span>
+          <a href="dashboard.html?tool=ml" data-i18n>See how each model was tested.</a>
         </p>
       </div>
 

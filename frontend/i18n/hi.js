@@ -15,7 +15,6 @@
     'Demo': 'डेमो',
     'Sample listings and sellers. Orders stay on this phone; nobody is contacted or charged. Mandi prices are real.': 'नमूना लिस्टिंग और विक्रेता। ऑर्डर इसी फ़ोन पर रहते हैं; किसी से संपर्क नहीं होता, कोई पैसा नहीं लगता। मंडी भाव असली हैं।',
     'Sample tractors and operators. Bookings stay on this phone; nobody is contacted or charged.': 'नमूना ट्रैक्टर और ऑपरेटर। बुकिंग इसी फ़ोन पर रहती है; किसी से संपर्क नहीं होता, कोई पैसा नहीं लगता।',
-    'Sample experts. Consultation requests stay on this phone; nobody is contacted or charged. Photo and field checks use the real analysis tools.': 'नमूना विशेषज्ञ। सलाह के अनुरोध इसी फ़ोन पर रहते हैं; किसी से संपर्क नहीं होता, कोई पैसा नहीं लगता। फ़ोटो और खेत की जांच असली विश्लेषण से होती है।',
     'Sample booking saved on this phone': 'नमूना बुकिंग इस फ़ोन पर सहेजी गई',
     'Sample listing: no operator to call': 'नमूना लिस्टिंग: कॉल करने के लिए कोई ऑपरेटर नहीं',
     'Sample listings marked Limited or Booked': 'सीमित या बुक चिह्नित नमूना लिस्टिंग',
@@ -75,9 +74,6 @@
     'Disease scan': 'रोग जांच',
     'Loan feasibility': 'ऋण व्यवहार्यता',
     'Govt. schemes': 'सरकारी योजनाएं',
-    'Satellite NDVI': 'सैटेलाइट NDVI',
-    'Carbon credits': 'कार्बन क्रेडिट',
-    'Smart IoT Pump': 'स्मार्ट IoT पंप',
     'ML status': 'ML स्थिति',
 
     // Tool titles + descriptions
@@ -130,15 +126,8 @@
     'Government schemes': 'सरकारी योजनाएं',
     'Match your profile against 12 central/state schemes. Get eligibility, benefits, links.':
       'अपनी प्रोफ़ाइल को 12 केंद्रीय/राज्य योजनाओं से मिलाएं। पात्रता, लाभ, लिंक पाएं।',
-    'Satellite NDVI & Sub-Field Health': 'सैटेलाइट NDVI और उप-क्षेत्र स्वास्थ्य',
-    'Coordinate-based planning estimate. Connect a validated imagery provider before using this for field decisions.':
-      'निर्देशांक-आधारित योजना अनुमान। खेत संबंधी निर्णयों के लिए उपयोग से पहले सत्यापित इमेजरी प्रदाता जोड़ें।',
-    'Soil Carbon Credits Estimator': 'मृदा कार्बन क्रेडिट अनुमानक',
     'Planning estimate only. Verification and registry approval are required before carbon credits can be sold.':
       'केवल योजना अनुमान। कार्बन क्रेडिट बेचने से पहले सत्यापन और रजिस्ट्री अनुमोदन आवश्यक है।',
-    'Smart IoT Sensors & Pump Controller': 'स्मार्ट IoT सेंसर और पंप नियंत्रक',
-    'Planning calculator for connected sensors and pumps. It does not control physical equipment.':
-      'जुड़े हुए सेंसर और पंपों के लिए योजना कैलकुलेटर। यह भौतिक उपकरण नियंत्रित नहीं करता।',
     'ML model status': 'ML मॉडल स्थिति',
     'Live status of the 3 ML models. Retraining is restricted to an administrator-controlled job.':
       '3 ML मॉडलों की लाइव स्थिति। पुनः प्रशिक्षण केवल प्रशासक-नियंत्रित कार्य तक सीमित है।',
@@ -276,7 +265,6 @@
     'Scan risk': 'जोखिम जांचें',
     'Check feasibility': 'व्यवहार्यता जांचें',
     'Find schemes': 'योजनाएं खोजें',
-    'Scan Satellite NDVI': 'सैटेलाइट NDVI जांचें',
     'Calculate Carbon Credits': 'कार्बन क्रेडिट गणना करें',
     'Analyse': 'विश्लेषण करें',
     'Save': 'सहेजें',
@@ -1066,4 +1054,60 @@ Object.assign(window.MM_I18N_CATALOG.hi, {
 Object.assign(window.MM_I18N_CATALOG.hi, {
   "Scheme details as of": "योजना की जानकारी इस तारीख तक की है:",
   "Check the official site before you apply.": "आवेदन से पहले आधिकारिक साइट देख लें।",
+});
+// Field health is a labelled demo (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.hi, {
+  "Field health (demo)": "खेत की सेहत (डेमो)",
+  "Demo estimate, not satellite data": "डेमो अनुमान, सैटेलाइट डेटा नहीं",
+  "Shows what a field health report would look like once real satellite images are connected.": "असली सैटेलाइट तस्वीरें जुड़ने पर खेत की सेहत की रिपोर्ट कैसी दिखेगी, यह उसका नमूना है।",
+  "These numbers are worked out from the map location alone. Nothing was measured in your field, so do not use them for farm decisions.": "ये आंकड़े केवल नक्शे की जगह से निकाले गए हैं। आपके खेत में कुछ नापा नहीं गया है, इसलिए खेती के फ़ैसलों में इनका उपयोग न करें।",
+  "Show demo estimate": "डेमो अनुमान देखें",
+  "Sample experts. Consultation requests stay on this phone; nobody is contacted or charged. The photo check uses the real screening tool.": "नमूना विशेषज्ञ। सलाह के अनुरोध इसी फ़ोन पर रहते हैं; किसी से संपर्क नहीं होता, कोई पैसा नहीं लगता। फ़ोटो जांच असली जांच टूल से होती है।",
+  "One blended grade from this plot's profit, risk, market fit and pest pressure — pulled from the platform's own tools, not a new prediction.": "इस खेत के मुनाफ़े, जोखिम, बाज़ार और कीट के दबाव को मिलाकर एक ग्रेड। यह इसी ऐप के टूल से बनता है, कोई नया अनुमान नहीं है।",
+  "Pest pressure": "कीट का दबाव",
+  "Example vegetation index": "वनस्पति सूचकांक का नमूना",
+  "Example field zones": "खेत के हिस्सों का नमूना",
+});
+// Home page: no accuracy figures (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.hi, {
+  "The models have not been tested on real fields yet. Use them to compare options, not to replace your own judgement.": "इन मॉडलों की जांच अभी असली खेतों में नहीं हुई है। इनसे विकल्पों की तुलना करें, लेकिन फ़ैसला अपनी समझ से लें।",
+  "See how each model was tested.": "हर मॉडल की जांच कैसे हुई, देखें।",
+});
+// Self-reported outcomes; no invented testimonials (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.hi, {
+  "Self-reported outcomes": "खुद बताए गए नतीजे",
+  "🔁 Self-reported outcomes": "🔁 खुद बताए गए नतीजे",
+  "Self-reported": "खुद बताया गया",
+  "What you logged": "आपने क्या दर्ज किया",
+  "You wrote these after your own consultations. They stay on this phone and nobody has checked them.": "ये आपने अपनी सलाह के बाद लिखे हैं। ये इसी फ़ोन पर रहते हैं और किसी ने इनकी जांच नहीं की है।",
+  "Browse sample agricultural specialists by location and problem, and see how booking a consultation would work.": "जगह और समस्या के हिसाब से नमूना कृषि विशेषज्ञ देखें, और जानें कि सलाह बुक करना कैसा होगा।",
+  "How this demo works.": "यह डेमो कैसे काम करता है।",
+  "No. The experts on this page are samples, not real people, and nobody has checked their qualifications.": "नहीं। इस पेज के विशेषज्ञ नमूने हैं, असली लोग नहीं, और उनकी योग्यता किसी ने नहीं जांची है।",
+});
+// Carbon and sensor tools are labelled demos (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.hi, {
+  "Carbon credits (demo)": "कार्बन क्रेडिट (डेमो)",
+  "Sensors and pump (demo)": "सेंसर और पंप (डेमो)",
+  "Sensors and pump time (demo)": "सेंसर और पंप चलाने का समय (डेमो)",
+  "Works out how long to run a pump from soil moisture. It does not control physical equipment.": "मिट्टी की नमी से बताता है कि पंप कितनी देर चलाएं। यह किसी असली उपकरण को नियंत्रित नहीं करता।",
+  "Example sums only. The carbon rates and the ₹ value have no checked source yet, so do not plan income around them.": "यह केवल हिसाब का नमूना है। कार्बन की दरों और ₹ मूल्य का अभी कोई जांचा हुआ स्रोत नहीं है, इसलिए इनके भरोसे आमदनी की योजना न बनाएं।",
+  "No sensor or pump is connected. The starting numbers are samples; type your own readings or upload your sensor file.": "कोई सेंसर या पंप जुड़ा नहीं है। शुरुआती आंकड़े नमूने हैं; अपनी रीडिंग लिखें या अपनी सेंसर फ़ाइल अपलोड करें।",
+  "Demo estimate, not a verified carbon credit": "डेमो अनुमान, सत्यापित कार्बन क्रेडिट नहीं",
+  "Example CO2e / year": "नमूना CO2e / साल",
+  "Example value, not an offer": "नमूना मूल्य, कोई प्रस्ताव नहीं",
+  "Example carbon saving per year": "हर साल कार्बन बचत का नमूना",
+  "Example value in rupees": "रुपये में नमूना मूल्य",
+  "How long to run the pump": "पंप कितनी देर चलाएं",
+  "How much water that needs": "उसमें कितना पानी लगेगा",
+});
+// No invented ratings; sample profiles say so (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.hi, {
+  "Sample": "नमूना",
+  "This expert is made up. So are the qualifications, certificates, visits and response time shown here.": "यह विशेषज्ञ काल्पनिक है। यहां दिखाई गई योग्यता, प्रमाणपत्र, दौरे और जवाब का समय भी काल्पनिक हैं।",
+  "Sample experts. Their details are made up to show how comparing would work.": "नमूना विशेषज्ञ। तुलना कैसे होगी, यह दिखाने के लिए इनकी जानकारी काल्पनिक है।",
+  "Sample seller. Not a real person.": "नमूना विक्रेता। असली व्यक्ति नहीं।",
+  "Compare sample tractors by power, price and land size.": "ताकत, कीमत और ज़मीन के हिसाब से नमूना ट्रैक्टरों की तुलना करें।",
+  "These prices are made up, not real rental rates. The table shows the ten models with the lowest sample price per hour.": "ये कीमतें काल्पनिक हैं, असली किराया नहीं। तालिका में प्रति घंटा सबसे कम नमूना कीमत वाले दस मॉडल हैं।",
+  "Per hour (sample)": "प्रति घंटा (नमूना)",
+  "Per day (sample)": "प्रति दिन (नमूना)",
 });

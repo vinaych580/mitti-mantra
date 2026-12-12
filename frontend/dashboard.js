@@ -799,7 +799,7 @@
      showLoading/showError/results all overwrite innerHTML, so these
      disappear on their own the moment a tool is run. */
   const TOOL_OUTPUTS = {
-    score: ['One blended 0-100 farm grade', 'Profit, risk & market pillars', 'Field-health & pest pressure (if located)', 'Top alternative crops'],
+    score: ['One blended 0-100 farm grade', 'Profit, risk & market pillars', 'Pest pressure', 'Top alternative crops'],
     recommend: ['Ranked crop shortlist', 'Expected ROI per crop', 'Risk & soil-health score', 'Yield range from district records'],
     simulate: ['Yield in kg/acre', 'Full cost breakdown', 'Profit & ROI', 'Water efficiency & nutrient gap'],
     rotation: ['Kharif × rabi pairings', 'Combined two-season profit', 'Soil nitrogen impact', 'Ranked rotation options'],
@@ -816,9 +816,9 @@
     pest: ['Triggered risk alerts', 'Organic & chemical treatments', 'Weather rationale per alert', 'Preventive actions'],
     loan: ['EMI & total interest', 'DSCR coverage ratio', 'Feasibility verdict', 'Repayment schedule'],
     schemes: ['Matched central & state schemes', 'Eligibility per scheme', 'Benefit amount', 'How to apply'],
-    ndvi: ['Sub-field health zones', 'NDVI vegetation index', 'Stress hotspots', 'Zone-wise action list'],
-    carbon: ['Estimated carbon credits', 'Revenue potential', 'Qualifying practices', 'Sequestration per acre'],
-    iot: ['Live sensor readings', 'Pump control state', 'Irrigation trigger thresholds', 'Moisture history'],
+    ndvi: ['Demo estimate, not satellite data', 'Example vegetation index', 'Example field zones'],
+    carbon: ['Example carbon saving per year', 'Example value in rupees'],
+    iot: ['How long to run the pump', 'How much water that needs'],
     ml: ['Every model in use & how it was tested', 'Crop-recommendation confusion matrix', 'Per-crop precision & recall', 'Scenario checks & retrain dates']
   };
 
@@ -1897,7 +1897,7 @@
   })();
 
   /* ==========================================================
-     TOOL 0: Farm Score — blends recommend + risk + NDVI + pest
+     TOOL 0: Farm Score — blends recommend + risk + pest
      ========================================================== */
   const scoreForm = $('[data-form="score"]');
   if (scoreForm) scoreForm.addEventListener('submit', async e => {
@@ -1912,15 +1912,13 @@
         budget_per_acre: parseFloat(f.budget_per_acre),
       };
       if (f.crop_id) body.crop_id = f.crop_id;
-      if (f.lat) body.lat = parseFloat(f.lat);
-      if (f.lon) body.lon = parseFloat(f.lon);
 
       const r = await api('/api/farm-score', { method: 'POST', body: JSON.stringify(body) });
 
       const gradeClass = r.farm_score >= 70 ? 'kpi--good' : 'kpi--warn';
       const PILLAR_LABELS = {
         profitability: 'Profitability', risk_resilience: 'Risk resilience', market_fit: 'Market fit',
-        field_health: 'Field health (NDVI)', pest_pressure: 'Pest pressure (low = risk)',
+        pest_pressure: 'Pest pressure (low = risk)',
       };
       const pillarBars = Object.entries(r.pillars).map(([key, val]) => `
         <div style="margin-bottom:.6rem;">
@@ -4089,7 +4087,7 @@
             <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#d32f2f;margin-right:4px;"></span>High stress</span>
           </div>
         </div>` : '';
-      out.innerHTML = `<div class="alert alert--gold"><div class="alert__body"><strong>Planning estimate, not satellite imagery</strong><p>${r.satellite_source}</p></div></div>
+      out.innerHTML = `<div class="alert alert--gold"><div class="alert__body"><strong>${text('Demo estimate, not satellite data')}</strong><p>${text('These numbers are worked out from the map location alone. Nothing was measured in your field, so do not use them for farm decisions.')}</p></div></div>
         <div class="kpi-grid"><div class="kpi kpi--info"><div class="kpi__lbl">Estimated vegetation index</div><div class="kpi__val">${r.mean_ndvi}</div></div><div class="kpi"><div class="kpi__lbl">Estimated canopy cover</div><div class="kpi__val">${r.canopy_cover_pct}%</div></div><div class="kpi"><div class="kpi__lbl">Planning status</div><div class="kpi__val" style="font-size:1rem">${r.health_status}</div></div></div>
         ${heatmap}`;
     } catch (err) { showError(out, err); }
@@ -4111,12 +4109,12 @@
           biochar_application: f.biochar_application === 'true'
         })
       });
-      out.innerHTML = `<div class="alert alert--gold"><div class="alert__body"><strong>Not a verified carbon credit</strong><p>${r.disclaimer}</p></div></div>
-        <div class="kpi-grid"><div class="kpi kpi--info"><div class="kpi__lbl">Estimated CO2e / year</div><div class="kpi__val">${r.total_co2e_sequestered_tons} t</div></div><div class="kpi"><div class="kpi__lbl">Illustrative value</div><div class="kpi__val">${INR(r.estimated_annual_earning_inr)}</div></div></div>`;
+      out.innerHTML = `<div class="alert alert--gold"><div class="alert__body"><strong>Demo estimate, not a verified carbon credit</strong><p>${r.disclaimer}</p></div></div>
+        <div class="kpi-grid"><div class="kpi kpi--info"><div class="kpi__lbl">Example CO2e / year</div><div class="kpi__val">${r.total_co2e_sequestered_tons} t</div></div><div class="kpi"><div class="kpi__lbl">Example value, not an offer</div><div class="kpi__val">${INR(r.estimated_annual_earning_inr)}</div></div></div>`;
     } catch (err) { showError(out, err); }
   });
 
-  /* Sensor upload + live telemetry prefill for the Smart IoT Pump tool. */
+  /* Sensor upload + live telemetry prefill for the Sensors and pump tool. */
   async function prefillIotTelemetry() {
     const moistureInput = document.querySelector('[data-form="iot"] [name="current_moisture_pct"]');
     if (!moistureInput) return;
@@ -4479,8 +4477,8 @@
         <div class="alert ${r.data_sources?.sensor_uploads_available ? 'alert--green' : ''}" style="margin-top:12px;"><div class="alert__body">
           <strong>Live sensor data</strong>
           <p style="font-size:.82rem;">${r.data_sources?.sensor_uploads_available
-            ? `Farmer-uploaded sensor readings are informing calculations for ${r.data_sources.regions_with_sensor_data} region(s) — see the Smart IoT Pump tool.`
-            : 'No live sensor uploads yet — calculations use seed data until a CSV/XML/JSON export is uploaded via the Smart IoT Pump tool.'}</p>
+            ? `Farmer-uploaded sensor readings are informing calculations for ${r.data_sources.regions_with_sensor_data} region(s) — see the Sensors and pump (demo) tool.`
+            : 'No live sensor uploads yet — calculations use seed data until a CSV/XML/JSON export is uploaded via the Sensors and pump (demo) tool.'}</p>
         </div></div>`;
       wireHeatmapTooltip(out);
     } catch (err) { showError(out, err); }

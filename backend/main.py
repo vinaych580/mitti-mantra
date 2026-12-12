@@ -511,8 +511,7 @@ def get_field_ndvi(req: NDVIQuery):
 
 @app.post("/api/farm-score")
 def get_farm_score(req: FarmScoreQuery):
-    """Blends recommendation, risk, and (when location is given) field-health and
-    pest signals from the platform's own tools into one headline score/grade."""
+    """Blends recommendation, risk and pest signals from the platform's own tools into one headline score/grade."""
     try:
         return compute_farm_score(
             region_id=req.region_id,
@@ -520,8 +519,6 @@ def get_farm_score(req: FarmScoreQuery):
             budget_per_acre=req.budget_per_acre,
             area_acres=req.area_acres,
             crop_id=req.crop_id,
-            lat=req.lat,
-            lon=req.lon,
         )
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))

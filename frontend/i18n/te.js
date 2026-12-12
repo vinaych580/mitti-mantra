@@ -14,7 +14,6 @@
     'Demo': 'డెమో',
     'Sample listings and sellers. Orders stay on this phone; nobody is contacted or charged. Mandi prices are real.': 'నమూనా జాబితాలు, విక్రేతలు. ఆర్డర్లు ఈ ఫోన్‌లోనే ఉంటాయి; ఎవరినీ సంప్రదించరు, డబ్బు వసూలు చేయరు. మండి ధరలు నిజమైనవి.',
     'Sample tractors and operators. Bookings stay on this phone; nobody is contacted or charged.': 'నమూనా ట్రాక్టర్లు, ఆపరేటర్లు. బుకింగ్‌లు ఈ ఫోన్‌లోనే ఉంటాయి; ఎవరినీ సంప్రదించరు, డబ్బు వసూలు చేయరు.',
-    'Sample experts. Consultation requests stay on this phone; nobody is contacted or charged. Photo and field checks use the real analysis tools.': 'నమూనా నిపుణులు. సలహా అభ్యర్థనలు ఈ ఫోన్‌లోనే ఉంటాయి; ఎవరినీ సంప్రదించరు, డబ్బు వసూలు చేయరు. ఫోటో, పొలం పరిశీలనలు నిజమైన విశ్లేషణ సాధనాలతో జరుగుతాయి.',
     'Sample booking saved on this phone': 'నమూనా బుకింగ్ ఈ ఫోన్‌లో సేవ్ అయింది',
     'Sample listing: no operator to call': 'నమూనా జాబితా: కాల్ చేయడానికి ఆపరేటర్ లేరు',
     'Sample listings marked Limited or Booked': 'పరిమితం లేదా బుక్ అయినట్లు గుర్తించిన నమూనా జాబితాలు',
@@ -70,9 +69,6 @@
     'Disease scan': 'వ్యాధి పరీక్ష',
     'Loan feasibility': 'రుణ సాధ్యత',
     'Govt. schemes': 'ప్రభుత్వ పథకాలు',
-    'Satellite NDVI': 'ఉపగ్రహ NDVI',
-    'Carbon credits': 'కార్బన్ క్రెడిట్లు',
-    'Smart IoT Pump': 'స్మార్ట్ IoT పంపు',
     'ML status': 'ML స్థితి',
 
     'Smart crop recommendations': 'స్మార్ట్ పంట సిఫారసులు',
@@ -124,15 +120,8 @@
     'Government schemes': 'ప్రభుత్వ పథకాలు',
     'Match your profile against 12 central/state schemes. Get eligibility, benefits, links.':
       'మీ ప్రొఫైల్‌ను 12 కేంద్ర/రాష్ట్ర పథకాలతో సరిపోల్చండి. అర్హత, ప్రయోజనాలు, లింక్‌లు పొందండి.',
-    'Satellite NDVI & Sub-Field Health': 'ఉపగ్రహ NDVI & ఉప-పొలం ఆరోగ్యం',
-    'Coordinate-based planning estimate. Connect a validated imagery provider before using this for field decisions.':
-      'కోఆర్డినేట్-ఆధారిత ప్రణాళిక అంచనా. పొలం నిర్ణయాలకు ఉపయోగించే ముందు ధృవీకరించిన ఇమేజరీ ప్రొవైడర్‌ను జోడించండి.',
-    'Soil Carbon Credits Estimator': 'నేల కార్బన్ క్రెడిట్ అంచనా',
     'Planning estimate only. Verification and registry approval are required before carbon credits can be sold.':
       'ప్రణాళిక అంచనా మాత్రమే. కార్బన్ క్రెడిట్లు అమ్మడానికి ముందు ధృవీకరణ, రిజిస్ట్రీ ఆమోదం అవసరం.',
-    'Smart IoT Sensors & Pump Controller': 'స్మార్ట్ IoT సెన్సార్లు & పంపు నియంత్రిక',
-    'Planning calculator for connected sensors and pumps. It does not control physical equipment.':
-      'అనుసంధానిత సెన్సార్లు, పంపుల కోసం ప్రణాళిక కాలిక్యులేటర్. ఇది భౌతిక పరికరాలను నియంత్రించదు.',
     'ML model status': 'ML మోడల్ స్థితి',
     'Live status of the 3 ML models. Retraining is restricted to an administrator-controlled job.':
       '3 ML మోడళ్ల ప్రత్యక్ష స్థితి. తిరిగి శిక్షణ నిర్వాహక-నియంత్రిత పనికే పరిమితం.',
@@ -267,7 +256,6 @@
     'Scan risk': 'రిస్క్ పరీక్షించండి',
     'Check feasibility': 'సాధ్యతను తనిఖీ చేయండి',
     'Find schemes': 'పథకాలు కనుగొనండి',
-    'Scan Satellite NDVI': 'ఉపగ్రహ NDVI పరీక్షించండి',
     'Calculate Carbon Credits': 'కార్బన్ క్రెడిట్లు లెక్కించండి',
     'Analyse': 'విశ్లేషించండి',
     'Save': 'సేవ్ చేయండి',
@@ -1041,4 +1029,60 @@ Object.assign(window.MM_I18N_CATALOG.te, {
 Object.assign(window.MM_I18N_CATALOG.te, {
   "Scheme details as of": "పథకం వివరాలు ఈ తేదీ నాటికి:",
   "Check the official site before you apply.": "దరఖాస్తు చేసే ముందు అధికారిక సైట్ చూడండి.",
+});
+// Field health is a labelled demo (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.te, {
+  "Field health (demo)": "పొలం ఆరోగ్యం (డెమో)",
+  "Demo estimate, not satellite data": "డెమో అంచనా, ఉపగ్రహ డేటా కాదు",
+  "Shows what a field health report would look like once real satellite images are connected.": "నిజమైన ఉపగ్రహ చిత్రాలు అనుసంధానించాక పొలం ఆరోగ్య నివేదిక ఎలా ఉంటుందో ఇది చూపిస్తుంది.",
+  "These numbers are worked out from the map location alone. Nothing was measured in your field, so do not use them for farm decisions.": "ఈ అంకెలు కేవలం మ్యాప్ స్థానం నుండి లెక్కించినవి. మీ పొలంలో ఏదీ కొలవలేదు, కాబట్టి వ్యవసాయ నిర్ణయాలకు వీటిని ఉపయోగించకండి.",
+  "Show demo estimate": "డెమో అంచనా చూపించు",
+  "Sample experts. Consultation requests stay on this phone; nobody is contacted or charged. The photo check uses the real screening tool.": "నమూనా నిపుణులు. సలహా అభ్యర్థనలు ఈ ఫోన్‌లోనే ఉంటాయి; ఎవరినీ సంప్రదించరు, డబ్బు వసూలు చేయరు. ఫోటో పరిశీలన నిజమైన స్క్రీనింగ్ సాధనంతో జరుగుతుంది.",
+  "One blended grade from this plot's profit, risk, market fit and pest pressure — pulled from the platform's own tools, not a new prediction.": "ఈ పొలం లాభం, ప్రమాదం, మార్కెట్ అనుకూలత, పురుగుల ఒత్తిడి కలిపి ఒకే గ్రేడ్. ఇది ఈ యాప్ సాధనాల నుండే వస్తుంది, కొత్త అంచనా కాదు.",
+  "Pest pressure": "పురుగుల ఒత్తిడి",
+  "Example vegetation index": "నమూనా వృక్ష సూచిక",
+  "Example field zones": "నమూనా పొలం భాగాలు",
+});
+// Home page: no accuracy figures (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.te, {
+  "The models have not been tested on real fields yet. Use them to compare options, not to replace your own judgement.": "ఈ మోడళ్లను ఇంకా నిజమైన పొలాల్లో పరీక్షించలేదు. ఎంపికలను పోల్చడానికి వీటిని వాడండి, కానీ నిర్ణయం మీ అనుభవంతో తీసుకోండి.",
+  "See how each model was tested.": "ప్రతి మోడల్‌ను ఎలా పరీక్షించారో చూడండి.",
+});
+// Self-reported outcomes; no invented testimonials (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.te, {
+  "Self-reported outcomes": "స్వయంగా చెప్పిన ఫలితాలు",
+  "🔁 Self-reported outcomes": "🔁 స్వయంగా చెప్పిన ఫలితాలు",
+  "Self-reported": "స్వయంగా చెప్పినది",
+  "What you logged": "మీరు నమోదు చేసినవి",
+  "You wrote these after your own consultations. They stay on this phone and nobody has checked them.": "ఇవి మీ సలహా తర్వాత మీరే రాసినవి. ఇవి ఈ ఫోన్‌లోనే ఉంటాయి, ఎవరూ వీటిని తనిఖీ చేయలేదు.",
+  "Browse sample agricultural specialists by location and problem, and see how booking a consultation would work.": "ప్రాంతం, సమస్య ఆధారంగా నమూనా వ్యవసాయ నిపుణులను చూడండి, సలహా బుకింగ్ ఎలా పనిచేస్తుందో తెలుసుకోండి.",
+  "How this demo works.": "ఈ డెమో ఎలా పనిచేస్తుంది.",
+  "No. The experts on this page are samples, not real people, and nobody has checked their qualifications.": "లేదు. ఈ పేజీలోని నిపుణులు నమూనాలు, నిజమైన వ్యక్తులు కాదు. వారి అర్హతలను ఎవరూ తనిఖీ చేయలేదు.",
+});
+// Carbon and sensor tools are labelled demos (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.te, {
+  "Carbon credits (demo)": "కార్బన్ క్రెడిట్లు (డెమో)",
+  "Sensors and pump (demo)": "సెన్సార్లు, పంపు (డెమో)",
+  "Sensors and pump time (demo)": "సెన్సార్లు, పంపు నడిపే సమయం (డెమో)",
+  "Works out how long to run a pump from soil moisture. It does not control physical equipment.": "నేల తేమ ఆధారంగా పంపు ఎంతసేపు నడపాలో లెక్కిస్తుంది. ఇది నిజమైన పరికరాలను నియంత్రించదు.",
+  "Example sums only. The carbon rates and the ₹ value have no checked source yet, so do not plan income around them.": "ఇవి నమూనా లెక్కలు మాత్రమే. కార్బన్ రేట్లకు, ₹ విలువకు ఇంకా తనిఖీ చేసిన ఆధారం లేదు, కాబట్టి వీటి ఆధారంగా ఆదాయం ప్రణాళిక వేయకండి.",
+  "No sensor or pump is connected. The starting numbers are samples; type your own readings or upload your sensor file.": "ఏ సెన్సార్ లేదా పంపు అనుసంధానించలేదు. మొదట కనిపించే అంకెలు నమూనాలు; మీ రీడింగులు టైప్ చేయండి లేదా మీ సెన్సార్ ఫైల్ అప్‌లోడ్ చేయండి.",
+  "Demo estimate, not a verified carbon credit": "డెమో అంచనా, ధృవీకరించిన కార్బన్ క్రెడిట్ కాదు",
+  "Example CO2e / year": "నమూనా CO2e / సంవత్సరం",
+  "Example value, not an offer": "నమూనా విలువ, ఆఫర్ కాదు",
+  "Example carbon saving per year": "సంవత్సరానికి నమూనా కార్బన్ ఆదా",
+  "Example value in rupees": "రూపాయల్లో నమూనా విలువ",
+  "How long to run the pump": "పంపు ఎంతసేపు నడపాలి",
+  "How much water that needs": "దానికి ఎంత నీరు కావాలి",
+});
+// No invented ratings; sample profiles say so (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.te, {
+  "Sample": "నమూనా",
+  "This expert is made up. So are the qualifications, certificates, visits and response time shown here.": "ఈ నిపుణుడు కల్పితం. ఇక్కడ చూపిన అర్హతలు, ధృవపత్రాలు, సందర్శనలు, స్పందన సమయం కూడా కల్పితమే.",
+  "Sample experts. Their details are made up to show how comparing would work.": "నమూనా నిపుణులు. పోలిక ఎలా పనిచేస్తుందో చూపడానికి వారి వివరాలు కల్పించబడ్డాయి.",
+  "Sample seller. Not a real person.": "నమూనా విక్రేత. నిజమైన వ్యక్తి కాదు.",
+  "Compare sample tractors by power, price and land size.": "శక్తి, ధర, భూమి పరిమాణం ఆధారంగా నమూనా ట్రాక్టర్లను పోల్చండి.",
+  "These prices are made up, not real rental rates. The table shows the ten models with the lowest sample price per hour.": "ఈ ధరలు కల్పితం, నిజమైన అద్దె ధరలు కావు. పట్టికలో గంటకు అతి తక్కువ నమూనా ధర ఉన్న పది మోడళ్లు ఉన్నాయి.",
+  "Per hour (sample)": "గంటకు (నమూనా)",
+  "Per day (sample)": "రోజుకు (నమూనా)",
 });

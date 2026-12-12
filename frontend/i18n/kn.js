@@ -62,9 +62,6 @@
     'Disease scan': 'ರೋಗ ಪರೀಕ್ಷೆ',
     'Loan feasibility': 'ಸಾಲ ಸಾಧ್ಯತೆ',
     'Govt. schemes': 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು',
-    'Satellite NDVI': 'ಉಪಗ್ರಹ NDVI',
-    'Carbon credits': 'ಕಾರ್ಬನ್ ಕ್ರೆಡಿಟ್‌ಗಳು',
-    'Smart IoT Pump': 'ಸ್ಮಾರ್ಟ್ IoT ಪಂಪ್',
     'ML status': 'ML ಸ್ಥಿತಿ',
 
     'Smart crop recommendations': 'ಸ್ಮಾರ್ಟ್ ಬೆಳೆ ಶಿಫಾರಸುಗಳು',
@@ -116,15 +113,8 @@
     'Government schemes': 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು',
     'Match your profile against 12 central/state schemes. Get eligibility, benefits, links.':
       'ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಅನ್ನು 12 ಕೇಂದ್ರ/ರಾಜ್ಯ ಯೋಜನೆಗಳೊಂದಿಗೆ ಹೊಂದಿಸಿ. ಅರ್ಹತೆ, ಪ್ರಯೋಜನಗಳು, ಲಿಂಕ್‌ಗಳನ್ನು ಪಡೆಯಿರಿ.',
-    'Satellite NDVI & Sub-Field Health': 'ಉಪಗ್ರಹ NDVI & ಉಪ-ಹೊಲ ಆರೋಗ್ಯ',
-    'Coordinate-based planning estimate. Connect a validated imagery provider before using this for field decisions.':
-      'ನಿರ್ದೇಶಾಂಕ-ಆಧಾರಿತ ಯೋಜನಾ ಅಂದಾಜು. ಹೊಲ ನಿರ್ಧಾರಗಳಿಗೆ ಬಳಸುವ ಮೊದಲು ಮಾನ್ಯೀಕೃತ ಇಮೇಜರಿ ಪೂರೈಕೆದಾರರನ್ನು ಸಂಪರ್ಕಿಸಿ.',
-    'Soil Carbon Credits Estimator': 'ಮಣ್ಣಿನ ಕಾರ್ಬನ್ ಕ್ರೆಡಿಟ್ ಅಂದಾಜುಗಾರ',
     'Planning estimate only. Verification and registry approval are required before carbon credits can be sold.':
       'ಯೋಜನಾ ಅಂದಾಜು ಮಾತ್ರ. ಕಾರ್ಬನ್ ಕ್ರೆಡಿಟ್‌ಗಳನ್ನು ಮಾರಾಟ ಮಾಡುವ ಮೊದಲು ಪರಿಶೀಲನೆ, ನೋಂದಣಿ ಅನುಮೋದನೆ ಅಗತ್ಯವಿದೆ.',
-    'Smart IoT Sensors & Pump Controller': 'ಸ್ಮಾರ್ಟ್ IoT ಸೆನ್ಸಾರ್‌ಗಳು & ಪಂಪ್ ನಿಯಂತ್ರಕ',
-    'Planning calculator for connected sensors and pumps. It does not control physical equipment.':
-      'ಸಂಪರ್ಕಿತ ಸೆನ್ಸಾರ್‌ಗಳು, ಪಂಪ್‌ಗಳಿಗಾಗಿ ಯೋಜನಾ ಕ್ಯಾಲ್ಕುಲೇಟರ್. ಇದು ಭೌತಿಕ ಸಾಧನಗಳನ್ನು ನಿಯಂತ್ರಿಸುವುದಿಲ್ಲ.',
     'ML model status': 'ML ಮಾದರಿ ಸ್ಥಿತಿ',
     'Live status of the 3 ML models. Retraining is restricted to an administrator-controlled job.':
       '3 ML ಮಾದರಿಗಳ ನೇರ ಸ್ಥಿತಿ. ಮರುತರಬೇತಿ ನಿರ್ವಾಹಕ-ನಿಯಂತ್ರಿತ ಕೆಲಸಕ್ಕೆ ಸೀಮಿತವಾಗಿದೆ.',
@@ -259,7 +249,6 @@
     'Scan risk': 'ಅಪಾಯ ಪರೀಕ್ಷಿಸಿ',
     'Check feasibility': 'ಸಾಧ್ಯತೆ ಪರಿಶೀಲಿಸಿ',
     'Find schemes': 'ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ',
-    'Scan Satellite NDVI': 'ಉಪಗ್ರಹ NDVI ಪರೀಕ್ಷಿಸಿ',
     'Calculate Carbon Credits': 'ಕಾರ್ಬನ್ ಕ್ರೆಡಿಟ್‌ಗಳನ್ನು ಲೆಕ್ಕಹಾಕಿ',
     'Analyse': 'ವಿಶ್ಲೇಷಿಸಿ',
     'Save': 'ಉಳಿಸಿ',
@@ -433,7 +422,6 @@
     "Your own mandi may pay differently.": "ನಿಮ್ಮ ಮಂಡಿಯಲ್ಲಿ ಬೆಲೆ ಬೇರೆಯಾಗಿರಬಹುದು.",
     "Nearest district with prices for this crop:": "ಈ ಬೆಳೆಗೆ ಬೆಲೆ ಇರುವ ಹತ್ತಿರದ ಜಿಲ್ಲೆ:",
     "Show it as a reference": "ಉಲ್ಲೇಖವಾಗಿ ತೋರಿಸಿ",
-    "Sample experts. Consultation requests stay on this phone; nobody is contacted or charged. Photo and field checks use the real analysis tools.": "ಮಾದರಿ ತಜ್ಞರು. ಸಮಾಲೋಚನೆ ವಿನಂತಿಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತವೆ; ಯಾರನ್ನೂ ಸಂಪರ್ಕಿಸುವುದಿಲ್ಲ, ಶುಲ್ಕ ವಿಧಿಸುವುದಿಲ್ಲ. ಫೋಟೋ ಮತ್ತು ಹೊಲದ ಪರಿಶೀಲನೆಗಳು ನಿಜವಾದ ವಿಶ್ಲೇಷಣಾ ಸಾಧನಗಳನ್ನು ಬಳಸುತ್ತವೆ.",
     "Sample listings and sellers. Orders stay on this phone; nobody is contacted or charged. Mandi prices are real.": "ಮಾದರಿ ಪಟ್ಟಿಗಳು ಮತ್ತು ಮಾರಾಟಗಾರರು. ಆರ್ಡರ್‌ಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತವೆ; ಯಾರನ್ನೂ ಸಂಪರ್ಕಿಸುವುದಿಲ್ಲ, ಶುಲ್ಕ ವಿಧಿಸುವುದಿಲ್ಲ. ಮಂಡಿ ಬೆಲೆಗಳು ನಿಜವಾದವು.",
     "Farm Dashboard": "ಹೊಲದ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
     "Your plot is set up": "ನಿಮ್ಮ ಪ್ಲಾಟ್ ಸಿದ್ಧವಾಗಿದೆ",
@@ -970,4 +958,60 @@ Object.assign(window.MM_I18N_CATALOG.kn, {
   "Found on this phone. Your location was not sent anywhere.": "ಈ ಫೋನ್‌ನಲ್ಲೇ ಕಂಡುಹಿಡಿಯಲಾಗಿದೆ. ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಎಲ್ಲಿಗೂ ಕಳುಹಿಸಿಲ್ಲ.",
   "Location is turned off for this site. Pick your district above.": "ಈ ಸೈಟ್‌ಗೆ ಸ್ಥಳ ಆಫ್ ಆಗಿದೆ. ಮೇಲೆ ನಿಮ್ಮ ಜಿಲ್ಲೆಯನ್ನು ಆರಿಸಿ.",
   "Could not find your location. Pick your district above.": "ನಿಮ್ಮ ಸ್ಥಳ ಸಿಗಲಿಲ್ಲ. ಮೇಲೆ ನಿಮ್ಮ ಜಿಲ್ಲೆಯನ್ನು ಆರಿಸಿ.",
+});
+// Field health is a labelled demo (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.kn, {
+  "Field health (demo)": "ಹೊಲದ ಆರೋಗ್ಯ (ಡೆಮೊ)",
+  "Demo estimate, not satellite data": "ಡೆಮೊ ಅಂದಾಜು, ಉಪಗ್ರಹ ದತ್ತಾಂಶ ಅಲ್ಲ",
+  "Shows what a field health report would look like once real satellite images are connected.": "ನಿಜವಾದ ಉಪಗ್ರಹ ಚಿತ್ರಗಳು ಜೋಡಣೆಯಾದ ನಂತರ ಹೊಲದ ಆರೋಗ್ಯ ವರದಿ ಹೇಗಿರುತ್ತದೆ ಎಂಬುದನ್ನು ಇದು ತೋರಿಸುತ್ತದೆ.",
+  "These numbers are worked out from the map location alone. Nothing was measured in your field, so do not use them for farm decisions.": "ಈ ಅಂಕಿಗಳನ್ನು ಕೇವಲ ನಕ್ಷೆಯ ಸ್ಥಳದಿಂದ ಲೆಕ್ಕ ಹಾಕಲಾಗಿದೆ. ನಿಮ್ಮ ಹೊಲದಲ್ಲಿ ಏನನ್ನೂ ಅಳೆದಿಲ್ಲ, ಆದ್ದರಿಂದ ಕೃಷಿ ನಿರ್ಧಾರಗಳಿಗೆ ಇವನ್ನು ಬಳಸಬೇಡಿ.",
+  "Show demo estimate": "ಡೆಮೊ ಅಂದಾಜು ತೋರಿಸಿ",
+  "Sample experts. Consultation requests stay on this phone; nobody is contacted or charged. The photo check uses the real screening tool.": "ಮಾದರಿ ತಜ್ಞರು. ಸಲಹೆ ವಿನಂತಿಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ; ಯಾರನ್ನೂ ಸಂಪರ್ಕಿಸುವುದಿಲ್ಲ, ಹಣ ಪಡೆಯುವುದಿಲ್ಲ. ಫೋಟೋ ಪರಿಶೀಲನೆ ನಿಜವಾದ ಸ್ಕ್ರೀನಿಂಗ್ ಸಾಧನವನ್ನು ಬಳಸುತ್ತದೆ.",
+  "One blended grade from this plot's profit, risk, market fit and pest pressure — pulled from the platform's own tools, not a new prediction.": "ಈ ಹೊಲದ ಲಾಭ, ಅಪಾಯ, ಮಾರುಕಟ್ಟೆ ಹೊಂದಾಣಿಕೆ ಮತ್ತು ಕೀಟಗಳ ಒತ್ತಡ ಸೇರಿಸಿ ಒಂದೇ ಶ್ರೇಣಿ. ಇದು ಈ ಆ್ಯಪ್‌ನ ಸಾಧನಗಳಿಂದಲೇ ಬರುತ್ತದೆ, ಹೊಸ ಮುನ್ಸೂಚನೆ ಅಲ್ಲ.",
+  "Pest pressure": "ಕೀಟಗಳ ಒತ್ತಡ",
+  "Example vegetation index": "ಮಾದರಿ ಸಸ್ಯ ಸೂಚ್ಯಂಕ",
+  "Example field zones": "ಮಾದರಿ ಹೊಲದ ಭಾಗಗಳು",
+});
+// Home page: no accuracy figures (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.kn, {
+  "The models have not been tested on real fields yet. Use them to compare options, not to replace your own judgement.": "ಈ ಮಾದರಿಗಳನ್ನು ಇನ್ನೂ ನಿಜವಾದ ಹೊಲಗಳಲ್ಲಿ ಪರೀಕ್ಷಿಸಿಲ್ಲ. ಆಯ್ಕೆಗಳನ್ನು ಹೋಲಿಸಲು ಇವನ್ನು ಬಳಸಿ, ಆದರೆ ನಿರ್ಧಾರವನ್ನು ನಿಮ್ಮ ಅನುಭವದಿಂದ ತೆಗೆದುಕೊಳ್ಳಿ.",
+  "See how each model was tested.": "ಪ್ರತಿ ಮಾದರಿಯನ್ನು ಹೇಗೆ ಪರೀಕ್ಷಿಸಲಾಯಿತು ಎಂದು ನೋಡಿ.",
+});
+// Self-reported outcomes; no invented testimonials (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.kn, {
+  "Self-reported outcomes": "ಸ್ವತಃ ತಿಳಿಸಿದ ಫಲಿತಾಂಶಗಳು",
+  "🔁 Self-reported outcomes": "🔁 ಸ್ವತಃ ತಿಳಿಸಿದ ಫಲಿತಾಂಶಗಳು",
+  "Self-reported": "ಸ್ವತಃ ತಿಳಿಸಿದ್ದು",
+  "What you logged": "ನೀವು ದಾಖಲಿಸಿದ್ದು",
+  "You wrote these after your own consultations. They stay on this phone and nobody has checked them.": "ಇವನ್ನು ನಿಮ್ಮ ಸಲಹೆಯ ನಂತರ ನೀವೇ ಬರೆದಿದ್ದೀರಿ. ಇವು ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ, ಯಾರೂ ಇವನ್ನು ಪರಿಶೀಲಿಸಿಲ್ಲ.",
+  "Browse sample agricultural specialists by location and problem, and see how booking a consultation would work.": "ಸ್ಥಳ ಮತ್ತು ಸಮಸ್ಯೆಯ ಪ್ರಕಾರ ಮಾದರಿ ಕೃಷಿ ತಜ್ಞರನ್ನು ನೋಡಿ, ಸಲಹೆ ಬುಕಿಂಗ್ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಎಂದು ತಿಳಿಯಿರಿ.",
+  "How this demo works.": "ಈ ಡೆಮೊ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ.",
+  "No. The experts on this page are samples, not real people, and nobody has checked their qualifications.": "ಇಲ್ಲ. ಈ ಪುಟದ ತಜ್ಞರು ಮಾದರಿಗಳು, ನಿಜವಾದ ವ್ಯಕ್ತಿಗಳಲ್ಲ, ಮತ್ತು ಅವರ ಅರ್ಹತೆಗಳನ್ನು ಯಾರೂ ಪರಿಶೀಲಿಸಿಲ್ಲ.",
+});
+// Carbon and sensor tools are labelled demos (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.kn, {
+  "Carbon credits (demo)": "ಕಾರ್ಬನ್ ಕ್ರೆಡಿಟ್‌ಗಳು (ಡೆಮೊ)",
+  "Sensors and pump (demo)": "ಸೆನ್ಸಾರ್‌ಗಳು ಮತ್ತು ಪಂಪ್ (ಡೆಮೊ)",
+  "Sensors and pump time (demo)": "ಸೆನ್ಸಾರ್‌ಗಳು ಮತ್ತು ಪಂಪ್ ಸಮಯ (ಡೆಮೊ)",
+  "Works out how long to run a pump from soil moisture. It does not control physical equipment.": "ಮಣ್ಣಿನ ತೇವಾಂಶದಿಂದ ಪಂಪ್ ಎಷ್ಟು ಹೊತ್ತು ಓಡಿಸಬೇಕು ಎಂದು ಲೆಕ್ಕ ಹಾಕುತ್ತದೆ. ಇದು ನಿಜವಾದ ಸಾಧನಗಳನ್ನು ನಿಯಂತ್ರಿಸುವುದಿಲ್ಲ.",
+  "Example sums only. The carbon rates and the ₹ value have no checked source yet, so do not plan income around them.": "ಇವು ಮಾದರಿ ಲೆಕ್ಕಗಳು ಮಾತ್ರ. ಕಾರ್ಬನ್ ದರಗಳಿಗೆ ಮತ್ತು ₹ ಮೌಲ್ಯಕ್ಕೆ ಇನ್ನೂ ಪರಿಶೀಲಿಸಿದ ಮೂಲವಿಲ್ಲ, ಆದ್ದರಿಂದ ಇವುಗಳ ಆಧಾರದ ಮೇಲೆ ಆದಾಯ ಯೋಜಿಸಬೇಡಿ.",
+  "No sensor or pump is connected. The starting numbers are samples; type your own readings or upload your sensor file.": "ಯಾವುದೇ ಸೆನ್ಸಾರ್ ಅಥವಾ ಪಂಪ್ ಜೋಡಣೆಯಾಗಿಲ್ಲ. ಆರಂಭದ ಅಂಕಿಗಳು ಮಾದರಿಗಳು; ನಿಮ್ಮ ರೀಡಿಂಗ್ ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ನಿಮ್ಮ ಸೆನ್ಸಾರ್ ಫೈಲ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
+  "Demo estimate, not a verified carbon credit": "ಡೆಮೊ ಅಂದಾಜು, ಪರಿಶೀಲಿಸಿದ ಕಾರ್ಬನ್ ಕ್ರೆಡಿಟ್ ಅಲ್ಲ",
+  "Example CO2e / year": "ಮಾದರಿ CO2e / ವರ್ಷ",
+  "Example value, not an offer": "ಮಾದರಿ ಮೌಲ್ಯ, ಕೊಡುಗೆ ಅಲ್ಲ",
+  "Example carbon saving per year": "ವರ್ಷಕ್ಕೆ ಮಾದರಿ ಕಾರ್ಬನ್ ಉಳಿತಾಯ",
+  "Example value in rupees": "ರೂಪಾಯಿಗಳಲ್ಲಿ ಮಾದರಿ ಮೌಲ್ಯ",
+  "How long to run the pump": "ಪಂಪ್ ಎಷ್ಟು ಹೊತ್ತು ಓಡಿಸಬೇಕು",
+  "How much water that needs": "ಅದಕ್ಕೆ ಎಷ್ಟು ನೀರು ಬೇಕು",
+});
+// No invented ratings; sample profiles say so (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.kn, {
+  "Sample": "ಮಾದರಿ",
+  "This expert is made up. So are the qualifications, certificates, visits and response time shown here.": "ಈ ತಜ್ಞರು ಕಾಲ್ಪನಿಕ. ಇಲ್ಲಿ ತೋರಿಸಿರುವ ಅರ್ಹತೆಗಳು, ಪ್ರಮಾಣಪತ್ರಗಳು, ಭೇಟಿಗಳು ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆ ಸಮಯವೂ ಕಾಲ್ಪನಿಕ.",
+  "Sample experts. Their details are made up to show how comparing would work.": "ಮಾದರಿ ತಜ್ಞರು. ಹೋಲಿಕೆ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಎಂದು ತೋರಿಸಲು ಅವರ ವಿವರಗಳನ್ನು ಕಲ್ಪಿಸಲಾಗಿದೆ.",
+  "Sample seller. Not a real person.": "ಮಾದರಿ ಮಾರಾಟಗಾರ. ನಿಜವಾದ ವ್ಯಕ್ತಿ ಅಲ್ಲ.",
+  "Compare sample tractors by power, price and land size.": "ಶಕ್ತಿ, ಬೆಲೆ ಮತ್ತು ಜಮೀನಿನ ಗಾತ್ರದ ಪ್ರಕಾರ ಮಾದರಿ ಟ್ರ್ಯಾಕ್ಟರ್‌ಗಳನ್ನು ಹೋಲಿಸಿ.",
+  "These prices are made up, not real rental rates. The table shows the ten models with the lowest sample price per hour.": "ಈ ದರಗಳು ಕಾಲ್ಪನಿಕ, ನಿಜವಾದ ಬಾಡಿಗೆ ದರಗಳಲ್ಲ. ಪಟ್ಟಿಯಲ್ಲಿ ಗಂಟೆಗೆ ಅತಿ ಕಡಿಮೆ ಮಾದರಿ ದರವಿರುವ ಹತ್ತು ಟ್ರ್ಯಾಕ್ಟರ್ ಮಾಡೆಲ್‌ಗಳಿವೆ.",
+  "Per hour (sample)": "ಪ್ರತಿ ಗಂಟೆಗೆ (ಮಾದರಿ)",
+  "Per day (sample)": "ಪ್ರತಿ ದಿನಕ್ಕೆ (ಮಾದರಿ)",
 });

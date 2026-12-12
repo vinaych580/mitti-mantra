@@ -78,31 +78,6 @@
       }
     }
 
-    .gs-hero__badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--brand);
-      color: var(--brand-deep);
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .gs-hero__badge-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      animation: gs-pulse 2s infinite;
-    }
-
     @keyframes gs-pulse {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.3); opacity: 0.5; }
@@ -386,12 +361,12 @@
       flex-shrink: 0;
     }
 
-    .gs-card__rating {
+    .gs-card__sample {
       display: inline-flex;
       align-items: center;
       gap: 4px;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--ink);
       background: var(--accent-soft);
       padding: 3px 9px;
       border-radius: 999px;
@@ -400,21 +375,9 @@
     }
 
     @media (max-width: 768px) {
-      .gs-card__rating {
+      .gs-card__sample {
         margin: 0 auto;
       }
-    }
-
-    .gs-card__rating svg {
-      fill: currentColor;
-      width: 12px;
-      height: 12px;
-    }
-
-    .gs-card__rating-text {
-      color: var(--ink-soft);
-      font-weight: 400;
-      font-size: 0.75rem;
     }
 
     .gs-card__actions {
@@ -712,49 +675,7 @@
       font-weight: 500;
     }
 
-    .gs-rating-dist {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 16px;
-      background: var(--gs-green-light);
-      padding: 16px;
-      border-radius: var(--r-md);
-    }
-
-    .gs-dist-bar {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.8rem;
-    }
-
-    .gs-dist-bar__lbl {
-      width: 45px;
-      text-align: right;
-      color: var(--ink-soft);
-    }
-
-    .gs-dist-bar__track {
-      flex: 1;
-      height: 8px;
-      background: rgba(29, 26, 21, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .gs-dist-bar__fill {
-      height: 100%;
-      background: var(--accent);
-      border-radius: 999px;
-    }
-
-    .gs-dist-bar__val {
-      width: 35px;
-      color: var(--ink-soft);
-    }
-
-    /* Success Stories Testimonials */
+    /* Self-reported outcomes */
     .gs-testimonials {
       padding: 80px 0;
       background: var(--gs-green-light);
@@ -950,7 +871,7 @@
       color: var(--brand);
     }
 
-    .gs-card, .gs-testimonial-card, .gs-alert-banner, .gs-scan-card, .gs-booking-row {
+    .gs-card, .gs-testimonial-card, .gs-scan-card, .gs-booking-row {
       animation: gsFadeInUp 0.5s var(--ease) both;
     }
 
@@ -960,32 +881,6 @@
       animation: gsShimmerMove 1.3s infinite linear;
       border-radius: var(--r-md);
       min-height: 60px;
-    }
-
-    /* ---- Proactive Field Health Alert banner ---- */
-    .gs-alert-banner {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      padding: 18px 22px;
-      border-radius: var(--r-lg);
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-sm);
-      border: 1.5px solid;
-    }
-    .gs-alert-banner--good { background: #eafcf1; border-color: #86efac; }
-    .gs-alert-banner--moderate { background: #fff8e8; border-color: #fbbf24; }
-    .gs-alert-banner--poor { background: #fef2f2; border-color: #fca5a5; }
-    .gs-alert-banner--info { background: var(--gs-green-light); border-color: rgba(47,107,58,0.18); }
-    .gs-alert-banner__icon { font-size: 2rem; flex-shrink: 0; }
-    .gs-alert-banner__body { flex: 1; }
-    .gs-alert-banner__title { font-weight: 700; color: var(--brand-deep); font-size: 1rem; margin-bottom: 3px; }
-    .gs-alert-banner__text { font-size: 0.86rem; color: var(--ink-soft); line-height: 1.5; }
-    .gs-alert-banner__actions { display: flex; gap: 10px; flex-shrink: 0; flex-wrap: wrap; }
-    @media (max-width: 640px) {
-      .gs-alert-banner { flex-direction: column; align-items: flex-start; }
-      .gs-alert-banner__actions { width: 100%; }
-      .gs-alert-banner__actions .btn-gs-primary, .gs-alert-banner__actions .btn-gs-outline { flex: 1; text-align: center; }
     }
 
     /* ---- AI Photo Pre-Screen card ---- */
@@ -1096,7 +991,7 @@
     .gs-outcome-mic:hover { background: var(--gs-green-soft); }
     .gs-outcome-mic.listening { background: #ef4444; border-color: #ef4444; color: #fff; animation: gs-pulse 1s infinite; }
 
-    /* ---- Verified Outcomes chip (on expert card) ---- */
+    /* ---- Self-reported outcomes chip (on expert card) ---- */
     .gs-outcome-chip {
       display: inline-flex; align-items: center; gap: 5px;
       font-size: 0.72rem; font-weight: 700;
@@ -1138,18 +1033,17 @@
     .gs-compare-table__photo { display: flex; align-items: center; gap: 10px; }
     .gs-compare-table__photo img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
 
-    /* ---- Testimonial verified-outcome ribbon ---- */
-    .gs-testimonial-card--verified { border: 1.5px solid #bbf7d0; position: relative; }
+    /* ---- Self-reported outcome ribbon ---- */
+    .gs-testimonial-card--reported { border: 1.5px solid rgba(47,107,58,0.18); position: relative; }
     .gs-testimonial-ribbon {
-      position: absolute; top: -10px; right: 16px; background: #22c55e; color: #fff;
+      position: absolute; top: -10px; right: 16px; background: #5b6472; color: #fff;
       font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
       padding: 3px 10px; border-radius: 999px; box-shadow: var(--shadow-sm);
     }
-    .gs-testimonial-ribbon--demo { background: #94a3b8; }
 
     @media (prefers-reduced-motion: reduce) {
       .gs-hero h1 em { animation: none; }
-      .gs-card, .gs-testimonial-card, .gs-alert-banner, .gs-scan-card, .gs-booking-row, .gs-outcome-chip.bump, .gs-scan-result {
+      .gs-card, .gs-testimonial-card, .gs-scan-card, .gs-booking-row, .gs-outcome-chip.bump, .gs-scan-result {
         animation: none !important;
       }
       .gs-shimmer { animation: none; }
@@ -1212,15 +1106,9 @@
   <header class="gs-hero">
     <div class="container gs-hero__container">
       <div>
-        <p class="mm-demo-banner" role="note"><strong class="mm-demo-banner__tag" data-i18n>Demo</strong> <span data-i18n>Sample experts. Consultation requests stay on this phone; nobody is contacted or charged. Photo and field checks use the real analysis tools.</span></p>
-        <div class="gs-hero__badge">
-          <span class="gs-hero__badge-dot"></span>
-          Farmer-Verified Outcomes
-        </div>
+        <p class="mm-demo-banner" role="note"><strong class="mm-demo-banner__tag" data-i18n>Demo</strong> <span data-i18n>Sample experts. Consultation requests stay on this phone; nobody is contacted or charged. The photo check uses the real screening tool.</span></p>
         <h1>Expert Agricultural <em>Consultation</em></h1>
-        <p class="gs-hero__sub">
-          Explore local agricultural specialists near your location — backed by real, farmer-logged outcomes on this app, not a credential check we can't back up. Solve your crop, soil, and machinery concerns in real-time.
-        </p>
+        <p class="gs-hero__sub" data-i18n>Browse sample agricultural specialists by location and problem, and see how booking a consultation would work.</p>
       </div>
       <div class="gs-hero__ill">
         <!-- Elegant Green Illustration with SVG -->
@@ -1245,9 +1133,6 @@
       
       <!-- Booking Summary (inserted dynamically when consultation is booked) -->
       <div id="bookingSummaryPlaceholder"></div>
-
-      <!-- Proactive Field Health Alert (real /api/field/ndvi on your saved farm) -->
-      <div id="gsFieldHealthBanner"></div>
 
       <!-- My Consultations — bookings on this device + outcome logging -->
       <div id="gsMyBookingsPanel"></div>
@@ -1449,111 +1334,15 @@
     </div>
   </div>
 
-  <!-- ============= Section 6: Previous Success Stories ============= -->
-  <section class="gs-testimonials">
+  <!-- ============= Self-reported outcomes (only what was logged on this phone) ============= -->
+  <section class="gs-testimonials" id="gsReportedSection" style="display:none;">
     <div class="container">
       <div class="section-head reveal" style="text-align: center;">
-        <span class="eyebrow">Consultation Impact · Illustrative Examples</span>
-        <h2>What a Good Consultation Looks Like</h2>
-        <p>Illustrative examples of how a consultation can help — for the real thing, see "Verified Outcomes" below, logged by actual farmers using this app.</p>
+        <span class="eyebrow" data-i18n>Self-reported outcomes</span>
+        <h2 data-i18n>What you logged</h2>
+        <p data-i18n>You wrote these after your own consultations. They stay on this phone and nobody has checked them.</p>
       </div>
-
-      <div class="gs-testimonials-grid reveal-stagger">
-        
-        <article class="gs-testimonial-card">
-          <div class="gs-testimonial-card__header">
-            <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2248%22%20fill%3D%22%236b8e23%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2249%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22Inter%2C%20Segoe%20UI%2C%20sans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22600%22%20fill%3D%22%23ffffff%22%3ESP%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" class="gs-testimonial-card__img">
-            <div class="gs-testimonial-card__meta">
-              <strong>Suresh Patil</strong>
-              <span>Pune, Maharashtra</span>
-            </div>
-          </div>
-          <p class="gs-testimonial-card__quote">
-            "My tomato crop was suffering from severe leaf curling. Within 2 hours of consulting Dr. Sunita, she identified the thrips infestation and recommended an organic neem spray regime. Saved my entire 2-acre harvest!"
-          </p>
-          <div class="gs-testimonial-card__details">
-            <div class="gs-testimonial-card__detail-row">
-              <span>Crop</span>
-              <strong>Tomato</strong>
-            </div>
-            <div class="gs-testimonial-card__detail-row">
-              <span>Problem</span>
-              <strong>Leaf disease (Leaf curl)</strong>
-            </div>
-            <div class="gs-testimonial-card__detail-row">
-              <span>Outcome</span>
-              <strong>100% Crop recovery, 24% higher yield</strong>
-            </div>
-          </div>
-        </article>
-
-        <article class="gs-testimonial-card">
-          <div class="gs-testimonial-card__header">
-            <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2248%22%20fill%3D%22%23c88a3a%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2249%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22Inter%2C%20Segoe%20UI%2C%20sans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22600%22%20fill%3D%22%23ffffff%22%3EHD%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" class="gs-testimonial-card__img">
-            <div class="gs-testimonial-card__meta">
-              <strong>Harish Dhakad</strong>
-              <span>Sehore, Madhya Pradesh</span>
-            </div>
-          </div>
-          <p class="gs-testimonial-card__quote">
-            "My black cotton soil was cracking and couldn't hold moisture between waterings. Dr. Rajesh Kumar recommended specific crop residue mulching and gypsum application. My water usage dropped by 30%."
-          </p>
-          <div class="gs-testimonial-card__details">
-            <div class="gs-testimonial-card__detail-row">
-              <span>Crop</span>
-              <strong>Soybean & Cotton</strong>
-            </div>
-            <div class="gs-testimonial-card__detail-row">
-              <span>Problem</span>
-              <strong>Soil water retention issues</strong>
-            </div>
-            <div class="gs-testimonial-card__detail-row">
-              <span>Outcome</span>
-              <strong>30% Water saved, healthy soil</strong>
-            </div>
-          </div>
-        </article>
-
-        <article class="gs-testimonial-card">
-          <div class="gs-testimonial-card__header">
-            <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2248%22%20fill%3D%22%23c88a3a%22%2F%3E%3Ctext%20x%3D%2248%22%20y%3D%2249%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22central%22%20font-family%3D%22Inter%2C%20Segoe%20UI%2C%20sans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22600%22%20fill%3D%22%23ffffff%22%3ERP%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" class="gs-testimonial-card__img">
-            <div class="gs-testimonial-card__meta">
-              <strong>Rajendra Prasad</strong>
-              <span>Lucknow, Uttar Pradesh</span>
-            </div>
-          </div>
-          <p class="gs-testimonial-card__quote">
-            "I wanted to install drip irrigation for my sugarcane crop but was lost on specifications. Er. Amit designed a custom layout and helped me apply for a 55% state micro-irrigation subsidy. Highly professional service!"
-          </p>
-          <div class="gs-testimonial-card__details">
-            <div class="gs-testimonial-card__detail-row">
-              <span>Crop</span>
-              <strong>Sugarcane</strong>
-            </div>
-            <div class="gs-testimonial-card__detail-row">
-              <span>Problem</span>
-              <strong>Irrigation Planning & Subsidy</strong>
-            </div>
-            <div class="gs-testimonial-card__detail-row">
-              <span>Outcome</span>
-              <strong>Subsidy approved, 40% water saved</strong>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============= Verified Outcomes — real, self-reported testimonials ============= -->
-  <section class="gs-testimonials" id="gsVerifiedSection" style="display:none; background: var(--surface); padding-top:0;">
-    <div class="container">
-      <div class="section-head reveal" style="text-align: center;">
-        <span class="eyebrow">Verified Outcomes</span>
-        <h2>What Actually Happened Next</h2>
-        <p>Unlike the stories above, these are logged by farmers using this app after their own consultation — worked, partially helped, or didn't. Nothing here is written by us.</p>
-      </div>
-      <div class="gs-testimonials-grid reveal-stagger" id="gsVerifiedTestimonials"></div>
+      <div class="gs-testimonials-grid reveal-stagger" id="gsReportedOutcomes"></div>
     </div>
   </section>
 
@@ -1563,7 +1352,7 @@
       <div class="section-head reveal" style="text-align: center;">
         <span class="eyebrow">Support Directory</span>
         <h2>Frequently Asked Questions</h2>
-        <p>Everything you need to know about our verified agricultural consulting service.</p>
+        <p data-i18n>How this demo works.</p>
       </div>
 
       <div class="gs-faq-container">
@@ -1575,7 +1364,7 @@
           </div>
           <div class="gs-faq-body">
             <div class="gs-faq-content">
-              Honestly — not yet. This directory is an illustrative catalog for exploring the kinds of local specialists available, not a credential-checked network; we don't want to claim a degree/certification verification process we don't actually run. What <em>is</em> real: every "Verified Outcome" badge you see is built from actual farmers who booked through this app and self-reported what happened — worked, partially helped, or didn't. For an independently verified expert, India's real <a href="https://www.data.gov.in/catalog/krishi-vigyan-kendra-kvk" target="_blank" rel="noopener">Krishi Vigyan Kendra (KVK) network</a> has a government agricultural scientist in nearly every district — a genuine, government-run alternative alongside this directory. (KVK links occasionally move — search "Krishi Vigyan Kendra [your district]" if this one has moved.)
+              <span data-i18n>No. The experts on this page are samples, not real people, and nobody has checked their qualifications.</span> For a real expert, India's <a href="https://www.data.gov.in/catalog/krishi-vigyan-kendra-kvk" target="_blank" rel="noopener">Krishi Vigyan Kendra (KVK) network</a> has a government agricultural scientist in nearly every district — a genuine, government-run alternative alongside this directory. (KVK links occasionally move — search "Krishi Vigyan Kendra [your district]" if this one has moved.)
             </div>
           </div>
         </div>
