@@ -62,8 +62,6 @@
     'Disease scan': 'ರೋಗ ಪರೀಕ್ಷೆ',
     'Loan feasibility': 'ಸಾಲ ಸಾಧ್ಯತೆ',
     'Govt. schemes': 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು',
-    'Carbon credits': 'ಕಾರ್ಬನ್ ಕ್ರೆಡಿಟ್‌ಗಳು',
-    'Smart IoT Pump': 'ಸ್ಮಾರ್ಟ್ IoT ಪಂಪ್',
     'ML status': 'ML ಸ್ಥಿತಿ',
 
     'Smart crop recommendations': 'ಸ್ಮಾರ್ಟ್ ಬೆಳೆ ಶಿಫಾರಸುಗಳು',
@@ -115,12 +113,8 @@
     'Government schemes': 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು',
     'Match your profile against 12 central/state schemes. Get eligibility, benefits, links.':
       'ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಅನ್ನು 12 ಕೇಂದ್ರ/ರಾಜ್ಯ ಯೋಜನೆಗಳೊಂದಿಗೆ ಹೊಂದಿಸಿ. ಅರ್ಹತೆ, ಪ್ರಯೋಜನಗಳು, ಲಿಂಕ್‌ಗಳನ್ನು ಪಡೆಯಿರಿ.',
-    'Soil Carbon Credits Estimator': 'ಮಣ್ಣಿನ ಕಾರ್ಬನ್ ಕ್ರೆಡಿಟ್ ಅಂದಾಜುಗಾರ',
     'Planning estimate only. Verification and registry approval are required before carbon credits can be sold.':
       'ಯೋಜನಾ ಅಂದಾಜು ಮಾತ್ರ. ಕಾರ್ಬನ್ ಕ್ರೆಡಿಟ್‌ಗಳನ್ನು ಮಾರಾಟ ಮಾಡುವ ಮೊದಲು ಪರಿಶೀಲನೆ, ನೋಂದಣಿ ಅನುಮೋದನೆ ಅಗತ್ಯವಿದೆ.',
-    'Smart IoT Sensors & Pump Controller': 'ಸ್ಮಾರ್ಟ್ IoT ಸೆನ್ಸಾರ್‌ಗಳು & ಪಂಪ್ ನಿಯಂತ್ರಕ',
-    'Planning calculator for connected sensors and pumps. It does not control physical equipment.':
-      'ಸಂಪರ್ಕಿತ ಸೆನ್ಸಾರ್‌ಗಳು, ಪಂಪ್‌ಗಳಿಗಾಗಿ ಯೋಜನಾ ಕ್ಯಾಲ್ಕುಲೇಟರ್. ಇದು ಭೌತಿಕ ಸಾಧನಗಳನ್ನು ನಿಯಂತ್ರಿಸುವುದಿಲ್ಲ.',
     'ML model status': 'ML ಮಾದರಿ ಸ್ಥಿತಿ',
     'Live status of the 3 ML models. Retraining is restricted to an administrator-controlled job.':
       '3 ML ಮಾದರಿಗಳ ನೇರ ಸ್ಥಿತಿ. ಮರುತರಬೇತಿ ನಿರ್ವಾಹಕ-ನಿಯಂತ್ರಿತ ಕೆಲಸಕ್ಕೆ ಸೀಮಿತವಾಗಿದೆ.',
@@ -993,4 +987,20 @@ Object.assign(window.MM_I18N_CATALOG.kn, {
   "Browse sample agricultural specialists by location and problem, and see how booking a consultation would work.": "ಸ್ಥಳ ಮತ್ತು ಸಮಸ್ಯೆಯ ಪ್ರಕಾರ ಮಾದರಿ ಕೃಷಿ ತಜ್ಞರನ್ನು ನೋಡಿ, ಸಲಹೆ ಬುಕಿಂಗ್ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಎಂದು ತಿಳಿಯಿರಿ.",
   "How this demo works.": "ಈ ಡೆಮೊ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ.",
   "No. The experts on this page are samples, not real people, and nobody has checked their qualifications.": "ಇಲ್ಲ. ಈ ಪುಟದ ತಜ್ಞರು ಮಾದರಿಗಳು, ನಿಜವಾದ ವ್ಯಕ್ತಿಗಳಲ್ಲ, ಮತ್ತು ಅವರ ಅರ್ಹತೆಗಳನ್ನು ಯಾರೂ ಪರಿಶೀಲಿಸಿಲ್ಲ.",
+});
+// Carbon and sensor tools are labelled demos (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.kn, {
+  "Carbon credits (demo)": "ಕಾರ್ಬನ್ ಕ್ರೆಡಿಟ್‌ಗಳು (ಡೆಮೊ)",
+  "Sensors and pump (demo)": "ಸೆನ್ಸಾರ್‌ಗಳು ಮತ್ತು ಪಂಪ್ (ಡೆಮೊ)",
+  "Sensors and pump time (demo)": "ಸೆನ್ಸಾರ್‌ಗಳು ಮತ್ತು ಪಂಪ್ ಸಮಯ (ಡೆಮೊ)",
+  "Works out how long to run a pump from soil moisture. It does not control physical equipment.": "ಮಣ್ಣಿನ ತೇವಾಂಶದಿಂದ ಪಂಪ್ ಎಷ್ಟು ಹೊತ್ತು ಓಡಿಸಬೇಕು ಎಂದು ಲೆಕ್ಕ ಹಾಕುತ್ತದೆ. ಇದು ನಿಜವಾದ ಸಾಧನಗಳನ್ನು ನಿಯಂತ್ರಿಸುವುದಿಲ್ಲ.",
+  "Example sums only. The carbon rates and the ₹ value have no checked source yet, so do not plan income around them.": "ಇವು ಮಾದರಿ ಲೆಕ್ಕಗಳು ಮಾತ್ರ. ಕಾರ್ಬನ್ ದರಗಳಿಗೆ ಮತ್ತು ₹ ಮೌಲ್ಯಕ್ಕೆ ಇನ್ನೂ ಪರಿಶೀಲಿಸಿದ ಮೂಲವಿಲ್ಲ, ಆದ್ದರಿಂದ ಇವುಗಳ ಆಧಾರದ ಮೇಲೆ ಆದಾಯ ಯೋಜಿಸಬೇಡಿ.",
+  "No sensor or pump is connected. The starting numbers are samples; type your own readings or upload your sensor file.": "ಯಾವುದೇ ಸೆನ್ಸಾರ್ ಅಥವಾ ಪಂಪ್ ಜೋಡಣೆಯಾಗಿಲ್ಲ. ಆರಂಭದ ಅಂಕಿಗಳು ಮಾದರಿಗಳು; ನಿಮ್ಮ ರೀಡಿಂಗ್ ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ನಿಮ್ಮ ಸೆನ್ಸಾರ್ ಫೈಲ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
+  "Demo estimate, not a verified carbon credit": "ಡೆಮೊ ಅಂದಾಜು, ಪರಿಶೀಲಿಸಿದ ಕಾರ್ಬನ್ ಕ್ರೆಡಿಟ್ ಅಲ್ಲ",
+  "Example CO2e / year": "ಮಾದರಿ CO2e / ವರ್ಷ",
+  "Example value, not an offer": "ಮಾದರಿ ಮೌಲ್ಯ, ಕೊಡುಗೆ ಅಲ್ಲ",
+  "Example carbon saving per year": "ವರ್ಷಕ್ಕೆ ಮಾದರಿ ಕಾರ್ಬನ್ ಉಳಿತಾಯ",
+  "Example value in rupees": "ರೂಪಾಯಿಗಳಲ್ಲಿ ಮಾದರಿ ಮೌಲ್ಯ",
+  "How long to run the pump": "ಪಂಪ್ ಎಷ್ಟು ಹೊತ್ತು ಓಡಿಸಬೇಕು",
+  "How much water that needs": "ಅದಕ್ಕೆ ಎಷ್ಟು ನೀರು ಬೇಕು",
 });

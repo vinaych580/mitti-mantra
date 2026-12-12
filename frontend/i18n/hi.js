@@ -74,8 +74,6 @@
     'Disease scan': 'रोग जांच',
     'Loan feasibility': 'ऋण व्यवहार्यता',
     'Govt. schemes': 'सरकारी योजनाएं',
-    'Carbon credits': 'कार्बन क्रेडिट',
-    'Smart IoT Pump': 'स्मार्ट IoT पंप',
     'ML status': 'ML स्थिति',
 
     // Tool titles + descriptions
@@ -128,12 +126,8 @@
     'Government schemes': 'सरकारी योजनाएं',
     'Match your profile against 12 central/state schemes. Get eligibility, benefits, links.':
       'अपनी प्रोफ़ाइल को 12 केंद्रीय/राज्य योजनाओं से मिलाएं। पात्रता, लाभ, लिंक पाएं।',
-    'Soil Carbon Credits Estimator': 'मृदा कार्बन क्रेडिट अनुमानक',
     'Planning estimate only. Verification and registry approval are required before carbon credits can be sold.':
       'केवल योजना अनुमान। कार्बन क्रेडिट बेचने से पहले सत्यापन और रजिस्ट्री अनुमोदन आवश्यक है।',
-    'Smart IoT Sensors & Pump Controller': 'स्मार्ट IoT सेंसर और पंप नियंत्रक',
-    'Planning calculator for connected sensors and pumps. It does not control physical equipment.':
-      'जुड़े हुए सेंसर और पंपों के लिए योजना कैलकुलेटर। यह भौतिक उपकरण नियंत्रित नहीं करता।',
     'ML model status': 'ML मॉडल स्थिति',
     'Live status of the 3 ML models. Retraining is restricted to an administrator-controlled job.':
       '3 ML मॉडलों की लाइव स्थिति। पुनः प्रशिक्षण केवल प्रशासक-नियंत्रित कार्य तक सीमित है।',
@@ -1089,4 +1083,20 @@ Object.assign(window.MM_I18N_CATALOG.hi, {
   "Browse sample agricultural specialists by location and problem, and see how booking a consultation would work.": "जगह और समस्या के हिसाब से नमूना कृषि विशेषज्ञ देखें, और जानें कि सलाह बुक करना कैसा होगा।",
   "How this demo works.": "यह डेमो कैसे काम करता है।",
   "No. The experts on this page are samples, not real people, and nobody has checked their qualifications.": "नहीं। इस पेज के विशेषज्ञ नमूने हैं, असली लोग नहीं, और उनकी योग्यता किसी ने नहीं जांची है।",
+});
+// Carbon and sensor tools are labelled demos (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.hi, {
+  "Carbon credits (demo)": "कार्बन क्रेडिट (डेमो)",
+  "Sensors and pump (demo)": "सेंसर और पंप (डेमो)",
+  "Sensors and pump time (demo)": "सेंसर और पंप चलाने का समय (डेमो)",
+  "Works out how long to run a pump from soil moisture. It does not control physical equipment.": "मिट्टी की नमी से बताता है कि पंप कितनी देर चलाएं। यह किसी असली उपकरण को नियंत्रित नहीं करता।",
+  "Example sums only. The carbon rates and the ₹ value have no checked source yet, so do not plan income around them.": "यह केवल हिसाब का नमूना है। कार्बन की दरों और ₹ मूल्य का अभी कोई जांचा हुआ स्रोत नहीं है, इसलिए इनके भरोसे आमदनी की योजना न बनाएं।",
+  "No sensor or pump is connected. The starting numbers are samples; type your own readings or upload your sensor file.": "कोई सेंसर या पंप जुड़ा नहीं है। शुरुआती आंकड़े नमूने हैं; अपनी रीडिंग लिखें या अपनी सेंसर फ़ाइल अपलोड करें।",
+  "Demo estimate, not a verified carbon credit": "डेमो अनुमान, सत्यापित कार्बन क्रेडिट नहीं",
+  "Example CO2e / year": "नमूना CO2e / साल",
+  "Example value, not an offer": "नमूना मूल्य, कोई प्रस्ताव नहीं",
+  "Example carbon saving per year": "हर साल कार्बन बचत का नमूना",
+  "Example value in rupees": "रुपये में नमूना मूल्य",
+  "How long to run the pump": "पंप कितनी देर चलाएं",
+  "How much water that needs": "उसमें कितना पानी लगेगा",
 });

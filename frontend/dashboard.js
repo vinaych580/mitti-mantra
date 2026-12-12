@@ -817,8 +817,8 @@
     loan: ['EMI & total interest', 'DSCR coverage ratio', 'Feasibility verdict', 'Repayment schedule'],
     schemes: ['Matched central & state schemes', 'Eligibility per scheme', 'Benefit amount', 'How to apply'],
     ndvi: ['Demo estimate, not satellite data', 'Example vegetation index', 'Example field zones'],
-    carbon: ['Estimated carbon credits', 'Revenue potential', 'Qualifying practices', 'Sequestration per acre'],
-    iot: ['Live sensor readings', 'Pump control state', 'Irrigation trigger thresholds', 'Moisture history'],
+    carbon: ['Example carbon saving per year', 'Example value in rupees'],
+    iot: ['How long to run the pump', 'How much water that needs'],
     ml: ['Every model in use & how it was tested', 'Crop-recommendation confusion matrix', 'Per-crop precision & recall', 'Scenario checks & retrain dates']
   };
 
@@ -4109,12 +4109,12 @@
           biochar_application: f.biochar_application === 'true'
         })
       });
-      out.innerHTML = `<div class="alert alert--gold"><div class="alert__body"><strong>Not a verified carbon credit</strong><p>${r.disclaimer}</p></div></div>
-        <div class="kpi-grid"><div class="kpi kpi--info"><div class="kpi__lbl">Estimated CO2e / year</div><div class="kpi__val">${r.total_co2e_sequestered_tons} t</div></div><div class="kpi"><div class="kpi__lbl">Illustrative value</div><div class="kpi__val">${INR(r.estimated_annual_earning_inr)}</div></div></div>`;
+      out.innerHTML = `<div class="alert alert--gold"><div class="alert__body"><strong>Demo estimate, not a verified carbon credit</strong><p>${r.disclaimer}</p></div></div>
+        <div class="kpi-grid"><div class="kpi kpi--info"><div class="kpi__lbl">Example CO2e / year</div><div class="kpi__val">${r.total_co2e_sequestered_tons} t</div></div><div class="kpi"><div class="kpi__lbl">Example value, not an offer</div><div class="kpi__val">${INR(r.estimated_annual_earning_inr)}</div></div></div>`;
     } catch (err) { showError(out, err); }
   });
 
-  /* Sensor upload + live telemetry prefill for the Smart IoT Pump tool. */
+  /* Sensor upload + live telemetry prefill for the Sensors and pump tool. */
   async function prefillIotTelemetry() {
     const moistureInput = document.querySelector('[data-form="iot"] [name="current_moisture_pct"]');
     if (!moistureInput) return;
@@ -4477,8 +4477,8 @@
         <div class="alert ${r.data_sources?.sensor_uploads_available ? 'alert--green' : ''}" style="margin-top:12px;"><div class="alert__body">
           <strong>Live sensor data</strong>
           <p style="font-size:.82rem;">${r.data_sources?.sensor_uploads_available
-            ? `Farmer-uploaded sensor readings are informing calculations for ${r.data_sources.regions_with_sensor_data} region(s) — see the Smart IoT Pump tool.`
-            : 'No live sensor uploads yet — calculations use seed data until a CSV/XML/JSON export is uploaded via the Smart IoT Pump tool.'}</p>
+            ? `Farmer-uploaded sensor readings are informing calculations for ${r.data_sources.regions_with_sensor_data} region(s) — see the Sensors and pump (demo) tool.`
+            : 'No live sensor uploads yet — calculations use seed data until a CSV/XML/JSON export is uploaded via the Sensors and pump (demo) tool.'}</p>
         </div></div>`;
       wireHeatmapTooltip(out);
     } catch (err) { showError(out, err); }

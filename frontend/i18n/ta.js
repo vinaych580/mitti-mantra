@@ -62,8 +62,6 @@
     'Disease scan': 'நோய் பரிசோதனை',
     'Loan feasibility': 'கடன் சாத்தியக்கூறு',
     'Govt. schemes': 'அரசு திட்டங்கள்',
-    'Carbon credits': 'கார்பன் கிரெடிட்கள்',
-    'Smart IoT Pump': 'ஸ்மார்ட் IoT பம்ப்',
     'ML status': 'ML நிலை',
 
     'Smart crop recommendations': 'ஸ்மார்ட் பயிர் பரிந்துரைகள்',
@@ -115,12 +113,8 @@
     'Government schemes': 'அரசு திட்டங்கள்',
     'Match your profile against 12 central/state schemes. Get eligibility, benefits, links.':
       'உங்கள் சுயவிவரத்தை 12 மத்திய/மாநிலத் திட்டங்களுடன் பொருத்துங்கள். தகுதி, நன்மைகள், இணைப்புகளைப் பெறுங்கள்.',
-    'Soil Carbon Credits Estimator': 'மண் கார்பன் கிரெடிட் மதிப்பீட்டாளர்',
     'Planning estimate only. Verification and registry approval are required before carbon credits can be sold.':
       'திட்டமிடல் மதிப்பீடு மட்டுமே. கார்பன் கிரெடிட்களை விற்பதற்கு முன் சரிபார்ப்பு மற்றும் பதிவக ஒப்புதல் தேவை.',
-    'Smart IoT Sensors & Pump Controller': 'ஸ்மார்ட் IoT சென்சார்கள் & பம்ப் கட்டுப்படுத்தி',
-    'Planning calculator for connected sensors and pumps. It does not control physical equipment.':
-      'இணைக்கப்பட்ட சென்சார்கள் மற்றும் பம்புகளுக்கான திட்டமிடல் கால்குலேட்டர். இது உண்மையான உபகரணங்களைக் கட்டுப்படுத்தாது.',
     'ML model status': 'ML மாடல் நிலை',
     'Live status of the 3 ML models. Retraining is restricted to an administrator-controlled job.':
       '3 ML மாடல்களின் நேரடி நிலை. மறுபயிற்சி நிர்வாகி-கட்டுப்பாட்டுப் பணிக்கு மட்டுமே கட்டுப்படுத்தப்பட்டுள்ளது.',
@@ -993,4 +987,20 @@ Object.assign(window.MM_I18N_CATALOG.ta, {
   "Browse sample agricultural specialists by location and problem, and see how booking a consultation would work.": "இடம் மற்றும் பிரச்சினைக்கு ஏற்ப மாதிரி வேளாண் நிபுணர்களைப் பாருங்கள், ஆலோசனை முன்பதிவு எப்படி இருக்கும் என்று அறியுங்கள்.",
   "How this demo works.": "இந்த டெமோ எப்படி வேலை செய்கிறது.",
   "No. The experts on this page are samples, not real people, and nobody has checked their qualifications.": "இல்லை. இந்தப் பக்கத்தில் உள்ள நிபுணர்கள் மாதிரிகள், உண்மையான நபர்கள் அல்ல. அவர்களின் தகுதிகளை யாரும் சரிபார்க்கவில்லை.",
+});
+// Carbon and sensor tools are labelled demos (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.ta, {
+  "Carbon credits (demo)": "கார்பன் கிரெடிட்கள் (டெமோ)",
+  "Sensors and pump (demo)": "சென்சார்கள் மற்றும் பம்ப் (டெமோ)",
+  "Sensors and pump time (demo)": "சென்சார்கள் மற்றும் பம்ப் நேரம் (டெமோ)",
+  "Works out how long to run a pump from soil moisture. It does not control physical equipment.": "மண் ஈரப்பதத்திலிருந்து பம்பை எவ்வளவு நேரம் இயக்க வேண்டும் என்று கணக்கிடுகிறது. இது உண்மையான உபகரணங்களைக் கட்டுப்படுத்தாது.",
+  "Example sums only. The carbon rates and the ₹ value have no checked source yet, so do not plan income around them.": "இவை மாதிரிக் கணக்குகள் மட்டுமே. கார்பன் விகிதங்களுக்கும் ₹ மதிப்புக்கும் இன்னும் சரிபார்க்கப்பட்ட ஆதாரம் இல்லை, எனவே இவற்றை நம்பி வருமானத்தைத் திட்டமிட வேண்டாம்.",
+  "No sensor or pump is connected. The starting numbers are samples; type your own readings or upload your sensor file.": "எந்த சென்சாரும் பம்பும் இணைக்கப்படவில்லை. தொடக்க எண்கள் மாதிரிகள்; உங்கள் அளவீடுகளைத் தட்டச்சு செய்யுங்கள் அல்லது உங்கள் சென்சார் கோப்பைப் பதிவேற்றுங்கள்.",
+  "Demo estimate, not a verified carbon credit": "டெமோ மதிப்பீடு, சரிபார்க்கப்பட்ட கார்பன் கிரெடிட் அல்ல",
+  "Example CO2e / year": "மாதிரி CO2e / ஆண்டு",
+  "Example value, not an offer": "மாதிரி மதிப்பு, சலுகை அல்ல",
+  "Example carbon saving per year": "ஆண்டுக்கான மாதிரிக் கார்பன் சேமிப்பு",
+  "Example value in rupees": "ரூபாயில் மாதிரி மதிப்பு",
+  "How long to run the pump": "பம்பை எவ்வளவு நேரம் இயக்க வேண்டும்",
+  "How much water that needs": "அதற்கு எவ்வளவு தண்ணீர் தேவை",
 });

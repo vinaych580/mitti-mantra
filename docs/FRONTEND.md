@@ -108,9 +108,9 @@ Tool groups (the left sidebar in `dashboard.html`):
 | Overview | My farm · Farm score |
 | Plan | Smart recommend · Compare crops · Yield & profit simulate · Optimal mix · Rotation planner · Strategy templates |
 | Market | Price forecast · Sell advisor · MSP comparison · Cross-mandi arbitrage |
-| Field | Crop calendar · Irrigation · Smart IoT pump · Fertilizer |
+| Field | Crop calendar · Irrigation · Sensors and pump (demo) · Fertilizer |
 | Crop health | Pest alerts · Disease screening · Field health (demo) |
-| Finance | Loan feasibility · Season ledger · Govt. schemes · Carbon credits |
+| Finance | Loan feasibility · Season ledger · Govt. schemes · Carbon credits (demo) |
 | System | ML status |
 
 ML status reads `/api/ml/status`, which returns `manifest.json` (models in

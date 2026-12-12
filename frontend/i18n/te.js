@@ -69,8 +69,6 @@
     'Disease scan': 'వ్యాధి పరీక్ష',
     'Loan feasibility': 'రుణ సాధ్యత',
     'Govt. schemes': 'ప్రభుత్వ పథకాలు',
-    'Carbon credits': 'కార్బన్ క్రెడిట్లు',
-    'Smart IoT Pump': 'స్మార్ట్ IoT పంపు',
     'ML status': 'ML స్థితి',
 
     'Smart crop recommendations': 'స్మార్ట్ పంట సిఫారసులు',
@@ -122,12 +120,8 @@
     'Government schemes': 'ప్రభుత్వ పథకాలు',
     'Match your profile against 12 central/state schemes. Get eligibility, benefits, links.':
       'మీ ప్రొఫైల్‌ను 12 కేంద్ర/రాష్ట్ర పథకాలతో సరిపోల్చండి. అర్హత, ప్రయోజనాలు, లింక్‌లు పొందండి.',
-    'Soil Carbon Credits Estimator': 'నేల కార్బన్ క్రెడిట్ అంచనా',
     'Planning estimate only. Verification and registry approval are required before carbon credits can be sold.':
       'ప్రణాళిక అంచనా మాత్రమే. కార్బన్ క్రెడిట్లు అమ్మడానికి ముందు ధృవీకరణ, రిజిస్ట్రీ ఆమోదం అవసరం.',
-    'Smart IoT Sensors & Pump Controller': 'స్మార్ట్ IoT సెన్సార్లు & పంపు నియంత్రిక',
-    'Planning calculator for connected sensors and pumps. It does not control physical equipment.':
-      'అనుసంధానిత సెన్సార్లు, పంపుల కోసం ప్రణాళిక కాలిక్యులేటర్. ఇది భౌతిక పరికరాలను నియంత్రించదు.',
     'ML model status': 'ML మోడల్ స్థితి',
     'Live status of the 3 ML models. Retraining is restricted to an administrator-controlled job.':
       '3 ML మోడళ్ల ప్రత్యక్ష స్థితి. తిరిగి శిక్షణ నిర్వాహక-నియంత్రిత పనికే పరిమితం.',
@@ -1064,4 +1058,20 @@ Object.assign(window.MM_I18N_CATALOG.te, {
   "Browse sample agricultural specialists by location and problem, and see how booking a consultation would work.": "ప్రాంతం, సమస్య ఆధారంగా నమూనా వ్యవసాయ నిపుణులను చూడండి, సలహా బుకింగ్ ఎలా పనిచేస్తుందో తెలుసుకోండి.",
   "How this demo works.": "ఈ డెమో ఎలా పనిచేస్తుంది.",
   "No. The experts on this page are samples, not real people, and nobody has checked their qualifications.": "లేదు. ఈ పేజీలోని నిపుణులు నమూనాలు, నిజమైన వ్యక్తులు కాదు. వారి అర్హతలను ఎవరూ తనిఖీ చేయలేదు.",
+});
+// Carbon and sensor tools are labelled demos (2026-12-13)
+Object.assign(window.MM_I18N_CATALOG.te, {
+  "Carbon credits (demo)": "కార్బన్ క్రెడిట్లు (డెమో)",
+  "Sensors and pump (demo)": "సెన్సార్లు, పంపు (డెమో)",
+  "Sensors and pump time (demo)": "సెన్సార్లు, పంపు నడిపే సమయం (డెమో)",
+  "Works out how long to run a pump from soil moisture. It does not control physical equipment.": "నేల తేమ ఆధారంగా పంపు ఎంతసేపు నడపాలో లెక్కిస్తుంది. ఇది నిజమైన పరికరాలను నియంత్రించదు.",
+  "Example sums only. The carbon rates and the ₹ value have no checked source yet, so do not plan income around them.": "ఇవి నమూనా లెక్కలు మాత్రమే. కార్బన్ రేట్లకు, ₹ విలువకు ఇంకా తనిఖీ చేసిన ఆధారం లేదు, కాబట్టి వీటి ఆధారంగా ఆదాయం ప్రణాళిక వేయకండి.",
+  "No sensor or pump is connected. The starting numbers are samples; type your own readings or upload your sensor file.": "ఏ సెన్సార్ లేదా పంపు అనుసంధానించలేదు. మొదట కనిపించే అంకెలు నమూనాలు; మీ రీడింగులు టైప్ చేయండి లేదా మీ సెన్సార్ ఫైల్ అప్‌లోడ్ చేయండి.",
+  "Demo estimate, not a verified carbon credit": "డెమో అంచనా, ధృవీకరించిన కార్బన్ క్రెడిట్ కాదు",
+  "Example CO2e / year": "నమూనా CO2e / సంవత్సరం",
+  "Example value, not an offer": "నమూనా విలువ, ఆఫర్ కాదు",
+  "Example carbon saving per year": "సంవత్సరానికి నమూనా కార్బన్ ఆదా",
+  "Example value in rupees": "రూపాయల్లో నమూనా విలువ",
+  "How long to run the pump": "పంపు ఎంతసేపు నడపాలి",
+  "How much water that needs": "దానికి ఎంత నీరు కావాలి",
 });

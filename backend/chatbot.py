@@ -1311,9 +1311,9 @@ def _intent_models(lang: str) -> Reply:
 def _intent_carbon(lang: str) -> Reply:
     return ("### Soil carbon credits\n\n"
             "Zero tillage, cover crops, keeping crop residue and agroforestry store carbon in the soil. "
-            "The **Carbon credits** tool on the dashboard estimates the tonnes of CO₂e a year and an "
-            "illustrative value for your plot.\n\n"
-            "It is an **estimate only**: a credit can be sold only after soil sampling, an approved "
+            "The **Carbon credits (demo)** tool on the dashboard shows example tonnes of CO₂e a year and an "
+            "example value for your plot.\n\n"
+            "It is a **demo estimate**: its rates have no checked source yet, and a credit can be sold only after soil sampling, an approved "
             "methodology and verification by a registry, usually through an aggregator or FPO."), []
 
 
