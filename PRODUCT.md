@@ -59,7 +59,7 @@ Three things a neighboring product could not truthfully copy:
 
 - **Authentication is removed.** There is no auth backend; the old `login.html` / `auth.js` stub is gone, and `your-data.html` lets a farmer back up and restore their on-device data instead. Anything user-scoped persists to `localStorage` keyed by a per-browser device id. Whether real accounts ever arrive is undecided.
 - **No database.** CSV flat files are the source of truth, read through a shared mtime-aware cache (`utils/csv_cache.py`). Expense logging has no server-side store at all — `/api/expense/*` is disabled (503) because the old shared-file store had no tenant isolation, so entries are logged client-side to `localStorage` instead. A future SQL migration is intended but unscheduled.
-- **Project trajectory is genuinely mixed** — a judged hackathon/competition build, a portfolio showcase, *and* a build with real ambition toward a farmer pilot, all at once. Do not resolve this tension by quietly picking one. Work should hold up under a judge's scrutiny and stay honest enough to put in front of a real farmer.
+- **Product goals are tracked in the team's private notes.** Work should stay honest enough to put in front of a real farmer.
 
 ## Brand Commitments
 
