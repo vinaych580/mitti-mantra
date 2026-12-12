@@ -1,88 +1,89 @@
 {
-  "built_at": "2026-11-29T11:31:05+00:00",
+  "built_at": "2026-12-12T17:21:11+00:00",
   "tables": {
     "yield_dcy": {
       "rows": 269821,
-      "sha256": "87d8fd246149e5b744fac969a27dac9c4ea87d5b9d6f9ae7bb23eac20fcc5f93",
+      "sha256": "e6eb73f3b7e36196458b3b05ec1fc6993197cddf45612b43ae7cf53dc604e961",
       "sources": [
         "DES APY via India Data Portal"
       ]
     },
     "price_district_weekly": {
       "rows": 980831,
-      "sha256": "43e9e4b82742b3d61032304dfd90bc9a2cd8c714f65f3e26ead21678b9eaec60",
+      "sha256": "fffec0975e3a446669438815e04402677bce5ac1fd98d2a8abc4483933f59bc2",
       "sources": [
         "Agmarknet APMC arrivals and prices via India Data Portal"
       ]
     },
     "weather_daily": {
       "rows": 7703472,
-      "sha256": "15fa8fc8fc7c86867413b91294209a21c916cf44e6e16351bf1eb61b08aa5768",
+      "sha256": "6c1ae55bdba830804d4c78c2b7ef83d998811d144f070ed19242de50c81d5390",
       "sources": [
         "NASA POWER daily (MERRA-2)"
       ]
     },
     "weather_season": {
       "rows": 62923,
-      "sha256": "e42576441505d5ac9d6a978d547b1ad02aaff32b0882ca5f5a61dbe553974cfb",
+      "sha256": "0671f9bedcf7854eb48945b46971e76bec9eb366d46c9252116618ace126e297",
       "sources": [
         "NASA POWER daily (MERRA-2)"
       ]
     },
     "weather_stage": {
       "rows": 922635,
-      "sha256": "db20910d8975a9c00fe201a47fd9c854e1f1390f92e7f667e40fe3bd34916cf5",
+      "sha256": "abbf24868513c02dcaef890b623220969a6f6e54b1cc82b4c8a63d47e419645e",
       "sources": [
         "Derived from NASA POWER daily with the app's crop calendar (pipelines/weather_stage.py)"
       ]
     },
     "monsoon_onset": {
       "rows": 18746,
-      "sha256": "389e93fc63ab854d6256a9f63296fb134d8002476eea7a456f31f5c2b85656e5",
+      "sha256": "ae1f63ed6b871202c53cffeebb71efd3a76934cef4e75c03cbb02f674770b835",
       "sources": [
         "Derived from NASA POWER daily with the app's crop calendar (pipelines/weather_stage.py)"
       ]
     },
     "cost_state_crop": {
       "rows": 3527,
-      "sha256": "62470f9ce3b6e6a1f4701a33769974d4a7345bea4bcabba4dc422ca986d49d7e",
+      "sha256": "2daf4bdbb1551275a74f8c2245d79b1388fc07687c7263d2ab8208bcbe8dab15",
       "sources": [
         "DES Cost of Cultivation (CACP farm surveys) via India Data Portal"
       ]
     },
     "msp": {
-      "rows": 504,
-      "sha256": "6c4aaa4b32f6300608c53db201c1d6cdd6047487d36c244ec620afced9278a78",
+      "rows": 523,
+      "sha256": "7c61f46621c6bbead0e7d6ef504a2519d7f417cff27062832bb5611696ec7bb3",
       "sources": [
         "CACP Minimum Support Prices via India Data Portal",
+        "CCEA MSP announcements (pipelines/reference/msp_announced.csv)",
         "CCEA sugarcane FRP announcements (pipelines/reference/sugarcane_frp.csv)"
       ]
     },
     "soil_district": {
       "rows": 16382,
-      "sha256": "c76ca5767e0844f561a94c64e0198fb5834ce2491a490baf3fa19d40edd46e01",
+      "sha256": "c5d2a3612caa0f41f95661a012c2ab88b01dd0281f02cde97eae586bbe3704f9",
       "sources": [
         "Soil Health Card nutrient analysis (DA&FW) via India Data Portal"
       ]
     },
     "irrigation_share": {
       "rows": 106698,
-      "sha256": "49da3c7c288cc3a9bce28edcf7574b35b829f2273e619694f3db3d39156d27da",
+      "sha256": "a8dc35d58d741a00762f8a93978545d9ca967d7341f93b983bd6aef9223be6eb",
       "sources": [
         "DES Land Use Statistics, crop-wise irrigated area, via India Data Portal"
       ]
     },
     "districts": {
       "rows": 765,
-      "sha256": "c09490b2ef956ad9bc6544c348afe6f296178013e286bc9be59e0f46ae4083c5",
+      "sha256": "4521e66c62b3e0b60cd8f816080ed94c9f4ed36c516277e83403f48575ce5863",
       "sources": []
     }
   },
   "serving": {
     "release_tag": "data-store",
-    "asset": "serving-0afe382286b622a1.sqlite",
-    "sha256": "0afe382286b622a19bc8f6dc4f68e2457ebe0580f5e1e9c55af4bc49eb37f6b7",
-    "bytes": 39391232,
-    "built_at": "2026-11-29T11:31:45+00:00"
+    "asset": "serving-77df794625def9db.sqlite",
+    "sha256": "77df794625def9dba31a7ad45f6b9022e39a491370dfc45a360438a9763b7cd9",
+    "bytes": 39383040,
+    "built_at": "2026-12-12T17:21:38+00:00"
   }
 }

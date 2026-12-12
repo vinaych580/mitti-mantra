@@ -27,6 +27,7 @@ arhar,Pigeon Pea (Arhar/Tur),2022,kharif,6600,66.00,Arhar(Tur),CACP Minimum Supp
 arhar,Pigeon Pea (Arhar/Tur),2023,kharif,7000,70.00,Arhar(Tur),CACP Minimum Support Prices via India Data Portal,false
 arhar,Pigeon Pea (Arhar/Tur),2024,kharif,7550,75.50,Arhar(Tur),CACP Minimum Support Prices via India Data Portal,false
 arhar,Pigeon Pea (Arhar/Tur),2025,kharif,8000,80.00,Arhar(Tur),CACP Minimum Support Prices via India Data Portal,false
+arhar,Pigeon Pea (Arhar/Tur),2026,kharif,8450,84.50,Arhar(Tur),CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
 bajra,Pearl Millet (Bajra),1998,kharif,390,3.90,Bajra,CACP Minimum Support Prices via India Data Portal,false
 bajra,Pearl Millet (Bajra),1999,kharif,415,4.15,Bajra,CACP Minimum Support Prices via India Data Portal,false
 bajra,Pearl Millet (Bajra),2000,kharif,445,4.45,Bajra,CACP Minimum Support Prices via India Data Portal,false
@@ -55,6 +56,7 @@ bajra,Pearl Millet (Bajra),2022,kharif,2350,23.50,Bajra,CACP Minimum Support Pri
 bajra,Pearl Millet (Bajra),2023,kharif,2500,25.00,Bajra,CACP Minimum Support Prices via India Data Portal,false
 bajra,Pearl Millet (Bajra),2024,kharif,2625,26.25,Bajra,CACP Minimum Support Prices via India Data Portal,false
 bajra,Pearl Millet (Bajra),2025,kharif,2775,27.75,Bajra,CACP Minimum Support Prices via India Data Portal,false
+bajra,Pearl Millet (Bajra),2026,kharif,2900,29.00,Bajra,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
 barley,Barley,1998,rabi,385,3.85,Barley,CACP Minimum Support Prices via India Data Portal,false
 barley,Barley,1999,rabi,430,4.30,Barley,CACP Minimum Support Prices via India Data Portal,false
 barley,Barley,2000,rabi,500,5.00,Barley,CACP Minimum Support Prices via India Data Portal,false
@@ -83,6 +85,8 @@ barley,Barley,2022,rabi,1635,16.35,Barley,CACP Minimum Support Prices via India 
 barley,Barley,2023,rabi,1735,17.35,Barley,CACP Minimum Support Prices via India Data Portal,false
 barley,Barley,2024,rabi,1850,18.50,Barley,CACP Minimum Support Prices via India Data Portal,false
 barley,Barley,2025,rabi,1980,19.80,Barley,CACP Minimum Support Prices via India Data Portal,false
+barley,Barley,2026,rabi,2150,21.50,Barley,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+barley,Barley,2027,rabi,2286,22.86,Barley,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
 cotton,Cotton,1998,kharif,1440,14.40,Cotton,CACP Minimum Support Prices via India Data Portal,false
 cotton,Cotton,1999,kharif,1575,15.75,Cotton,CACP Minimum Support Prices via India Data Portal,false
 cotton,Cotton,2000,kharif,1625,16.25,Cotton,CACP Minimum Support Prices via India Data Portal,false
@@ -111,6 +115,7 @@ cotton,Cotton,2022,kharif,6080,60.80,Cotton - Medium Staple,CACP Minimum Support
 cotton,Cotton,2023,kharif,6620,66.20,Cotton - Medium Staple,CACP Minimum Support Prices via India Data Portal,false
 cotton,Cotton,2024,kharif,7121,71.21,Cotton - Medium Staple,CACP Minimum Support Prices via India Data Portal,false
 cotton,Cotton,2025,kharif,7710,77.10,Cotton - Medium Staple,CACP Minimum Support Prices via India Data Portal,false
+cotton,Cotton,2026,kharif,8267,82.67,Cotton - Medium Staple,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
 groundnut,Groundnut,1998,kharif,1040,10.40,Groundnut In Shell,CACP Minimum Support Prices via India Data Portal,false
 groundnut,Groundnut,1999,kharif,1155,11.55,Groundnut In Shell,CACP Minimum Support Prices via India Data Portal,false
 groundnut,Groundnut,2000,kharif,1220,12.20,Groundnut In Shell,CACP Minimum Support Prices via India Data Portal,false
@@ -139,6 +144,7 @@ groundnut,Groundnut,2022,kharif,5850,58.50,Groundnut In Shell,CACP Minimum Suppo
 groundnut,Groundnut,2023,kharif,6377,63.77,Groundnut In Shell,CACP Minimum Support Prices via India Data Portal,false
 groundnut,Groundnut,2024,kharif,6783,67.83,Groundnut In Shell,CACP Minimum Support Prices via India Data Portal,false
 groundnut,Groundnut,2025,kharif,7263,72.63,Groundnut In Shell,CACP Minimum Support Prices via India Data Portal,false
+groundnut,Groundnut,2026,kharif,7517,75.17,Groundnut In Shell,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
 jowar,Sorghum (Jowar),1998,kharif,390,3.90,Jowar - Hybrid,CACP Minimum Support Prices via India Data Portal,false
 jowar,Sorghum (Jowar),1999,kharif,415,4.15,Jowar - Hybrid,CACP Minimum Support Prices via India Data Portal,false
 jowar,Sorghum (Jowar),2000,kharif,445,4.45,Jowar - Hybrid,CACP Minimum Support Prices via India Data Portal,false
@@ -223,6 +229,7 @@ maize,Maize,2022,kharif,1962,19.62,Maize,CACP Minimum Support Prices via India D
 maize,Maize,2023,kharif,2090,20.90,Maize,CACP Minimum Support Prices via India Data Portal,false
 maize,Maize,2024,kharif,2225,22.25,Maize,CACP Minimum Support Prices via India Data Portal,false
 maize,Maize,2025,kharif,2400,24.00,Maize,CACP Minimum Support Prices via India Data Portal,false
+maize,Maize,2026,kharif,2410,24.10,Maize,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
 moong,Green Gram (Moong),1998,kharif,960,9.60,Moong,CACP Minimum Support Prices via India Data Portal,false
 moong,Green Gram (Moong),1999,kharif,1105,11.05,Moong,CACP Minimum Support Prices via India Data Portal,false
 moong,Green Gram (Moong),2000,kharif,1200,12.00,Moong,CACP Minimum Support Prices via India Data Portal,false
@@ -251,6 +258,7 @@ moong,Green Gram (Moong),2022,kharif,7755,77.55,Moong,CACP Minimum Support Price
 moong,Green Gram (Moong),2023,kharif,8558,85.58,Moong,CACP Minimum Support Prices via India Data Portal,false
 moong,Green Gram (Moong),2024,kharif,8682,86.82,Moong,CACP Minimum Support Prices via India Data Portal,false
 moong,Green Gram (Moong),2025,kharif,8768,87.68,Moong,CACP Minimum Support Prices via India Data Portal,false
+moong,Green Gram (Moong),2026,kharif,8780,87.80,Moong,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
 mustard,Mustard (Sarson),1998,rabi,1000,10.00,Rapeseed/Mustard,CACP Minimum Support Prices via India Data Portal,false
 mustard,Mustard (Sarson),1999,rabi,1100,11.00,Rapeseed/Mustard,CACP Minimum Support Prices via India Data Portal,false
 mustard,Mustard (Sarson),2000,rabi,1200,12.00,Rapeseed/Mustard,CACP Minimum Support Prices via India Data Portal,false
@@ -279,6 +287,8 @@ mustard,Mustard (Sarson),2022,rabi,5050,50.50,Rapeseed/Mustard,CACP Minimum Supp
 mustard,Mustard (Sarson),2023,rabi,5450,54.50,Rapeseed/Mustard,CACP Minimum Support Prices via India Data Portal,false
 mustard,Mustard (Sarson),2024,rabi,5650,56.50,Rapeseed/Mustard,CACP Minimum Support Prices via India Data Portal,false
 mustard,Mustard (Sarson),2025,rabi,5950,59.50,Rapeseed/Mustard,CACP Minimum Support Prices via India Data Portal,false
+mustard,Mustard (Sarson),2026,rabi,6200,62.00,Rapeseed/Mustard,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+mustard,Mustard (Sarson),2027,rabi,6613,66.13,Rapeseed/Mustard,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
 pulses,Pulses (Chickpea/Tur),1998,rabi,895,8.95,Gram,CACP Minimum Support Prices via India Data Portal,false
 pulses,Pulses (Chickpea/Tur),1999,rabi,1015,10.15,Gram,CACP Minimum Support Prices via India Data Portal,false
 pulses,Pulses (Chickpea/Tur),2000,rabi,1100,11.00,Gram,CACP Minimum Support Prices via India Data Portal,false
@@ -307,6 +317,8 @@ pulses,Pulses (Chickpea/Tur),2022,rabi,5230,52.30,Gram,CACP Minimum Support Pric
 pulses,Pulses (Chickpea/Tur),2023,rabi,5335,53.35,Gram,CACP Minimum Support Prices via India Data Portal,false
 pulses,Pulses (Chickpea/Tur),2024,rabi,5440,54.40,Gram,CACP Minimum Support Prices via India Data Portal,false
 pulses,Pulses (Chickpea/Tur),2025,rabi,5650,56.50,Gram,CACP Minimum Support Prices via India Data Portal,false
+pulses,Pulses (Chickpea/Tur),2026,rabi,5875,58.75,Gram,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
+pulses,Pulses (Chickpea/Tur),2027,rabi,5958,59.58,Gram,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
 ragi,Finger Millet (Ragi),1998,kharif,390,3.90,Ragi,CACP Minimum Support Prices via India Data Portal,false
 ragi,Finger Millet (Ragi),1999,kharif,415,4.15,Ragi,CACP Minimum Support Prices via India Data Portal,false
 ragi,Finger Millet (Ragi),2000,kharif,445,4.45,Ragi,CACP Minimum Support Prices via India Data Portal,false
@@ -335,6 +347,7 @@ ragi,Finger Millet (Ragi),2022,kharif,3578,35.78,Ragi,CACP Minimum Support Price
 ragi,Finger Millet (Ragi),2023,kharif,3846,38.46,Ragi,CACP Minimum Support Prices via India Data Portal,false
 ragi,Finger Millet (Ragi),2024,kharif,4290,42.90,Ragi,CACP Minimum Support Prices via India Data Portal,false
 ragi,Finger Millet (Ragi),2025,kharif,4886,48.86,Ragi,CACP Minimum Support Prices via India Data Portal,false
+ragi,Finger Millet (Ragi),2026,kharif,5205,52.05,Ragi,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
 rice,Rice (Paddy),1998,kharif,440,4.40,Paddy - Common,CACP Minimum Support Prices via India Data Portal,false
 rice,Rice (Paddy),1999,kharif,490,4.90,Paddy - Common,CACP Minimum Support Prices via India Data Portal,false
 rice,Rice (Paddy),2000,kharif,510,5.10,Paddy - Common,CACP Minimum Support Prices via India Data Portal,false
@@ -363,6 +376,7 @@ rice,Rice (Paddy),2022,kharif,2040,20.40,Paddy - Common,CACP Minimum Support Pri
 rice,Rice (Paddy),2023,kharif,2183,21.83,Paddy - Common,CACP Minimum Support Prices via India Data Portal,false
 rice,Rice (Paddy),2024,kharif,2300,23.00,Paddy - Common,CACP Minimum Support Prices via India Data Portal,false
 rice,Rice (Paddy),2025,kharif,2369,23.69,Paddy - Common,CACP Minimum Support Prices via India Data Portal,false
+rice,Rice (Paddy),2026,kharif,2441,24.41,Paddy - Common,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
 soybean,Soybean,1998,kharif,795,7.95,Soyabean - Yellow,CACP Minimum Support Prices via India Data Portal,false
 soybean,Soybean,1999,kharif,845,8.45,Soyabean - Yellow,CACP Minimum Support Prices via India Data Portal,false
 soybean,Soybean,2000,kharif,865,8.65,Soyabean - Yellow,CACP Minimum Support Prices via India Data Portal,false
@@ -391,6 +405,7 @@ soybean,Soybean,2022,kharif,4300,43.00,Soyabean - Yellow,CACP Minimum Support Pr
 soybean,Soybean,2023,kharif,4600,46.00,Soyabean - Yellow,CACP Minimum Support Prices via India Data Portal,false
 soybean,Soybean,2024,kharif,4892,48.92,Soyabean - Yellow,CACP Minimum Support Prices via India Data Portal,false
 soybean,Soybean,2025,kharif,5328,53.28,Soyabean - Yellow,CACP Minimum Support Prices via India Data Portal,false
+soybean,Soybean,2026,kharif,5708,57.08,Soyabean - Yellow,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
 sugarcane,Sugarcane,1998,annual,53,0.53,Sugarcane,CACP Minimum Support Prices via India Data Portal,false
 sugarcane,Sugarcane,1999,annual,56,0.56,Sugarcane,CACP Minimum Support Prices via India Data Portal,false
 sugarcane,Sugarcane,2000,annual,60,0.59,Sugarcane,CACP Minimum Support Prices via India Data Portal,false
@@ -447,6 +462,7 @@ sunflower,Sunflower,2022,kharif,6400,64.00,Sunflower Seed,CACP Minimum Support P
 sunflower,Sunflower,2023,kharif,6760,67.60,Sunflower Seed,CACP Minimum Support Prices via India Data Portal,false
 sunflower,Sunflower,2024,kharif,7280,72.80,Sunflower Seed,CACP Minimum Support Prices via India Data Portal,false
 sunflower,Sunflower,2025,kharif,7721,77.21,Sunflower Seed,CACP Minimum Support Prices via India Data Portal,false
+sunflower,Sunflower,2026,kharif,8343,83.43,Sunflower Seed,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
 urad,Black Gram (Urad),1998,kharif,960,9.60,Urad,CACP Minimum Support Prices via India Data Portal,false
 urad,Black Gram (Urad),1999,kharif,1105,11.05,Urad,CACP Minimum Support Prices via India Data Portal,false
 urad,Black Gram (Urad),2000,kharif,1200,12.00,Urad,CACP Minimum Support Prices via India Data Portal,false
@@ -475,6 +491,7 @@ urad,Black Gram (Urad),2022,kharif,6600,66.00,Urad,CACP Minimum Support Prices v
 urad,Black Gram (Urad),2023,kharif,6950,69.50,Urad,CACP Minimum Support Prices via India Data Portal,false
 urad,Black Gram (Urad),2024,kharif,7400,74.00,Urad,CACP Minimum Support Prices via India Data Portal,false
 urad,Black Gram (Urad),2025,kharif,7800,78.00,Urad,CACP Minimum Support Prices via India Data Portal,false
+urad,Black Gram (Urad),2026,kharif,8200,82.00,Urad,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
 wheat,Wheat,1998,rabi,550,5.50,Wheat,CACP Minimum Support Prices via India Data Portal,false
 wheat,Wheat,1999,rabi,580,5.80,Wheat,CACP Minimum Support Prices via India Data Portal,false
 wheat,Wheat,2000,rabi,610,6.10,Wheat,CACP Minimum Support Prices via India Data Portal,false
@@ -503,22 +520,5 @@ wheat,Wheat,2022,rabi,2015,20.15,Wheat,CACP Minimum Support Prices via India Dat
 wheat,Wheat,2023,rabi,2125,21.25,Wheat,CACP Minimum Support Prices via India Data Portal,false
 wheat,Wheat,2024,rabi,2275,22.75,Wheat,CACP Minimum Support Prices via India Data Portal,false
 wheat,Wheat,2025,rabi,2425,24.25,Wheat,CACP Minimum Support Prices via India Data Portal,false
-arhar,Pigeon Pea (Arhar/Tur),2026,kharif,8450,84.50,Arhar(Tur),CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
-bajra,Pearl Millet (Bajra),2026,kharif,2900,29.00,Bajra,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
-cotton,Cotton,2026,kharif,8267,82.67,Cotton - Medium Staple,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
-groundnut,Groundnut,2026,kharif,7517,75.17,Groundnut In Shell,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
-maize,Maize,2026,kharif,2410,24.10,Maize,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
-moong,Green Gram (Moong),2026,kharif,8780,87.80,Moong,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
-ragi,Finger Millet (Ragi),2026,kharif,5205,52.05,Ragi,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
-rice,Rice (Paddy),2026,kharif,2441,24.41,Paddy - Common,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
-soybean,Soybean,2026,kharif,5708,57.08,Soyabean - Yellow,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
-sunflower,Sunflower,2026,kharif,8343,83.43,Sunflower Seed,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
-urad,Black Gram (Urad),2026,kharif,8200,82.00,Urad,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
-barley,Barley,2026,rabi,2150,21.50,Barley,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
-mustard,Mustard (Sarson),2026,rabi,6200,62.00,Rapeseed/Mustard,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
-pulses,Pulses (Chickpea/Tur),2026,rabi,5875,58.75,Gram,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
 wheat,Wheat,2026,rabi,2585,25.85,Wheat,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
-barley,Barley,2027,rabi,2286,22.86,Barley,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
-mustard,Mustard (Sarson),2027,rabi,6613,66.13,Rapeseed/Mustard,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
-pulses,Pulses (Chickpea/Tur),2027,rabi,5958,59.58,Gram,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
 wheat,Wheat,2027,rabi,2610,26.10,Wheat,CCEA MSP announcements (pipelines/reference/msp_announced.csv),false
