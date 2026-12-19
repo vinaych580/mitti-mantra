@@ -56,7 +56,9 @@ ap_guntur,chilli,2026-04-01,189.79,Guntur district mandis (1),Agmarknet APMC arr
 ap_guntur,chilli,2026-05-01,185.76,Guntur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 ap_guntur,cotton,2023-05-01,55.0,Guntur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 ap_guntur,cotton,2025-01-01,72.67,Guntur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+ap_guntur,cotton,2026-12-01,77.5,Guntur district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 ap_guntur,groundnut,2023-05-01,65.0,Guntur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+ap_guntur,maize,2026-12-01,24.75,Guntur district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 ap_guntur,turmeric,2021-04-01,64.75,Guntur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 ap_guntur,turmeric,2021-11-01,54.83,Guntur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 ap_guntur,turmeric,2022-01-01,67.02,Guntur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -112,10 +114,12 @@ ap_guntur,turmeric,2026-02-01,125.21,Guntur district mandis (1),Agmarknet APMC a
 ap_guntur,turmeric,2026-03-01,113.49,Guntur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 ap_guntur,turmeric,2026-04-01,115.54,Guntur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 ap_guntur,turmeric,2026-05-01,112.39,Guntur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+ap_guntur,turmeric,2026-12-01,175.75,Guntur district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 ap_guntur,urad,2021-04-01,69.0,Guntur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 ap_guntur,urad,2021-10-01,69.0,Guntur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 ap_guntur,urad,2024-09-01,85.0,Guntur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 ap_guntur,urad,2024-10-01,92.0,Guntur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+ap_guntur,urad,2026-12-01,88.0,Guntur district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 assam_nagaon,cucumber,2025-12-01,30.55,Nagaon district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 assam_nagaon,ginger,2024-09-01,120.0,Nagaon district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 assam_nagaon,ginger,2024-10-01,100.0,Nagaon district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -139,6 +143,7 @@ assam_nagaon,potato,2026-02-01,11.71,Nagaon district mandis (5),Agmarknet APMC a
 assam_nagaon,potato,2026-03-01,11.88,Nagaon district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 assam_nagaon,potato,2026-04-01,11.81,Nagaon district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 assam_nagaon,potato,2026-05-01,14.88,Nagaon district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+assam_nagaon,potato,2026-12-01,22.5,Nagaon district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 assam_nagaon,tomato,2024-09-01,37.2,Nagaon district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 assam_nagaon,tomato,2024-10-01,35.09,Nagaon district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 assam_nagaon,tomato,2024-11-01,37.31,Nagaon district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -157,6 +162,7 @@ assam_nagaon,tomato,2026-02-01,25.97,Nagaon district mandis (4),Agmarknet APMC a
 assam_nagaon,tomato,2026-03-01,23.17,Nagaon district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 assam_nagaon,tomato,2026-04-01,19.67,Nagaon district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 assam_nagaon,tomato,2026-05-01,23.43,Nagaon district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+assam_nagaon,tomato,2026-12-01,33.0,Nagaon district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 bihar_patna,arhar,2022-02-01,56.75,Patna district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 bihar_patna,arhar,2022-03-01,56.75,Patna district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 bihar_patna,arhar,2022-04-01,56.75,Patna district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -674,6 +680,7 @@ goa_north,banana,2026-02-01,32.5,North Goa district mandis (1),Agmarknet APMC ar
 goa_north,banana,2026-03-01,32.5,North Goa district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 goa_north,banana,2026-04-01,32.35,North Goa district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 goa_north,banana,2026-05-01,32.5,North Goa district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+goa_north,banana,2026-12-01,45.0,North Goa district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 goa_north,cashew,2021-02-01,130.93,North Goa district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 goa_north,cashew,2021-03-01,128.15,North Goa district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 goa_north,cashew,2021-04-01,118.81,North Goa district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -827,6 +834,7 @@ goa_north,onion,2026-02-01,12.65,North Goa district mandis (1),Agmarknet APMC ar
 goa_north,onion,2026-03-01,11.11,North Goa district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 goa_north,onion,2026-04-01,9.77,North Goa district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 goa_north,onion,2026-05-01,11.75,North Goa district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+goa_north,onion,2026-12-01,28.0,North Goa district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 goa_north,potato,2020-12-01,20.38,North Goa district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 goa_north,potato,2021-01-01,16.49,North Goa district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 goa_north,potato,2021-02-01,13.92,North Goa district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -893,6 +901,7 @@ goa_north,potato,2026-02-01,12.53,North Goa district mandis (1),Agmarknet APMC a
 goa_north,potato,2026-03-01,11.93,North Goa district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 goa_north,potato,2026-04-01,11.83,North Goa district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 goa_north,potato,2026-05-01,13.43,North Goa district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+goa_north,potato,2026-12-01,15.0,North Goa district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 goa_north,watermelon,2020-12-01,11.0,North Goa district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 goa_north,watermelon,2021-01-01,11.87,North Goa district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 goa_north,watermelon,2021-02-01,12.0,North Goa district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -959,6 +968,7 @@ goa_north,watermelon,2026-02-01,22.5,North Goa district mandis (1),Agmarknet APM
 goa_north,watermelon,2026-03-01,22.5,North Goa district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 goa_north,watermelon,2026-04-01,22.27,North Goa district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 goa_north,watermelon,2026-05-01,22.5,North Goa district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+goa_north,watermelon,2026-12-01,22.5,North Goa district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_anand,arhar,2021-03-01,55.0,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,arhar,2022-04-01,57.3,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,arhar,2022-06-01,53.05,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -1029,6 +1039,7 @@ guj_anand,bajra,2026-02-01,21.85,Anand district mandis (3),Agmarknet APMC arriva
 guj_anand,bajra,2026-03-01,20.71,Anand district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,bajra,2026-04-01,20.24,Anand district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,bajra,2026-05-01,23.43,Anand district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_anand,bajra,2026-12-01,26.5,Anand district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_anand,banana,2024-07-01,10.94,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,banana,2024-08-01,12.87,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,banana,2024-09-01,11.83,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -1049,6 +1060,7 @@ guj_anand,banana,2025-11-01,10.72,Anand district mandis (1),Agmarknet APMC arriv
 guj_anand,banana,2025-12-01,17.16,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,banana,2026-04-01,16.56,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,banana,2026-05-01,18.94,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_anand,banana,2026-12-01,19.0,Anand district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_anand,cucumber,2026-02-01,12.5,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,cucumber,2026-03-01,12.5,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,ginger,2020-12-01,22.5,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -1100,11 +1112,13 @@ guj_anand,ginger,2026-02-01,47.5,Anand district mandis (1),Agmarknet APMC arriva
 guj_anand,ginger,2026-03-01,47.76,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,ginger,2026-04-01,40.43,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,ginger,2026-05-01,56.3,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_anand,ginger,2026-12-01,40.0,Anand district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_anand,jowar,2021-10-01,15.0,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,maize,2022-05-01,19.0,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,maize,2022-06-01,19.0,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,maize,2024-12-01,31.2,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,maize,2025-11-01,32.5,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_anand,maize,2026-12-01,32.5,Anand district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_anand,mango,2025-04-01,55.0,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,mango,2025-05-01,70.0,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,mango,2025-06-01,50.0,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -1195,6 +1209,7 @@ guj_anand,onion,2026-02-01,16.99,Anand district mandis (2),Agmarknet APMC arriva
 guj_anand,onion,2026-03-01,14.1,Anand district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,onion,2026-04-01,12.81,Anand district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,onion,2026-05-01,12.65,Anand district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_anand,onion,2026-12-01,25.0,Anand district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_anand,potato,2020-12-01,14.47,Anand district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,potato,2021-01-01,11.56,Anand district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,potato,2021-02-01,8.64,Anand district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -1261,6 +1276,7 @@ guj_anand,potato,2026-02-01,7.11,Anand district mandis (2),Agmarknet APMC arriva
 guj_anand,potato,2026-03-01,6.25,Anand district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,potato,2026-04-01,6.74,Anand district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,potato,2026-05-01,7.42,Anand district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_anand,potato,2026-12-01,11.75,Anand district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_anand,pulses,2023-05-01,33.0,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,pulses,2025-10-01,31.5,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,pulses,2025-11-01,45.0,Anand district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -1395,6 +1411,7 @@ guj_anand,tomato,2026-02-01,7.11,Anand district mandis (2),Agmarknet APMC arriva
 guj_anand,tomato,2026-03-01,6.42,Anand district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,tomato,2026-04-01,11.21,Anand district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,tomato,2026-05-01,17.01,Anand district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_anand,tomato,2026-12-01,7.5,Anand district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_anand,wheat,2020-12-01,15.3,Anand district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,wheat,2021-01-01,16.84,Anand district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_anand,wheat,2021-02-01,17.16,Anand district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -1587,6 +1604,7 @@ guj_rajkot,bajra,2026-02-01,17.63,Rajkot district mandis (5),Agmarknet APMC arri
 guj_rajkot,bajra,2026-03-01,17.01,Rajkot district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,bajra,2026-04-01,19.43,Rajkot district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,bajra,2026-05-01,18.97,Rajkot district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_rajkot,bajra,2026-12-01,26.4,Rajkot district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_rajkot,banana,2021-12-01,17.5,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,banana,2022-01-01,16.84,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,banana,2023-07-01,22.98,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -1603,6 +1621,7 @@ guj_rajkot,banana,2026-02-01,21.81,Rajkot district mandis (1),Agmarknet APMC arr
 guj_rajkot,banana,2026-03-01,20.39,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,banana,2026-04-01,18.37,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,banana,2026-05-01,19.25,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_rajkot,banana,2026-12-01,18.75,Rajkot district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_rajkot,chilli,2020-12-01,132.49,Rajkot district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,chilli,2021-01-01,129.51,Rajkot district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,chilli,2021-02-01,123.2,Rajkot district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -1655,6 +1674,7 @@ guj_rajkot,chilli,2026-02-01,235.81,Rajkot district mandis (4),Agmarknet APMC ar
 guj_rajkot,chilli,2026-03-01,229.62,Rajkot district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,chilli,2026-04-01,234.56,Rajkot district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,chilli,2026-05-01,219.26,Rajkot district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_rajkot,chilli,2026-12-01,200.03,Rajkot district mandis (3),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_rajkot,cotton,2020-12-01,52.95,Rajkot district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,cotton,2021-01-01,54.52,Rajkot district mandis (10),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,cotton,2021-02-01,56.76,Rajkot district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -1721,6 +1741,7 @@ guj_rajkot,cotton,2026-02-01,73.15,Rajkot district mandis (7),Agmarknet APMC arr
 guj_rajkot,cotton,2026-03-01,74.5,Rajkot district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,cotton,2026-04-01,81.52,Rajkot district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,cotton,2026-05-01,87.28,Rajkot district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_rajkot,cotton,2026-12-01,95.6,Rajkot district mandis (5),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_rajkot,cucumber,2020-12-01,25.0,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,cucumber,2021-01-01,17.96,Rajkot district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,cucumber,2021-02-01,17.54,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -1769,6 +1790,7 @@ guj_rajkot,cucumber,2026-02-01,19.92,Rajkot district mandis (1),Agmarknet APMC a
 guj_rajkot,cucumber,2026-03-01,15.87,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,cucumber,2026-04-01,13.3,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,cucumber,2026-05-01,14.2,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_rajkot,cucumber,2026-12-01,30.0,Rajkot district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_rajkot,ginger,2020-12-01,26.85,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,ginger,2021-01-01,26.56,Rajkot district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,ginger,2021-02-01,23.84,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -1834,6 +1856,7 @@ guj_rajkot,ginger,2026-02-01,56.82,Rajkot district mandis (1),Agmarknet APMC arr
 guj_rajkot,ginger,2026-03-01,54.73,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,ginger,2026-04-01,49.21,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,ginger,2026-05-01,73.55,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_rajkot,ginger,2026-12-01,54.85,Rajkot district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_rajkot,groundnut,2020-12-01,51.94,Rajkot district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,groundnut,2021-01-01,54.14,Rajkot district mandis (10),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,groundnut,2021-02-01,57.75,Rajkot district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -1900,6 +1923,7 @@ guj_rajkot,groundnut,2026-02-01,71.49,Rajkot district mandis (6),Agmarknet APMC 
 guj_rajkot,groundnut,2026-03-01,70.22,Rajkot district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,groundnut,2026-04-01,70.61,Rajkot district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,groundnut,2026-05-01,71.09,Rajkot district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_rajkot,groundnut,2026-12-01,72.67,Rajkot district mandis (4),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_rajkot,jowar,2020-12-01,27.08,Rajkot district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,jowar,2021-01-01,26.74,Rajkot district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,jowar,2021-02-01,29.03,Rajkot district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -1966,6 +1990,7 @@ guj_rajkot,jowar,2026-02-01,52.23,Rajkot district mandis (3),Agmarknet APMC arri
 guj_rajkot,jowar,2026-03-01,48.32,Rajkot district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,jowar,2026-04-01,40.69,Rajkot district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,jowar,2026-05-01,44.51,Rajkot district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_rajkot,jowar,2026-12-01,58.75,Rajkot district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_rajkot,maize,2020-12-01,13.73,Rajkot district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,maize,2021-01-01,13.74,Rajkot district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,maize,2021-02-01,13.59,Rajkot district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -2032,6 +2057,7 @@ guj_rajkot,maize,2026-02-01,18.54,Rajkot district mandis (2),Agmarknet APMC arri
 guj_rajkot,maize,2026-03-01,19.13,Rajkot district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,maize,2026-04-01,18.54,Rajkot district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,maize,2026-05-01,20.41,Rajkot district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_rajkot,maize,2026-12-01,27.5,Rajkot district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_rajkot,mango,2021-05-01,44.43,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,mango,2021-06-01,61.39,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,mango,2021-07-01,28.45,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -2119,6 +2145,7 @@ guj_rajkot,moong,2026-02-01,68.03,Rajkot district mandis (3),Agmarknet APMC arri
 guj_rajkot,moong,2026-03-01,71.96,Rajkot district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,moong,2026-04-01,74.72,Rajkot district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,moong,2026-05-01,83.08,Rajkot district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_rajkot,moong,2026-12-01,79.28,Rajkot district mandis (3),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_rajkot,mustard,2020-12-01,50.5,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,mustard,2021-01-01,51.58,Rajkot district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,mustard,2021-02-01,47.72,Rajkot district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -2185,6 +2212,7 @@ guj_rajkot,mustard,2026-02-01,58.27,Rajkot district mandis (3),Agmarknet APMC ar
 guj_rajkot,mustard,2026-03-01,55.7,Rajkot district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,mustard,2026-04-01,57.76,Rajkot district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,mustard,2026-05-01,65.26,Rajkot district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_rajkot,mustard,2026-12-01,79.0,Rajkot district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_rajkot,onion,2020-12-01,26.13,Rajkot district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,onion,2021-01-01,20.54,Rajkot district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,onion,2021-02-01,24.78,Rajkot district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -2251,6 +2279,7 @@ guj_rajkot,onion,2026-02-01,9.96,Rajkot district mandis (4),Agmarknet APMC arriv
 guj_rajkot,onion,2026-03-01,9.18,Rajkot district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,onion,2026-04-01,9.19,Rajkot district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,onion,2026-05-01,10.71,Rajkot district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_rajkot,onion,2026-12-01,13.5,Rajkot district mandis (3),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_rajkot,potato,2020-12-01,22.54,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,potato,2021-01-01,17.07,Rajkot district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,potato,2021-02-01,8.64,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -2317,6 +2346,7 @@ guj_rajkot,potato,2026-02-01,7.88,Rajkot district mandis (2),Agmarknet APMC arri
 guj_rajkot,potato,2026-03-01,8.62,Rajkot district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,potato,2026-04-01,9.02,Rajkot district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,potato,2026-05-01,9.73,Rajkot district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_rajkot,potato,2026-12-01,8.43,Rajkot district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_rajkot,pulses,2020-12-01,42.0,Rajkot district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,pulses,2021-01-01,43.17,Rajkot district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,pulses,2021-02-01,43.34,Rajkot district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -2383,6 +2413,7 @@ guj_rajkot,pulses,2026-02-01,55.96,Rajkot district mandis (5),Agmarknet APMC arr
 guj_rajkot,pulses,2026-03-01,58.08,Rajkot district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,pulses,2026-04-01,65.37,Rajkot district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,pulses,2026-05-01,62.36,Rajkot district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_rajkot,pulses,2026-12-01,72.4,Rajkot district mandis (3),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_rajkot,soybean,2020-12-01,43.89,Rajkot district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,soybean,2021-01-01,43.32,Rajkot district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,soybean,2021-02-01,43.63,Rajkot district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -2449,6 +2480,7 @@ guj_rajkot,soybean,2026-02-01,51.0,Rajkot district mandis (6),Agmarknet APMC arr
 guj_rajkot,soybean,2026-03-01,50.7,Rajkot district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,soybean,2026-04-01,53.1,Rajkot district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,soybean,2026-05-01,68.64,Rajkot district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_rajkot,soybean,2026-12-01,70.03,Rajkot district mandis (4),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_rajkot,tomato,2020-12-01,17.45,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,tomato,2021-01-01,17.83,Rajkot district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,tomato,2021-02-01,8.61,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -2515,6 +2547,7 @@ guj_rajkot,tomato,2026-02-01,8.57,Rajkot district mandis (2),Agmarknet APMC arri
 guj_rajkot,tomato,2026-03-01,10.06,Rajkot district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,tomato,2026-04-01,14.89,Rajkot district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,tomato,2026-05-01,21.39,Rajkot district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_rajkot,tomato,2026-12-01,12.6,Rajkot district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_rajkot,urad,2020-12-01,67.73,Rajkot district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,urad,2021-01-01,70.54,Rajkot district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,urad,2021-02-01,70.76,Rajkot district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -2581,6 +2614,7 @@ guj_rajkot,urad,2026-02-01,71.49,Rajkot district mandis (6),Agmarknet APMC arriv
 guj_rajkot,urad,2026-03-01,71.68,Rajkot district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,urad,2026-04-01,73.8,Rajkot district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,urad,2026-05-01,73.43,Rajkot district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_rajkot,urad,2026-12-01,87.05,Rajkot district mandis (4),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_rajkot,watermelon,2025-11-01,10.41,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,watermelon,2025-12-01,10.28,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,watermelon,2026-01-01,17.84,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -2588,6 +2622,7 @@ guj_rajkot,watermelon,2026-02-01,15.16,Rajkot district mandis (1),Agmarknet APMC
 guj_rajkot,watermelon,2026-03-01,13.1,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,watermelon,2026-04-01,10.59,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,watermelon,2026-05-01,11.61,Rajkot district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_rajkot,watermelon,2026-12-01,8.75,Rajkot district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 guj_rajkot,wheat,2020-12-01,18.33,Rajkot district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,wheat,2021-01-01,18.46,Rajkot district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,wheat,2021-02-01,17.97,Rajkot district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -2654,6 +2689,7 @@ guj_rajkot,wheat,2026-02-01,25.47,Rajkot district mandis (6),Agmarknet APMC arri
 guj_rajkot,wheat,2026-03-01,23.67,Rajkot district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,wheat,2026-04-01,23.48,Rajkot district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 guj_rajkot,wheat,2026-05-01,23.77,Rajkot district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
+guj_rajkot,wheat,2026-12-01,28.93,Rajkot district mandis (4),Agmarknet current daily prices via data.gov.in OGD API,false
 haryana_karnal,banana,2021-12-01,17.06,Karnal district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 haryana_karnal,banana,2022-01-01,17.13,Karnal district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 haryana_karnal,banana,2022-02-01,18.5,Karnal district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -2708,6 +2744,7 @@ haryana_karnal,banana,2026-02-01,23.93,Karnal district mandis (4),Agmarknet APMC
 haryana_karnal,banana,2026-03-01,24.71,Karnal district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 haryana_karnal,banana,2026-04-01,24.2,Karnal district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 haryana_karnal,banana,2026-05-01,25.25,Karnal district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+haryana_karnal,banana,2026-12-01,22.0,Karnal district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 haryana_karnal,cucumber,2021-12-01,29.5,Karnal district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 haryana_karnal,cucumber,2022-01-01,26.07,Karnal district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 haryana_karnal,cucumber,2022-02-01,25.98,Karnal district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -2892,6 +2929,7 @@ haryana_karnal,onion,2026-02-01,13.59,Karnal district mandis (4),Agmarknet APMC 
 haryana_karnal,onion,2026-03-01,13.01,Karnal district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 haryana_karnal,onion,2026-04-01,17.58,Karnal district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 haryana_karnal,onion,2026-05-01,15.37,Karnal district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+haryana_karnal,onion,2026-12-01,25.5,Karnal district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 haryana_karnal,paddy_basmati,2021-12-01,35.05,Karnal district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 haryana_karnal,paddy_basmati,2022-01-01,32.21,Karnal district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 haryana_karnal,paddy_basmati,2022-02-01,33.37,Karnal district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -2981,6 +3019,7 @@ haryana_karnal,potato,2026-02-01,4.06,Karnal district mandis (4),Agmarknet APMC 
 haryana_karnal,potato,2026-03-01,3.17,Karnal district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 haryana_karnal,potato,2026-04-01,7.77,Karnal district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 haryana_karnal,potato,2026-05-01,8.37,Karnal district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+haryana_karnal,potato,2026-12-01,9.0,Karnal district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 haryana_karnal,rice,2023-09-01,22.03,Karnal district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 haryana_karnal,rice,2023-10-01,22.02,Karnal district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 haryana_karnal,rice,2024-09-01,22.75,Karnal district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -3044,6 +3083,7 @@ haryana_karnal,tomato,2026-02-01,11.74,Karnal district mandis (4),Agmarknet APMC
 haryana_karnal,tomato,2026-03-01,11.95,Karnal district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 haryana_karnal,tomato,2026-04-01,15.99,Karnal district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 haryana_karnal,tomato,2026-05-01,11.81,Karnal district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+haryana_karnal,tomato,2026-12-01,26.5,Karnal district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 haryana_karnal,watermelon,2022-01-01,27.33,Karnal district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 haryana_karnal,watermelon,2022-02-01,24.8,Karnal district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 haryana_karnal,watermelon,2022-03-01,18.08,Karnal district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -3246,6 +3286,7 @@ hp_shimla,ginger,2026-02-01,69.99,Shimla district mandis (3),Agmarknet APMC arri
 hp_shimla,ginger,2026-03-01,73.18,Shimla district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 hp_shimla,ginger,2026-04-01,74.0,Shimla district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 hp_shimla,ginger,2026-05-01,89.88,Shimla district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
+hp_shimla,ginger,2026-12-01,70.0,Shimla district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 hp_shimla,mango,2021-03-01,105.77,Shimla district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 hp_shimla,mango,2021-04-01,86.9,Shimla district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 hp_shimla,mango,2021-05-01,57.67,Shimla district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -3824,6 +3865,7 @@ kar_belagavi,cotton,2026-02-01,73.11,Belagavi district mandis (2),Agmarknet APMC
 kar_belagavi,cotton,2026-03-01,71.96,Belagavi district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,cotton,2026-04-01,70.69,Belagavi district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,cotton,2026-05-01,74.09,Belagavi district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
+kar_belagavi,cotton,2026-12-01,109.0,Belagavi district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 kar_belagavi,ginger,2024-05-01,16.5,Belagavi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,ginger,2024-08-01,21.0,Belagavi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,ginger,2025-01-01,17.0,Belagavi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -4006,6 +4048,7 @@ kar_belagavi,maize,2026-02-01,17.96,Belagavi district mandis (5),Agmarknet APMC 
 kar_belagavi,maize,2026-03-01,18.05,Belagavi district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,maize,2026-04-01,17.44,Belagavi district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,maize,2026-05-01,16.05,Belagavi district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
+kar_belagavi,maize,2026-12-01,31.15,Belagavi district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 kar_belagavi,moong,2020-12-01,60.03,Belagavi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,moong,2021-01-01,60.8,Belagavi district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,moong,2021-02-01,56.0,Belagavi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -4058,6 +4101,7 @@ kar_belagavi,moong,2026-01-01,68.98,Belagavi district mandis (1),Agmarknet APMC 
 kar_belagavi,moong,2026-02-01,56.88,Belagavi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,moong,2026-03-01,73.22,Belagavi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,moong,2026-04-01,78.67,Belagavi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+kar_belagavi,moong,2026-12-01,68.0,Belagavi district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 kar_belagavi,onion,2020-12-01,28.74,Belagavi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,onion,2021-01-01,27.02,Belagavi district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,onion,2021-02-01,31.9,Belagavi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -4313,6 +4357,7 @@ kar_belagavi,soybean,2026-02-01,52.81,Belagavi district mandis (3),Agmarknet APM
 kar_belagavi,soybean,2026-03-01,52.82,Belagavi district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,soybean,2026-04-01,53.42,Belagavi district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,soybean,2026-05-01,66.37,Belagavi district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
+kar_belagavi,soybean,2026-12-01,74.36,Belagavi district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 kar_belagavi,sunflower,2021-01-01,30.0,Belagavi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,sunflower,2021-03-01,65.72,Belagavi district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,sunflower,2021-04-01,67.2,Belagavi district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -4392,6 +4437,7 @@ kar_belagavi,tomato,2024-11-01,33.0,Belagavi district mandis (1),Agmarknet APMC 
 kar_belagavi,tomato,2025-12-01,31.48,Belagavi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,tomato,2026-03-01,14.02,Belagavi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,tomato,2026-04-01,11.69,Belagavi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+kar_belagavi,tomato,2026-12-01,40.0,Belagavi district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 kar_belagavi,turmeric,2025-04-01,105.0,Belagavi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,turmeric,2026-01-01,152.11,Belagavi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_belagavi,turmeric,2026-02-01,144.4,Belagavi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -4671,6 +4717,7 @@ kar_mysuru,cucumber,2026-02-01,16.25,Mysuru district mandis (2),Agmarknet APMC a
 kar_mysuru,cucumber,2026-03-01,13.12,Mysuru district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_mysuru,cucumber,2026-04-01,19.33,Mysuru district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_mysuru,cucumber,2026-05-01,9.68,Mysuru district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+kar_mysuru,cucumber,2026-12-01,13.83,Mysuru district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 kar_mysuru,ginger,2020-12-01,40.0,Mysuru district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_mysuru,ginger,2021-01-01,38.49,Mysuru district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_mysuru,ginger,2021-02-01,39.76,Mysuru district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -4737,6 +4784,7 @@ kar_mysuru,ginger,2026-02-01,15.45,Mysuru district mandis (7),Agmarknet APMC arr
 kar_mysuru,ginger,2026-03-01,16.99,Mysuru district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_mysuru,ginger,2026-04-01,18.99,Mysuru district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_mysuru,ginger,2026-05-01,42.57,Mysuru district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+kar_mysuru,ginger,2026-12-01,20.0,Mysuru district mandis (5),Agmarknet current daily prices via data.gov.in OGD API,false
 kar_mysuru,groundnut,2021-01-01,45.62,Mysuru district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_mysuru,groundnut,2021-08-01,39.96,Mysuru district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_mysuru,groundnut,2021-09-01,53.16,Mysuru district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -4886,6 +4934,7 @@ kar_mysuru,maize,2026-02-01,18.13,Mysuru district mandis (2),Agmarknet APMC arri
 kar_mysuru,maize,2026-03-01,17.53,Mysuru district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_mysuru,maize,2026-04-01,18.29,Mysuru district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_mysuru,maize,2026-05-01,20.09,Mysuru district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
+kar_mysuru,maize,2026-12-01,31.4,Mysuru district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 kar_mysuru,mango,2021-04-01,37.5,Mysuru district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_mysuru,mango,2021-05-01,25.08,Mysuru district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_mysuru,mango,2021-06-01,35.22,Mysuru district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -5472,6 +5521,7 @@ kar_mysuru,tomato,2026-02-01,13.98,Mysuru district mandis (3),Agmarknet APMC arr
 kar_mysuru,tomato,2026-03-01,14.85,Mysuru district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_mysuru,tomato,2026-04-01,25.76,Mysuru district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_mysuru,tomato,2026-05-01,33.13,Mysuru district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
+kar_mysuru,tomato,2026-12-01,23.0,Mysuru district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 kar_mysuru,turmeric,2021-03-01,94.0,Mysuru district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_mysuru,turmeric,2026-01-01,130.0,Mysuru district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 kar_mysuru,turmeric,2026-02-01,135.0,Mysuru district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -6858,6 +6908,7 @@ mh_nashik,maize,2026-02-01,15.99,Nashik district mandis (14),Agmarknet APMC arri
 mh_nashik,maize,2026-03-01,16.51,Nashik district mandis (14),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_nashik,maize,2026-04-01,17.65,Nashik district mandis (12),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_nashik,maize,2026-05-01,19.48,Nashik district mandis (12),Agmarknet APMC arrivals and prices via India Data Portal,false
+mh_nashik,maize,2026-12-01,27.25,Nashik district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 mh_nashik,mango,2021-01-01,85.0,Nashik district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_nashik,mango,2021-03-01,196.46,Nashik district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_nashik,mango,2021-04-01,161.17,Nashik district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -7074,6 +7125,7 @@ mh_nashik,onion,2026-02-01,10.19,Nashik district mandis (18),Agmarknet APMC arri
 mh_nashik,onion,2026-03-01,9.05,Nashik district mandis (21),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_nashik,onion,2026-04-01,10.42,Nashik district mandis (21),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_nashik,onion,2026-05-01,11.25,Nashik district mandis (21),Agmarknet APMC arrivals and prices via India Data Portal,false
+mh_nashik,onion,2026-12-01,18.12,Nashik district mandis (7),Agmarknet current daily prices via data.gov.in OGD API,false
 mh_nashik,potato,2020-12-01,18.25,Nashik district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_nashik,potato,2021-01-01,14.16,Nashik district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_nashik,potato,2021-02-01,11.61,Nashik district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -7642,6 +7694,7 @@ mh_pune,bajra,2026-02-01,37.93,Pune district mandis (4),Agmarknet APMC arrivals 
 mh_pune,bajra,2026-03-01,38.2,Pune district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,bajra,2026-04-01,36.19,Pune district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,bajra,2026-05-01,33.89,Pune district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+mh_pune,bajra,2026-12-01,46.0,Pune district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 mh_pune,banana,2021-09-01,10.0,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,banana,2021-10-01,8.83,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,banana,2021-11-01,7.77,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -7691,6 +7744,7 @@ mh_pune,banana,2026-02-01,32.5,Pune district mandis (2),Agmarknet APMC arrivals 
 mh_pune,banana,2026-03-01,27.24,Pune district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,banana,2026-04-01,31.98,Pune district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,banana,2026-05-01,35.87,Pune district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
+mh_pune,banana,2026-12-01,40.0,Pune district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 mh_pune,cotton,2022-10-01,75.0,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,cotton,2022-11-01,86.28,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,cotton,2022-12-01,77.87,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -7781,6 +7835,7 @@ mh_pune,cucumber,2026-02-01,15.83,Pune district mandis (10),Agmarknet APMC arriv
 mh_pune,cucumber,2026-03-01,13.23,Pune district mandis (10),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,cucumber,2026-04-01,14.62,Pune district mandis (10),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,cucumber,2026-05-01,21.45,Pune district mandis (10),Agmarknet APMC arrivals and prices via India Data Portal,false
+mh_pune,cucumber,2026-12-01,22.5,Pune district mandis (4),Agmarknet current daily prices via data.gov.in OGD API,false
 mh_pune,ginger,2020-12-01,15.03,Pune district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,ginger,2021-01-01,13.96,Pune district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,ginger,2021-02-01,13.08,Pune district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -7847,6 +7902,7 @@ mh_pune,ginger,2026-02-01,37.29,Pune district mandis (6),Agmarknet APMC arrivals
 mh_pune,ginger,2026-03-01,34.77,Pune district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,ginger,2026-04-01,31.08,Pune district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,ginger,2026-05-01,37.16,Pune district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
+mh_pune,ginger,2026-12-01,40.0,Pune district mandis (3),Agmarknet current daily prices via data.gov.in OGD API,false
 mh_pune,groundnut,2020-12-01,37.33,Pune district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,groundnut,2021-01-01,45.0,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,groundnut,2021-02-01,49.55,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -8038,6 +8094,7 @@ mh_pune,maize,2026-02-01,17.8,Pune district mandis (4),Agmarknet APMC arrivals a
 mh_pune,maize,2026-03-01,18.16,Pune district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,maize,2026-04-01,19.16,Pune district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,maize,2026-05-01,19.84,Pune district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+mh_pune,maize,2026-12-01,27.5,Pune district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 mh_pune,mango,2023-03-01,90.0,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,mango,2023-04-01,88.08,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,mango,2023-05-01,72.39,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -8123,6 +8180,7 @@ mh_pune,moong,2026-02-01,91.46,Pune district mandis (2),Agmarknet APMC arrivals 
 mh_pune,moong,2026-03-01,93.89,Pune district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,moong,2026-04-01,91.45,Pune district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,moong,2026-05-01,91.98,Pune district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
+mh_pune,moong,2026-12-01,93.5,Pune district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 mh_pune,muskmelon,2020-12-01,15.0,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,muskmelon,2021-01-01,16.48,Pune district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,muskmelon,2021-02-01,15.85,Pune district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -8168,6 +8226,7 @@ mh_pune,muskmelon,2026-02-01,23.2,Pune district mandis (1),Agmarknet APMC arriva
 mh_pune,muskmelon,2026-03-01,17.11,Pune district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,muskmelon,2026-04-01,20.52,Pune district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,muskmelon,2026-05-01,17.64,Pune district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
+mh_pune,muskmelon,2026-12-01,30.0,Pune district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 mh_pune,mustard,2022-02-01,54.5,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,mustard,2022-03-01,57.5,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,mustard,2023-02-01,50.0,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -8238,6 +8297,7 @@ mh_pune,onion,2026-02-01,10.82,Pune district mandis (12),Agmarknet APMC arrivals
 mh_pune,onion,2026-03-01,9.66,Pune district mandis (12),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,onion,2026-04-01,9.33,Pune district mandis (11),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,onion,2026-05-01,10.48,Pune district mandis (11),Agmarknet APMC arrivals and prices via India Data Portal,false
+mh_pune,onion,2026-12-01,21.25,Pune district mandis (4),Agmarknet current daily prices via data.gov.in OGD API,false
 mh_pune,potato,2020-12-01,17.94,Pune district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,potato,2021-01-01,14.4,Pune district mandis (13),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,potato,2021-02-01,11.66,Pune district mandis (12),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -8304,6 +8364,7 @@ mh_pune,potato,2026-02-01,9.68,Pune district mandis (10),Agmarknet APMC arrivals
 mh_pune,potato,2026-03-01,9.58,Pune district mandis (10),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,potato,2026-04-01,9.3,Pune district mandis (10),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,potato,2026-05-01,10.37,Pune district mandis (9),Agmarknet APMC arrivals and prices via India Data Portal,false
+mh_pune,potato,2026-12-01,11.5,Pune district mandis (3),Agmarknet current daily prices via data.gov.in OGD API,false
 mh_pune,pulses,2020-12-01,49.83,Pune district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,pulses,2021-01-01,56.53,Pune district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,pulses,2021-02-01,53.28,Pune district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -8370,6 +8431,7 @@ mh_pune,pulses,2026-02-01,63.23,Pune district mandis (4),Agmarknet APMC arrivals
 mh_pune,pulses,2026-03-01,58.89,Pune district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,pulses,2026-04-01,58.07,Pune district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,pulses,2026-05-01,56.39,Pune district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+mh_pune,pulses,2026-12-01,90.5,Pune district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 mh_pune,ragi,2021-04-01,34.62,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,ragi,2021-05-01,34.81,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,ragi,2021-06-01,34.5,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -8411,6 +8473,7 @@ mh_pune,ragi,2026-02-01,52.21,Pune district mandis (1),Agmarknet APMC arrivals a
 mh_pune,ragi,2026-03-01,52.57,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,ragi,2026-04-01,53.07,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,ragi,2026-05-01,52.84,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+mh_pune,ragi,2026-12-01,56.5,Pune district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 mh_pune,soybean,2020-12-01,43.6,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,soybean,2021-01-01,43.21,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,soybean,2021-02-01,46.88,Pune district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -8607,6 +8670,7 @@ mh_pune,tomato,2026-02-01,11.72,Pune district mandis (8),Agmarknet APMC arrivals
 mh_pune,tomato,2026-03-01,11.32,Pune district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,tomato,2026-04-01,14.31,Pune district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,tomato,2026-05-01,19.65,Pune district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
+mh_pune,tomato,2026-12-01,11.0,Pune district mandis (4),Agmarknet current daily prices via data.gov.in OGD API,false
 mh_pune,turmeric,2024-04-01,150.0,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,urad,2020-12-01,51.0,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,urad,2021-01-01,55.0,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -8674,6 +8738,7 @@ mh_pune,urad,2026-02-01,73.31,Pune district mandis (3),Agmarknet APMC arrivals a
 mh_pune,urad,2026-03-01,84.95,Pune district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,urad,2026-04-01,89.32,Pune district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,urad,2026-05-01,84.59,Pune district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
+mh_pune,urad,2026-12-01,108.5,Pune district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 mh_pune,watermelon,2020-12-01,9.0,Pune district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,watermelon,2021-01-01,7.46,Pune district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,watermelon,2021-02-01,6.81,Pune district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -8732,6 +8797,7 @@ mh_pune,watermelon,2026-02-01,15.29,Pune district mandis (4),Agmarknet APMC arri
 mh_pune,watermelon,2026-03-01,12.88,Pune district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,watermelon,2026-04-01,9.95,Pune district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,watermelon,2026-05-01,11.76,Pune district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
+mh_pune,watermelon,2026-12-01,10.0,Pune district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 mh_pune,wheat,2020-12-01,21.32,Pune district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,wheat,2021-01-01,23.36,Pune district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 mh_pune,wheat,2021-02-01,21.66,Pune district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -9477,6 +9543,7 @@ mp_indore,banana,2026-02-01,13.68,Indore district mandis (1),Agmarknet APMC arri
 mp_indore,banana,2026-03-01,11.0,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,banana,2026-04-01,9.56,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,banana,2026-05-01,9.63,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+mp_indore,banana,2026-12-01,8.0,Indore district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 mp_indore,barley,2024-09-01,18.26,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,barley,2024-12-01,21.0,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,barley,2025-04-01,19.0,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -9544,6 +9611,7 @@ mp_indore,ginger,2026-02-01,34.68,Indore district mandis (1),Agmarknet APMC arri
 mp_indore,ginger,2026-03-01,33.67,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,ginger,2026-04-01,28.33,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,ginger,2026-05-01,36.52,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+mp_indore,ginger,2026-12-01,60.0,Indore district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 mp_indore,groundnut,2022-05-01,20.0,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,groundnut,2023-02-01,19.16,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,groundnut,2024-01-01,87.27,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -9574,6 +9642,7 @@ mp_indore,groundnut,2026-02-01,84.71,Indore district mandis (2),Agmarknet APMC a
 mp_indore,groundnut,2026-03-01,94.48,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,groundnut,2026-04-01,90.12,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,groundnut,2026-05-01,88.39,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+mp_indore,groundnut,2026-12-01,80.0,Indore district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 mp_indore,jowar,2021-01-01,11.16,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,jowar,2021-03-01,20.04,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,jowar,2021-06-01,18.01,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -9688,6 +9757,7 @@ mp_indore,maize,2026-02-01,17.32,Indore district mandis (2),Agmarknet APMC arriv
 mp_indore,maize,2026-03-01,21.13,Indore district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,maize,2026-04-01,17.75,Indore district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,maize,2026-05-01,18.57,Indore district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
+mp_indore,maize,2026-12-01,27.68,Indore district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 mp_indore,mango,2021-03-01,49.02,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,mango,2021-06-01,15.66,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,mango,2021-07-01,14.0,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -9769,6 +9839,7 @@ mp_indore,muskmelon,2026-02-01,16.2,Indore district mandis (1),Agmarknet APMC ar
 mp_indore,muskmelon,2026-03-01,9.82,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,muskmelon,2026-04-01,12.04,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,muskmelon,2026-05-01,13.21,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+mp_indore,muskmelon,2026-12-01,30.0,Indore district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 mp_indore,mustard,2020-12-01,51.0,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,mustard,2021-01-01,50.97,Indore district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,mustard,2021-02-01,50.81,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -9899,6 +9970,7 @@ mp_indore,onion,2026-02-01,10.89,Indore district mandis (3),Agmarknet APMC arriv
 mp_indore,onion,2026-03-01,9.28,Indore district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,onion,2026-04-01,9.16,Indore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,onion,2026-05-01,9.63,Indore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+mp_indore,onion,2026-12-01,15.13,Indore district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 mp_indore,potato,2020-12-01,16.73,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,potato,2021-01-01,10.52,Indore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,potato,2021-02-01,7.8,Indore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -9965,6 +10037,7 @@ mp_indore,potato,2026-02-01,5.94,Indore district mandis (3),Agmarknet APMC arriv
 mp_indore,potato,2026-03-01,4.76,Indore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,potato,2026-04-01,5.28,Indore district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,potato,2026-05-01,5.17,Indore district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
+mp_indore,potato,2026-12-01,12.12,Indore district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 mp_indore,pulses,2020-12-01,46.72,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,pulses,2021-01-01,44.55,Indore district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,pulses,2021-02-01,45.41,Indore district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -10027,6 +10100,8 @@ mp_indore,pulses,2026-02-01,59.63,Indore district mandis (3),Agmarknet APMC arri
 mp_indore,pulses,2026-03-01,56.02,Indore district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,pulses,2026-04-01,57.75,Indore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,pulses,2026-05-01,60.96,Indore district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
+mp_indore,pulses,2026-12-01,61.25,Indore district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
+mp_indore,ragi,2026-12-01,42.0,Indore district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 mp_indore,rice,2024-02-01,24.91,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,rice,2024-03-01,23.5,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,rice,2024-04-01,23.24,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -10113,6 +10188,7 @@ mp_indore,soybean,2026-02-01,53.49,Indore district mandis (4),Agmarknet APMC arr
 mp_indore,soybean,2026-03-01,53.11,Indore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,soybean,2026-04-01,56.85,Indore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,soybean,2026-05-01,68.92,Indore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+mp_indore,soybean,2026-12-01,71.48,Indore district mandis (4),Agmarknet current daily prices via data.gov.in OGD API,false
 mp_indore,sunflower,2024-03-01,38.01,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,sunflower,2024-06-01,46.5,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,sunflower,2024-09-01,37.85,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -10180,6 +10256,7 @@ mp_indore,tomato,2026-02-01,12.48,Indore district mandis (2),Agmarknet APMC arri
 mp_indore,tomato,2026-03-01,10.63,Indore district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,tomato,2026-04-01,12.82,Indore district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,tomato,2026-05-01,17.03,Indore district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
+mp_indore,tomato,2026-12-01,8.0,Indore district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 mp_indore,turmeric,2024-03-01,166.9,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,turmeric,2024-04-01,165.06,Indore district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,turmeric,2024-05-01,206.02,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -10299,6 +10376,7 @@ mp_indore,watermelon,2026-02-01,30.0,Indore district mandis (1),Agmarknet APMC a
 mp_indore,watermelon,2026-03-01,8.02,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,watermelon,2026-04-01,7.12,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,watermelon,2026-05-01,8.57,Indore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+mp_indore,watermelon,2026-12-01,8.0,Indore district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 mp_indore,wheat,2020-12-01,18.12,Indore district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,wheat,2021-01-01,17.97,Indore district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,wheat,2021-02-01,17.33,Indore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -10365,6 +10443,7 @@ mp_indore,wheat,2026-02-01,24.7,Indore district mandis (4),Agmarknet APMC arriva
 mp_indore,wheat,2026-03-01,23.06,Indore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,wheat,2026-04-01,23.98,Indore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_indore,wheat,2026-05-01,24.6,Indore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+mp_indore,wheat,2026-12-01,29.8,Indore district mandis (3),Agmarknet current daily prices via data.gov.in OGD API,false
 mp_sehore,arhar,2020-12-01,51.0,Sehore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,arhar,2021-01-01,43.16,Sehore district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,arhar,2021-02-01,44.63,Sehore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -10541,6 +10620,7 @@ mp_sehore,maize,2026-02-01,14.5,Sehore district mandis (6),Agmarknet APMC arriva
 mp_sehore,maize,2026-03-01,16.04,Sehore district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,maize,2026-04-01,17.28,Sehore district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,maize,2026-05-01,19.17,Sehore district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
+mp_sehore,maize,2026-12-01,25.7,Sehore district mandis (4),Agmarknet current daily prices via data.gov.in OGD API,false
 mp_sehore,moong,2021-02-01,66.77,Sehore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,moong,2021-03-01,69.95,Sehore district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,moong,2021-04-01,60.5,Sehore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -10656,6 +10736,7 @@ mp_sehore,mustard,2026-02-01,56.03,Sehore district mandis (6),Agmarknet APMC arr
 mp_sehore,mustard,2026-03-01,59.7,Sehore district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,mustard,2026-04-01,62.13,Sehore district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,mustard,2026-05-01,67.66,Sehore district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
+mp_sehore,mustard,2026-12-01,69.0,Sehore district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 mp_sehore,onion,2020-12-01,13.63,Sehore district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,onion,2021-01-01,17.4,Sehore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,onion,2021-02-01,20.35,Sehore district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -10860,6 +10941,7 @@ mp_sehore,pulses,2026-02-01,61.01,Sehore district mandis (7),Agmarknet APMC arri
 mp_sehore,pulses,2026-03-01,54.94,Sehore district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,pulses,2026-04-01,53.93,Sehore district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,pulses,2026-05-01,56.04,Sehore district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
+mp_sehore,pulses,2026-12-01,70.36,Sehore district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 mp_sehore,rice,2022-01-01,12.0,Sehore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,rice,2022-11-01,24.14,Sehore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,rice,2023-02-01,48.0,Sehore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -10962,6 +11044,7 @@ mp_sehore,soybean,2026-02-01,53.31,Sehore district mandis (7),Agmarknet APMC arr
 mp_sehore,soybean,2026-03-01,54.24,Sehore district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,soybean,2026-04-01,57.77,Sehore district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,soybean,2026-05-01,70.41,Sehore district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
+mp_sehore,soybean,2026-12-01,70.53,Sehore district mandis (6),Agmarknet current daily prices via data.gov.in OGD API,false
 mp_sehore,tobacco,2024-11-01,55.0,Sehore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,tobacco,2025-07-01,70.0,Sehore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,tobacco,2026-03-01,62.0,Sehore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -11127,6 +11210,7 @@ mp_sehore,wheat,2026-02-01,24.37,Sehore district mandis (8),Agmarknet APMC arriv
 mp_sehore,wheat,2026-03-01,23.91,Sehore district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,wheat,2026-04-01,24.78,Sehore district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
 mp_sehore,wheat,2026-05-01,24.86,Sehore district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
+mp_sehore,wheat,2026-12-01,28.65,Sehore district mandis (6),Agmarknet current daily prices via data.gov.in OGD API,false
 odisha_cuttack,banana,2025-07-01,11.5,Cuttack district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 odisha_cuttack,cashew,2025-06-01,128.0,Cuttack district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 odisha_cuttack,cucumber,2020-12-01,30.0,Cuttack district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -11169,6 +11253,7 @@ odisha_cuttack,cucumber,2026-02-01,26.94,Cuttack district mandis (2),Agmarknet A
 odisha_cuttack,cucumber,2026-03-01,28.97,Cuttack district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 odisha_cuttack,cucumber,2026-04-01,22.57,Cuttack district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 odisha_cuttack,cucumber,2026-05-01,25.58,Cuttack district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
+odisha_cuttack,cucumber,2026-12-01,27.5,Cuttack district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 odisha_cuttack,ginger,2021-03-01,22.0,Cuttack district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 odisha_cuttack,mango,2026-05-01,32.5,Cuttack district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 odisha_cuttack,onion,2021-01-01,40.0,Cuttack district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -11265,6 +11350,7 @@ odisha_cuttack,tomato,2026-02-01,16.58,Cuttack district mandis (3),Agmarknet APM
 odisha_cuttack,tomato,2026-03-01,13.79,Cuttack district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 odisha_cuttack,tomato,2026-04-01,14.04,Cuttack district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 odisha_cuttack,tomato,2026-05-01,28.41,Cuttack district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
+odisha_cuttack,tomato,2026-12-01,20.0,Cuttack district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 odisha_cuttack,watermelon,2026-03-01,10.92,Cuttack district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 odisha_cuttack,watermelon,2026-04-01,13.21,Cuttack district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 odisha_cuttack,watermelon,2026-05-01,13.0,Cuttack district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -11324,6 +11410,7 @@ punjab_ludhiana,banana,2026-02-01,18.0,Ludhiana district mandis (1),Agmarknet AP
 punjab_ludhiana,banana,2026-03-01,18.0,Ludhiana district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,banana,2026-04-01,18.04,Ludhiana district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,banana,2026-05-01,18.05,Ludhiana district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
+punjab_ludhiana,banana,2026-12-01,22.0,Ludhiana district mandis (3),Agmarknet current daily prices via data.gov.in OGD API,false
 punjab_ludhiana,barley,2022-04-01,16.0,Ludhiana district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,cucumber,2020-12-01,20.0,Ludhiana district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,cucumber,2021-01-01,13.48,Ludhiana district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -11391,6 +11478,7 @@ punjab_ludhiana,cucumber,2026-02-01,13.14,Ludhiana district mandis (4),Agmarknet
 punjab_ludhiana,cucumber,2026-03-01,9.72,Ludhiana district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,cucumber,2026-04-01,6.43,Ludhiana district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,cucumber,2026-05-01,7.35,Ludhiana district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
+punjab_ludhiana,cucumber,2026-12-01,28.0,Ludhiana district mandis (4),Agmarknet current daily prices via data.gov.in OGD API,false
 punjab_ludhiana,ginger,2020-12-01,37.47,Ludhiana district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,ginger,2021-01-01,22.05,Ludhiana district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,ginger,2021-02-01,22.58,Ludhiana district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -11457,6 +11545,7 @@ punjab_ludhiana,ginger,2026-02-01,41.26,Ludhiana district mandis (5),Agmarknet A
 punjab_ludhiana,ginger,2026-03-01,41.69,Ludhiana district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,ginger,2026-04-01,44.65,Ludhiana district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,ginger,2026-05-01,42.42,Ludhiana district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
+punjab_ludhiana,ginger,2026-12-01,60.0,Ludhiana district mandis (4),Agmarknet current daily prices via data.gov.in OGD API,false
 punjab_ludhiana,maize,2021-06-01,15.08,Ludhiana district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,maize,2021-07-01,14.87,Ludhiana district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,maize,2022-06-01,18.66,Ludhiana district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -11607,6 +11696,7 @@ punjab_ludhiana,onion,2026-02-01,14.08,Ludhiana district mandis (5),Agmarknet AP
 punjab_ludhiana,onion,2026-03-01,12.3,Ludhiana district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,onion,2026-04-01,11.35,Ludhiana district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,onion,2026-05-01,11.54,Ludhiana district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
+punjab_ludhiana,onion,2026-12-01,28.0,Ludhiana district mandis (6),Agmarknet current daily prices via data.gov.in OGD API,false
 punjab_ludhiana,paddy_basmati,2021-01-01,29.28,Ludhiana district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,paddy_basmati,2021-10-01,28.72,Ludhiana district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,paddy_basmati,2023-11-01,40.54,Ludhiana district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -11688,6 +11778,7 @@ punjab_ludhiana,potato,2026-02-01,3.4,Ludhiana district mandis (5),Agmarknet APM
 punjab_ludhiana,potato,2026-03-01,2.66,Ludhiana district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,potato,2026-04-01,2.82,Ludhiana district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,potato,2026-05-01,2.95,Ludhiana district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
+punjab_ludhiana,potato,2026-12-01,7.5,Ludhiana district mandis (6),Agmarknet current daily prices via data.gov.in OGD API,false
 punjab_ludhiana,rice,2021-10-01,19.6,Ludhiana district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,rice,2021-11-01,19.6,Ludhiana district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,rice,2022-04-01,20.07,Ludhiana district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -11768,6 +11859,7 @@ punjab_ludhiana,tomato,2026-02-01,11.44,Ludhiana district mandis (5),Agmarknet A
 punjab_ludhiana,tomato,2026-03-01,11.89,Ludhiana district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,tomato,2026-04-01,13.33,Ludhiana district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,tomato,2026-05-01,10.45,Ludhiana district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
+punjab_ludhiana,tomato,2026-12-01,17.0,Ludhiana district mandis (6),Agmarknet current daily prices via data.gov.in OGD API,false
 punjab_ludhiana,watermelon,2021-02-01,12.0,Ludhiana district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,watermelon,2021-03-01,10.58,Ludhiana district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 punjab_ludhiana,watermelon,2021-04-01,9.77,Ludhiana district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -11904,6 +11996,7 @@ rajasthan_jaipur,bajra,2026-02-01,20.04,Jaipur district mandis (8),Agmarknet APM
 rajasthan_jaipur,bajra,2026-03-01,19.19,Jaipur district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,bajra,2026-04-01,20.03,Jaipur district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,bajra,2026-05-01,20.42,Jaipur district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
+rajasthan_jaipur,bajra,2026-12-01,25.43,Jaipur district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 rajasthan_jaipur,banana,2021-01-01,10.5,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,banana,2021-03-01,18.0,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,banana,2021-04-01,18.71,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -11960,6 +12053,7 @@ rajasthan_jaipur,banana,2026-02-01,22.59,Jaipur district mandis (1),Agmarknet AP
 rajasthan_jaipur,banana,2026-03-01,23.12,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,banana,2026-04-01,15.61,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,banana,2026-05-01,18.94,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+rajasthan_jaipur,banana,2026-12-01,16.0,Jaipur district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 rajasthan_jaipur,barley,2020-12-01,12.07,Jaipur district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,barley,2021-01-01,12.5,Jaipur district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,barley,2021-02-01,12.75,Jaipur district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -12005,6 +12099,7 @@ rajasthan_jaipur,barley,2026-02-01,19.37,Jaipur district mandis (4),Agmarknet AP
 rajasthan_jaipur,barley,2026-03-01,20.62,Jaipur district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,barley,2026-04-01,22.53,Jaipur district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,barley,2026-05-01,22.84,Jaipur district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
+rajasthan_jaipur,barley,2026-12-01,26.09,Jaipur district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 rajasthan_jaipur,cucumber,2020-12-01,12.55,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,cucumber,2021-01-01,10.98,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,cucumber,2021-02-01,12.36,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -12071,6 +12166,7 @@ rajasthan_jaipur,cucumber,2026-02-01,21.66,Jaipur district mandis (2),Agmarknet 
 rajasthan_jaipur,cucumber,2026-03-01,17.43,Jaipur district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,cucumber,2026-04-01,11.03,Jaipur district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,cucumber,2026-05-01,15.43,Jaipur district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
+rajasthan_jaipur,cucumber,2026-12-01,15.0,Jaipur district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 rajasthan_jaipur,ginger,2022-01-01,18.5,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,ginger,2022-02-01,24.25,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,ginger,2022-03-01,23.0,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -12117,6 +12213,7 @@ rajasthan_jaipur,ginger,2026-02-01,55.18,Jaipur district mandis (1),Agmarknet AP
 rajasthan_jaipur,ginger,2026-03-01,55.64,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,ginger,2026-04-01,62.32,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,ginger,2026-05-01,98.63,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+rajasthan_jaipur,ginger,2026-12-01,48.0,Jaipur district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 rajasthan_jaipur,groundnut,2020-12-01,52.94,Jaipur district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,groundnut,2021-01-01,53.44,Jaipur district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,groundnut,2021-02-01,52.23,Jaipur district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -12153,6 +12250,7 @@ rajasthan_jaipur,groundnut,2026-01-01,67.34,Jaipur district mandis (4),Agmarknet
 rajasthan_jaipur,groundnut,2026-02-01,63.1,Jaipur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,groundnut,2026-03-01,72.1,Jaipur district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,groundnut,2026-05-01,65.59,Jaipur district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
+rajasthan_jaipur,groundnut,2026-12-01,63.4,Jaipur district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 rajasthan_jaipur,jowar,2020-12-01,26.92,Jaipur district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,jowar,2021-01-01,27.96,Jaipur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,jowar,2021-02-01,29.84,Jaipur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -12335,6 +12433,7 @@ rajasthan_jaipur,mustard,2026-02-01,61.36,Jaipur district mandis (6),Agmarknet A
 rajasthan_jaipur,mustard,2026-03-01,63.08,Jaipur district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,mustard,2026-04-01,67.04,Jaipur district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,mustard,2026-05-01,70.57,Jaipur district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
+rajasthan_jaipur,mustard,2026-12-01,86.95,Jaipur district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 rajasthan_jaipur,onion,2020-12-01,16.0,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,onion,2021-01-01,23.02,Jaipur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,onion,2021-02-01,27.03,Jaipur district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -12401,6 +12500,7 @@ rajasthan_jaipur,onion,2026-02-01,12.64,Jaipur district mandis (3),Agmarknet APM
 rajasthan_jaipur,onion,2026-03-01,11.35,Jaipur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,onion,2026-04-01,10.65,Jaipur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,onion,2026-05-01,11.17,Jaipur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
+rajasthan_jaipur,onion,2026-12-01,31.0,Jaipur district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 rajasthan_jaipur,potato,2020-12-01,10.0,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,potato,2021-01-01,8.91,Jaipur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,potato,2021-02-01,6.87,Jaipur district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -12467,6 +12567,7 @@ rajasthan_jaipur,potato,2026-02-01,5.42,Jaipur district mandis (3),Agmarknet APM
 rajasthan_jaipur,potato,2026-03-01,6.26,Jaipur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,potato,2026-04-01,6.45,Jaipur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,potato,2026-05-01,7.16,Jaipur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
+rajasthan_jaipur,potato,2026-12-01,19.0,Jaipur district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 rajasthan_jaipur,pulses,2020-12-01,39.75,Jaipur district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,pulses,2021-01-01,41.41,Jaipur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,pulses,2021-02-01,41.86,Jaipur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -12510,6 +12611,7 @@ rajasthan_jaipur,pulses,2026-02-01,50.89,Jaipur district mandis (4),Agmarknet AP
 rajasthan_jaipur,pulses,2026-03-01,49.37,Jaipur district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,pulses,2026-04-01,50.2,Jaipur district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,pulses,2026-05-01,52.18,Jaipur district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
+rajasthan_jaipur,pulses,2026-12-01,68.83,Jaipur district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 rajasthan_jaipur,tomato,2020-12-01,14.0,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,tomato,2021-01-01,6.72,Jaipur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,tomato,2021-02-01,6.68,Jaipur district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -12576,6 +12678,7 @@ rajasthan_jaipur,tomato,2026-02-01,10.71,Jaipur district mandis (3),Agmarknet AP
 rajasthan_jaipur,tomato,2026-03-01,12.31,Jaipur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,tomato,2026-04-01,13.52,Jaipur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,tomato,2026-05-01,11.32,Jaipur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
+rajasthan_jaipur,tomato,2026-12-01,10.0,Jaipur district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 rajasthan_jaipur,urad,2020-12-01,61.3,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,urad,2021-01-01,64.73,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,urad,2021-02-01,65.8,Jaipur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -12641,6 +12744,7 @@ rajasthan_jaipur,watermelon,2026-02-01,24.41,Jaipur district mandis (1),Agmarkne
 rajasthan_jaipur,watermelon,2026-03-01,12.35,Jaipur district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,watermelon,2026-04-01,10.05,Jaipur district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,watermelon,2026-05-01,8.84,Jaipur district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
+rajasthan_jaipur,watermelon,2026-12-01,11.5,Jaipur district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 rajasthan_jaipur,wheat,2020-12-01,15.91,Jaipur district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,wheat,2021-01-01,17.17,Jaipur district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,wheat,2021-02-01,16.71,Jaipur district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -12688,6 +12792,7 @@ rajasthan_jaipur,wheat,2026-02-01,24.6,Jaipur district mandis (7),Agmarknet APMC
 rajasthan_jaipur,wheat,2026-03-01,23.61,Jaipur district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,wheat,2026-04-01,23.63,Jaipur district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 rajasthan_jaipur,wheat,2026-05-01,24.51,Jaipur district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
+rajasthan_jaipur,wheat,2026-12-01,27.76,Jaipur district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 telangana_medak,arhar,2021-01-01,54.95,Medak district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 telangana_medak,arhar,2021-03-01,63.44,Medak district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 telangana_medak,arhar,2023-03-01,77.92,Medak district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -13303,6 +13408,7 @@ tn_coimbatore,banana,2026-02-01,60.06,Coimbatore district mandis (9),Agmarknet A
 tn_coimbatore,banana,2026-03-01,58.98,Coimbatore district mandis (9),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,banana,2026-04-01,53.01,Coimbatore district mandis (9),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,banana,2026-05-01,56.19,Coimbatore district mandis (9),Agmarknet APMC arrivals and prices via India Data Portal,false
+tn_coimbatore,banana,2026-12-01,73.5,Coimbatore district mandis (8),Agmarknet current daily prices via data.gov.in OGD API,false
 tn_coimbatore,chilli,2023-04-01,55.0,Coimbatore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,chilli,2023-06-01,55.0,Coimbatore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,chilli,2023-07-01,39.76,Coimbatore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -13344,6 +13450,7 @@ tn_coimbatore,cucumber,2026-02-01,31.27,Coimbatore district mandis (8),Agmarknet
 tn_coimbatore,cucumber,2026-03-01,32.48,Coimbatore district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,cucumber,2026-04-01,36.97,Coimbatore district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,cucumber,2026-05-01,33.74,Coimbatore district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
+tn_coimbatore,cucumber,2026-12-01,32.5,Coimbatore district mandis (7),Agmarknet current daily prices via data.gov.in OGD API,false
 tn_coimbatore,ginger,2024-07-01,158.17,Coimbatore district mandis (12),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,ginger,2024-08-01,144.04,Coimbatore district mandis (9),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,ginger,2024-09-01,143.77,Coimbatore district mandis (9),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -13367,6 +13474,7 @@ tn_coimbatore,ginger,2026-02-01,66.34,Coimbatore district mandis (8),Agmarknet A
 tn_coimbatore,ginger,2026-03-01,67.59,Coimbatore district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,ginger,2026-04-01,71.8,Coimbatore district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,ginger,2026-05-01,119.94,Coimbatore district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
+tn_coimbatore,ginger,2026-12-01,62.0,Coimbatore district mandis (7),Agmarknet current daily prices via data.gov.in OGD API,false
 tn_coimbatore,groundnut,2021-01-01,57.5,Coimbatore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,groundnut,2021-03-01,67.0,Coimbatore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,groundnut,2021-08-01,59.5,Coimbatore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -13411,6 +13519,7 @@ tn_coimbatore,groundnut,2026-02-01,68.2,Coimbatore district mandis (5),Agmarknet
 tn_coimbatore,groundnut,2026-03-01,67.39,Coimbatore district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,groundnut,2026-04-01,66.08,Coimbatore district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,groundnut,2026-05-01,65.23,Coimbatore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+tn_coimbatore,groundnut,2026-12-01,67.5,Coimbatore district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 tn_coimbatore,jowar,2021-01-01,25.77,Coimbatore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,jowar,2021-02-01,24.5,Coimbatore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,jowar,2021-03-01,41.0,Coimbatore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -13549,6 +13658,7 @@ tn_coimbatore,muskmelon,2026-02-01,34.52,Coimbatore district mandis (3),Agmarkne
 tn_coimbatore,muskmelon,2026-03-01,32.79,Coimbatore district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,muskmelon,2026-04-01,36.26,Coimbatore district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,muskmelon,2026-05-01,39.63,Coimbatore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+tn_coimbatore,muskmelon,2026-12-01,47.5,Coimbatore district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 tn_coimbatore,onion,2024-07-01,41.61,Coimbatore district mandis (12),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,onion,2024-08-01,46.12,Coimbatore district mandis (9),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,onion,2024-09-01,55.82,Coimbatore district mandis (9),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -13572,6 +13682,7 @@ tn_coimbatore,onion,2026-02-01,22.71,Coimbatore district mandis (9),Agmarknet AP
 tn_coimbatore,onion,2026-03-01,21.24,Coimbatore district mandis (9),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,onion,2026-04-01,20.31,Coimbatore district mandis (9),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,onion,2026-05-01,21.63,Coimbatore district mandis (9),Agmarknet APMC arrivals and prices via India Data Portal,false
+tn_coimbatore,onion,2026-12-01,40.0,Coimbatore district mandis (8),Agmarknet current daily prices via data.gov.in OGD API,false
 tn_coimbatore,potato,2024-07-01,84.51,Coimbatore district mandis (12),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,potato,2024-08-01,68.97,Coimbatore district mandis (9),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,potato,2024-09-01,62.78,Coimbatore district mandis (9),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -13595,6 +13706,7 @@ tn_coimbatore,potato,2026-02-01,41.12,Coimbatore district mandis (8),Agmarknet A
 tn_coimbatore,potato,2026-03-01,34.42,Coimbatore district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,potato,2026-04-01,35.04,Coimbatore district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,potato,2026-05-01,43.52,Coimbatore district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
+tn_coimbatore,potato,2026-12-01,58.75,Coimbatore district mandis (7),Agmarknet current daily prices via data.gov.in OGD API,false
 tn_coimbatore,pulses,2023-08-01,55.0,Coimbatore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,pulses,2023-10-01,59.0,Coimbatore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,pulses,2023-11-01,56.82,Coimbatore district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -13708,6 +13820,7 @@ tn_coimbatore,tomato,2026-02-01,17.6,Coimbatore district mandis (9),Agmarknet AP
 tn_coimbatore,tomato,2026-03-01,16.01,Coimbatore district mandis (9),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,tomato,2026-04-01,29.73,Coimbatore district mandis (9),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,tomato,2026-05-01,36.01,Coimbatore district mandis (9),Agmarknet APMC arrivals and prices via India Data Portal,false
+tn_coimbatore,tomato,2026-12-01,29.0,Coimbatore district mandis (8),Agmarknet current daily prices via data.gov.in OGD API,false
 tn_coimbatore,turmeric,2021-01-01,55.12,Coimbatore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,turmeric,2021-02-01,64.08,Coimbatore district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,turmeric,2021-03-01,78.38,Coimbatore district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -13776,6 +13889,7 @@ tn_coimbatore,watermelon,2026-02-01,20.65,Coimbatore district mandis (4),Agmarkn
 tn_coimbatore,watermelon,2026-03-01,20.5,Coimbatore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,watermelon,2026-04-01,21.77,Coimbatore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_coimbatore,watermelon,2026-05-01,23.21,Coimbatore district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+tn_coimbatore,watermelon,2026-12-01,22.5,Coimbatore district mandis (3),Agmarknet current daily prices via data.gov.in OGD API,false
 tn_thanjavur,banana,2024-07-01,71.19,Thanjavur district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,banana,2024-08-01,72.3,Thanjavur district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,banana,2024-09-01,73.79,Thanjavur district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -13799,6 +13913,7 @@ tn_thanjavur,banana,2026-02-01,51.96,Thanjavur district mandis (6),Agmarknet APM
 tn_thanjavur,banana,2026-03-01,54.73,Thanjavur district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,banana,2026-04-01,52.55,Thanjavur district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,banana,2026-05-01,50.59,Thanjavur district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
+tn_thanjavur,banana,2026-12-01,40.0,Thanjavur district mandis (6),Agmarknet current daily prices via data.gov.in OGD API,false
 tn_thanjavur,cotton,2021-07-01,69.71,Thanjavur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,cotton,2021-09-01,70.0,Thanjavur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,cotton,2021-10-01,70.0,Thanjavur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -13841,6 +13956,7 @@ tn_thanjavur,cucumber,2026-02-01,50.0,Thanjavur district mandis (1),Agmarknet AP
 tn_thanjavur,cucumber,2026-03-01,50.0,Thanjavur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,cucumber,2026-04-01,50.0,Thanjavur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,cucumber,2026-05-01,49.78,Thanjavur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+tn_thanjavur,cucumber,2026-12-01,50.0,Thanjavur district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 tn_thanjavur,ginger,2024-07-01,170.1,Thanjavur district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,ginger,2024-08-01,161.24,Thanjavur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,ginger,2024-09-01,157.29,Thanjavur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -13864,6 +13980,7 @@ tn_thanjavur,ginger,2026-02-01,87.62,Thanjavur district mandis (4),Agmarknet APM
 tn_thanjavur,ginger,2026-03-01,83.24,Thanjavur district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,ginger,2026-04-01,91.49,Thanjavur district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,ginger,2026-05-01,145.08,Thanjavur district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
+tn_thanjavur,ginger,2026-12-01,145.0,Thanjavur district mandis (4),Agmarknet current daily prices via data.gov.in OGD API,false
 tn_thanjavur,groundnut,2025-03-01,60.69,Thanjavur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,groundnut,2025-04-01,60.0,Thanjavur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,groundnut,2025-05-01,65.1,Thanjavur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -13914,6 +14031,7 @@ tn_thanjavur,onion,2026-02-01,30.31,Thanjavur district mandis (6),Agmarknet APMC
 tn_thanjavur,onion,2026-03-01,27.53,Thanjavur district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,onion,2026-04-01,26.97,Thanjavur district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,onion,2026-05-01,27.93,Thanjavur district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
+tn_thanjavur,onion,2026-12-01,54.0,Thanjavur district mandis (5),Agmarknet current daily prices via data.gov.in OGD API,false
 tn_thanjavur,potato,2024-07-01,48.67,Thanjavur district mandis (8),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,potato,2024-08-01,48.25,Thanjavur district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,potato,2024-09-01,47.34,Thanjavur district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -13937,6 +14055,7 @@ tn_thanjavur,potato,2026-02-01,30.96,Thanjavur district mandis (6),Agmarknet APM
 tn_thanjavur,potato,2026-03-01,28.21,Thanjavur district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,potato,2026-04-01,27.02,Thanjavur district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,potato,2026-05-01,27.18,Thanjavur district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
+tn_thanjavur,potato,2026-12-01,33.0,Thanjavur district mandis (5),Agmarknet current daily prices via data.gov.in OGD API,false
 tn_thanjavur,rice,2021-01-01,19.27,Thanjavur district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,rice,2021-02-01,18.44,Thanjavur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,rice,2021-03-01,18.69,Thanjavur district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -14021,6 +14140,7 @@ tn_thanjavur,tomato,2026-02-01,20.74,Thanjavur district mandis (6),Agmarknet APM
 tn_thanjavur,tomato,2026-03-01,18.43,Thanjavur district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,tomato,2026-04-01,32.81,Thanjavur district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,tomato,2026-05-01,38.93,Thanjavur district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
+tn_thanjavur,tomato,2026-12-01,29.0,Thanjavur district mandis (6),Agmarknet current daily prices via data.gov.in OGD API,false
 tn_thanjavur,urad,2021-07-01,60.0,Thanjavur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,urad,2022-01-01,24.0,Thanjavur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 tn_thanjavur,urad,2022-03-01,18.0,Thanjavur district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -14359,6 +14479,7 @@ uk_udhamsinghnagar,banana,2026-02-01,19.93,Udham Singh Nagar district mandis (5)
 uk_udhamsinghnagar,banana,2026-03-01,19.66,Udham Singh Nagar district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,banana,2026-04-01,21.31,Udham Singh Nagar district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,banana,2026-05-01,21.88,Udham Singh Nagar district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
+uk_udhamsinghnagar,banana,2026-12-01,19.5,Udham Singh Nagar district mandis (4),Agmarknet current daily prices via data.gov.in OGD API,false
 uk_udhamsinghnagar,cucumber,2021-02-01,11.34,Udham Singh Nagar district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,cucumber,2021-03-01,11.1,Udham Singh Nagar district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,cucumber,2021-04-01,6.51,Udham Singh Nagar district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -14422,6 +14543,7 @@ uk_udhamsinghnagar,cucumber,2026-02-01,15.25,Udham Singh Nagar district mandis (
 uk_udhamsinghnagar,cucumber,2026-03-01,15.62,Udham Singh Nagar district mandis (5),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,cucumber,2026-04-01,10.66,Udham Singh Nagar district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,cucumber,2026-05-01,12.0,Udham Singh Nagar district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
+uk_udhamsinghnagar,cucumber,2026-12-01,11.0,Udham Singh Nagar district mandis (2),Agmarknet current daily prices via data.gov.in OGD API,false
 uk_udhamsinghnagar,ginger,2021-02-01,29.46,Udham Singh Nagar district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,ginger,2021-03-01,33.29,Udham Singh Nagar district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,ginger,2021-04-01,25.93,Udham Singh Nagar district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -14480,6 +14602,7 @@ uk_udhamsinghnagar,ginger,2026-02-01,53.68,Udham Singh Nagar district mandis (4)
 uk_udhamsinghnagar,ginger,2026-03-01,53.65,Udham Singh Nagar district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,ginger,2026-04-01,62.58,Udham Singh Nagar district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,ginger,2026-05-01,80.09,Udham Singh Nagar district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
+uk_udhamsinghnagar,ginger,2026-12-01,50.0,Udham Singh Nagar district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 uk_udhamsinghnagar,maize,2023-06-01,21.19,Udham Singh Nagar district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,maize,2023-07-01,22.21,Udham Singh Nagar district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,maize,2023-08-01,17.58,Udham Singh Nagar district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -14640,6 +14763,7 @@ uk_udhamsinghnagar,onion,2026-02-01,13.64,Udham Singh Nagar district mandis (6),
 uk_udhamsinghnagar,onion,2026-03-01,12.8,Udham Singh Nagar district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,onion,2026-04-01,11.94,Udham Singh Nagar district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,onion,2026-05-01,12.62,Udham Singh Nagar district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
+uk_udhamsinghnagar,onion,2026-12-01,28.0,Udham Singh Nagar district mandis (4),Agmarknet current daily prices via data.gov.in OGD API,false
 uk_udhamsinghnagar,paddy_basmati,2024-01-01,19.87,Udham Singh Nagar district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,paddy_basmati,2024-02-01,18.03,Udham Singh Nagar district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,paddy_basmati,2024-03-01,22.5,Udham Singh Nagar district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -14709,6 +14833,7 @@ uk_udhamsinghnagar,potato,2026-02-01,5.78,Udham Singh Nagar district mandis (7),
 uk_udhamsinghnagar,potato,2026-03-01,5.8,Udham Singh Nagar district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,potato,2026-04-01,5.33,Udham Singh Nagar district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,potato,2026-05-01,5.89,Udham Singh Nagar district mandis (6),Agmarknet APMC arrivals and prices via India Data Portal,false
+uk_udhamsinghnagar,potato,2026-12-01,9.0,Udham Singh Nagar district mandis (4),Agmarknet current daily prices via data.gov.in OGD API,false
 uk_udhamsinghnagar,pulses,2023-05-01,55.5,Udham Singh Nagar district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,pulses,2023-06-01,51.0,Udham Singh Nagar district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,rice,2021-09-01,18.9,Udham Singh Nagar district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -14843,6 +14968,7 @@ uk_udhamsinghnagar,tomato,2026-02-01,11.36,Udham Singh Nagar district mandis (6)
 uk_udhamsinghnagar,tomato,2026-03-01,11.94,Udham Singh Nagar district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,tomato,2026-04-01,15.28,Udham Singh Nagar district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,tomato,2026-05-01,10.3,Udham Singh Nagar district mandis (7),Agmarknet APMC arrivals and prices via India Data Portal,false
+uk_udhamsinghnagar,tomato,2026-12-01,13.0,Udham Singh Nagar district mandis (4),Agmarknet current daily prices via data.gov.in OGD API,false
 uk_udhamsinghnagar,urad,2022-02-01,41.25,Udham Singh Nagar district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,urad,2022-03-01,74.0,Udham Singh Nagar district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,urad,2022-05-01,56.0,Udham Singh Nagar district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -14869,6 +14995,7 @@ uk_udhamsinghnagar,urad,2025-08-01,71.32,Udham Singh Nagar district mandis (1),A
 uk_udhamsinghnagar,urad,2025-12-01,60.27,Udham Singh Nagar district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,urad,2026-03-01,75.0,Udham Singh Nagar district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,urad,2026-04-01,64.0,Udham Singh Nagar district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+uk_udhamsinghnagar,urad,2026-12-01,80.0,Udham Singh Nagar district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 uk_udhamsinghnagar,watermelon,2021-04-01,18.53,Udham Singh Nagar district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,watermelon,2021-05-01,3.95,Udham Singh Nagar district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 uk_udhamsinghnagar,watermelon,2021-06-01,10.75,Udham Singh Nagar district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -15128,6 +15255,7 @@ up_lucknow,ginger,2026-02-01,35.02,Lucknow district mandis (2),Agmarknet APMC ar
 up_lucknow,ginger,2026-03-01,33.85,Lucknow district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_lucknow,ginger,2026-04-01,35.09,Lucknow district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_lucknow,ginger,2026-05-01,35.15,Lucknow district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
+up_lucknow,ginger,2026-12-01,40.0,Lucknow district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 up_lucknow,groundnut,2026-02-01,111.64,Lucknow district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_lucknow,groundnut,2026-03-01,113.59,Lucknow district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_lucknow,groundnut,2026-04-01,99.38,Lucknow district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -15747,6 +15875,7 @@ up_lucknow,wheat,2026-02-01,24.91,Lucknow district mandis (2),Agmarknet APMC arr
 up_lucknow,wheat,2026-03-01,24.68,Lucknow district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_lucknow,wheat,2026-04-01,24.55,Lucknow district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_lucknow,wheat,2026-05-01,24.56,Lucknow district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
+up_lucknow,wheat,2026-12-01,27.41,Lucknow district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 up_varanasi,arhar,2026-02-01,123.68,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_varanasi,arhar,2026-03-01,128.06,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_varanasi,arhar,2026-04-01,126.51,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -15958,6 +16087,7 @@ up_varanasi,ginger,2026-02-01,25.88,Varanasi district mandis (1),Agmarknet APMC 
 up_varanasi,ginger,2026-03-01,25.53,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_varanasi,ginger,2026-04-01,25.56,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_varanasi,ginger,2026-05-01,25.48,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+up_varanasi,ginger,2026-12-01,40.0,Varanasi district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 up_varanasi,groundnut,2026-02-01,105.33,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_varanasi,groundnut,2026-03-01,116.17,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_varanasi,groundnut,2026-04-01,100.02,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -16178,6 +16308,7 @@ up_varanasi,onion,2026-02-01,11.13,Varanasi district mandis (1),Agmarknet APMC a
 up_varanasi,onion,2026-03-01,9.44,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_varanasi,onion,2026-04-01,8.24,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_varanasi,onion,2026-05-01,8.32,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+up_varanasi,onion,2026-12-01,25.0,Varanasi district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 up_varanasi,potato,2020-12-01,11.36,Varanasi district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_varanasi,potato,2021-01-01,7.69,Varanasi district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_varanasi,potato,2021-02-01,6.72,Varanasi district mandis (4),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -16241,6 +16372,7 @@ up_varanasi,potato,2026-02-01,8.0,Varanasi district mandis (1),Agmarknet APMC ar
 up_varanasi,potato,2026-03-01,8.01,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_varanasi,potato,2026-04-01,8.07,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_varanasi,potato,2026-05-01,8.23,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+up_varanasi,potato,2026-12-01,8.0,Varanasi district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 up_varanasi,pulses,2020-12-01,56.01,Varanasi district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_varanasi,pulses,2021-01-01,56.72,Varanasi district mandis (3),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_varanasi,pulses,2021-02-01,56.56,Varanasi district mandis (2),Agmarknet APMC arrivals and prices via India Data Portal,false
@@ -16407,6 +16539,7 @@ up_varanasi,tomato,2026-02-01,8.03,Varanasi district mandis (1),Agmarknet APMC a
 up_varanasi,tomato,2026-03-01,8.04,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_varanasi,tomato,2026-04-01,8.13,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_varanasi,tomato,2026-05-01,8.14,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
+up_varanasi,tomato,2026-12-01,10.0,Varanasi district mandis (1),Agmarknet current daily prices via data.gov.in OGD API,false
 up_varanasi,turmeric,2020-12-01,93.5,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_varanasi,turmeric,2021-01-01,93.6,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
 up_varanasi,turmeric,2021-02-01,93.37,Varanasi district mandis (1),Agmarknet APMC arrivals and prices via India Data Portal,false
